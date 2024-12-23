@@ -6,7 +6,6 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
@@ -25,6 +24,8 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.PollenType;
+import net.misteritems.beecraft.block.RedstoneType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
@@ -135,18 +136,18 @@ public class PollenBlock extends Block {
         if (livingEntity.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE))
             number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
-
-        if (level.getBlockState(blockPos.above(3)).is(ModBlocks.REDSTONE_LAYER)) {
-            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 1)
+        BlockState redstoneState = level.getBlockState(blockPos.above(3));
+        if (redstoneState.is(ModBlocks.REDSTONE_LAYER)) {
+            RedstoneType type = redstoneState.getValue(RedstoneLayerBlock.TYPE);
+            if (type == RedstoneType.REDSTONE)
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
-            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 2)
+            if (type == RedstoneType.ELECTRIC)
                 number += 3;
-            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 3)
+            if (type == RedstoneType.CRYSTAL_REDSTONE)
                 number += level.getRandom().nextIntBetweenInclusive(4, 5);
-            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 4)
+            if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
                 number += 6;
         }
-
 
         if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
             if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15)
@@ -463,11 +464,12 @@ public class PollenBlock extends Block {
         if (height > HEIGHT.min) serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
         BlockState above = serverLevel.getBlockState(blockPos.above(3));
         if (above.is(ModBlocks.REDSTONE_LAYER)) {
-            if (above.getValue(RedstoneLayerBlock.TYPE) == 1 || above.getValue(RedstoneLayerBlock.TYPE) == 3)
+            RedstoneType type = above.getValue(RedstoneLayerBlock.TYPE);
+            if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE)
                 serverLevel.sendParticles(ModParticles.REDSTONE,
                         blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
                         10, 0.25, 0, 0.25, 1);
-            if (above.getValue(RedstoneLayerBlock.TYPE) == 2 || above.getValue(RedstoneLayerBlock.TYPE) == 4)
+            if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC)
                 serverLevel.sendParticles(ModParticles.ELECTRIC,
                         blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
                         10, 0.25, 0, 0.25, 1);
@@ -480,14 +482,15 @@ public class PollenBlock extends Block {
         if (blocky.is(ModBlocks.REDSTONE_LAYER)) {
             ticks /= 2;
             BlockPos above = blockPos.above();
-            if (blocky.getValue(RedstoneLayerBlock.TYPE) == 2 || blocky.getValue(RedstoneLayerBlock.TYPE) == 4) {
+            RedstoneType type = blocky.getValue(RedstoneLayerBlock.TYPE);
+            if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC) {
                 ticks /= 2;
                 if (level instanceof ServerLevel serverLevel)
                     serverLevel.sendParticles(ModParticles.ELECTRIC,
                             above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
                             10, 0.25, 0, 0.25, 1);
             }
-            if (blocky.getValue(RedstoneLayerBlock.TYPE) == 1 || blocky.getValue(RedstoneLayerBlock.TYPE) == 3) {
+            if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE) {
                 if (level instanceof ServerLevel serverLevel)
                     serverLevel.sendParticles(ModParticles.REDSTONE,
                             above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
@@ -509,25 +512,5 @@ public class PollenBlock extends Block {
             case 2 -> random;
             default -> 1;
         };
-    }
-
-    public enum PollenType implements StringRepresentable {
-        WHITE("white"),
-        YELLOW("yellow"),
-        GREEN("green"),
-        PINK("pink"),
-        PURPLE("purple"),
-        BLUE("blue");
-
-        public final String name;
-
-        PollenType(String name) {
-            this.name = name;
-        }
-
-        @Override
-        public String getSerializedName() {
-            return name;
-        }
     }
 }

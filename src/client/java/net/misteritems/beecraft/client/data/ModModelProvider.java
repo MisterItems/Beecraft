@@ -12,7 +12,6 @@ import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.level.block.Blocks;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
@@ -199,7 +198,6 @@ public class ModModelProvider extends FabricModelProvider {
                                     .put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count))
                                     .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_side"));
                             ResourceLocation resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[height - 1].createWithSuffix(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count + "_" + height, textureMapping, generator.modelOutput);
-
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
@@ -209,9 +207,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.SLIME_LAYER).with(PropertyDispatch.properties(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE)
                         .generate((height, type) -> {
-                            TextureMapping textureMapping = type == 1 ? TextureMapping.cube(Blocks.SLIME_BLOCK) : TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type));
-                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + height + "_" + type, textureMapping, generator.modelOutput);
-
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.name));
+                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.name + "_" + height, textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
@@ -221,9 +218,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.REDSTONE_LAYER).with(PropertyDispatch.property(RedstoneLayerBlock.TYPE)
                         .generate((type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type));
-                            ResourceLocation resourceLocation = ModModelTemplates.REDSTONE_LAYERS[0].createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type, textureMapping, generator.modelOutput);
-
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type.name));
+                            ResourceLocation resourceLocation = ModModelTemplates.REDSTONE_LAYER.createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type.name, textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
@@ -233,9 +229,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.TOKEN).with(PropertyDispatch.property(TokenBlock.TYPE)
                         .generate((type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.TOKEN, "_" + type));
-                            ResourceLocation resourceLocation = ModModelTemplates.TOKENS[0].createWithSuffix(ModBlocks.TOKEN, "_" + type, textureMapping, generator.modelOutput);
-
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.TOKEN, "_" + type.name));
+                            ResourceLocation resourceLocation = ModModelTemplates.TOKEN.createWithSuffix(ModBlocks.TOKEN, "_" + type.name, textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));

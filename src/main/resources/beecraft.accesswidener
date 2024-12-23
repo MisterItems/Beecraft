@@ -13,4 +13,5 @@ accessible method net/minecraft/world/entity/animal/Bee$BeePollinateGoal <init> 
 accessible method net/minecraft/world/entity/animal/Bee$BeeGoToHiveGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
 accessible method net/minecraft/world/entity/animal/Bee$BeeGoToKnownFlowerGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
 accessible field net/minecraft/client/data/models/EquipmentAssetProvider pathProvider Lnet/minecraft/data/PackOutput$PathProvider;
-
+accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
+accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier

@@ -52,17 +52,9 @@ public class ModModelTemplates {
             SLIME_LAYER_8
     };
 
-    public static final ModelTemplate REDSTONE_LAYER_1 = create("redstone_layer", TextureSlot.ALL);
+    public static final ModelTemplate REDSTONE_LAYER = create("redstone_layer", TextureSlot.ALL);
 
-    public static final ModelTemplate[] REDSTONE_LAYERS = new ModelTemplate[]{
-            REDSTONE_LAYER_1
-    };
-
-    public static final ModelTemplate TOKEN_1 = create("token", TextureSlot.ALL);
-
-    public static final ModelTemplate[] TOKENS = new ModelTemplate[]{
-            TOKEN_1
-    };
+    public static final ModelTemplate TOKEN = create("token", TextureSlot.ALL);
 
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);

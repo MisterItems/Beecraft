@@ -9,28 +9,32 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.TransparentBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.misteritems.beecraft.block.RedstoneType;
+import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.particle.ModParticles;
+import org.jetbrains.annotations.NotNull;
 
-public class RedstoneLayerBlock extends Block {
-    public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 4);
+public class RedstoneLayerBlock extends TransparentBlock {
+    public static final EnumProperty<RedstoneType> TYPE = EnumProperty.create("type", RedstoneType.class);
 
     public RedstoneLayerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(TYPE, 1));
+        registerDefaultState(stateDefinition.any().setValue(TYPE, RedstoneType.REDSTONE));
     }
 
+    @NotNull
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (player.getMainHandItem().is(ModItems.REDSTONE_DOOHICKEY)) {
-            TokenBlock.redstoneLayerBreakPollen(level, player, pos);
-
-            if (state.getValue(TYPE) == 2 || state.getValue(TYPE) == 4) {
-                TokenBlock.redstoneLayerBreakPollen(level, player, pos);
-            }
+            TokenType.redstoneLayerBreakPollen(level, player, pos);
+            RedstoneType type = state.getValue(TYPE);
+            if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE)
+                TokenType.redstoneLayerBreakPollen(level, player, pos);
         }
         return super.playerWillDestroy(level, pos, state, player);
     }
@@ -42,18 +46,24 @@ public class RedstoneLayerBlock extends Block {
     }
 
     @Override
+    protected boolean propagatesSkylightDown(BlockState blockState) {
+        return true;
+    }
+
+    @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         super.tick(state, level, pos, random);
     }
 
-    @Environment(EnvType.CLIENT)
     @Override
+    @Environment(EnvType.CLIENT)
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);
-        if (state.getValue(TYPE) == 1 || state.getValue(TYPE) == 3)
+        RedstoneType type = state.getValue(TYPE);
+        if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE)
             level.addParticle(ModParticles.REDSTONE, pos.getX() + 0.5, pos.getY() - 2, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
-        if (state.getValue(TYPE) == 2 || state.getValue(TYPE) == 4)
+        if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC)
             level.addParticle(ModParticles.ELECTRIC, pos.getX() + 0.5, pos.getY() - 2, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
         if (level instanceof ServerLevel serverLevel)
             serverLevel.sendParticles(ModParticles.REDSTONE,

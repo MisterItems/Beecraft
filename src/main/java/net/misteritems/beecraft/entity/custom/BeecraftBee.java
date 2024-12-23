@@ -24,6 +24,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.entity.BeeType;
 import net.misteritems.beecraft.entity.ModEntities;
@@ -102,11 +103,11 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                             }
                             CollectorItem.breakPollen(level(), player, blow);
                             if (getBeeType() == BeeType.MANLY) {
-                                TokenBlock.basicBombBreakPollen(level(), player, blow);
-                                TokenBlock.basicBombBreakPollen(level(), player, blow);
+                                TokenType.basicBombBreakPollen(level(), player, blow);
+                                TokenType.basicBombBreakPollen(level(), player, blow);
                             }
                             if (random.nextFloat() < type.tokenChance) {
-                                Optional<Integer> optionalType = type.whatever.getRandomValue(random);
+                                Optional<TokenType> optionalType = type.whatever.getRandomValue(random);
                                 if (optionalType.isPresent()) {
                                     BlockState tokenState = ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, optionalType.get());
                                     level().setBlock(blow.above(), tokenState, 3);
