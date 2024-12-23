@@ -55,6 +55,8 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.BLASPHEMOUS_JELLY));
                         output.accept(new ItemStack(ModItems.EVENTS_JELLY));
 
+                        output.accept(new ItemStack(ModItems.MARIO_TOKEN));
+
                         output.accept(new ItemStack(ModItems.MUTATED_SPIDER_EYE));
                         output.accept(new ItemStack(ModItems.LARGE_BONE));
                         output.accept(new ItemStack(ModItems.PUTRID_FLESH));
@@ -110,6 +112,9 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.SQUASH));
                         output.accept(new ItemStack(ModItems.GUAVA));
                         output.accept(new ItemStack(ModItems.MULTI_HYPHAE));
+                        output.accept(new ItemStack(ModItems.PEAR));
+                        output.accept(new ItemStack(ModItems.PLUM));
+                        output.accept(new ItemStack(ModItems.BEANS));
                         output.accept(new ItemStack(ModItems.SLIME_WAD));
 
                         output.accept(new ItemStack(ModItems.OAK_APPLE_JAM));
@@ -125,6 +130,9 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.SQUASH_JAM));
                         output.accept(new ItemStack(ModItems.GUAVA_JAM));
                         output.accept(new ItemStack(ModItems.MULTI_HYPHAE_JAM));
+                        output.accept(new ItemStack(ModItems.PEAR_JAM));
+                        output.accept(new ItemStack(ModItems.PLUM_JAM));
+                        output.accept(new ItemStack(ModItems.BEANS_JAM));
                         output.accept(new ItemStack(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK));
 
                         output.accept(new ItemStack(ModItems.WHITE_POWDER));

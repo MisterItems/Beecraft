@@ -54,6 +54,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.BLASPHEMOUS_JELLY, "Blasphemous Jelly");
         builder.add(ModItems.EVENTS_JELLY, "Events Jelly");
 
+        builder.add(ModItems.MARIO_TOKEN, "Mario Token");
+
         builder.add(ModItems.MUTATED_SPIDER_EYE, "Mutated Spider Eye");
         builder.add(ModItems.LARGE_BONE, "Large Bone");
         builder.add(ModItems.PUTRID_FLESH, "Putrid Flesh");
@@ -153,6 +155,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SQUASH, "Squash");
         builder.add(ModItems.GUAVA, "Guava");
         builder.add(ModItems.MULTI_HYPHAE, "Multi-Hyphae");
+        builder.add(ModItems.PEAR, "Pear");
+        builder.add(ModItems.PLUM, "Plum");
+        builder.add(ModItems.BEANS, "Beans");
         builder.add(ModItems.SLIME_WAD, "Slime Wad");
 
         builder.add(ModItems.OAK_APPLE_JAM, "Oak Apple Jam");
@@ -168,6 +173,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SQUASH_JAM, "Squash Jam");
         builder.add(ModItems.GUAVA_JAM, "Guava Jam");
         builder.add(ModItems.MULTI_HYPHAE_JAM, "Multi-Hyphae Jam");
+        builder.add(ModItems.PEAR_JAM, "Pear Jam");
+        builder.add(ModItems.PLUM_JAM, "Plum Jam");
+        builder.add(ModItems.BEANS_JAM, "Beans Jam");
         builder.add(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, "Unusually Large Slime Chunk");
 
         builder.add(ModItems.WHITE_POWDER, "White Powder");
