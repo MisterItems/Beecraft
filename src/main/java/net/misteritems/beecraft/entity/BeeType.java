@@ -123,7 +123,7 @@ public enum BeeType implements StringRepresentable {
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> blasphemousJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
-            .add(MISSING_TEXTURE, 25)
+            .add(METALLIC, 25)
             .add(FORMIDI_BOMB, 20)
             .add(SALSA, 20)
             .add(BASIC, 20)
@@ -132,7 +132,7 @@ public enum BeeType implements StringRepresentable {
 
     public static final SimpleWeightedRandomList<BeeType> eventJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
             .add(MONSOON, 20)
-            .add(METALLIC, 20)
+            .add(MISSING_TEXTURE, 20)
             .add(CLOCKWORK, 20)
             .add(MICROWAVED, 20)
             .build();
