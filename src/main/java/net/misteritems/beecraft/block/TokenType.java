@@ -441,6 +441,7 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
+
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
