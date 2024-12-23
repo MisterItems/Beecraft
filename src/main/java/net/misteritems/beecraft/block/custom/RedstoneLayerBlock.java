@@ -1,7 +1,5 @@
 package net.misteritems.beecraft.block.custom;
 
-import net.fabricmc.api.EnvType;
-import net.fabricmc.api.Environment;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
@@ -46,18 +44,12 @@ public class RedstoneLayerBlock extends TransparentBlock {
     }
 
     @Override
-    protected boolean propagatesSkylightDown(BlockState blockState) {
-        return true;
-    }
-
-    @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         level.setBlock(pos, Blocks.AIR.defaultBlockState(), Block.UPDATE_ALL);
         super.tick(state, level, pos, random);
     }
 
     @Override
-    @Environment(EnvType.CLIENT)
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);
         RedstoneType type = state.getValue(TYPE);

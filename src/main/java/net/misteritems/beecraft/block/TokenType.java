@@ -148,7 +148,7 @@ public enum TokenType implements StringRepresentable {
             BlockState glockstate = level.getBlockState(cursor);
             if (glockstate.isAir()) {
                 level.setBlock(cursor, layerState, Block.UPDATE_ALL);
-                level.scheduleTick(pos, ModBlocks.REDSTONE_LAYER, 400);
+                level.scheduleTick(cursor, ModBlocks.REDSTONE_LAYER, 400);
             }
         }
     }

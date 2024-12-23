@@ -18,6 +18,8 @@ import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
@@ -27,6 +29,7 @@ import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.ticks.TickPriority;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.TokenType;
+import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.BonusType;
@@ -157,5 +160,11 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
         return new TokenBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, ModBlockEntities.TOKEN, TokenBlockEntity::tick);
     }
 }
