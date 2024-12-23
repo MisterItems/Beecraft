@@ -152,6 +152,8 @@ public class ModItems {
     public static final Item EVENTS_JELLY = registerItem("events_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Use in the event bee slot, which contains a variety of special bees.")));
 
+    public static final Item MARIO_TOKEN = registerItem("mario_token", properties -> new DescriptionItem(properties,
+            List.of("§7Use at the vending machine next to mario to exchange", "§7this token for some goodies.")));
 
     public static final Item MUTATED_SPIDER_EYE = registerItem("mutated_spider_eye", properties -> new DescriptionItem(properties,
             List.of("§7A heavily mutated spider eye, dropped by mutated spiders.")));
@@ -448,6 +450,12 @@ public class ModItems {
             List.of("§7A guava, gotten in the Volcano Field.")));
     public static final Item MULTI_HYPHAE = registerItem("multi_hyphae", properties -> new DescriptionItem(properties,
             List.of("§7Some multi-hyphae, gotten in the Nether Mushroom Fields.")));
+    public static final Item PEAR = registerItem("pear", properties -> new DescriptionItem(properties,
+            List.of("§7A pear, gotten in the Pale Garden Field.")));
+    public static final Item PLUM = registerItem("plum", properties -> new DescriptionItem(properties,
+            List.of("§7A plum, gotten in the Tundra Field.")));
+    public static final Item BEANS = registerItem("beans", properties -> new DescriptionItem(properties,
+            List.of("§7Some beans, gotten in the Ice Spikes Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
 
@@ -477,6 +485,12 @@ public class ModItems {
             List.of("§7Some guava jam, made from 64 guavas.")));
     public static final Item MULTI_HYPHAE_JAM = registerItem("multi_hyphae_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some multi-hyphae jam, made from 64 multi-hyphaes.", "§cThis is poison.")));
+    public static final Item PEAR_JAM = registerItem("pear_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some pear jam, made from 64 pears.")));
+    public static final Item PLUM_JAM = registerItem("plum_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some plum jam, made from 64 plums.")));
+    public static final Item BEANS_JAM = registerItem("beans_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some pear jam, made from 64 pears.")));
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.", "§7do whatever it takes to complete quests I guess.")));
 

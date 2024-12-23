@@ -11,6 +11,8 @@ dea8cd7bdccda2c8f62e6a60b105b0b132cbad20 assets/beecraft/items/apricot_jam.json
 f97b7eef0f5647b744cb718bc3d360a20d2dd695 assets/beecraft/items/banana.json
 bf90c76491bfb11eee3d7c549561d0d73c6b38dd assets/beecraft/items/banana_jam.json
 1617b81cd2bdeb3806314dae4a811911d9897bd4 assets/beecraft/items/basic_bee_icon.json
+da3c11a9f486e24a31fa784521ea304f0c6b753a assets/beecraft/items/beans.json
+0c89424db4ff196f490ab86e429e53f16e1be2d4 assets/beecraft/items/beans_jam.json
 829a206f6dc4e4e14bd8ac5c57dd64e16d6316f5 assets/beecraft/items/bee_force_field.json
 e9b91cf00e05eedd1423da281b96d04f0fdbfb01 assets/beecraft/items/bee_slot_1.json
 8ba5ae88791a30c61604f9bd1e36cdcfb2d508d9 assets/beecraft/items/bee_slot_10.json
@@ -82,6 +84,7 @@ ab9c301cb941d88a21614a3a32a70ce486bcc7cf assets/beecraft/items/mad_scientist_tal
 6f77ea462d3435c0da977630b8e666ade38e43f1 assets/beecraft/items/magnet.json
 7a3b8b6e90b5e170c0805b7a4ad687ded6ac9bf4 assets/beecraft/items/majestic_jelly.json
 e180598c5cb29b56df7548169a1c59eac9d28a9c assets/beecraft/items/manly_bee_icon.json
+ebbdbd5acf7683034a1f3563a31cc29fbcd0a998 assets/beecraft/items/mario_token.json
 808d875dc915732e5c157eace925f77488a8025f assets/beecraft/items/metallic_bee_icon.json
 af48c61fbd2af05bf4b2e0b755fa9921e06e3f1b assets/beecraft/items/microwaved_bee_icon.json
 c6397ad9f08251302ebe612c925bd5c485210e8b assets/beecraft/items/missing_texture_bee_icon.json
@@ -93,6 +96,8 @@ bca7ad85e1967f4ab406e01af1eea8baddfb6f1a assets/beecraft/items/oak_apple.json
 6d24bfd77e39db86c1b8f6b20ed5176953f9f312 assets/beecraft/items/oak_apple_jam.json
 5485df92fbfbd8de671fe91541024554ebca5c62 assets/beecraft/items/olive.json
 6e56a1488ca2c41b94fe95ea0f52311a46f87e22 assets/beecraft/items/olive_jam.json
+793ba9649c07bc29658a5fc956ba7feb997bdb33 assets/beecraft/items/pear.json
+93c348c140f275f6b662c8ac8af62696f65bd586 assets/beecraft/items/pear_jam.json
 9c4fdd079b4e45fdaab6c5725216c22f63ca4d8e assets/beecraft/items/pink_powder.json
 c7892ac2609f476deb4f4db98982892e445bbab5 assets/beecraft/items/plagued_spider_eye.json
 d484f636c24fdc2f3a11c5977551611a9144a1d0 assets/beecraft/items/platinum_honey_boots.json
@@ -101,6 +106,8 @@ d24495d319d86686a04fb460de80bdae64327cea assets/beecraft/items/platinum_honey_ch
 06484ed38f634306cbbdd91a89482e7a37ecc398 assets/beecraft/items/platinum_honey_leggings.json
 cf18b9ecb507e453af9a89d0c0bd31b8626b5493 assets/beecraft/items/platinum_ingot.json
 d8592e39ef51debf960c2e2de83d038aee5f86f6 assets/beecraft/items/platinum_sceptre.json
+673ac12b7f1a02207af629b1f51d577c78e33b41 assets/beecraft/items/plum.json
+1597ab876fce578ab7f87fd7a6e2f81702924e26 assets/beecraft/items/plum_jam.json
 aa3d570156ec423111d11cc9dcedb51f19878422 assets/beecraft/items/pollen.json
 9fa1521d3e4b45db1da334b44c7c5093807e0b71 assets/beecraft/items/pollen_block.json
 176c2c603ea58166180ba266aa3309dbc6c0d76d assets/beecraft/items/pollen_boots.json
@@ -428,6 +435,8 @@ ce868b9d42a3b33447903a7cf629c124170e6f51 assets/beecraft/models/item/avocado_jam
 e0415064d7b3a748ee10c62ee9dcdc13a910391d assets/beecraft/models/item/banana.json
 4058343cae33fbfcea318ee2cde05e30e5fa374f assets/beecraft/models/item/banana_jam.json
 0ea3af00fdc707d9dec4d60d27b7c9cb4c6e469d assets/beecraft/models/item/basic_bee_icon.json
+b464f65e3195d38750b1898504344b2856879f05 assets/beecraft/models/item/beans.json
+d6758ce8879f7ba75b50937b24ddc1dda92683aa assets/beecraft/models/item/beans_jam.json
 43838a328c6938cf56a18e459eac732f565ee858 assets/beecraft/models/item/bee_slot_1.json
 26669705d0f576b9d9d15d928e0b85b2adcb9f7d assets/beecraft/models/item/bee_slot_10.json
 cf78dd39f7db8e2389cd2c010fad15ba24215d4e assets/beecraft/models/item/bee_slot_11.json
@@ -498,6 +507,7 @@ c67303156e8e6fdc3280c9f382c4b73c2e171834 assets/beecraft/models/item/mad_scienti
 d9490e7675b039ceda4cda877ccf6136227904b0 assets/beecraft/models/item/magnet.json
 a8586db856c8f8a51b1dac17f0dde4811763cc66 assets/beecraft/models/item/majestic_jelly.json
 37ab9b6bd93c6b155c897620646f68409078d403 assets/beecraft/models/item/manly_bee_icon.json
+4c80201002219e7e738bb529549456931a8f24dd assets/beecraft/models/item/mario_token.json
 e5e6cf286ded19469915752756b50bedabe77839 assets/beecraft/models/item/metallic_bee_icon.json
 6d3bc1da960e8b284e3fdb045c3dded5ba45fc3a assets/beecraft/models/item/microwaved_bee_icon.json
 79ae1799c85f12d3696097eef4bf18c7c38885c8 assets/beecraft/models/item/missing_texture_bee_icon.json
@@ -509,6 +519,8 @@ f4f5baae6687ed82a713399392a1ecfc8950a7c2 assets/beecraft/models/item/oak_apple.j
 4833a4621070df26cbe54c66d6f148411c497bfc assets/beecraft/models/item/oak_apple_jam.json
 6f8ecca4897c23a07b0b90626f725a21598ece52 assets/beecraft/models/item/olive.json
 7893e2f0cd10bc7e863e0f4098e2eaf5e9ac48f2 assets/beecraft/models/item/olive_jam.json
+b814d47644b1f1256ef7946ccc740f5511888135 assets/beecraft/models/item/pear.json
+e13ac4dd14162886b401b217e5c4004b41e376b6 assets/beecraft/models/item/pear_jam.json
 e48bd2be95c01510abc5d9c636caf2772454a283 assets/beecraft/models/item/pink_powder.json
 14d7171f342c8963b4011f2cfd43d246d938e218 assets/beecraft/models/item/plagued_spider_eye.json
 391f6798dc161a445e0feb3f87f91fbcc46bf74e assets/beecraft/models/item/platinum_honey_boots.json
@@ -517,6 +529,8 @@ e48bd2be95c01510abc5d9c636caf2772454a283 assets/beecraft/models/item/pink_powder
 17389848c54f0e5a807b320878374f1ca12bdf6b assets/beecraft/models/item/platinum_honey_leggings.json
 8d12692255eebe48f63312df36448494f126de35 assets/beecraft/models/item/platinum_ingot.json
 7d24fa753dee8aa70a53159f5f843f6ae013e158 assets/beecraft/models/item/platinum_sceptre.json
+347364439e4849ec95769a459381660f4c84e553 assets/beecraft/models/item/plum.json
+9201905f58eabf006d02118d82204d35e3e32c79 assets/beecraft/models/item/plum_jam.json
 de0b71fbdbb4385e53ce14d1d94a6e6656ebb04b assets/beecraft/models/item/pollen.json
 18bf7009544d5456bee0d4feed0fb8c2d344f569 assets/beecraft/models/item/pollen_boots.json
 2896260ed244c36d05db0bac52d754783d170a61 assets/beecraft/models/item/pollen_chestplate.json

@@ -59,6 +59,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.BLASPHEMOUS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVENTS_JELLY, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.MARIO_TOKEN, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.MUTATED_SPIDER_EYE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.LARGE_BONE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PUTRID_FLESH, ModelTemplates.FLAT_ITEM);
@@ -158,6 +160,9 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SQUASH, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.GUAVA, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MULTI_HYPHAE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PEAR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLUM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEANS, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLIME_WAD, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE_JAM, ModelTemplates.FLAT_ITEM);
@@ -173,6 +178,9 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SQUASH_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.GUAVA_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MULTI_HYPHAE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PEAR_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLUM_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEANS_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WHITE_POWDER, ModelTemplates.FLAT_ITEM);
