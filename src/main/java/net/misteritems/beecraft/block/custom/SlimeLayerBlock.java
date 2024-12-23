@@ -1,0 +1,150 @@
+package net.misteritems.beecraft.block.custom;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.Shapes;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.item.BonusType;
+import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.item.custom.TalismanItem;
+
+import java.util.List;
+
+public class SlimeLayerBlock extends Block {
+    public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 8);
+    public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 2);
+
+
+    public SlimeLayerBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(HEIGHT, 1).setValue(TYPE, 1));
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        int height = blockState.getValue(HEIGHT);
+        return Shapes.box(0, 0, 0, 1, height * 0.125F, 1);
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+        drops(level, blockPos, blockState, player);
+        return super.playerWillDestroy(level, blockPos, blockState, player);
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(HEIGHT);
+        builder.add(TYPE);
+    }
+
+    public static void drops(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
+        if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
+            int number = blockState.getValue(HEIGHT) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
+
+
+            ItemStack mainhand = livingEntity.getMainHandItem();
+            float rand = level.getRandom().nextFloat();
+
+            /////////////////////////armor
+            for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
+                if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.10F)
+                    number = number + 1;
+                if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.25F)
+                    number = number + 1;
+                if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.55F)
+                    number = number + 1;
+            }
+            ///////////////////////
+
+            if (livingEntity instanceof ServerPlayer player) {
+                for (ItemStack item : player.getInventory().items) {
+
+                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.30F)
+                        number++;
+                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.60F)
+                        number++;
+                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3))
+                        number++;
+
+                    //TALISMANS
+                    if (item.getItem() instanceof TalismanItem talismanItem) {
+                        List<BonusType> zooge = item.get(ModComponents.BONUSES);
+                        int tier = talismanItem.tier;
+                        for (BonusType type : zooge) {
+                            float jerry = level.getRandom().nextFloat();
+
+                            float chance = type.chances[tier];
+                            int floor = Mth.floor(chance);
+                            switch (type) {
+                                case SLIME -> {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                        }
+                        break;
+                    }
+                }
+            }
+
+            if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
+                number++;
+            if (!livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && livingEntity.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.25F)
+                number++;
+
+            if (mainhand.is(ModItems.COAGO_BALLER))
+                number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenBlock.PollenType.PURPLE)
+                number *= 2;
+            if (blockState.getValue(TYPE) == 2)
+                number *= 2;
+
+            if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
+                number = (int) Math.round(number * 1.25);
+
+
+            if (livingEntity instanceof ServerPlayer serverPlayer) {
+                if (mainhand.is(ModItems.COAGO_BALLER)) {
+                    number = (int) Math.round(number * 1.5);
+
+                    if (level.getRandom().nextFloat() <= 0.05F && blockState.getValue(TYPE) == 2) {
+                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                    if (blockState.getValue(HEIGHT) >= 7) {
+                        number = (int) Math.round(number * 1.25);
+                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+            }
+
+            popResource(level, blockPos, new ItemStack(ModItems.HONEY, number));
+        }
+    }
+}

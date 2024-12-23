@@ -1,0 +1,16 @@
+accessWidener v1 named
+
+accessible field net/minecraft/world/level/block/state/properties/IntegerProperty min I
+accessible field net/minecraft/world/level/block/state/properties/IntegerProperty max I
+accessible method net/minecraft/world/effect/MobEffect <init> (Lnet/minecraft/world/effect/MobEffectCategory;I)V
+accessible method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
+extendable method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
+accessible method net/minecraft/client/gui/components/AbstractWidget isValidClickButton (I)Z
+accessible field net/minecraft/world/entity/animal/Bee beePollinateGoal Lnet/minecraft/world/entity/animal/Bee$BeePollinateGoal;
+accessible field net/minecraft/world/entity/animal/Bee goToHiveGoal Lnet/minecraft/world/entity/animal/Bee$BeeGoToHiveGoal;
+accessible field net/minecraft/world/entity/animal/Bee goToKnownFlowerGoal Lnet/minecraft/world/entity/animal/Bee$BeeGoToKnownFlowerGoal;
+accessible method net/minecraft/world/entity/animal/Bee$BeePollinateGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
+accessible method net/minecraft/world/entity/animal/Bee$BeeGoToHiveGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
+accessible method net/minecraft/world/entity/animal/Bee$BeeGoToKnownFlowerGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
+accessible field net/minecraft/client/data/models/EquipmentAssetProvider pathProvider Lnet/minecraft/data/PackOutput$PathProvider;
+

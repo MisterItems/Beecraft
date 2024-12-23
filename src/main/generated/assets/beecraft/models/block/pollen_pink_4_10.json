@@ -1,0 +1,7 @@
+{
+  "parent": "beecraft:block/template_pollen_10",
+  "textures": {
+    "side": "beecraft:block/pollen_side",
+    "top": "beecraft:block/pollen_pink_4"
+  }
+}

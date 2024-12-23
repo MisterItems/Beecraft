@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "beecraft:pollen"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "beecraft:pollen"
+      }
+    ]
+  }
+}

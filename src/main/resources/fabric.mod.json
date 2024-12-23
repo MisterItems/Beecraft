@@ -1,0 +1,36 @@
+{
+  "schemaVersion": 1,
+  "id": "beecraft",
+  "version": "${version}",
+  "name": "beecraft",
+  "description": "Based off the ROBLOX game 'Bee Swarm Simulator' by Onett\nCoded by MisterItems and KaboomRoads\nMap made by Azlyni and MisterItems",
+  "authors": [],
+  "contact": {},
+  "license": "All-Rights-Reserved",
+  "icon": "assets/beecraft/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "client": [
+      "net.misteritems.beecraft.client.BeecraftClient"
+    ],
+    "main": [
+      "net.misteritems.beecraft.Beecraft"
+    ],
+    "fabric-datagen": [
+      "net.misteritems.beecraft.client.data.BeecraftDatagen"
+    ]
+  },
+  "accessWidener": "beecraft.accesswidener",
+  "mixins": [
+    "beecraft.mixins.json",
+    {
+      "config": "beecraft.client.mixins.json",
+      "environment": "client"
+    }
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "fabric": "*",
+    "minecraft": "${minecraft_version}"
+  }
+}

@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "beecraft:item/unusually_large_slime_chunk"
+  }
+}

@@ -1,0 +1,283 @@
+package net.misteritems.beecraft.mixin;
+
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.phys.Vec3;
+import net.minecraft.world.scores.Scoreboard;
+import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.BeeType;
+import net.misteritems.beecraft.entity.ModEntities;
+import net.misteritems.beecraft.entity.ModEntityDataSerializers;
+import net.misteritems.beecraft.entity.custom.BeecraftBee;
+import net.misteritems.beecraft.item.EffectBonus;
+import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.*;
+
+@Mixin(Player.class)
+public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
+
+    @Shadow
+    @Final
+    private Inventory inventory;
+
+    @Shadow
+    public abstract void tick();
+
+    @Shadow
+    public abstract Scoreboard getScoreboard();
+
+    @Unique
+    private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
+    @Unique
+    private static final EntityDataAccessor<boolean[]> DATA_SLOTS = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.BOOLEAN_ARRAY);
+
+    private TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
+
+    protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    @Inject(method = "serverAiStep", at = @At("TAIL"))
+    private void tick(CallbackInfo ci) {
+        int i = 0;
+        int count = 0;
+        for (Set<BeecraftBee> beeb : bees.values())
+            count += beeb.size();
+
+        for (Set<BeecraftBee> beeb : bees.values()) {
+            for (BeecraftBee bee : beeb) {
+                if (bee.to == null && bee.from == null) {
+                    Matrix4f matt = new Matrix4f().rotate(tickCount * 0.1F + i * (Mth.PI * 2.0F / count), 0, -1, 0);
+                    Vector3f vector = new Vector3f(0, 1, 1);
+                    vector.mulPosition(matt);
+                    Vec3 pos = getEyePosition();
+                    bee.setPos(pos.x + vector.x, pos.y + vector.y, pos.z + vector.z);
+                    bee.setYRot(getYRot());
+                    i++;
+                }
+            }
+        }
+
+        if (tickCount % 20 == 0) {
+            if (inventory.contains(zoinks -> zoinks.is(ModItems.POLLEN_COMPRESSOR))) {
+                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
+                    ItemStack stack = inventory.items.get(i1);
+                    if (stack.is(ModItems.POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.COMPRESSED_POLLEN, 1));
+                    }
+                }
+            }
+            if (inventory.contains(zoinks -> zoinks.is(ModItems.SUPER_POLLEN_COMPRESSOR))) {
+                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
+                    ItemStack stack = inventory.items.get(i1);
+                    if (stack.is(ModItems.COMPRESSED_POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.SUPER_COMPRESSED_POLLEN, 1));
+                    }
+                }
+            }
+            if (inventory.contains(zoinks -> zoinks.is(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR))) {
+                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
+                    ItemStack stack = inventory.items.get(i1);
+                    if (stack.is(ModItems.SUPER_COMPRESSED_POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 1));
+                    }
+                }
+            }
+
+            for (ItemStack item : inventory.items) {
+                if (item.is(ModItems.STRENGTH_TALISMAN))
+                    addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true));
+
+                //TALISMAN
+                if (item.getItem() instanceof TalismanItem) {
+                    List<EffectBonus> eve = item.get(ModComponents.EFFECT_BONUSES);
+                    for (EffectBonus bonus : eve)
+                        addEffect(new MobEffectInstance(bonus.effect(), 60, bonus.level(), false, false, true));
+                    break;
+                }
+            }
+        }
+
+        if (tickCount % 5 == 0) {
+            if ((Object) this instanceof ServerPlayer serverPlayer) {
+                int bombMultiplier = 0;
+                if (serverPlayer.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                    if (level().getRandom().nextFloat() <= (0.1F * (serverPlayer.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                        bombMultiplier = 0;
+                    else
+                        bombMultiplier = 1;
+                }
+                int i2 = 1;
+                while (i2 <= (1 + bombMultiplier)) {
+                    if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.4F, level().random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                        TokenBlock.basicBombBreakPollen(level(), serverPlayer, blockPosition());
+                    }
+                    if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.55F, 1.75F, level().random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                        TokenBlock.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                        TokenBlock.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                    }
+                    i2++;
+                }
+            }
+        }
+    }
+
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    private void defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+        builder.define(DATA_BEES, new SimpleContainer(13));
+        builder.define(DATA_SLOTS, new boolean[13]);
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void addAdditional(CompoundTag tag, CallbackInfo ci) {
+        addAdditional(tag);
+    }
+
+    @Unique
+    private void addAdditional(CompoundTag tag) {
+        tag.put("honey_pack", ContainerHelper.saveAllItems(new CompoundTag(), beecraft$getBees().items, registryAccess()));
+        boolean[] slots = beecraft$getSlots();
+        byte[] gatorade = new byte[slots.length];
+        for (int i = 0; i < slots.length; i++)
+            gatorade[i] = slots[i] ? (byte) 1 : (byte) 0;
+        tag.putByteArray("slots", gatorade);
+
+        ListTag beesTag = new ListTag();
+        for (Map.Entry<BeeType, Set<BeecraftBee>> entry : bees.entrySet()) {
+            CompoundTag entryTag = new CompoundTag();
+            entryTag.putInt("type", entry.getKey().ordinal());
+            entryTag.putInt("count", entry.getValue().size());
+            beesTag.add(entryTag);
+        }
+        tag.put("bee_types", beesTag);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void readAdditional(CompoundTag tag, CallbackInfo ci) {
+        readAdditional(tag);
+    }
+
+    @Unique
+    private void readAdditional(CompoundTag tag) {
+        SimpleContainer beesContainer = beecraft$getBees();
+        ContainerHelper.loadAllItems(tag.getCompound("honey_pack"), beesContainer.items, registryAccess());
+        beecraft$setBees(beesContainer);
+        byte[] gatorade = tag.getByteArray("slots");
+        boolean[] slots = new boolean[13];
+        for (int i = 0; i < gatorade.length; i++)
+            slots[i] = gatorade[i] != 0;
+        beecraft$setSlots(slots);
+
+        this.bees.clear(); //!!!!
+        ListTag beesTag = tag.getList("bee_types", CompoundTag.TAG_COMPOUND);
+        for (Tag in : beesTag) {
+            CompoundTag entryTag = (CompoundTag) in;
+            BeeType type = BeeType.values()[entryTag.getInt("type")];
+            int count = entryTag.getInt("count");
+            HashSet<BeecraftBee> hashy = new HashSet<>();
+            for (int i = 0; i < count; i++) {
+                BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
+                bee.setPos(position());
+                bee.setBeeType(type);
+                bee.setOwnerUUID(getUUID());
+                hashy.add(bee);
+                level().addFreshEntity(bee);
+            }
+            this.bees.put(type, hashy);
+        }
+    }
+
+    @Override
+    public SimpleContainer beecraft$getBees() {
+        return entityData.get(DATA_BEES);
+    }
+
+    @Override
+    public void beecraft$setBees(SimpleContainer bees) {
+        entityData.set(DATA_BEES, bees, true);
+    }
+
+    @Override
+    public boolean[] beecraft$getSlots() {
+        return entityData.get(DATA_SLOTS);
+    }
+
+    @Override
+    public void beecraft$setSlots(boolean[] slots) {
+        entityData.set(DATA_SLOTS, slots, true);
+    }
+
+    @Override
+    public void beecraft$respawnBees() {
+        beecraft$removeBees();
+        bees.clear();
+
+        for (ItemStack item : beecraft$getBees().items) {
+            BeeType type = BeeType.BY_ICON.get(item.getItem());
+
+            if (type == null) continue;
+            BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
+            bee.setPos(position());
+            bee.setBeeType(type);
+            bee.setOwnerUUID(getUUID());
+            Set<BeecraftBee> hasher = this.bees.getOrDefault(type, new HashSet<>());
+            hasher.add(bee);
+            this.bees.put(type, hasher);
+            level().addFreshEntity(bee);
+        }
+    }
+
+    @Override
+    public void beecraft$removeBees() {
+        for (Set<BeecraftBee> set : bees.values())
+            for (BeecraftBee bee : set)
+                bee.discard();
+    }
+
+    @Override
+    public List<EntityDataAccessor<?>> beecraft$getPersistentEntityData() {
+        return List.of(
+                DATA_BEES,
+                DATA_SLOTS
+        );
+    }
+}

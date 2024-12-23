@@ -1,0 +1,6 @@
+{
+  "parent": "beecraft:block/template_slime_layer_6",
+  "textures": {
+    "all": "beecraft:block/slime_layer_2"
+  }
+}

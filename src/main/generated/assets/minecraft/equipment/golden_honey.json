@@ -1,0 +1,14 @@
+{
+  "layers": {
+    "humanoid": [
+      {
+        "texture": "beecraft:golden_honey"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "beecraft:golden_honey"
+      }
+    ]
+  }
+}

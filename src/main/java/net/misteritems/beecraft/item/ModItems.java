@@ -1,0 +1,580 @@
+package net.misteritems.beecraft.item;
+
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.level.block.Block;
+import net.misteritems.beecraft.Beecraft;
+import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.food.ModFoods;
+import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.item.component.ModConsumables;
+import net.misteritems.beecraft.item.custom.*;
+
+import java.util.List;
+import java.util.function.BiFunction;
+import java.util.function.Function;
+import java.util.function.UnaryOperator;
+
+public class ModItems {
+
+    public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName());
+    public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER);
+    public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER);
+    public static final Item TOKEN = registerBlock(ModBlocks.TOKEN);
+    public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
+
+    //TOOLS
+    public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
+            List.of("§7Your first collector.", " ", "§7Collects a single pollen block by one layer.")));
+    public static final Item RAKE = registerItem("rake", properties -> new CollectorItem(properties, 3.0F, -3F, 1.0F,
+            List.of("§7A trusty rake.", " ", "§7Collects one layer off two pollen blocks at once.")));
+    public static final Item MAGNET = registerItem("magnet", properties -> new CollectorItem(properties, 1.5F, -3F, 1.0F,
+            List.of("§7An attractive magnet.", " ", "§7Collects one layer from three blocks, changes which blocks.", "§7depending on player rotation.")));
+    public static final Item BROOM = registerItem("broom", properties -> new CollectorItem(properties, 2.0F, -2.4F, 1.0F,
+            List.of("§7A stiff broom.", " ", "§7Collects one layer from five blocks in a five block plus pattern.")));
+    public static final Item SWORD_COLLECTOR = registerItem("sword_collector", properties -> new CollectorItem(properties, 4.5F, -2.4F, 10F,
+            List.of("§7A sharp sword.", " ", "§7Collects really fast from a single block.")));
+    public static final Item SHEARS_COLLECTOR = registerItem("shears_collector", properties -> new CollectorItem(properties, 2.0F, -3F, 1.5F,
+            List.of("§7Some trusty shears.", " ", "§7Collects one layers off the block broken, also collects two", "§7layer from the two blocks on the sides.", "§7Also collects pollen faster than normal.")));
+    public static final Item SCYTHE = registerItem("scythe", properties -> new CollectorItem(properties, 5.5F, -2.4F, 2.5F,
+            List.of("§7A fiesty scythe.", " ", "§7Collects from four blocks, two layers off of two of them, and", "§7one layer off of the other two in an arc pattern.")));
+    public static final Item LARGE_MALLET = registerItem("large_mallet", properties -> new CollectorItem(properties, 6.0F, -3.2F, 1.5F,
+            List.of("§7A tough mallet.", " ", "§7Collects one layer from nine blocks in a square pattern.")));
+    public static final Item HONEY_SCEPTRE = registerItem("honey_sceptre", properties -> new CollectorItem(properties, 3.5F, -3.0F, 1.5F,
+            List.of("§7A spectacular honey dipper that has instant conversion properties.", " ", "§7Collects one later from thirteen blocks in a circle pattern.", "§7It also has a 10% chance to instantly convert pollen to honey.")));
+    public static final Item GOLDEN_SAW = registerItem("golden_saw", properties -> new CollectorItem(properties.component(ModComponents.BLOCKS_BROKEN, 0), 5.5F, -1.6F, 4F,
+            List.of("§7I guess gold means honey.", " ", "§7Collects one layers from five blocks in a line.", "§7Grants 20% extra pollen when breaking blocks.", "§7Also grants another 100% yellow pollen.", " ", "§7§l[ABILITY]§7 Every fifteenth swing causes a massive swing that breaks", "§7two layers in a three by five area")));
+    public static final Item FRYING_PAN = registerItem("frying_pan", properties -> new CollectorItem(properties.component(ModComponents.BLOCKS_BROKEN, 0), 7.5F, -2.0F, 2F,
+            List.of("§7A bonkulous frying pan.", " ", "§7Collects one layer from nine blocks in a square pattern.", "§7Grants 40% extra pollen when breaking blocks.", "§7Also grants another 200% green pollen.", " ", "§7§l[ABILITY] §7Every fifteenth swing gives you much higher mining speed for a short time.")));
+    public static final Item PLATINUM_SCEPTRE = registerItem("platinum_sceptre", properties -> new CollectorItem(properties, 5.5F, -2.0F, 2F,
+            List.of("§7A close cousin to the Honey Sceptre.", " ",
+                    "§7Collects one layer from thirteen blocks in a circle pattern.",
+                    "§7Grants an extra 100% pollen when harvesting layers.",
+                    "§7On top of that you also get 150% extra pink pollen.",
+                    "§7You also have a 20% chance to instantly convert pollen.",
+                    "§7Using this tool to break slime gives you 25% more of it.",
+                    " ",
+                    "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five", "§7seconds, cooldown of 25 seconds.")));
+    public static final Item REDSTONE_DOOHICKEY = registerItem("redstone_doohickey", properties -> new CollectorItem(properties, 6.5F, -2.5F, 2.75F,
+            List.of("§7The ultimate electrical collector - dedicated to pairing with redstone.",
+                    "",
+                    "§7Collects one layer from a three by three area very fast.",
+                    "§7Grants a massive boost of 200% more pollen.",
+                    "§7This doohickey also mechanically boosts yellow flowers by 150%.",
+                    "§7All pollen collected has a 15% chance to instantly convert.",
+                    "§7the pollen collected.",
+                    "",
+                    "§7§l[ABILITY] §7Redstone Layers are breakable, and when broken, it",
+                    "§7breaks the pollen below the layer, and has a chance to effect",
+                    "§7you with an incrementing amount of the pollen boost effect.",
+                    "§7Electrical layers breaks extra blocks.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7Gives an effect which lasts for 10 seconds,",
+                    "§7redstone tokens collected while the effect is active are activated",
+                    "§7twice. The ability can be activated every 60 seconds."
+            )));
+    public static final Item EXPLOSCYTHE = registerItem("exploscythe", properties -> new CollectorItem(properties, 12.5F, -1.5F, 2.75F,
+            List.of("§7An insanely cool scythe - made to provide explosive benefits to bombs.",
+                    "",
+                    "§7Collects one layer in a scythe shape pattern very fast.",
+                    "§7Grants a massive pollen boost of 250%.",
+                    "§7For some reason - green flowers are boosted by a further 150%.",
+                    "§7All pollen collected has a 15% chance to instantly convert.",
+                    "§7the pollen collected.",
+                    "",
+                    "§7§l[ABILITY] §7Breaking any pollen with this tool grants you",
+                    "§7bomb boost II.",
+                    "",
+                    "§7§l[ABILITY] §7When holding this tool, bomb tokens have a",
+                    "§7chance to spawn another bomb token above it. The second",
+                    "§7bomb token acts the same as a normal bomb token. Megabombs",
+                    "§7can only explode again as a smaller bomb.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7RUN AROUND THE FIELD, as the pollen below",
+                    "§7you explodes for four seconds straight. Afterwards, ability goes",
+                    "§7on cooldown for 80 seconds"
+            )));
+    public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties, 4.5F, -2.75F, 2.75F,
+            List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
+                    "",
+                    "§7Collects one layer of pollen in a target shape.",
+                    "§7To begin with, provides 150% extra pollen",
+                    "§7Since purple flowers holster many beneficiaries to slime,",
+                    "§7purple flowers also get a boost of 150%.",
+                    "",
+                    "§7Due to the coago-baller's dense slime, slime engulfed",
+                    "§7by it has a 150% boost, and gets multiplied by x1.5",
+                    "§7at the end.",
+                    "",
+                    "§7§l[ABILITY] §7When coagulated slime layers are broken,",
+                    "§7they have a chance to trigger the slimedrops token.",
+                    "§7",
+                    "§7§l[ABILITY] §7Breaking a slime layer that has reached",
+                    "§7close to max height gets their drops multiplied by",
+                    "§7a factor of x1.25, and triggers the slimedrop ability.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7Spawns a truckload of slime",
+                    "§7layers around you, §c(watch out, tokens within your",
+                    "§crange may be deleted)§7, afterwards, the ability goes.",
+                    "§7on cooldown for 60 seconds."
+            )));
+
+
+    public static final Item POLLEN = registerItem("pollen", properties -> new DescriptionItem(properties,
+            List.of("§7Exchange pollen at the hive in stacks of 4 or 64.")));
+    public static final Item COMPRESSED_POLLEN = registerItem("compressed_pollen", properties -> new DescriptionItem(properties,
+            List.of("§7Exchange compressed pollen at the hive in stacks of 4 or 64.")));
+    public static final Item SUPER_COMPRESSED_POLLEN = registerItem("super_compressed_pollen", properties -> new DescriptionItem(properties,
+            List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")));
+    public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
+            List.of("§7Exchange super duper compressed pollen at the hive in stacks of 1 or 4.")));
+    public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
+            List.of("§7Yummy honey, if you have this, the command is still processing.")));
+    public static final Item SLIME_DROPS = registerItem("slime_drops", properties -> new SlimeDropItem(properties,
+            List.of("§7Right click to place slime drops on your field at random.", "§7Works better when standing in the middle of a field.")));
+    public static final Item ROYAL_JELLY = registerItem("royal_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in any of the first three hive slots to roll a random bee.")));
+    public static final Item MAJESTIC_JELLY = registerItem("majestic_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in any of the first six hive slots to roll a random bee of a higher quality.")));
+    public static final Item SACRILEGIOUS_JELLY = registerItem("sacrilegious_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in any of the first nine hive slots to roll a random bee of a very high quality.")));
+    public static final Item BLASPHEMOUS_JELLY = registerItem("blasphemous_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in any of the first twelve hive slots to roll a random bee of an extremely very high quality.")));
+    public static final Item EVENTS_JELLY = registerItem("events_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in the event bee slot, which contains a variety of special bees.")));
+
+
+    public static final Item MUTATED_SPIDER_EYE = registerItem("mutated_spider_eye", properties -> new DescriptionItem(properties,
+            List.of("§7A heavily mutated spider eye, dropped by mutated spiders.")));
+    public static final Item LARGE_BONE = registerItem("large_bone", properties -> new DescriptionItem(properties,
+            List.of("§7An unusually large bone, dropped by skeleton guards.")));
+    public static final Item PUTRID_FLESH = registerItem("putrid_flesh", properties -> new DescriptionItem(properties,
+            List.of("§7Some disgusting flesh, dropped by zombie guards.")));
+    public static final Item WITHER_REMAINS = registerItem("wither_remains", properties -> new DescriptionItem(properties,
+            List.of("§7Parts of a wither bone, its slowly turning to powder, dropped.", "§7by a wither skeleton guard.")));
+    public static final Item PLAGUED_SPIDER_EYE = registerItem("plagued_spider_eye", properties -> new DescriptionItem(properties,
+            List.of("§7A venomous spider eye, dropped by plagued spiders.")));
+    public static final Item PLATINUM_INGOT = registerItem("platinum_ingot", properties -> new DescriptionItem(properties,
+            List.of("§7This feels very familiar... Dropped by the iron fist.")));
+    public static final Item FROZEN_FEMUR = registerItem("frozen_femur", properties -> new DescriptionItem(properties,
+            List.of("§7Brr, his femur froze. Dropped by stray guards.")));
+
+    public static final Item HONEY_PACK = registerItem("honey_pack", properties -> new HoneyPackItem(properties,
+            List.of("§7Stores all of your bees, place royal jellies into the Honey", "§7pack to roll a random bee. Unlock new slots by getting higher tiers", "§7of royal jellies.", "§7You can also evict bees with the button next to the item input to", "§7get rid of any item or bee that you don't want in there.")));
+    public static final Item HONEY_WORMHOLE = registerItem("honey_wormhole", properties -> new HoneyWormholeItem(properties,
+            List.of("§7Provides a huge storage for every item... Except pollen.")), new Item.Properties().component(ModComponents.CONTAINER, new SimpleContainer(54)).stacksTo(1));
+    public static final Item POLLEN_COMPRESSOR = registerItem("pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
+            List.of("§7Automatically compresses sixteen pollen into a compressed pollen.", "§7Compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
+    public static final Item SUPER_POLLEN_COMPRESSOR = registerItem("super_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
+            List.of("§7Automatically compresses sixteen compressed pollen into a super compressed pollen.", "§7Super compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
+    public static final Item SUPER_DUPER_POLLEN_COMPRESSOR = registerItem("super_duper_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
+            List.of("§7Automatically compresses sixteen super compressed pollen into a super duper compressed pollen.", "§7Super duper compressed pollen can be converted to honey at the hives", "§7just like normal pollen, but in stacks of 1 or 4.")));
+
+
+    public static final Item STRENGTH_TALISMAN = registerItem("strength_talisman", properties -> new DescriptionItem(properties,
+            List.of("§7A magical talisman, rewarded by the Coal Miner.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Artificially gives 40% more overall pollen.",
+                    "§7Gives you strength I permanently."
+            )));
+    public static final Item MAD_SCIENTIST_TALISMAN_MK1 = registerItem("mad_scientist_talisman_mk1", properties -> new DescriptionItem(properties,
+            List.of("§7Dr. Atomic's first version of his talisman.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Artificially gives 35% more overall pollen.",
+                    "§7Also modifies slime to give 30% more honey.",
+                    "§7There is also a 5% chance to double the",
+                    "§7pollen you just got."
+            )));
+    public static final Item MAD_SCIENTIST_TALISMAN_MK2 = registerItem("mad_scientist_talisman_mk2", properties -> new DescriptionItem(properties,
+            List.of("§7Dr. Atomic's second version of his talisman.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Artificially gives 70% more overall pollen.",
+                    "§7Also modifies slime to give 60% more honey.",
+                    "§7There is also a 10% chance to double the",
+                    "§7pollen you just got.",
+                    "§7There is also a 5% chance to active a",
+                    "§7token twice."
+            )));
+    public static final Item MAD_SCIENTIST_TALISMAN_MK3 = registerItem("mad_scientist_talisman_mk3", properties -> new DescriptionItem(properties,
+            List.of("§7Dr. Atomic's third, and last version of his talisman.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Artificially gives 120% more overall pollen.",
+                    "§7Also modifies slime to give 100% more honey.",
+                    "§7There is also a 15% chance to double the",
+                    "§7pollen you just got.",
+                    "§7There is also a 10% chance to active a",
+                    "§7token twice."
+            )));
+
+    public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 50 honey when used for crafting.")));
+    public static final Item CONDENSED_ONE_THOUSAND = registerItem("condensed_one_thousand_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 1000 honey when used for crafting.")));
+    public static final Item CONDENSED_FIFTY_THOUSAND = registerItem("condensed_fifty_thousand_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 50,000 honey when used for crafting.")));
+    public static final Item CONDENSED_ONE_MILLION = registerItem("condensed_one_million_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 1,000,000 honey when used for crafting.")));
+    public static final Item CONDENSED_FIFTY_MILLION = registerItem("condensed_fifty_million_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 50,000,000 honey when used for crafting.")));
+
+    public static final Item WARP_WAND = registerItem("warp_wand", properties -> new WarpWandItem(properties.stacksTo(1),
+            List.of("§7Use to teleport to the field inscribed by the name.")));
+
+    public static final Item BEE_SLOT_1 = registerItem("bee_slot_1", properties -> new BeeSlotItem(properties, 0,
+            List.of("§7Consume to unlock the first hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_2 = registerItem("bee_slot_2", properties -> new BeeSlotItem(properties, 1,
+            List.of("§7Consume to unlock the second hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_3 = registerItem("bee_slot_3", properties -> new BeeSlotItem(properties, 2,
+            List.of("§7Consume to unlock the third hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_4 = registerItem("bee_slot_4", properties -> new BeeSlotItem(properties, 3,
+            List.of("§7Consume to unlock the fourth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_5 = registerItem("bee_slot_5", properties -> new BeeSlotItem(properties, 4,
+            List.of("§7Consume to unlock the fifth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_6 = registerItem("bee_slot_6", properties -> new BeeSlotItem(properties, 5,
+            List.of("§7Consume to unlock the sixth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_7 = registerItem("bee_slot_7", properties -> new BeeSlotItem(properties, 6,
+            List.of("§7Consume to unlock the seventh hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_8 = registerItem("bee_slot_8", properties -> new BeeSlotItem(properties, 7,
+            List.of("§7Consume to unlock the eighth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_9 = registerItem("bee_slot_9", properties -> new BeeSlotItem(properties, 8,
+            List.of("§7Consume to unlock the ninth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_10 = registerItem("bee_slot_10", properties -> new BeeSlotItem(properties, 9,
+            List.of("§7Consume to unlock the tenth hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_11 = registerItem("bee_slot_11", properties -> new BeeSlotItem(properties, 10,
+            List.of("§7Consume to unlock the eleventh hive slot inside of the Honey Pack.")));
+    public static final Item BEE_SLOT_12 = registerItem("bee_slot_12", properties -> new BeeSlotItem(properties, 11,
+            List.of("§7Consume to unlock the twelve hive slot inside of the Honey Pack.")));
+
+    public static final Item BEE_SLOT_13 = registerItem("bee_slot_13", properties -> new BeeSlotItem(properties, 12,
+            List.of("§7Consume to unlock the event hive slot inside of the Honey Pack.")));
+
+    public static final Item COPPER_TALISMAN = registerItem("copper_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN), List.of(), 0));
+    public static final Item IRON_TALISMAN = registerItem("iron_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER), List.of(), 1));
+    public static final Item GOLD_TALISMAN = registerItem("gold_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER), List.of(), 2));
+    public static final Item DIAMOND_TALISMAN = registerItem("diamond_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER),
+            List.of(List.of(
+                    new EffectBonus(MobEffects.MOVEMENT_SPEED, 0),
+                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
+                    new EffectBonus(ModMobEffects.BOMB_BOOST, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0))),
+            3));
+    public static final Item EMERALD_TALISMAN = registerItem("emerald_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
+            List.of(List.of(
+                    new EffectBonus(MobEffects.MOVEMENT_SPEED, 0),
+                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
+                    new EffectBonus(ModMobEffects.BOMB_BOOST, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0))),
+            4));
+
+
+    public static final Item POLLEN_HELMET = registerItem("pollen_helmet", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.POLLEN, ArmorType.HELMET, properties,
+            List.of("§7A basic pollen helmet, covered in honey for some reason.", "",
+                    "§7Grants 20% more pollen.",
+                    "§7Also grants 10% more pollen from white flowers.",
+                    "§7Somehow, you also find fruits 100% more commonly.")));
+    public static final Item POLLEN_CHESTPLATE = registerItem("pollen_chestplate", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE, properties,
+            List.of("§7A basic pollen chestplate, covered in honey for some reason.", "",
+                    "§7Grants 25% more pollen.",
+                    "§7As a bonus, grants infinite resistance I, (mine a pollen block", "§7to activate the effect).")));
+    public static final Item POLLEN_LEGGINGS = registerItem("pollen_leggings", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.POLLEN, ArmorType.LEGGINGS, properties,
+            List.of("§7A pair of basic pollen leggings, covered in honey for some reason.", "",
+                    "§7Grants 20% more pollen.",
+                    "§7Grants a 5% for bee tokens to trigger twice.",
+                    "§7Also grants a small, but noticeable 3% instant conversion chance.")));
+    public static final Item POLLEN_BOOTS = registerItem("pollen_boots", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.POLLEN, ArmorType.BOOTS, properties,
+            List.of("§7Some basic pollen boots, covered in honey for some reason.", "",
+                    "§7Grants 15% more pollen overall.",
+                    "§7Also grants 10% more honey from slime.")));
+
+    public static final Item GOLDEN_HONEY_HELMET = registerItem("golden_honey_helmet", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET, properties,
+            List.of("§7A crisp, golden honey helmet, shining in glistening honey.", "",
+                    "§7Grants a 75% pollen bonus.",
+                    "§7Also grants 40% more pollen from white flowers.",
+                    "§7Wearing this also grants a 30% yellow pollen bonus.",
+                    "§7On top of that, finding fruits is 150% easier while",
+                    "§7while wearing this.")));
+    public static final Item GOLDEN_HONEY_CHESTPLATE = registerItem("golden_honey_chestplate", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE, properties,
+            List.of("§7A crisp, golden honey chestplate, shining in glistening honey.", "",
+                    "§7Grants 80% extra pollen",
+                    "§7Also grants 35% more green pollen",
+                    "§7As a bonus, grants infinite resistance I, (mine a pollen block",
+                    "§7to activate the effect).")));
+    public static final Item GOLDEN_HONEY_LEGGINGS = registerItem("golden_honey_leggings", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS, properties,
+            List.of("§7A pair of crisp, golden honey leggings, shining in glistening honey.", "",
+                    "§7Grants 55% extra pollen",
+                    "§7Grants a 10% for bee tokens to trigger twice.",
+                    "§7Also grants 45% more pollen from pink flowers.",
+                    "§7Also grants a 6% chance to instantly convert pollen to honey.")));
+    public static final Item GOLDEN_HONEY_BOOTS = registerItem("golden_honey_boots", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS, properties,
+            List.of("§7A pair of crisp, golden honey boots, shining in glistening honey.", "",
+                    "§7Grants 60% more pollen overall.",
+                    "§7Also grants 25% more honey from slime.",
+                    "§7Pollen from purple flowers are also boosted by 40%.",
+                    "§7Also grants infinite speed I, (mine a pollen block to",
+                    "§7activate the effect).")));
+
+    public static final Item PLATINUM_HONEY_HELMET = registerItem("platinum_honey_helmet", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET, properties,
+            List.of("§7The shiniest, most glorious helmet ever made.", "",
+                    "§7Grants a 140% pollen bonus.",
+                    "§7Also grants 70% more pollen from white flowers.",
+                    "§7Wearing this also grants a 85% yellow pollen bonus.",
+                    "§7This helmet was forged with football helmet technology,",
+                    "§7Making it have extra high defence.",
+                    "§7On top of that, you find fruits 200% faster when using",
+                    "§7this helmet.")));
+    public static final Item PLATINUM_HONEY_CHESTPLATE = registerItem("platinum_honey_chestplate", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE, properties,
+            List.of("§7The shiniest, most glorious chestplate ever made.", "",
+                    "§7Grants 165% extra pollen",
+                    "§7Also grants 85% more green pollen",
+                    "§7As a bonus, grants infinite resistance I, (mine a pollen block",
+                    "§7to activate the effect).")));
+    public static final Item PLATINUM_HONEY_LEGGINGS = registerItem("platinum_honey_leggings", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS, properties,
+            List.of("§7The shiniest, most glorious pair of leggings ever made.", "",
+                    "§7Grants 110% extra pollen",
+                    "§7Grants a 17% for bee tokens to trigger twice.",
+                    "§7Also grants 90% more pollen from pink flowers.",
+                    "§7Also grants a 10% chance to instantly convert pollen to honey.")));
+    public static final Item PLATINUM_HONEY_BOOTS = registerItem("platinum_honey_boots", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS, properties,
+            List.of("§7The shiniest, most glorious pair of boots ever made.", "",
+                    "§7Grants 165% more pollen overall.",
+                    "§7Also grants 55% more honey from slime.",
+                    "§7Pollen from purple flowers are also boosted by 90%.",
+                    "§7Also grants infinite speed I, (mine a pollen block to",
+                    "§7activate the effect).")));
+
+
+    public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§8COMMON", "§7Spawns no tokens. But still collects pollen.")));
+    public static final Item HANK_BEE_ICON = registerItem("hank_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§8COMMON", "§7Spawns a bomb token, which collects pollen in a plus pattern.")));
+    public static final Item SLIME_BEE_ICON = registerItem("slime_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.")));
+    public static final Item BOOST_BEE_ICON = registerItem("boost_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 15% more pollen", "§7per token, up to 75%, (Effect lasts for 15 seconds).")));
+    public static final Item SPEED_BEE_ICON = registerItem("speed_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§8COMMON", "§7Can spawn speed tokens, which gives you the", "§7speed effect, up to speed V at five tokens, (Effect lasts for 15 seconds).", "", "§7This bee also collects pollen at a faster rate than a normal bee.")));
+    public static final Item REDSTONE_BEE_ICON = registerItem("redstone_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2GREAT", "§7Can spawn redstone tokens, which spawns a cloud of redstone", "§7layers, which makes pollen grow twice as fast.", "", "§7The layers also makes the pollen below it drop 150% more pollen.", "", "§7Redstone tokens used beneath a layer are also boosted.")));
+    public static final Item DEMO_BEE_ICON = registerItem("demo_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§6AMAZING", "§7Can spawn two different tokens, being", "§7a normal bomb, and a gunpowdery token, which", "§7makes you explode for a short time.", "§7The effect's time left is additive with each token pickup.", "§7Picking up bomb tokens with the effect heavily", "§7boosts the bomb token into a super bomb.")));
+    public static final Item REPEATER_BEE_ICON = registerItem("repeater_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§6AMAZING", "§7Can spawn a repeater token, which breaks the", "§7pollen below connected redstone layers.", "", "§7Repeater token must be near a redstone layer to connect to it.")));
+    public static final Item FLOWER_BEE_ICON = registerItem("flower_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§6AMAZING", "§7Can spawn lesser instant conversion tokens which", "§7grant the player a chance to instant convert pollen, up to the", "§7max lesser instant conversion V")));
+    public static final Item COAGULATED_BEE_ICON = registerItem("coagulated_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dINCREDIBLE", "§7Can spawn coagulated tokens, which act like the", "§7slimedrop tokens, but spawn coagulated slime layers instead.")));
+    public static final Item KAMIKAZE_BEE_ICON = registerItem("kamikaze_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dINCREDIBLE", "§7Can spawn two different tokens, being a regular bomb,", "§7and a bomb boost token, which makes bombs,", "§7and all bomb effects (like gunpowdery) trigger", "§7multiple times.")));
+    public static final Item TURBO_BEE_ICON = registerItem("turbo_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dINCREDIBLE", "§7Can spawn two different tokens: speed tokens, and", "§7boost tokens, the bee itself also collects faster than", "§7a normal bee.")));
+    public static final Item MANLY_BEE_ICON = registerItem("manly_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dINCREDIBLE", "§7Doesn't spawn any tokens, but when collecting", "§7pollen, it breaks extra pollen, this bee also", "§7breaks faster than most bees.")));
+    public static final Item COMPARATOR_BEE_ICON = registerItem("comparator_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
+
+    public static final Item ATOMIC_BEE_ICON = registerItem("atomic_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+    public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+    public static final Item METALLIC_BEE_ICON = registerItem("metallic_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+    public static final Item SALSA_BEE_ICON = registerItem("salsa_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+
+    public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT", "§7", "§7", "§7")));
+    public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT", "§7Can spawn any token from a certain token pool.", "§7Has a 100% chance of spawning a token after", "§7collecting pollen.")));
+    public static final Item CLOCKWORK_BEE_ICON = registerItem("clockwork_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT", "§7", "§7", "§7")));
+    public static final Item MICROWAVED_BEE_ICON = registerItem("microwaved_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT", "§7", "§7", "§7")));
+
+    public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
+            List.of("§7An oak apple, gotten in the Plains Field.")));
+    public static final Item APRICOT = registerItem("apricot", properties -> new DescriptionItem(properties,
+            List.of("§7An apricot, gotten in the Birch Field.")));
+    public static final Item ELDERBERRIES = registerItem("elderberries", properties -> new DescriptionItem(properties,
+            List.of("§7Some elderberries, gotten in the Taiga Field.")));
+    public static final Item GRAPES = registerItem("grapes", properties -> new DescriptionItem(properties,
+            List.of("§7Some grapes, gotten in the Dark Oak Field.")));
+    public static final Item OLIVE = registerItem("olive", properties -> new DescriptionItem(properties,
+            List.of("§7An olive, gotten in the Acacia Field.")));
+    public static final Item BANANA = registerItem("banana", properties -> new DescriptionItem(properties,
+            List.of("§7A banana, gotten in the Jungle Field.")));
+    public static final Item FIG = registerItem("fig", properties -> new DescriptionItem(properties,
+            List.of("§7A fig, gotten in the Azalea Field.")));
+    public static final Item CHERRIES = registerItem("cherries", properties -> new DescriptionItem(properties,
+            List.of("§7Some cherries, gotten in the Cherry Field.")));
+    public static final Item AVOCADO = registerItem("avocado", properties -> new DescriptionItem(properties,
+            List.of("§7An avocado, gotten in the Bamboo Field.")));
+    public static final Item RAISINS = registerItem("raisins", properties -> new DescriptionItem(properties,
+            List.of("§7Some raisins, gotten in the Mangrove Field.")));
+    public static final Item SQUASH = registerItem("squash", properties -> new DescriptionItem(properties,
+            List.of("§7A squash, gotten in the Mushroom Field.")));
+    public static final Item GUAVA = registerItem("guava", properties -> new DescriptionItem(properties,
+            List.of("§7A guava, gotten in the Volcano Field.")));
+    public static final Item MULTI_HYPHAE = registerItem("multi_hyphae", properties -> new DescriptionItem(properties,
+            List.of("§7Some multi-hyphae, gotten in the Nether Mushroom Fields.")));
+    public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
+            List.of("§7A piece of slime that was left after someone used a slimedrop.")));
+
+    public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some oak apple jam, made from 64 oak apples.")));
+    public static final Item APRICOT_JAM = registerItem("apricot_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some apricot jam, made from 64 apricots.")));
+    public static final Item ELDERBERRY_JAM = registerItem("elderberry_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some elderberry jam, made from 64 elderberries.")));
+    public static final Item GRAPE_JAM = registerItem("grape_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some grape jam, made from 64 grapes.")));
+    public static final Item OLIVE_JAM = registerItem("olive_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some olive jam, made from 64 olives.", "§7This is disgusting.")));
+    public static final Item BANANA_JAM = registerItem("banana_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some banana jam, made from 64 bananas.")));
+    public static final Item FIG_JAM = registerItem("fig_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some fig jam, made from 64 fig.")));
+    public static final Item CHERRIES_JAM = registerItem("cherries_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some cherry jam, made from 64 cherries.")));
+    public static final Item AVOCADO_JAM = registerItem("avocado_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some avocado jam, made from 64 avocado.")));
+    public static final Item RAISIN_JAM = registerItem("raisin_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some raisin jam, made from 64 raisins.", "§7Who the hell eats this.")));
+    public static final Item SQUASH_JAM = registerItem("squash_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some squash jam, made from 64 squashes.")));
+    public static final Item GUAVA_JAM = registerItem("guava_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some guava jam, made from 64 guavas.")));
+    public static final Item MULTI_HYPHAE_JAM = registerItem("multi_hyphae_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some multi-hyphae jam, made from 64 multi-hyphaes.", "§cThis is poison.")));
+    public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
+            List.of("§7Making this seems kind of like a waste, but you gotta.", "§7do whatever it takes to complete quests I guess.")));
+
+    public static final Item WHITE_POWDER = registerItem("white_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.WHITE_POWDER),
+            List.of("§7A little bit of white powder (don't ask for its exact recipe).", "§7Grants 100% more white pollen for 10 minutes when consumed.")));
+    public static final Item YELLOW_POWDER = registerItem("yellow_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.YELLOW_POWDER),
+            List.of("§7A little bit of yellow powder (kinda smells like fish).", "§7Grants 100% more yellow pollen for 10 minutes when consumed.")));
+    public static final Item GREEN_POWDER = registerItem("green_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.GREEN_POWDER),
+            List.of("§7A little bit of green powder (looks like poison).", "§7Grants 100% more green pollen for 10 minutes when consumed.")));
+    public static final Item PINK_POWDER = registerItem("pink_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.PINK_POWDER),
+            List.of("§7A little bit of pink powder (reminds you of forbidden things).", "§7Grants 100% more pink pollen for 10 minutes when consumed.")));
+    public static final Item PURPLE_POWDER = registerItem("purple_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.PURPLE_POWDER),
+            List.of("§7A little bit of purple powder (I ate the this part of the description).", "§7Grants 100% more purple pollen for 10 minutes when consumed.")));
+    public static final Item RAINBOW_SMOOTHIE = registerItem("rainbow_smoothie", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.RAINBOW_SMOOTHIE),
+            List.of("§7A smoothie, tastes like silicon.", "§7Grants 150% more overall pollen for 15 minutes when consumed.", "§7Effect stacks with other consumable items.")));
+    public static final Item EVIL_MIX = registerItem("evil_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.EVIL_MIX),
+            List.of("§7A devilish mix of random rare mob parts, smells like cotton candy.", "§7Grants a temporary 10% chance to trigger tokens twice.", "§7Also grants a 7% chance to double pollen.", "§7And finally, grants 25% more honey from slime.", "§7All of these effects last for 10 minutes.")));
+    public static final Item SUPER_EVIL_MIX = registerItem("super_evil_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.SUPER_EVIL_MIX),
+            List.of("§7An even more devilish mix, jam-packed with nutrients (apparently).", "§7Grants a temporary 20% chance to trigger tokens twice.", "§7Also grants a 15% chance to double pollen.", "§7And finally, grants 55% more honey from slime.", "§7All of these effects last for 15 minutes.", "§cEffect does not stack with the Evil Mix effect.")));
+    public static final Item DASTARDLY_DAIQUIRI = registerItem("dastardly_daiquiri", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.DASTARDLY_DAIQUIRI),
+            List.of("§7A fruity daiquiri, even if its not made from fruits.", "§7Grants x1.5 more fruit chance.", "§7This effect lasts for 10 minutes.")));
+
+    /// ///////////////////////////////////////////////
+    private static Function<Item.Properties, Item> createBlockItemWithCustomItemName() {
+        return properties -> new BlockItem(ModBlocks.POLLEN, properties.useItemDescriptionPrefix());
+    }
+
+    private static ResourceKey<Item> itemID(String string) {
+        return ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string));
+    }
+
+    private static ResourceKey<Item> blockIdToItemId(ResourceKey<Block> resourceKey) {
+        return ResourceKey.create(Registries.ITEM, resourceKey.location());
+    }
+
+    public static Item registerBlock(Block block) {
+        return registerBlock(block, BlockItem::new);
+    }
+
+    public static Item registerBlock(Block block, Item.Properties properties) {
+        return registerBlock(block, BlockItem::new, properties);
+    }
+
+    public static Item registerBlock(Block block, UnaryOperator<Item.Properties> unaryOperator) {
+        return registerBlock(
+                block, (BiFunction<Block, Item.Properties, Item>) ((blockx, properties) -> new BlockItem(blockx, (Item.Properties) unaryOperator.apply(properties)))
+        );
+    }
+
+    public static Item registerBlock(Block block, Block... blocks) {
+        Item item = registerBlock(block);
+
+        for (Block block2 : blocks) {
+            Item.BY_BLOCK.put(block2, item);
+        }
+
+        return item;
+    }
+
+    public static Item registerBlock(Block block, BiFunction<Block, Item.Properties, Item> biFunction) {
+        return registerBlock(block, biFunction, new Item.Properties());
+    }
+
+    public static Item registerBlock(Block block, BiFunction<Block, Item.Properties, Item> biFunction, Item.Properties properties) {
+        return registerItem(
+                blockIdToItemId(block.builtInRegistryHolder().key()), propertiesx -> (Item) biFunction.apply(block, propertiesx), properties.useBlockDescriptionPrefix()
+        );
+    }
+
+    public static Item registerItem(String string, Function<Item.Properties, Item> function) {
+        return registerItem(itemID(string), function, new Item.Properties());
+    }
+
+    public static Item registerItem(String string, Function<Item.Properties, Item> function, Item.Properties properties) {
+        return registerItem(itemID(string), function, properties);
+    }
+
+    public static Item registerItem(String string, Item.Properties properties) {
+        return registerItem(itemID(string), Item::new, properties);
+    }
+
+    public static Item registerItem(String string) {
+        return registerItem(itemID(string), Item::new, new Item.Properties());
+    }
+
+    public static Item registerItem(ResourceKey<Item> resourceKey, Function<Item.Properties, Item> function) {
+        return registerItem(resourceKey, function, new Item.Properties());
+    }
+
+    public static Item registerItem(ResourceKey<Item> resourceKey, Function<Item.Properties, Item> function, Item.Properties properties) {
+        Item item = (Item) function.apply(properties.setId(resourceKey));
+        if (item instanceof BlockItem blockItem) {
+            blockItem.registerBlocks(Item.BY_BLOCK, item);
+        }
+
+        return Registry.register(BuiltInRegistries.ITEM, resourceKey, item);
+    }
+
+    public static void init() {
+    }
+}

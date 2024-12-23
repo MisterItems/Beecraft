@@ -1,0 +1,533 @@
+package net.misteritems.beecraft.block.custom;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.EnumProperty;
+import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.VoxelShape;
+import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.item.BonusType;
+import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.particle.ModParticles;
+import org.jetbrains.annotations.NotNull;
+
+import java.util.List;
+
+public class PollenBlock extends Block {
+    public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 10);
+    public static final IntegerProperty COUNT = IntegerProperty.create("count", 1, 4);
+    public static final EnumProperty<PollenType> TYPE = EnumProperty.create("type", PollenType.class);
+    public static final VoxelShape[] SHAPE_BY_HEIGHT = new VoxelShape[]{
+            Block.box(0, 0, 0, 16, 16, 16),
+            Block.box(0, 0, 0, 16, 15, 16),
+            Block.box(0, 0, 0, 16, 13, 16),
+            Block.box(0, 0, 0, 16, 12, 16),
+            Block.box(0, 0, 0, 16, 10, 16),
+            Block.box(0, 0, 0, 16, 9, 16),
+            Block.box(0, 0, 0, 16, 7, 16),
+            Block.box(0, 0, 0, 16, 6, 16),
+            Block.box(0, 0, 0, 16, 4, 16),
+            Block.box(0, 0, 0, 16, 2, 16)
+    };
+
+
+    public PollenBlock(Properties properties) {
+        super(properties);
+        registerDefaultState(stateDefinition.any().setValue(HEIGHT, 1).setValue(COUNT, 1).setValue(TYPE, PollenType.WHITE));
+    }
+
+    @Override
+    protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
+        super.createBlockStateDefinition(builder);
+        builder.add(HEIGHT, COUNT, TYPE);
+    }
+
+    @Override
+    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
+        return SHAPE_BY_HEIGHT[blockState.getValue(HEIGHT) - 1];
+    }
+
+    @Override
+    public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+        super.playerWillDestroy(level, blockPos, blockState, player);
+        return dropAndSetHeight(level, blockPos, blockState, player);
+    }
+
+    public static @NotNull BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
+        float number = switch (blockState.getValue(COUNT)) {
+            default -> 1;
+            case 2 -> level.getRandom().nextIntBetweenInclusive(1, 2);
+            case 3 -> 2;
+            case 4 -> level.getRandom().nextIntBetweenInclusive(2, 3);
+        };
+        float convert = level.getRandom().nextFloat();
+        boolean instantConvert = false;
+
+        ItemStack mainhand = livingEntity.getMainHandItem();
+        float rand = level.getRandom().nextFloat();
+
+        //POLLEN BONUSES
+        if (mainhand.is(ModItems.GOLDEN_SAW) && rand < 0.2F)
+            number++;
+        PollenType pollenType = blockState.getValue(TYPE);
+        if (mainhand.is(ModItems.GOLDEN_SAW) && pollenType == PollenType.YELLOW)
+            number++;
+
+        if (mainhand.is(ModItems.FRYING_PAN) && rand < 0.4F)
+            number++;
+        if (mainhand.is(ModItems.FRYING_PAN) && pollenType == PollenType.GREEN)
+            number = number + 2;
+
+        if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
+            number++;
+        if (mainhand.is(ModItems.PLATINUM_SCEPTRE) && pollenType == PollenType.PINK)
+            number = number + level.getRandom().nextIntBetweenInclusive(1, 2);
+
+        if (mainhand.is(ModItems.REDSTONE_DOOHICKEY))
+            number += 2;
+        if (mainhand.is(ModItems.REDSTONE_DOOHICKEY) && pollenType == PollenType.YELLOW)
+            number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+        if (mainhand.is(ModItems.COAGO_BALLER))
+            number += level.getRandom().nextIntBetweenInclusive(1, 2);
+        if (mainhand.is(ModItems.COAGO_BALLER) && pollenType == PollenType.PURPLE)
+            number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+        if (mainhand.is(ModItems.EXPLOSCYTHE)) {
+            livingEntity.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
+            number += level.getRandom().nextIntBetweenInclusive(2, 3);
+        }
+        if (mainhand.is(ModItems.EXPLOSCYTHE) && pollenType == PollenType.GREEN)
+            number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+        if (livingEntity.hasEffect(ModMobEffects.WHITE_POWDER) && pollenType == PollenType.WHITE)
+            number++;
+        if (livingEntity.hasEffect(ModMobEffects.YELLOW_POWDER) && pollenType == PollenType.YELLOW)
+            number++;
+        if (livingEntity.hasEffect(ModMobEffects.GREEN_POWDER) && pollenType == PollenType.GREEN)
+            number++;
+        if (livingEntity.hasEffect(ModMobEffects.PINK_POWDER) && pollenType == PollenType.PINK)
+            number++;
+        if (livingEntity.hasEffect(ModMobEffects.PURPLE_POWDER) && pollenType == PollenType.PURPLE)
+            number++;
+        if (livingEntity.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE))
+            number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+
+        if (level.getBlockState(blockPos.above(3)).is(ModBlocks.REDSTONE_LAYER)) {
+            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 1)
+                number += level.getRandom().nextIntBetweenInclusive(1, 2);
+            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 2)
+                number += 3;
+            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 3)
+                number += level.getRandom().nextIntBetweenInclusive(4, 5);
+            if (level.getBlockState(blockPos.above(3)).getValue(RedstoneLayerBlock.TYPE) == 4)
+                number += 6;
+        }
+
+
+        if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
+            if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15)
+                number++;
+
+        boolean doubleAttribute = false;
+        boolean doubleMadScientist = false;
+        if (livingEntity instanceof ServerPlayer player) {
+            for (ItemStack item : player.getInventory().items) {
+
+                if (item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F)
+                    number++;
+
+                if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1)) {
+                    if (level.getRandom().nextFloat() <= 0.35F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.05F)
+                        doubleMadScientist = true;
+                }
+                if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2)) {
+                    if (level.getRandom().nextFloat() <= 0.70F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.10F)
+                        doubleMadScientist = true;
+                }
+                if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3)) {
+                    number++;
+                    if (level.getRandom().nextFloat() <= 0.20F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.15F)
+                        doubleMadScientist = true;
+                }
+
+
+                //TALISMAN ATTRIBUTES
+                if (item.getItem() instanceof TalismanItem talismanItem) {
+                    List<BonusType> zooge = item.get(ModComponents.BONUSES);
+                    int tier = talismanItem.tier;
+
+
+                    for (BonusType type : zooge) {
+                        float jerry = level.getRandom().nextFloat();
+
+                        float chance = type.chances[tier];
+                        int floor = Mth.floor(chance);
+                        switch (type) {
+                            case OVERALL -> {
+                                number += floor;
+                                if (jerry < chance - floor)
+                                    number++;
+                            }
+                            case WHITE -> {
+                                if (pollenType == PollenType.WHITE) {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                            case YELLOW -> {
+                                if (pollenType == PollenType.YELLOW) {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                            case GREEN -> {
+                                if (pollenType == PollenType.GREEN) {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                            case PINK -> {
+                                if (pollenType == PollenType.PINK) {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                            case PURPLE -> {
+                                if (pollenType == PollenType.PURPLE) {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                            }
+                            case INSTANT_CONVERT -> {
+                                if (jerry < chance)
+                                    instantConvert = true;
+                            }
+                            case DOUBLE_POLLEN -> {
+                                number += floor;
+                                if (jerry < chance - floor)
+                                    doubleAttribute = true;
+                            }
+                        }
+                    }
+                    break;
+                }
+            }
+
+        }
+
+
+        /////////////////////////armor
+        for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
+            if (itemStack.is(ModItems.POLLEN_HELMET) && level.getRandom().nextFloat() <= 0.2F) {
+                number++;
+            }
+            if (itemStack.is(ModItems.POLLEN_HELMET) && level.getRandom().nextFloat() <= 0.1F && pollenType == PollenType.WHITE) {
+                number++;
+            }
+
+            if (itemStack.is(ModItems.POLLEN_CHESTPLATE) && level.getRandom().nextFloat() <= 0.25F) {
+                number++;
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 0, false, false, true));
+            }
+
+            if (itemStack.is(ModItems.POLLEN_LEGGINGS)) {
+                if (level.getRandom().nextFloat() <= 0.20F)
+                    number++;
+            }
+
+            if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.15F) {
+                number++;
+            }
+            if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.03F) {
+                instantConvert = true;
+            }
+
+            if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET)) {
+                if (level.getRandom().nextFloat() <= 0.75F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.4F && pollenType == PollenType.WHITE)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.30F && pollenType == PollenType.YELLOW)
+                    number++;
+            }
+            if (itemStack.is(ModItems.GOLDEN_HONEY_CHESTPLATE)) {
+                if (level.getRandom().nextFloat() <= 0.80F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.35F && pollenType == PollenType.GREEN)
+                    number++;
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 0, false, false, true));
+            }
+            if (itemStack.is(ModItems.GOLDEN_HONEY_LEGGINGS)) {
+                if (level.getRandom().nextFloat() <= 0.55F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.45F && pollenType == PollenType.PINK)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.06F)
+                    instantConvert = true;
+            }
+            if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS)) {
+                if (level.getRandom().nextFloat() <= 0.60F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.40F && pollenType == PollenType.PURPLE)
+                    number++;
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 0, false, false, true));
+            }
+
+            if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.40F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.70F && pollenType == PollenType.WHITE)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.85F && pollenType == PollenType.YELLOW)
+                    number++;
+            }
+            if (itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.65F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.85F && pollenType == PollenType.GREEN)
+                    number++;
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 0, false, false, true));
+            }
+            if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.10F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.90F && pollenType == PollenType.PINK)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.1F)
+                    instantConvert = true;
+            }
+            if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.65F)
+                    number++;
+                if (level.getRandom().nextFloat() <= 0.90F && pollenType == PollenType.PURPLE)
+                    number++;
+                livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 0, false, false, true));
+            }
+        }
+        ///////////////////////
+
+
+        if (doubleAttribute)
+            number *= 2;
+
+        if (doubleMadScientist)
+            number *= 2;
+
+        if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.15F)
+            number *= 2;
+        if (!livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && livingEntity.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.07F)
+            number *= 2;
+
+
+        if (pollenType == PollenType.YELLOW)
+            number *= 2;
+        if (pollenType == PollenType.BLUE)
+            number *= 1.5F;
+
+
+        //INSTA CONVERT CHANCES
+
+        if (pollenType == PollenType.PINK)
+            convert -= 0.5F;
+        if (mainhand.is(ModItems.HONEY_SCEPTRE))
+            convert -= 0.1F;
+        if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
+            convert -= 0.2F;
+        if (mainhand.is(ModItems.REDSTONE_DOOHICKEY))
+            convert -= 0.15F;
+        if (mainhand.is(ModItems.EXPLOSCYTHE))
+            convert -= 0.15F;
+        if (mainhand.is(ModItems.EXPLOSCYTHE))
+            convert -= 0.25F;
+        if (livingEntity.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
+            convert -= 0.05F * (livingEntity.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
+
+        if (convert <= 0.0F || livingEntity.hasEffect(ModMobEffects.INSTANT_CONVERSION))
+            instantConvert = true;
+
+        //THE BING
+        if (blockState.getValue(HEIGHT) < 10) {
+            if (!instantConvert)
+                popResource(level, blockPos, new ItemStack(ModItems.POLLEN, Math.round(number)));
+            else
+                popResource(level, blockPos, new ItemStack(ModItems.HONEY, Math.round(number)));
+        }
+
+        //THE FRUITS
+
+        float fruitChance = 0.025F;
+        for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
+            if (itemStack.is(ModItems.POLLEN_HELMET))
+                fruitChance *= 2F;
+            if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
+                fruitChance *= 2.5F;
+            if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                fruitChance *= 3F;
+        }
+
+        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
+            fruitChance *= 1.5F;
+
+        if (level.getRandom().nextFloat() < fruitChance) {
+            if (livingEntity.getTags().contains("1"))
+                popResource(level, blockPos, new ItemStack(ModItems.OAK_APPLE, 1));
+            if (livingEntity.getTags().contains("2"))
+                popResource(level, blockPos, new ItemStack(ModItems.APRICOT, 1));
+            if (livingEntity.getTags().contains("3"))
+                popResource(level, blockPos, new ItemStack(ModItems.ELDERBERRIES, 1));
+            if (livingEntity.getTags().contains("4"))
+                popResource(level, blockPos, new ItemStack(ModItems.GRAPES, 1));
+            if (livingEntity.getTags().contains("5"))
+                popResource(level, blockPos, new ItemStack(ModItems.OLIVE, 1));
+            if (livingEntity.getTags().contains("6"))
+                popResource(level, blockPos, new ItemStack(ModItems.FIG, 1));
+            if (livingEntity.getTags().contains("7"))
+                popResource(level, blockPos, new ItemStack(ModItems.BANANA, 1));
+            if (livingEntity.getTags().contains("8"))
+                popResource(level, blockPos, new ItemStack(ModItems.CHERRIES, 1));
+            if (livingEntity.getTags().contains("9"))
+                popResource(level, blockPos, new ItemStack(ModItems.AVOCADO, 1));
+            if (livingEntity.getTags().contains("10"))
+                popResource(level, blockPos, new ItemStack(ModItems.RAISINS, 1));
+            if (livingEntity.getTags().contains("11"))
+                popResource(level, blockPos, new ItemStack(ModItems.SQUASH, 1));
+            if (livingEntity.getTags().contains("12"))
+                popResource(level, blockPos, new ItemStack(ModItems.GUAVA, 1));
+            if (livingEntity.getTags().contains("13"))
+                popResource(level, blockPos, new ItemStack(ModItems.MULTI_HYPHAE, 1));
+        }
+        if (level.getRandom().nextFloat() < 0.01F)
+            popResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1));
+
+
+        if (!(livingEntity instanceof Player player) || player.getAbilities().instabuild)
+            return Blocks.AIR.defaultBlockState();
+        level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
+
+        int height = blockState.getValue(HEIGHT);
+        blockState = blockState.setValue(HEIGHT, Math.min(height + getProportionateNumber(blockState.getValue(COUNT), level.getRandom().nextIntBetweenInclusive(1, 2)), HEIGHT.max));
+        if (pollenType == PollenType.BLUE && height < 10) {
+            blockState = dropAndSetHeight(level, blockPos, blockState, livingEntity);
+        }
+        return blockState;
+    }
+
+    @Override
+    public void destroy(LevelAccessor levelAccessor, BlockPos blockPos, BlockState blockState) {
+        levelAccessor.setBlock(blockPos, blockState, 3);
+    }
+
+    @Override
+    protected void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
+        int height = Math.max(blockState.getValue(HEIGHT) - getProportionateNumber(blockState.getValue(COUNT), serverLevel.getRandom().nextIntBetweenInclusive(1, 2)), HEIGHT.min);
+        serverLevel.setBlock(blockPos, blockState.setValue(HEIGHT, height), Block.UPDATE_ALL);
+        if (height > HEIGHT.min) serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
+        BlockState above = serverLevel.getBlockState(blockPos.above(3));
+        if (above.is(ModBlocks.REDSTONE_LAYER)) {
+            if (above.getValue(RedstoneLayerBlock.TYPE) == 1 || above.getValue(RedstoneLayerBlock.TYPE) == 3)
+                serverLevel.sendParticles(ModParticles.REDSTONE,
+                        blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
+                        10, 0.25, 0, 0.25, 1);
+            if (above.getValue(RedstoneLayerBlock.TYPE) == 2 || above.getValue(RedstoneLayerBlock.TYPE) == 4)
+                serverLevel.sendParticles(ModParticles.ELECTRIC,
+                        blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
+                        10, 0.25, 0, 0.25, 1);
+        }
+    }
+
+    public static int getDelay(BlockState blockState, BlockPos blockPos, Level level) {
+        int ticks = blockState.getValue(TYPE) == PollenType.GREEN ? 40 : 80;
+        BlockState blocky = level.getBlockState(blockPos.above(3));
+        if (blocky.is(ModBlocks.REDSTONE_LAYER)) {
+            ticks /= 2;
+            BlockPos above = blockPos.above();
+            if (blocky.getValue(RedstoneLayerBlock.TYPE) == 2 || blocky.getValue(RedstoneLayerBlock.TYPE) == 4) {
+                ticks /= 2;
+                if (level instanceof ServerLevel serverLevel)
+                    serverLevel.sendParticles(ModParticles.ELECTRIC,
+                            above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+                            10, 0.25, 0, 0.25, 1);
+            }
+            if (blocky.getValue(RedstoneLayerBlock.TYPE) == 1 || blocky.getValue(RedstoneLayerBlock.TYPE) == 3) {
+                if (level instanceof ServerLevel serverLevel)
+                    serverLevel.sendParticles(ModParticles.REDSTONE,
+                            above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+                            10, 0.25, 0, 0.25, 1);
+            }
+        }
+        return ticks;
+    }
+
+    public static ItemStack itemStack(ItemStack itemStack, PollenType type, int count) {
+        if (type == PollenType.WHITE && count == 1) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type).with(COUNT, count));
+        return itemStack;
+    }
+
+    public static int getProportionateNumber(int count, int random) {
+        return switch (count) {
+            case 1 -> 2;
+            case 2 -> random;
+            default -> 1;
+        };
+    }
+
+    public enum PollenType implements StringRepresentable {
+        WHITE("white"),
+        YELLOW("yellow"),
+        GREEN("green"),
+        PINK("pink"),
+        PURPLE("purple"),
+        BLUE("blue");
+
+        public final String name;
+
+        PollenType(String name) {
+            this.name = name;
+        }
+
+        @Override
+        public String getSerializedName() {
+            return name;
+        }
+    }
+}

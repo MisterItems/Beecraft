@@ -1,0 +1,84 @@
+package net.misteritems.beecraft.client.renderer;
+
+import net.fabricmc.api.EnvType;
+import net.fabricmc.api.Environment;
+import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.AgeableMobRenderer;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.resources.ResourceLocation;
+import net.misteritems.beecraft.Beecraft;
+import net.misteritems.beecraft.entity.custom.BeecraftBee;
+
+@Environment(EnvType.CLIENT)
+public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, BeecraftBeeRenderState, BeecraftBeeModel> {
+    private static final ResourceLocation BASIC = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/basic_bee.png");
+    private static final ResourceLocation HANK = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/hank_bee.png");
+    private static final ResourceLocation SLIME = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/slime_bee.png");
+    private static final ResourceLocation BOOST = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/boost_bee.png");
+    private static final ResourceLocation SPEED = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/speed_bee.png");
+    private static final ResourceLocation REDSTONE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/redstone_bee.png");
+    private static final ResourceLocation DEMO = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/demo_bee.png");
+    private static final ResourceLocation REPEATER = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/repeater_bee.png");
+    private static final ResourceLocation FLOWER = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/flower_bee.png");
+    private static final ResourceLocation COAGULATED = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/coagulated_bee.png");
+    private static final ResourceLocation KAMIKAZE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/kamikaze_bee.png");
+    private static final ResourceLocation TURBO = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/turbo_bee.png");
+    private static final ResourceLocation MANLY = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/manly_bee.png");
+    private static final ResourceLocation COMPARATOR = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/comparator_bee.png");
+
+    private static final ResourceLocation ATOMIC = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/atomic_bee.png");
+    private static final ResourceLocation MISSING_TEXTURE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/missing_texture_bee.png");
+    private static final ResourceLocation FORMIDI_BOMB = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/formidi_bomb_bee.png");
+    private static final ResourceLocation SALSA = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/salsa_bee.png");
+
+    private static final ResourceLocation MONSOON = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/monsoon_bee.png");
+    private static final ResourceLocation METALLIC = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/metallic_bee.png");
+    private static final ResourceLocation CLOCKWORK = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/clockwork_bee.png");
+    private static final ResourceLocation MICROWAVED = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/microwaved_bee.png");
+
+    public BeecraftBeeRenderer(EntityRendererProvider.Context context) {
+        super(context, new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE)), new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE_BABY)), 0.4F);
+    }
+
+    public ResourceLocation getTextureLocation(BeecraftBeeRenderState renderState) {
+        return switch (renderState.beeType) {
+            case BASIC -> BASIC;
+            case HANK -> HANK;
+            case SLIME -> SLIME;
+            case BOOST -> BOOST;
+            case SPEED -> SPEED;
+            case REDSTONE -> REDSTONE;
+            case DEMO -> DEMO;
+            case REPEATER -> REPEATER;
+            case FLOWER -> FLOWER;
+            case COAGULATED -> COAGULATED;
+            case KAMIKAZE -> KAMIKAZE;
+            case TURBO -> TURBO;
+            case MANLY -> MANLY;
+            case COMPARATOR -> COMPARATOR;
+
+            case ATOMIC -> ATOMIC;
+            case METALLIC -> METALLIC;
+            case FORMIDI_BOMB -> FORMIDI_BOMB;
+            case SALSA -> SALSA;
+
+            case MONSOON -> MONSOON;
+            case MISSING_TEXTURE -> MISSING_TEXTURE;
+            case CLOCKWORK -> CLOCKWORK;
+            case MICROWAVED -> MICROWAVED;
+        };
+    }
+
+    @Override
+    public void extractRenderState(BeecraftBee entity, BeecraftBeeRenderState gig, float f) {
+        super.extractRenderState(entity, gig, f);
+        gig.isOnGround = entity.onGround() && entity.getDeltaMovement().lengthSqr() < 1.0E-7;
+        gig.beeType = entity.getBeeType();
+    }
+
+    public BeecraftBeeRenderState createRenderState() {
+        return new BeecraftBeeRenderState();
+    }
+
+}
+

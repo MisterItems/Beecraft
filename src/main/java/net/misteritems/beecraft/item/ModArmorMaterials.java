@@ -1,0 +1,36 @@
+package net.misteritems.beecraft.item;
+
+import net.minecraft.Util;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+
+import java.util.EnumMap;
+
+public interface ModArmorMaterials {
+    ArmorMaterial POLLEN = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
+        enumMap.put(ArmorType.BOOTS, 1);
+        enumMap.put(ArmorType.LEGGINGS, 1);
+        enumMap.put(ArmorType.CHESTPLATE, 2);
+        enumMap.put(ArmorType.HELMET, 1);
+        enumMap.put(ArmorType.BODY, 1);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.POLLEN);
+
+    ArmorMaterial GOLDEN_HONEY = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
+        enumMap.put(ArmorType.BOOTS, 2);
+        enumMap.put(ArmorType.LEGGINGS, 2);
+        enumMap.put(ArmorType.CHESTPLATE, 3);
+        enumMap.put(ArmorType.HELMET, 2);
+        enumMap.put(ArmorType.BODY, 2);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.GOLDEN_HONEY);
+
+    ArmorMaterial PLATINUM_HONEY = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
+        enumMap.put(ArmorType.BOOTS, 3);
+        enumMap.put(ArmorType.LEGGINGS, 3);
+        enumMap.put(ArmorType.CHESTPLATE, 4);
+        enumMap.put(ArmorType.HELMET, 7);
+        enumMap.put(ArmorType.BODY, 3);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.PLATINUM_HONEY);
+
+}

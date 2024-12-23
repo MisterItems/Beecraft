@@ -1,0 +1,46 @@
+package net.misteritems.beecraft.item.component;
+
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.item.ItemUseAnimation;
+import net.minecraft.world.item.component.Consumable;
+import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
+import net.misteritems.beecraft.effect.ModMobEffects;
+
+public class ModConsumables {
+    public static final Consumable WHITE_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.WHITE_POWDER, 12000, 0), 1F))
+            .build();
+    public static final Consumable YELLOW_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.YELLOW_POWDER, 12000, 0), 1F))
+            .build();
+    public static final Consumable GREEN_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.GREEN_POWDER, 12000, 0), 1F))
+            .build();
+    public static final Consumable PINK_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.PINK_POWDER, 12000, 0), 1F))
+            .build();
+    public static final Consumable PURPLE_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.PURPLE_POWDER, 12000, 0), 1F))
+            .build();
+    public static final Consumable RAINBOW_SMOOTHIE = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.RAINBOW_SMOOTHIE, 18000, 0), 1F))
+            .build();
+    public static final Consumable EVIL_MIX = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.EVIL_MIX, 12000, 0), 1F))
+            .build();
+    public static final Consumable SUPER_EVIL_MIX = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.SUPER_EVIL_MIX, 18000, 0), 1F))
+            .build();
+    public static final Consumable DASTARDLY_DAIQUIRI = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.DASTARDLY_DAIQUIRI, 12000, 0), 1F))
+            .build();
+
+    public static Consumable.Builder defaultFood() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true);
+    }
+
+    public static Consumable.Builder defaultDrink() {
+        return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.DRINK).sound(SoundEvents.GENERIC_DRINK).hasConsumeParticles(false);
+    }
+}

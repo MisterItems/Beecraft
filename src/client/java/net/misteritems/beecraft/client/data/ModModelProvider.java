@@ -1,0 +1,243 @@
+package net.misteritems.beecraft.client.data;
+
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
+import net.minecraft.client.data.models.BlockModelGenerators;
+import net.minecraft.client.data.models.ItemModelGenerators;
+import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
+import net.minecraft.client.data.models.blockstates.PropertyDispatch;
+import net.minecraft.client.data.models.blockstates.Variant;
+import net.minecraft.client.data.models.blockstates.VariantProperties;
+import net.minecraft.client.data.models.model.ModelTemplates;
+import net.minecraft.client.data.models.model.TextureMapping;
+import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.level.block.Blocks;
+import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.custom.PollenBlock;
+import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
+import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.item.ModItems;
+
+public class ModModelProvider extends FabricModelProvider {
+    public ModModelProvider(FabricDataOutput output) {
+        super(output);
+    }
+
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators generator) {
+        createPollen(generator);
+        createSlimeLayer(generator);
+        createRedstoneLayer(generator);
+        createToken(generator);
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators generator) {
+        generator.generateFlatItem(ModItems.SCOOPER, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.RAKE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.MAGNET, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.BROOM, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.SWORD_COLLECTOR, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.SHEARS_COLLECTOR, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.SCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.LARGE_MALLET, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.HONEY_SCEPTRE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_SAW, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.FRYING_PAN, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_SCEPTRE, ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        generator.generateFlatItem(ModItems.POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HONEY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SLIME_DROPS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ROYAL_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MAJESTIC_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SACRILEGIOUS_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BLASPHEMOUS_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EVENTS_JELLY, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.MUTATED_SPIDER_EYE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.LARGE_BONE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PUTRID_FLESH, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.WITHER_REMAINS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLAGUED_SPIDER_EYE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_INGOT, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FROZEN_FEMUR, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.HONEY_PACK, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HONEY_WORMHOLE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.STRENGTH_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.POLLEN_HELMET, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.POLLEN_CHESTPLATE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.POLLEN_LEGGINGS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.POLLEN_BOOTS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_HONEY_HELMET, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHESTPLATE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_HONEY_LEGGINGS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_HONEY_BOOTS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_HONEY_HELMET, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHESTPLATE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_HONEY_LEGGINGS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_HONEY_BOOTS, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.CONDENSED_FIFTY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CONDENSED_ONE_THOUSAND, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CONDENSED_FIFTY_THOUSAND, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CONDENSED_ONE_MILLION, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CONDENSED_FIFTY_MILLION, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.WARP_WAND, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.BEE_SLOT_1, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_2, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_3, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_4, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_5, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_6, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_7, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_8, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_9, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_10, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_11, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BEE_SLOT_12, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.BEE_SLOT_13, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.COPPER_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.IRON_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GOLD_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DIAMOND_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EMERALD_TALISMAN, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.BASIC_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HANK_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SLIME_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BOOST_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SPEED_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.REDSTONE_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DEMO_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.REPEATER_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FLOWER_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COAGULATED_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.KAMIKAZE_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TURBO_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MANLY_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COMPARATOR_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.ATOMIC_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MISSING_TEXTURE_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FORMIDI_BOMB_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SALSA_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.MONSOON_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.METALLIC_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CLOCKWORK_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MICROWAVED_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.OAK_APPLE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.APRICOT, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ELDERBERRIES, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GRAPES, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.OLIVE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BANANA, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FIG, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CHERRIES, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.AVOCADO, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RAISINS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SQUASH, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GUAVA, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MULTI_HYPHAE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SLIME_WAD, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.OAK_APPLE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.APRICOT_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ELDERBERRY_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GRAPE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.OLIVE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BANANA_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FIG_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CHERRIES_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.AVOCADO_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RAISIN_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SQUASH_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GUAVA_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MULTI_HYPHAE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.WHITE_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.YELLOW_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.GREEN_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PINK_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PURPLE_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RAINBOW_SMOOTHIE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EVIL_MIX, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SUPER_EVIL_MIX, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DASTARDLY_DAIQUIRI, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.REDSTONE_DOOHICKEY, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.COAGO_BALLER, ModelTemplates.FLAT_HANDHELD_ITEM);
+    }
+
+    private void createPollen(BlockModelGenerators generator) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(ModBlocks.POLLEN).with(PropertyDispatch.properties(PollenBlock.TYPE, PollenBlock.COUNT, PollenBlock.HEIGHT)
+                        .generate((type, count, height) -> {
+                            TextureMapping textureMapping = new TextureMapping()
+                                    .put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count))
+                                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_side"));
+                            ResourceLocation resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[height - 1].createWithSuffix(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count + "_" + height, textureMapping, generator.modelOutput);
+
+                            return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
+                        })
+                ));
+    }
+
+    private void createSlimeLayer(BlockModelGenerators generator) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(ModBlocks.SLIME_LAYER).with(PropertyDispatch.properties(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE)
+                        .generate((height, type) -> {
+                            TextureMapping textureMapping = type == 1 ? TextureMapping.cube(Blocks.SLIME_BLOCK) : TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type));
+                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + height + "_" + type, textureMapping, generator.modelOutput);
+
+                            return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
+                        })
+                ));
+    }
+
+    private void createRedstoneLayer(BlockModelGenerators generator) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(ModBlocks.REDSTONE_LAYER).with(PropertyDispatch.property(RedstoneLayerBlock.TYPE)
+                        .generate((type) -> {
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type));
+                            ResourceLocation resourceLocation = ModModelTemplates.REDSTONE_LAYERS[0].createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type, textureMapping, generator.modelOutput);
+
+                            return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
+                        })
+                ));
+    }
+
+    private void createToken(BlockModelGenerators generator) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.multiVariant(ModBlocks.TOKEN).with(PropertyDispatch.property(TokenBlock.TYPE)
+                        .generate((type) -> {
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.TOKEN, "_" + type));
+                            ResourceLocation resourceLocation = ModModelTemplates.TOKENS[0].createWithSuffix(ModBlocks.TOKEN, "_" + type, textureMapping, generator.modelOutput);
+
+                            return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
+                        })
+                ));
+    }
+}

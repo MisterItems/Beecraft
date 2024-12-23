@@ -1,0 +1,45 @@
+package net.misteritems.beecraft.item.component;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponentType;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.codec.ByteBufCodecs;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.SimpleContainer;
+import net.misteritems.beecraft.Beecraft;
+import net.misteritems.beecraft.item.BonusType;
+import net.misteritems.beecraft.item.EffectBonus;
+
+import java.util.List;
+import java.util.function.UnaryOperator;
+
+public class ModComponents {
+    public static final DataComponentType<Integer> BLOCKS_BROKEN = register(
+            "blocks_broken", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
+    );
+
+    public static final DataComponentType<SimpleContainer> CONTAINER = register(
+            "container", builder -> builder.persistent(ModCodecs.CONTAINER_CODEC).networkSynchronized(ModCodecs.CONTAINER_STREAM_CODEC).cacheEncoding()
+    );
+
+    public static final DataComponentType<List<BonusType>> BONUSES = register(
+            "bonuses", builder -> builder.persistent(ModCodecs.BONUSES_CODEC).networkSynchronized(ModCodecs.BONUSES_STREAM_CODEC).cacheEncoding()
+    );
+
+    public static final DataComponentType<List<EffectBonus>> EFFECT_BONUSES = register(
+            "effect_bonuses", builder -> builder.persistent(ModCodecs.EFFECT_BONUSES_CODEC).networkSynchronized(ModCodecs.EFFECT_BONUSES_STREAM_CODEC)
+    );
+
+    public static final DataComponentType<BlockPos> TELEPORT_POS = register(
+            "teleport_pos", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC)
+    );
+
+    private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {
+        return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string), unaryOperator.apply(DataComponentType.builder()).build());
+    }
+
+    public static void init() {
+    }
+}

@@ -1,0 +1,31 @@
+package net.misteritems.beecraft.client;
+
+import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.renderer.RenderType;
+import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.client.particle.*;
+import net.misteritems.beecraft.client.renderer.BeecraftBeeRenderer;
+import net.misteritems.beecraft.client.screen.HoneyPackScreen;
+import net.misteritems.beecraft.entity.ModEntities;
+import net.misteritems.beecraft.menu.ModMenuType;
+import net.misteritems.beecraft.particle.ModParticles;
+
+public class BeecraftClient implements ClientModInitializer {
+
+    @Override
+    public void onInitializeClient() {
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.SLIME_LAYER, RenderType.translucent());
+        BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REDSTONE_LAYER, RenderType.cutout());
+        MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.RADIOACTIVE, RadioactiveParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME, SlimeParticle.Provider::new);
+        EntityRendererRegistry.register(ModEntities.BEE, BeecraftBeeRenderer::new);
+    }
+}

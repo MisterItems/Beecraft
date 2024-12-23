@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "type=1": {
+      "model": "beecraft:block/redstone_layer_1"
+    },
+    "type=2": {
+      "model": "beecraft:block/redstone_layer_2"
+    },
+    "type=3": {
+      "model": "beecraft:block/redstone_layer_3"
+    },
+    "type=4": {
+      "model": "beecraft:block/redstone_layer_4"
+    }
+  }
+}

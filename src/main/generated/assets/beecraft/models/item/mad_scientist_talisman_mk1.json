@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "beecraft:item/mad_scientist_talisman_mk1"
+  }
+}
