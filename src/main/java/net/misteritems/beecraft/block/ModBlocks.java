@@ -16,7 +16,6 @@ import net.misteritems.beecraft.block.custom.*;
 import java.util.function.Function;
 
 public class ModBlocks {
-
     public static final Block POLLEN = register("pollen",
             PollenBlock::new,
             BlockBehaviour.Properties.of()
@@ -51,6 +50,7 @@ public class ModBlocks {
                     .sound(SoundType.STONE)
                     .noCollission()
                     .replaceable()
+                    .noTerrainParticles()
     );
 
     public static final Block BEE_FORCE_FIELD = register("bee_force_field",

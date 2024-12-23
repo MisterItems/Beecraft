@@ -10,8 +10,8 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -24,6 +24,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.phys.shapes.CollisionContext;
+import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.minecraft.world.ticks.TickPriority;
@@ -45,10 +46,6 @@ public class TokenBlock extends BaseEntityBlock {
     public static final MapCodec<TokenBlock> CODEC = simpleCodec(TokenBlock::new);
     public static final EnumProperty<TokenType> TYPE = EnumProperty.create("type", TokenType.class);
 
-    /*
-    1bomb, 2boost, 3slimedrop, 4redstone, 5speed, 6lesserinstant, 7repeater, 8bombboost, 9coagulateddrop, 10megabomb, 11electric, 12comparator
-    14gunpowderful, 15haste, 16crystal
-     */
     public TokenBlock(Properties properties) {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(TYPE, TokenType.BOMB));
@@ -68,8 +65,8 @@ public class TokenBlock extends BaseEntityBlock {
 
     @NotNull
     @Override
-    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return collisionContext.isHoldingItem(Items.DEBUG_STICK) ? Shapes.block() : Shapes.empty();
+    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext context) {
+        return context instanceof EntityCollisionContext entityContext && entityContext.getEntity() instanceof Player player && player.getAbilities().instabuild ? Shapes.block() : Shapes.empty();
     }
 
     @Override
