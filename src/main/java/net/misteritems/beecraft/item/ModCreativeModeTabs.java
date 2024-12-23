@@ -9,6 +9,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.Beecraft;
+import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 
 public class ModCreativeModeTabs {
@@ -17,7 +18,7 @@ public class ModCreativeModeTabs {
             FabricItemGroup.builder()
                     .icon(() -> new ItemStack(ModItems.POLLEN_BLOCK))
                     .displayItems((parameters, output) -> {
-                        for (PollenBlock.PollenType type : PollenBlock.PollenType.values())
+                        for (PollenType type : PollenType.values())
                             for (int i = PollenBlock.COUNT.min; i <= PollenBlock.COUNT.max; i++)
                                 output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK), type, i));
 

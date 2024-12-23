@@ -12,6 +12,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.equipment.EquipmentAsset;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.item.ModEquipmentAssets;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -20,7 +21,6 @@ import java.util.function.BiConsumer;
 
 @Environment(EnvType.CLIENT)
 public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
-
     public ModEquipmentAssetProvider(PackOutput packOutput) {
         super(packOutput);
     }
@@ -36,16 +36,19 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
         return EquipmentClientInfo.builder().addHumanoidLayers(ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string)).build();
     }
 
+    @NotNull
+    @Override
     public CompletableFuture<?> run(CachedOutput output) {
         Map<ResourceKey<EquipmentAsset>, EquipmentClientInfo> map = new HashMap<>();
         bootstrap((resourceKey, equipmentClientInfo) -> {
-            if (map.putIfAbsent(resourceKey, equipmentClientInfo) != null) {
+            if (map.putIfAbsent(resourceKey, equipmentClientInfo) != null)
                 throw new IllegalStateException("Tried to register equipment asset twice for id: " + resourceKey);
-            }
         });
         return DataProvider.saveAll(output, EquipmentClientInfo.CODEC, this.pathProvider::json, map);
     }
 
+    @NotNull
+    @Override
     public String getName() {
         return "Beecraft Equipment Asset Definitions";
     }

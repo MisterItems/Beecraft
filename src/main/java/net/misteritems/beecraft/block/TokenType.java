@@ -1,0 +1,457 @@
+package net.misteritems.beecraft.block;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
+import net.minecraft.util.StringRepresentable;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.state.BlockState;
+import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
+import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.item.custom.CollectorItem;
+import net.misteritems.beecraft.particle.ModParticles;
+import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.HashSet;
+
+public enum TokenType implements StringRepresentable {
+    BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
+    BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 4)),
+    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.SLIME)),
+    REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
+            (level, pos, state, player) ->
+                    spawnRedstoneLayers(level, pos,
+                            ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
+                            6
+                    )),
+    SPEED("speed", SoundEvents.NOTE_BLOCK_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, MobEffects.MOVEMENT_SPEED, 300, 4)),
+    LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
+    REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
+    BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
+    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.COAGULATED)),
+    MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 0.75F, TokenType::megaBomb),
+    ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
+            spawnRedstoneLayers(level, pos,
+                    ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
+                    3
+            )),
+    COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
+    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.8F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60)),
+    HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.DIG_SPEED, 300, 4)),
+    CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2)));
+
+    public final String name;
+    public final Holder<SoundEvent> pickupSound;
+    public final float pickupVolume;
+    public final float pickupPitch;
+    public final TokenPickup onPickup;
+
+    TokenType(String name, Holder<SoundEvent> pickupSound, float pickupVolume, float pickupPitch, TokenPickup onPickup) {
+        this.name = name;
+        this.pickupSound = pickupSound;
+        this.pickupVolume = pickupVolume;
+        this.pickupPitch = pickupPitch;
+        this.onPickup = onPickup;
+    }
+
+    public ClientboundSoundPacket constructSoundPacket(double x, double y, double z, long seed) {
+        return new ClientboundSoundPacket(pickupSound, SoundSource.PLAYERS, x, y, z, pickupVolume, pickupPitch, seed);
+    }
+
+    @NotNull
+    @Override
+    public String getSerializedName() {
+        return name;
+    }
+
+    @FunctionalInterface
+    public interface TokenPickup {
+        void pickup(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player);
+    }
+
+    public static void bomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        BlockPos found = findFirstPollenBelow(level, pos, 8);
+        if (found != null) {
+            if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))
+                advancedBombBreakPollen(level, player, found);
+            else basicBombBreakPollen(level, player, found);
+        }
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F)
+            level.setBlock(pos.above(), ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+    }
+
+    public static void megaBomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        BlockPos found = findFirstPollenBelow(level, pos, 8);
+        if (found != null) advancedBombBreakPollen(level, player, found);
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F)
+            level.setBlock(pos.above(), ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+    }
+
+    @Nullable
+    private static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        BlockPos found = null;
+        for (int i = 0; i < searchDepth; i++) {
+            BlockState current = level.getBlockState(cursor);
+            if (current.is(ModBlocks.POLLEN)) {
+                found = cursor.immutable();
+                break;
+            }
+            cursor.move(Direction.DOWN);
+        }
+        return found;
+    }
+
+    public static void effect(ServerPlayer player, Holder<MobEffect> effect, int duration, int amplifier) {
+        player.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, true));
+    }
+
+    public static void scalingEffect(ServerPlayer player, Holder<MobEffect> effect, int duration, int maxLevel) {
+        if (player.hasEffect(effect))
+            player.addEffect(new MobEffectInstance(effect, duration, Math.min(player.getEffect(effect).getAmplifier() + 1, maxLevel), false, false, true));
+        else
+            player.addEffect(new MobEffectInstance(effect, duration, 0, false, false, true));
+    }
+
+    public static void durationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int amount) {
+        if (!player.hasEffect(effect))
+            player.addEffect(new MobEffectInstance(effect, 60, 0, false, false, true));
+        else
+            player.addEffect(new MobEffectInstance(effect, (player.getEffect(effect).getDuration() + amount), 0, false, false, true));
+    }
+
+    // 6 for redstone 3 for electric
+    private static void spawnRedstoneLayers(ServerLevel level, BlockPos pos, BlockState layerState, int count) {
+        RandomSource random = level.getRandom();
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        cursor.move(Direction.UP, 2);
+        for (int i = 0; i < count; i++) {
+            cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-1, 1));
+            cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-1, 1));
+            BlockState glockstate = level.getBlockState(cursor);
+            if (glockstate.isAir()) {
+                level.setBlock(cursor, layerState, Block.UPDATE_ALL);
+                level.scheduleTick(pos, ModBlocks.REDSTONE_LAYER, 400);
+            }
+        }
+    }
+
+    public static final BlockPos[] REPEATER_SCAN_OFFSETS = new BlockPos[]{BlockPos.ZERO, new BlockPos(1, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(0, 0, -1)};
+    public static final BlockPos[] REPEATER_FILL_OFFSETS = new BlockPos[]{BlockPos.ZERO, new BlockPos(1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(1, 0, 1), new BlockPos(-1, 0, 0), new BlockPos(0, 0, -1), new BlockPos(-1, 0, -1), new BlockPos(-1, 0, 1), new BlockPos(1, 0, -1)};
+
+    public static void repeaterTokenFill(Level level, Player player, BlockPos.MutableBlockPos cursor, BlockState blockState, HashSet<BlockPos> hashy, BlockPos blockPos, ThreadLocal<Integer> recursion) {
+        for (BlockPos offset : REPEATER_FILL_OFFSETS) {
+            cursor.set(blockPos.offset(offset));
+            if (!hashy.contains(cursor) && level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER)) {
+                hashy.add(cursor.immutable());
+                BlockPos.MutableBlockPos scanCursor = cursor.mutable();
+                for (int i = 0; i < 8; i++) {
+                    scanCursor.move(Direction.DOWN);
+                    blockState = level.getBlockState(scanCursor);
+                    if (blockState.is(ModBlocks.POLLEN)) {
+                        if (level instanceof ServerLevel serverLevel)
+                            spawnRedstoneParticle(serverLevel, blockPos.below(2));
+                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
+                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
+                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
+                        break;
+                    }
+                }
+                if (recursion.get() > 0) {
+                    recursion.set(recursion.get() - 1);
+                    repeaterTokenFill(level, player, cursor, blockState, hashy, cursor.immutable(), recursion);
+
+                }
+            }
+        }
+    }
+
+    public static void repeaterTokenBreak(ServerLevel level, BlockPos blockPos, BlockState blockState, ServerPlayer player) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        l1:
+        for (BlockPos offset : REPEATER_SCAN_OFFSETS) {
+            cursor.set(blockPos.offset(offset));
+            for (int i = 0; i < 8; i++) {
+                cursor.move(Direction.UP);
+                blockState = level.getBlockState(cursor);
+                if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
+                    break l1;
+                }
+            }
+        }
+        if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
+            HashSet<BlockPos> hashy = new HashSet<>();
+            ThreadLocal<Integer> recursion = ThreadLocal.withInitial(() -> 16);
+            repeaterTokenFill(level, player, cursor, blockState, hashy, cursor.immutable(), recursion);
+        } else {
+            basicBombBreakPollen(level, player, blockPos);
+        }
+    }
+
+    private static void spawnRedstoneParticle(ServerLevel serverLevel, BlockPos above) {
+        serverLevel.sendParticles(ModParticles.REDSTONE,
+                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+                10, 0.25, 0, 0.25, 1);
+    }
+
+    public static void basicBombBreakPollen(Level level, Player player, BlockPos blockPos) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        Direction up = player.getDirection();
+        Direction right = up.getClockWise();
+        Direction left = up.getCounterClockWise();
+        Direction down = right.getClockWise();
+
+        float bombMultiplier = 0;
+        if (level instanceof ServerLevel serverLevel) {
+            if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                    bombMultiplier = 0F;
+                else
+                    bombMultiplier = 1F;
+            }
+            int i = 1;
+            while (i <= (1 + bombMultiplier)) {
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left, 2);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(up);
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(down, 2);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(up);
+                i++;
+            }
+        }
+    }
+
+    public static void oneBlockBreakPollen(Level level, Player player, BlockPos blockPos) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+
+        float bombMultiplier = 0;
+        if (level instanceof ServerLevel serverLevel) {
+            if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                    bombMultiplier = 0F;
+                else
+                    bombMultiplier = 1F;
+            }
+            int i = 1;
+            while (i <= (1 + bombMultiplier)) {
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+                i++;
+            }
+        }
+    }
+
+    public static void advancedBombBreakPollen(Level level, Player player, BlockPos blockPos) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        Direction up = player.getDirection();
+        Direction right = up.getClockWise();
+        Direction left = up.getCounterClockWise();
+        Direction down = right.getClockWise();
+
+        float bombMultiplier = 0;
+        if (level instanceof ServerLevel serverLevel) {
+            if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                    bombMultiplier = 0F;
+                else
+                    bombMultiplier = 1F;
+            }
+            int i = 1;
+            while (i <= (1 + bombMultiplier)) {
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left, 2);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(up);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(down, 2);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(up);
+                cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right, 4);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(up, 2);
+                cursor.move(left, 2);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(down, 4);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+                i++;
+            }
+        }
+    }
+
+    public static void redstoneLayerBreakPollen(Level level, Player player, BlockPos blockPos) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1.5F, level.random.nextLong());
+            serverPlayer.connection.send(soundPacket);
+        }
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        if (level instanceof ServerLevel serverLevel) {
+            CollectorItem.breakPollen(level, player, cursor.below(3));
+            if (player.hasEffect(ModMobEffects.POLLEN_BOOST)) {
+                int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
+                if (amplifier >= 4)
+                    amplifier = 3;
+                player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, amplifier + 1, false, false, true));
+            } else
+                player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, 0, false, false, true));
+        }
+    }
+
+    private static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
+        serverLevel.sendParticles(ModParticles.BOMB,
+                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+                10, 0.25, 0, 0.25, 1);
+    }
+
+    public static void slimeLayersSpawn(ServerLevel level, ServerPlayer serverPlayer, SlimeType type) {
+        if (!level.isClientSide) {
+            BlockPos pos = serverPlayer.blockPosition();
+            BlockPos.MutableBlockPos cursor = pos.mutable();
+            RandomSource random = level.getRandom();
+            for (int i = 0; i <= 10; i++) {
+                cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
+                cursor.setY(pos.getY());
+                cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));
+
+                BlockState cursorState = level.getBlockState(cursor);
+                boolean spawn = false;
+                if (cursorState.isAir())
+                    for (int i1 = 0; i1 < 2; i1++) {
+                        cursor.move(Direction.DOWN);
+                        BlockState glockstate = level.getBlockState(cursor);
+
+                        if (glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            spawn = true;
+                            break;
+                        }
+                        if (glockstate.is(ModBlocks.POLLEN)) {
+                            cursor.move(Direction.UP);
+                            spawn = true;
+                            break;
+                        }
+                    }
+                else
+                    for (int i1 = 0; i1 < 2; i1++) {
+                        cursor.move(Direction.UP);
+                        BlockState glockstate = level.getBlockState(cursor);
+                        if ((glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            spawn = true;
+                            break;
+                        }
+                    }
+                if (spawn) {
+                    BlockState glurgstate = level.getBlockState(cursor);
+                    BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState().setValue(SlimeLayerBlock.TYPE, type);
+                    if (glurgstate.isAir())
+                        level.setBlock(cursor, slimestate, Block.UPDATE_ALL);
+                    else if (glurgstate.is(ModBlocks.SLIME_LAYER))
+                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)), Block.UPDATE_ALL);
+                }
+            }
+        }
+    }
+
+
+    private static void turnToCrystal(ServerLevel level, BlockPos pos) {
+        for (int x = -1; x <= 1; x++) {
+            for (int z = -1; z <= 1; z++) {
+                BlockPos newPos = pos.mutable().setX(pos.getX() + x).setZ(pos.getZ() + z);
+                BlockState state = level.getBlockState(newPos);
+                if (state.is(ModBlocks.REDSTONE_LAYER)) {
+                    if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.REDSTONE)
+                        level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTAL_REDSTONE), Block.UPDATE_ALL);
+                    if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.ELECTRIC)
+                        level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTALLIZED_ELECTRIC), Block.UPDATE_ALL);
+                }
+            }
+        }
+    }
+}

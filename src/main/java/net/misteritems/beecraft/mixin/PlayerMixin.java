@@ -22,7 +22,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.minecraft.world.scores.Scoreboard;
-import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.BeeType;
 import net.misteritems.beecraft.entity.ModEntities;
@@ -147,13 +147,13 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.4F, level().random.nextLong());
                         serverPlayer.connection.send(soundPacket);
-                        TokenBlock.basicBombBreakPollen(level(), serverPlayer, blockPosition());
+                        TokenType.basicBombBreakPollen(level(), serverPlayer, blockPosition());
                     }
                     if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.55F, 1.75F, level().random.nextLong());
                         serverPlayer.connection.send(soundPacket);
-                        TokenBlock.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
-                        TokenBlock.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                        TokenType.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                        TokenType.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
                     }
                     i2++;
                 }

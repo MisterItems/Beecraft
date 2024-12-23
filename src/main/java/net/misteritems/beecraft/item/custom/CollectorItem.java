@@ -6,6 +6,7 @@ import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -28,8 +29,10 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.PollenType;
+import net.misteritems.beecraft.block.SlimeType;
+import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
-import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -64,9 +67,11 @@ public class CollectorItem extends DescriptionItem {
                 .build());
     }
 
+    @NotNull
     @Override
-    public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
-        if (!level.isClientSide) {
+    public InteractionResult use(Level l, Player p, InteractionHand interactionHand) {
+        if (l instanceof ServerLevel level) {
+            ServerPlayer player = (ServerPlayer) p;
             ItemStack itemStack = player.getItemInHand(interactionHand);
             if (itemStack.is(ModItems.PLATINUM_SCEPTRE)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
@@ -105,25 +110,15 @@ public class CollectorItem extends DescriptionItem {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
                     player.getCooldowns().addCooldown(itemStack, 1200);
 
-
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
-
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
-                        TokenBlock.slimeLayersSpawn(level, serverPlayer, 1);
+                        for (int i = 0; i < 9; i++) TokenType.slimeLayersSpawn(level, serverPlayer, SlimeType.SLIME);
                     }
                 }
             }
         }
-        return super.use(level, player, interactionHand);
+        return super.use(l, p, interactionHand);
     }
 
     @Override
@@ -462,7 +457,7 @@ public class CollectorItem extends DescriptionItem {
 
     public static void breakPollen(Level level, Player player, BlockPos cursor) {
         BlockState glockstate = level.getBlockState(cursor);
-        if (glockstate.is(ModBlocks.POLLEN) && glockstate.getValue(PollenBlock.TYPE) != PollenBlock.PollenType.YELLOW)
+        if (glockstate.is(ModBlocks.POLLEN) && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
             level.setBlock(cursor, glockstate.getBlock().playerWillDestroy(level, cursor, glockstate, player), Block.UPDATE_ALL);
     }
 

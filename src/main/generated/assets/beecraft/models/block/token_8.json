@@ -1,6 +1,0 @@
-{
-  "parent": "beecraft:block/token",
-  "textures": {
-    "all": "beecraft:block/token_8"
-  }
-}

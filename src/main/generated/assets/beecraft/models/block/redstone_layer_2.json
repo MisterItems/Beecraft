@@ -1,6 +1,0 @@
-{
-  "parent": "beecraft:block/redstone_layer",
-  "textures": {
-    "all": "beecraft:block/redstone_layer_2"
-  }
-}
