@@ -39,7 +39,7 @@ public enum TokenType implements StringRepresentable {
             (level, pos, state, player) ->
                     spawnRedstoneLayers(level, pos,
                             ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
-                            6
+                            8
                     )),
     SPEED("speed", SoundEvents.NOTE_BLOCK_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, MobEffects.MOVEMENT_SPEED, 300, 4)),
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
@@ -50,13 +50,14 @@ public enum TokenType implements StringRepresentable {
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             spawnRedstoneLayers(level, pos,
                     ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
-                    3
+                    5
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
     GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.8F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60)),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.DIG_SPEED, 300, 4)),
-    CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2)));
-
+    CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
+    CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
+    ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
     public final float pickupVolume;
@@ -439,7 +440,6 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
         for (int x = -1; x <= 1; x++) {
             for (int z = -1; z <= 1; z++) {
@@ -453,5 +453,9 @@ public enum TokenType implements StringRepresentable {
                 }
             }
         }
+    }
+
+    public static void growFlowers(ServerLevel level, BlockPos pos) {
+
     }
 }

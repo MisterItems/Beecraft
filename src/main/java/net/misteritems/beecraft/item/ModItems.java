@@ -410,17 +410,17 @@ public class ModItems {
             List.of("§bOUTSTANDING", "§7", "§7", "§7")));
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7", "§7", "§7")));
-    public static final Item METALLIC_BEE_ICON = registerItem("metallic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
-    public static final Item SALSA_BEE_ICON = registerItem("salsa_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+    public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
+    public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7", "§7", "§7")));
     public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Can spawn any token from a certain token pool.", "§7Has a 100% chance of spawning a token after", "§7collecting pollen.")));
     public static final Item CLOCKWORK_BEE_ICON = registerItem("clockwork_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2EVENT", "§7", "§7", "§7")));
+            List.of("§2EVENT", "§7Spawns two different tokens: speed tokens, and", "§7haste tokens. Haste tokens give you haste V for 15 seconds.", "§7Speed tokens can stack up to five, to get the speed V.")));
     public static final Item MICROWAVED_BEE_ICON = registerItem("microwaved_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7", "§7", "§7")));
 

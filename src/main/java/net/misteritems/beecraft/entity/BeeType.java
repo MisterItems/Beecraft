@@ -18,8 +18,9 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public enum BeeType implements StringRepresentable {
-    //300 base ticks
+    //300 default bees
     //200 speedier bees
+    //125 superfast bees
     BASIC("basic", UniformInt.of(250, 350), 0.0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.BASIC_BEE_ICON)),
     HANK("hank", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.single(TokenType.BOMB),
@@ -30,7 +31,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.BOOST_BEE_ICON)),
     SPEED("speed", UniformInt.of(150, 250), 0.5F, SimpleWeightedRandomList.single(TokenType.SPEED),
             () -> new ItemStack(ModItems.SPEED_BEE_ICON)),
-    REDSTONE("redstone", UniformInt.of(250, 350), 0.75F, SimpleWeightedRandomList.single(TokenType.REDSTONE),
+    REDSTONE("redstone", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.single(TokenType.REDSTONE),
             () -> new ItemStack(ModItems.REDSTONE_BEE_ICON)),
     DEMO("demo", UniformInt.of(150, 250), 1.0F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 65).add(TokenType.GUNPOWDERFUL, 35).build(),
             () -> new ItemStack(ModItems.DEMO_BEE_ICON)),
@@ -51,20 +52,20 @@ public enum BeeType implements StringRepresentable {
 
     ATOMIC("atomic", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
             () -> new ItemStack(ModItems.ATOMIC_BEE_ICON)),
-    METALLIC("metallic", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
-            () -> new ItemStack(ModItems.METALLIC_BEE_ICON)),
+    NOTE_BLOCK("note_block", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+            () -> new ItemStack(ModItems.NOTE_BLOCK_BEE_ICON)),
     FORMIDI_BOMB("formidi_bomb", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
             () -> new ItemStack(ModItems.FORMIDI_BOMB_BEE_ICON)),
-    SALSA("salsa", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
-            () -> new ItemStack(ModItems.SALSA_BEE_ICON)),
+    CRYSTAL("crystal", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.CRYSTAL),
+            () -> new ItemStack(ModItems.CRYSTAL_BEE_ICON)),
 
-    MONSOON("monsoon", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.BOMB),
+    MONSOON("monsoon", UniformInt.of(100, 150), 0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON)),
-    CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+    CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.HASTE, 15).add(TokenType.SPEED, 85).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON)),
     MICROWAVED("microwaved", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON)),
-    MISSING_TEXTURE("missing_Texture", UniformInt.of(250, 350), 0.5F, SimpleWeightedRandomList.<TokenType>builder()
+    MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 0.5F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
             .add(TokenType.BOOST, 10)
             .add(TokenType.SLIME, 10)
@@ -126,9 +127,9 @@ public enum BeeType implements StringRepresentable {
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> blasphemousJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
-            .add(METALLIC, 25)
+            .add(NOTE_BLOCK, 25)
             .add(FORMIDI_BOMB, 20)
-            .add(SALSA, 20)
+            .add(CRYSTAL, 20)
             .add(BASIC, 20)
             .add(ATOMIC, 15)
             .build();
