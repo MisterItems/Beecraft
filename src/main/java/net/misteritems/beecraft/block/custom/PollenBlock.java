@@ -2,8 +2,12 @@ package net.misteritems.beecraft.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -140,13 +144,13 @@ public class PollenBlock extends Block {
         if (redstoneState.is(ModBlocks.REDSTONE_LAYER)) {
             RedstoneType type = redstoneState.getValue(RedstoneLayerBlock.TYPE);
             if (type == RedstoneType.REDSTONE)
-                number += level.getRandom().nextIntBetweenInclusive(1, 2);
+                number += 1;
             if (type == RedstoneType.ELECTRIC)
-                number += 3;
+                number += 2;
             if (type == RedstoneType.CRYSTAL_REDSTONE)
-                number += level.getRandom().nextIntBetweenInclusive(4, 5);
+                number += 3;
             if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                number += 6;
+                number += 4;
         }
 
         if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
@@ -357,6 +361,14 @@ public class PollenBlock extends Block {
             number *= 2;
         if (!livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && livingEntity.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.07F)
             number *= 2;
+        if (livingEntity.hasEffect(ModMobEffects.CRIT_CHANCE))
+            if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
+                number *= 2F;
+                if (livingEntity instanceof ServerPlayer player) {
+                    ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.IRON_GOLEM_REPAIR), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.7F, 1.5F, level.random.nextLong());
+                    player.connection.send(soundPacket);
+                }
+            }
 
 
         if (pollenType == PollenType.YELLOW)
@@ -380,7 +392,7 @@ public class PollenBlock extends Block {
         if (mainhand.is(ModItems.EXPLOSCYTHE))
             convert -= 0.25F;
         if (livingEntity.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
-            convert -= 0.05F * (livingEntity.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
+            convert -= 0.1F * (livingEntity.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
 
         if (convert <= 0.0F || livingEntity.hasEffect(ModMobEffects.INSTANT_CONVERSION))
             instantConvert = true;
@@ -435,6 +447,12 @@ public class PollenBlock extends Block {
                 popResource(level, blockPos, new ItemStack(ModItems.GUAVA, 1));
             if (livingEntity.getTags().contains("13"))
                 popResource(level, blockPos, new ItemStack(ModItems.MULTI_HYPHAE, 1));
+            if (livingEntity.getTags().contains("14"))
+                popResource(level, blockPos, new ItemStack(ModItems.PEAR, 1));
+            if (livingEntity.getTags().contains("15"))
+                popResource(level, blockPos, new ItemStack(ModItems.PLUM, 1));
+            if (livingEntity.getTags().contains("16"))
+                popResource(level, blockPos, new ItemStack(ModItems.BEANS, 1));
         }
         if (level.getRandom().nextFloat() < 0.01F)
             popResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1));

@@ -61,7 +61,7 @@ public class BeecraftBee extends Bee implements OwnableEntity {
     public void aiStep() {
         super.aiStep();
 
-        if (!level().isClientSide) {
+        if (level() instanceof ServerLevel serverLevel) {
             BeeType type = getBeeType();
             if (collectionTimer < collectionTime)
                 collectionTimer++;
@@ -105,6 +105,9 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                             if (getBeeType() == BeeType.MANLY) {
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                                 TokenType.basicBombBreakPollen(level(), player, blow);
+                            }
+                            if (getBeeType() == BeeType.MONSOON) {
+                                TokenType.growFlowers(serverLevel, blockPosition());
                             }
                             if (random.nextFloat() < type.tokenChance) {
                                 Optional<TokenType> optionalType = type.whatever.getRandomValue(random);
