@@ -62,7 +62,7 @@ public enum TokenType implements StringRepresentable {
             atomicLayers(level, pos.above(),
                     ModBlocks.ATOMIC_LAYER.defaultBlockState()
             )),
-    BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
+    BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 10, 9)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
