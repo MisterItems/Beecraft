@@ -29,6 +29,7 @@ public class ModModelProvider extends FabricModelProvider {
         createPollen(generator);
         createSlimeLayer(generator);
         createRedstoneLayer(generator);
+        createAtomicLayer(generator);
         createToken(generator);
     }
 
@@ -231,6 +232,12 @@ public class ModModelProvider extends FabricModelProvider {
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
+    }
+
+    private void createAtomicLayer(BlockModelGenerators generator) {
+        TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.ATOMIC_LAYER));
+        ResourceLocation resourceLocation = ModModelTemplates.ATOMIC_LAYER.create(ModBlocks.ATOMIC_LAYER, textureMapping, generator.modelOutput);
+        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.ATOMIC_LAYER, resourceLocation));
     }
 
     private void createToken(BlockModelGenerators generator) {

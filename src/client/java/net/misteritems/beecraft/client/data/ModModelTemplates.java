@@ -52,7 +52,9 @@ public class ModModelTemplates {
             SLIME_LAYER_8
     };
 
-    public static final ModelTemplate REDSTONE_LAYER = create("redstone_layer", TextureSlot.ALL);
+    public static final ModelTemplate REDSTONE_LAYER = create("template_redstone_layer", TextureSlot.ALL);
+
+    public static final ModelTemplate ATOMIC_LAYER = create("template_atomic_layer", TextureSlot.ALL);
 
     public static final ModelTemplate TOKEN = create("token", TextureSlot.ALL);
 

@@ -14,6 +14,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.misteritems.beecraft.particle.ModParticles;
 import org.jetbrains.annotations.NotNull;
 
 public class AtomicLayerBlock extends TransparentBlock {
@@ -37,6 +38,13 @@ public class AtomicLayerBlock extends TransparentBlock {
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         super.animateTick(state, level, pos, random);
-        //TODO: PARTICULAR PARTICLES
+        int x = pos.getX();
+        int z = pos.getZ();
+        float y = pos.getY() - 0.75F;
+        for (int i = 0; i <= 10; i++) {
+            double randX = (random.nextFloat() - 0.5);
+            double randZ = (random.nextFloat() - 0.5);
+            level.addParticle(ModParticles.RADIOACTIVE, x + randX + 0.5, y, z + randZ + 0.5, 0.0, 0.0, 0.0);
+        }
     }
 }

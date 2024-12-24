@@ -17,9 +17,9 @@ import net.misteritems.beecraft.particle.ModParticles;
 public class BeecraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
-        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent()
-                , ModBlocks.SLIME_LAYER
-                , ModBlocks.ATOMIC_LAYER
+        BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(),
+                ModBlocks.SLIME_LAYER,
+                ModBlocks.ATOMIC_LAYER
         );
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REDSTONE_LAYER, RenderType.cutout());
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
