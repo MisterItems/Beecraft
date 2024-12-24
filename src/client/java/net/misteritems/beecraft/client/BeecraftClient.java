@@ -9,6 +9,7 @@ import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.client.particle.*;
+import net.misteritems.beecraft.client.renderer.ModShaders;
 import net.misteritems.beecraft.client.renderer.bee.BeecraftBeeRenderer;
 import net.misteritems.beecraft.client.renderer.sprout.SproutModel;
 import net.misteritems.beecraft.client.renderer.sprout.SproutRenderer;
@@ -20,6 +21,7 @@ import net.misteritems.beecraft.particle.ModParticles;
 public class BeecraftClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
+        ModShaders.init();
         BlockRenderLayerMap.INSTANCE.putBlocks(RenderType.translucent(),
                 ModBlocks.SLIME_LAYER,
                 ModBlocks.ATOMIC_LAYER
