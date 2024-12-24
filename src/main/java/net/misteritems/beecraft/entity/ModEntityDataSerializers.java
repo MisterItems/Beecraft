@@ -5,8 +5,12 @@ import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.network.syncher.EntityDataSerializer;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.world.SimpleContainer;
+import net.misteritems.beecraft.entity.custom.BeecraftBee;
 import net.misteritems.beecraft.item.component.ModCodecs;
 import org.jetbrains.annotations.NotNull;
+
+import java.util.Set;
+import java.util.TreeMap;
 
 public class ModEntityDataSerializers {
     public static final EntityDataSerializer<SimpleContainer> SIMPLE_CONTAINER = EntityDataSerializer.forValueType(ModCodecs.CONTAINER_STREAM_CODEC);
@@ -27,7 +31,18 @@ public class ModEntityDataSerializers {
             buf.writeByteArray(gatorade);
         }
     });
+    public static final EntityDataSerializer<TreeMap<BeeType, Set<BeecraftBee>>> BEES = EntityDataSerializer.forValueType(new StreamCodec<RegistryFriendlyByteBuf, TreeMap<BeeType, Set<BeecraftBee>>>() {
+        @NotNull
+        @Override
+        public TreeMap<BeeType, Set<BeecraftBee>> decode(RegistryFriendlyByteBuf buf) {
+            return null;
+        }
 
+        @Override
+        public void encode(RegistryFriendlyByteBuf buf, TreeMap<BeeType, Set<BeecraftBee>> bees) {
+
+        }
+    });
 
     public static void init() {
         EntityDataSerializers.registerSerializer(SIMPLE_CONTAINER);

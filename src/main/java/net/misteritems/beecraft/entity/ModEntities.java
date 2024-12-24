@@ -10,11 +10,15 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.MobCategory;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.entity.custom.BeecraftBee;
+import net.misteritems.beecraft.entity.custom.Sprout;
 
 public class ModEntities {
-
     public static final EntityType<BeecraftBee> BEE = register(
             "bee", EntityType.Builder.<BeecraftBee>of(BeecraftBee::new, MobCategory.CREATURE).sized(0.0F, 0.0F).eyeHeight(0.3F).clientTrackingRange(8).noSave().noLootTable()
+    );
+
+    public static final EntityType<Sprout> SPROUT = register(
+            "sprout", EntityType.Builder.<Sprout>of(Sprout::new, MobCategory.MISC).sized(0.0F, 0.0F).clientTrackingRange(10).noLootTable()
     );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> resourceKey, EntityType.Builder<T> builder) {
