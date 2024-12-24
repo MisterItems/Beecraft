@@ -384,7 +384,7 @@ public class ModItems {
     public static final Item SLIME_BEE_ICON = registerItem("slime_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.")));
     public static final Item BOOST_BEE_ICON = registerItem("boost_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 15% more pollen", "§7per token, up to 75%, (Effect lasts for 15 seconds).")));
+            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 7.5% more pollen", "§7per token, up to 75%, (Effect lasts for 15 seconds).")));
     public static final Item SPEED_BEE_ICON = registerItem("speed_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Can spawn speed tokens, which gives you the", "§7speed effect, up to speed V at five tokens, (Effect lasts for 15 seconds).", "", "§7This bee also collects pollen at a faster rate than a normal bee.")));
     public static final Item REDSTONE_BEE_ICON = registerItem("redstone_bee_icon", properties -> new DescriptionItem(properties,
@@ -407,22 +407,22 @@ public class ModItems {
             List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
 
     public static final Item ATOMIC_BEE_ICON = registerItem("atomic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+            List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white," + "§7and by four times if the flower isn't white.")));
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7", "§7", "§7")));
+            List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching" + "§7level X, or making the effect run out, causes" + "§7an explosion proportionate to the level of the effect.")));
     public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2EVENT", "§7", "§7", "§7")));
+            List.of("§2EVENT", "§7Doesn't spawn any tokens, but whenever this bee", "§7collects, it grows the flowers around the collection spot", "§7in a 3x3 area by quite a lot.", "§7This bee collects extremely fast!")));
     public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2EVENT", "§7Can spawn any token from a certain token pool.", "§7Has a 100% chance of spawning a token after", "§7collecting pollen.")));
+            List.of("§2EVENT", "§7Can spawn any token from a certain token pool.", "§7Has a 100% chance of spawning a token after", "§7collecting pollen. This bee collects extremely fast")));
     public static final Item CLOCKWORK_BEE_ICON = registerItem("clockwork_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Spawns two different tokens: speed tokens, and", "§7haste tokens. Haste tokens give you haste V for 15 seconds.", "§7Speed tokens can stack up to five, to get the speed V.")));
     public static final Item MICROWAVED_BEE_ICON = registerItem("microwaved_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2EVENT", "§7", "§7", "§7")));
+            List.of("§2EVENT", "§7Spawns boost and speed tokens, at higher rates", "§7than any other bee. Collects relatively fast.")));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
             List.of("§7An oak apple, gotten in the Plains Field.")));

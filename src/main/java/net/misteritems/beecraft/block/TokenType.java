@@ -34,7 +34,7 @@ import java.util.HashSet;
 
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
-    BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 4)),
+    BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 9)),
     SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.SLIME)),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
@@ -501,7 +501,7 @@ public enum TokenType implements StringRepresentable {
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
             BlockState state = level.getBlockState(cursor);
             if (state.is(ModBlocks.POLLEN))
-                level.setBlock(cursor, state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 3, PollenBlock.HEIGHT.min)), 3);
+                level.setBlock(cursor, state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 5, PollenBlock.HEIGHT.min)), 3);
         }
     }
 }

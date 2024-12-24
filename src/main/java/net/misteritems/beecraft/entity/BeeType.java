@@ -61,9 +61,9 @@ public enum BeeType implements StringRepresentable {
 
     MONSOON("monsoon", UniformInt.of(100, 150), 0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON)),
-    CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.HASTE, 15).add(TokenType.SPEED, 85).build(),
+    CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.HASTE, 35).add(TokenType.SPEED, 65).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON)),
-    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.SPEED, 50).build(),
+    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 65).add(TokenType.SPEED, 35).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON)),
     MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 0.5F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
@@ -127,18 +127,17 @@ public enum BeeType implements StringRepresentable {
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> blasphemousJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
-            .add(NOTE_BLOCK, 25)
-            .add(FORMIDI_BOMB, 20)
-            .add(CRYSTAL, 20)
-            .add(BASIC, 20)
-            .add(ATOMIC, 15)
+            .add(NOTE_BLOCK, 30)
+            .add(FORMIDI_BOMB, 25)
+            .add(CRYSTAL, 25)
+            .add(ATOMIC, 20)
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> eventJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
-            .add(MONSOON, 20)
-            .add(MISSING_TEXTURE, 20)
-            .add(CLOCKWORK, 20)
-            .add(MICROWAVED, 20)
+            .add(MONSOON, 25)
+            .add(MISSING_TEXTURE, 25)
+            .add(CLOCKWORK, 25)
+            .add(MICROWAVED, 25)
             .build();
 
     BeeType(String name, IntProvider collectionInterval, float tokenChance, SimpleWeightedRandomList<TokenType> whatever, Supplier<ItemStack> icon) {
