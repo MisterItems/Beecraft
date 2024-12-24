@@ -140,9 +140,9 @@ public class PollenBlock extends Block {
         if (livingEntity.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE))
             number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
-        BlockState redstoneState = level.getBlockState(blockPos.above(3));
-        if (redstoneState.is(ModBlocks.REDSTONE_LAYER)) {
-            RedstoneType type = redstoneState.getValue(RedstoneLayerBlock.TYPE);
+        BlockState layerState = level.getBlockState(blockPos.above(3));
+        if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
+            RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
             if (type == RedstoneType.REDSTONE)
                 number += 1;
             if (type == RedstoneType.ELECTRIC)
@@ -376,6 +376,11 @@ public class PollenBlock extends Block {
         if (pollenType == PollenType.BLUE)
             number *= 1.5F;
 
+        if (layerState.is(ModBlocks.ATOMIC_LAYER)) {
+            if (pollenType == PollenType.WHITE)
+                number *= 2;
+            else number *= 4;
+        }
 
         //INSTA CONVERT CHANCES
 

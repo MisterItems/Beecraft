@@ -40,7 +40,6 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_RED)
                     .sound(SoundType.STONE)
                     .noCollission()
-                    .replaceable()
     );
 
     public static final Block TOKEN = register("token",
@@ -49,7 +48,6 @@ public class ModBlocks {
                     .mapColor(MapColor.COLOR_GRAY)
                     .sound(SoundType.STONE)
                     .noCollission()
-                    .replaceable()
                     .noTerrainParticles()
     );
 
@@ -63,6 +61,14 @@ public class ModBlocks {
                     .isSuffocating(Blocks::never)
     );
 
+    public static final Block ATOMIC_LAYER = register("atomic_layer",
+            AtomicLayerBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .sound(SoundType.STONE)
+                    .noCollission()
+                    .noTerrainParticles()
+    );
 
     ///////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {

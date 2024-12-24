@@ -7,6 +7,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.misteritems.beecraft.Beecraft;
+import net.misteritems.beecraft.effect.custom.BombChainEffect;
 
 public class ModMobEffects {
     public static final Holder<MobEffect> INSTANT_CONVERSION = register("instant_conversion", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
@@ -18,6 +19,7 @@ public class ModMobEffects {
     public static final Holder<MobEffect> EXPLOSIVE = register("explosive", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> GUNPOWDERFUL = register("gunpowderful", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> CRIT_CHANCE = register("crit", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> BOMB_CHAIN = register("bomb_chain", new BombChainEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> YELLOW_POWDER = register("yellow_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));

@@ -197,6 +197,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.EXPLOSIVE.value(), "Explosive");
         builder.add(ModMobEffects.GUNPOWDERFUL.value(), "Gunpowderful");
         builder.add(ModMobEffects.CRIT_CHANCE.value(), "Crit Chance");
+        builder.add(ModMobEffects.BOMB_CHAIN.value(), "Bomb Chain");
 
         builder.add(ModMobEffects.WHITE_POWDER.value(), "White Powder");
         builder.add(ModMobEffects.YELLOW_POWDER.value(), "Yellow Powder");

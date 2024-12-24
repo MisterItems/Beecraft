@@ -1,0 +1,79 @@
+package net.misteritems.beecraft.effect.custom;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
+import net.minecraft.world.entity.LivingEntity;
+import net.misteritems.beecraft.block.TokenType;
+import net.misteritems.beecraft.item.custom.CollectorItem;
+import net.misteritems.beecraft.util.PatternUtils;
+import net.misteritems.beecraft.util.PollenBreakPos;
+
+public class BombChainEffect extends MobEffect {
+    public BombChainEffect(MobEffectCategory category, int color) {
+        super(category, color);
+    }
+
+    public static final PollenBreakPos[] I_II = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+            " |2| ",
+            "2|2|2",
+            " |2| "
+    );
+    public static final PollenBreakPos[] III_V = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+            "2|3|2",
+            "3|3|3",
+            "2|3|2"
+    );
+    public static final PollenBreakPos[] VI_VII = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+            " | |2| | ",
+            " |3|4|3| ",
+            "2|4|4|4|2",
+            " |3|4|3| ",
+            " | |2| | "
+    );
+    public static final PollenBreakPos[] VIII_IX = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+            " |3|4|3| ",
+            "3|4|4|4|3",
+            "4|4|4|4|4",
+            "3|4|4|4|3",
+            " |3|4|3| "
+    );
+    public static final PollenBreakPos[] X = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+            "5|5|5|5|5",
+            "5|5|5|5|5",
+            "5|5|5|5|5",
+            "5|5|5|5|5",
+            "5|5|5|5|5"
+    );
+
+    @Override
+    public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity livingEntity, int amplifier) {
+        if (!livingEntity.level().isClientSide && livingEntity instanceof ServerPlayer player) {
+            PollenBreakPos[] positions = switch (amplifier) {
+                case 0, 1 -> I_II;
+                case 2, 3, 4 -> III_V;
+                case 5, 6 -> VI_VII;
+                case 7, 8 -> VIII_IX;
+                default -> X;
+            };
+            BlockPos pos = TokenType.findFirstPollenBelow(serverLevel, livingEntity.blockPosition(), 8);
+            if (pos == null) pos = livingEntity.blockPosition();
+            BlockPos.MutableBlockPos cursor = pos.mutable();
+            for (PollenBreakPos destroyPos : positions) {
+                BlockPos offset = destroyPos.pos();
+                int layers = destroyPos.layers();
+                cursor.setWithOffset(pos, offset);
+                for (int i = 0; i < layers; i++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                TokenType.spawnBombParticle(serverLevel, cursor.above());
+            }
+        }
+        return super.applyEffectTick(serverLevel, livingEntity, amplifier);
+    }
+
+    @Override
+    public boolean shouldApplyEffectTickThisTick(int durationLeft, int amplifier) {
+        return durationLeft == 1;
+    }
+}

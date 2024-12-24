@@ -38,7 +38,7 @@ public enum TokenType implements StringRepresentable {
     SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.SLIME)),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
-                    spawnRedstoneLayers(level, pos,
+                    layerSpawn(level, pos.above(2),
                             ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
                             8
                     )),
@@ -49,15 +49,20 @@ public enum TokenType implements StringRepresentable {
     COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.COAGULATED)),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 0.75F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
-            spawnRedstoneLayers(level, pos,
+            layerSpawn(level, pos.above(2),
                     ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
                     5
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
-    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.8F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60)),
+    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.8F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60)),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.DIG_SPEED, 300, 4)),
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
     CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
+    ATOMIC("atomic", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), 0.5F, 1.0F, (level, pos, state, player) ->
+            atomicLayers(level, pos.above(2),
+                    ModBlocks.ATOMIC_LAYER.defaultBlockState()
+            )),
+    BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -107,7 +112,7 @@ public enum TokenType implements StringRepresentable {
     }
 
     @Nullable
-    private static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
+    public static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         BlockPos found = null;
         for (int i = 0; i < searchDepth; i++) {
@@ -132,25 +137,58 @@ public enum TokenType implements StringRepresentable {
             player.addEffect(new MobEffectInstance(effect, duration, 0, false, false, true));
     }
 
-    public static void durationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int amount) {
-        if (!player.hasEffect(effect))
-            player.addEffect(new MobEffectInstance(effect, 60, 0, false, false, true));
-        else
+    public static void durationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int initialDuration, int amount) {
+        if (player.hasEffect(effect))
             player.addEffect(new MobEffectInstance(effect, (player.getEffect(effect).getDuration() + amount), 0, false, false, true));
+        else
+            player.addEffect(new MobEffectInstance(effect, initialDuration, 0, false, false, true));
     }
 
-    // 6 for redstone 3 for electric
-    private static void spawnRedstoneLayers(ServerLevel level, BlockPos pos, BlockState layerState, int count) {
+    public static void scalingDurationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int initialDuration, int amount, int maxLevel) {
+        if (player.hasEffect(effect))
+            player.addEffect(new MobEffectInstance(effect, (player.getEffect(effect).getDuration() + amount), Math.min(player.getEffect(effect).getAmplifier() + 1, maxLevel), false, false, true));
+        else
+            player.addEffect(new MobEffectInstance(effect, initialDuration, 0, false, false, true));
+    }
+
+    public static void layerSpawn(ServerLevel level, BlockPos pos, BlockState layerState, int count) {
         RandomSource random = level.getRandom();
         BlockPos.MutableBlockPos cursor = pos.mutable();
-        cursor.move(Direction.UP, 2);
         for (int i = 0; i < count; i++) {
             cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-1, 1));
             cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-1, 1));
             BlockState glockstate = level.getBlockState(cursor);
             if (glockstate.isAir()) {
                 level.setBlock(cursor, layerState, Block.UPDATE_ALL);
-                level.scheduleTick(cursor, ModBlocks.REDSTONE_LAYER, 400);
+                level.scheduleTick(cursor.immutable(), layerState.getBlock(), 400);
+            }
+        }
+    }
+
+    public static final BlockPos[] ATOMIC_LAYER_OFFSETS = new BlockPos[]{
+            BlockPos.ZERO,
+            new BlockPos(1, 0, 0),
+            new BlockPos(-1, 0, 0),
+            new BlockPos(2, 0, 0),
+            new BlockPos(-2, 0, 0),
+            new BlockPos(0, 0, 1),
+            new BlockPos(0, 0, -1),
+            new BlockPos(0, 0, 2),
+            new BlockPos(0, 0, -2),
+            new BlockPos(1, 0, 1),
+            new BlockPos(-1, 0, -1),
+            new BlockPos(-1, 0, 1),
+            new BlockPos(1, 0, -1)
+    };
+
+    public static void atomicLayers(ServerLevel level, BlockPos pos, BlockState layerState) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        for (BlockPos offset : ATOMIC_LAYER_OFFSETS) {
+            cursor.setWithOffset(pos, offset);
+            BlockState state = level.getBlockState(cursor);
+            if (state.isAir()) {
+                level.setBlock(cursor, ModBlocks.ATOMIC_LAYER.defaultBlockState(), 3);
+                level.scheduleTick(cursor.immutable(), layerState.getBlock(), 400);
             }
         }
     }
@@ -387,7 +425,7 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    private static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
+    public static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
         serverLevel.sendParticles(ModParticles.BOMB,
                 above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
                 10, 0.25, 0, 0.25, 1);

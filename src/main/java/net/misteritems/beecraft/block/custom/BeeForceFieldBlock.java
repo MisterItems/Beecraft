@@ -36,6 +36,7 @@ public class BeeForceFieldBlock extends Block {
         registerDefaultState(stateDefinition.any().setValue(BEES_REQUIRED, 1));
     }
 
+    @NotNull
     @Override
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         int required = state.getValue(BEES_REQUIRED);
