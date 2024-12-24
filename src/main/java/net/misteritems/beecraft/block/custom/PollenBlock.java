@@ -364,6 +364,7 @@ public class PollenBlock extends Block {
         if (livingEntity.hasEffect(ModMobEffects.CRIT_CHANCE))
             if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
                 number *= 2F;
+                instantConvert = true;
                 if (livingEntity instanceof ServerPlayer player) {
                     ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.IRON_GOLEM_REPAIR), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.7F, 1.5F, level.random.nextLong());
                     player.connection.send(soundPacket);
