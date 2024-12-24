@@ -50,11 +50,11 @@ public enum BeeType implements StringRepresentable {
     COMPARATOR("comparator", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 50).add(TokenType.COMPARATOR, 50).build(),
             () -> new ItemStack(ModItems.COMPARATOR_BEE_ICON)),
 
-    ATOMIC("atomic", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+    ATOMIC("atomic", UniformInt.of(250, 350), 0.8F, SimpleWeightedRandomList.single(TokenType.ATOMIC),
             () -> new ItemStack(ModItems.ATOMIC_BEE_ICON)),
-    NOTE_BLOCK("note_block", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+    NOTE_BLOCK("note_block", UniformInt.of(250, 350), 0.4F, SimpleWeightedRandomList.single(TokenType.CRIT_CHANCE),
             () -> new ItemStack(ModItems.NOTE_BLOCK_BEE_ICON)),
-    FORMIDI_BOMB("formidi_bomb", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+    FORMIDI_BOMB("formidi_bomb", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 90).add(TokenType.BOMB_CHAIN, 10).build(),
             () -> new ItemStack(ModItems.FORMIDI_BOMB_BEE_ICON)),
     CRYSTAL("crystal", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.CRYSTAL),
             () -> new ItemStack(ModItems.CRYSTAL_BEE_ICON)),
@@ -63,7 +63,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON)),
     CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.HASTE, 15).add(TokenType.SPEED, 85).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON)),
-    MICROWAVED("microwaved", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB, 50).build(),
+    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.SPEED, 50).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON)),
     MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 0.5F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
