@@ -189,6 +189,43 @@ public class ModItems {
                     "§7Artificially gives 40% more overall pollen.",
                     "§7Gives you strength I permanently."
             )));
+
+    public static final Item WELL_FED_TALISMAN_MK1 = registerItem("well_fed_talisman_mk1", properties -> new DescriptionItem(properties,
+            List.of("§7The king of all minor buffs.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants a measly 1% extra pollen.",
+                    "§7Also gives a small 1% chance to double token pickups."
+            )));
+    public static final Item WELL_FED_TALISMAN_MK2 = registerItem("well_fed_talisman_mk2", properties -> new DescriptionItem(properties,
+            List.of("§7The king of all minor buffs.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants a measly 2% extra pollen.",
+                    "§7Also gives a small 2% chance to double token pickups."
+            )));
+    public static final Item WELL_FED_TALISMAN_MK3 = registerItem("well_fed_talisman_mk3", properties -> new DescriptionItem(properties,
+            List.of("§7The king of all minor buffs.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants a measly 3% extra pollen.",
+                    "§7Also gives a small 3% chance to double token pickups."
+            )));
+    public static final Item WELL_FED_TALISMAN_MK4 = registerItem("well_fed_talisman_mk4", properties -> new DescriptionItem(properties,
+            List.of("§7The king of all minor buffs.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants a measly 4% extra pollen.",
+                    "§7Also gives a small 4% chance to double token pickups."
+            )));
+    public static final Item WELL_FED_TALISMAN_MK5 = registerItem("well_fed_talisman_mk5", properties -> new DescriptionItem(properties,
+            List.of("§7The king of all minor buffs.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants a measly 5% extra pollen.",
+                    "§7Also gives a small 5% chance to double token pickups."
+            )));
+
     public static final Item MAD_SCIENTIST_TALISMAN_MK1 = registerItem("mad_scientist_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7Dr. Atomic's first version of his talisman.",
                     "§7Grants boosts when inside your inventory.",
@@ -504,6 +541,8 @@ public class ModItems {
             List.of("§7A little bit of pink powder (reminds you of forbidden things).", "§7Grants 100% more pink pollen for 10 minutes when consumed.")));
     public static final Item PURPLE_POWDER = registerItem("purple_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.PURPLE_POWDER),
             List.of("§7A little bit of purple powder (I ate the this part of the description).", "§7Grants 100% more purple pollen for 10 minutes when consumed.")));
+    public static final Item BLUE_POWDER = registerItem("blue_powder", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.BLUE_POWDER),
+            List.of("§7A little bit of blue powder (Its slowly disintegrating).", "§7Grants 100% more blue pollen for 10 minutes when consumed.")));
     public static final Item RAINBOW_SMOOTHIE = registerItem("rainbow_smoothie", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.RAINBOW_SMOOTHIE),
             List.of("§7A smoothie, tastes like silicon.", "§7Grants 150% more overall pollen for 15 minutes when consumed.", "§7Effect stacks with other consumable items.")));
     public static final Item EVIL_MIX = registerItem("evil_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.EVIL_MIX),

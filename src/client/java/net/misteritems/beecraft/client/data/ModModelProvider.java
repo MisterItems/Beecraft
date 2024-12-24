@@ -77,6 +77,13 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.STRENGTH_TALISMAN, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK4, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK5, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
@@ -189,6 +196,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GREEN_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PINK_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PURPLE_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BLUE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAINBOW_SMOOTHIE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVIL_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_EVIL_MIX, ModelTemplates.FLAT_ITEM);

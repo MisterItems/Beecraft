@@ -94,6 +94,17 @@ public class TokenBlock extends BaseEntityBlock {
             ///////////////////////
             if (entity instanceof ServerPlayer player) {
                 for (ItemStack item : player.getInventory().items) {
+                    if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
+                        tokenDoMultiplier++;
+                    if (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
+                        tokenDoMultiplier++;
+                    if (item.is(ModItems.WELL_FED_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.03F)
+                        tokenDoMultiplier++;
+                    if (item.is(ModItems.WELL_FED_TALISMAN_MK4) && level.getRandom().nextFloat() <= 0.04F)
+                        tokenDoMultiplier++;
+                    if (item.is(ModItems.WELL_FED_TALISMAN_MK5) && level.getRandom().nextFloat() <= 0.05F)
+                        tokenDoMultiplier++;
+
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.05F)
                         tokenDoMultiplier++;
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.10F)

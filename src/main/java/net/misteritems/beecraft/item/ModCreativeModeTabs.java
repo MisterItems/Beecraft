@@ -72,6 +72,13 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR));
 
                         output.accept(new ItemStack(ModItems.STRENGTH_TALISMAN));
+
+                        output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK1));
+                        output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK2));
+                        output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK3));
+                        output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK4));
+                        output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK5));
+
                         output.accept(new ItemStack(ModItems.MAD_SCIENTIST_TALISMAN_MK1));
                         output.accept(new ItemStack(ModItems.MAD_SCIENTIST_TALISMAN_MK2));
                         output.accept(new ItemStack(ModItems.MAD_SCIENTIST_TALISMAN_MK3));
@@ -140,6 +147,7 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.GREEN_POWDER));
                         output.accept(new ItemStack(ModItems.PINK_POWDER));
                         output.accept(new ItemStack(ModItems.PURPLE_POWDER));
+                        output.accept(new ItemStack(ModItems.BLUE_POWDER));
                         output.accept(new ItemStack(ModItems.RAINBOW_SMOOTHIE));
                         output.accept(new ItemStack(ModItems.EVIL_MIX));
                         output.accept(new ItemStack(ModItems.SUPER_EVIL_MIX));

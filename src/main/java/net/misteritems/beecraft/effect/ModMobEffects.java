@@ -26,6 +26,7 @@ public class ModMobEffects {
     public static final Holder<MobEffect> GREEN_POWDER = register("green_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> PINK_POWDER = register("pink_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> PURPLE_POWDER = register("purple_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> BLUE_POWDER = register("blue_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> RAINBOW_SMOOTHIE = register("rainbow_smoothie", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> EVIL_MIX = register("evil_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> SUPER_EVIL_MIX = register("super_evil_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));

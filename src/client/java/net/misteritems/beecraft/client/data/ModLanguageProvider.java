@@ -71,6 +71,13 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR, "Super Duper Pollen Compressor");
 
         builder.add(ModItems.STRENGTH_TALISMAN, "Strength Talisman");
+
+        builder.add(ModItems.WELL_FED_TALISMAN_MK1, "Well Fed Talisman MK1");
+        builder.add(ModItems.WELL_FED_TALISMAN_MK2, "Well Fed Talisman MK2");
+        builder.add(ModItems.WELL_FED_TALISMAN_MK3, "Well Fed Talisman MK3");
+        builder.add(ModItems.WELL_FED_TALISMAN_MK4, "Well Fed Talisman MK4");
+        builder.add(ModItems.WELL_FED_TALISMAN_MK5, "Well Fed Talisman MK5");
+
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK1, "Mad Scientist Talisman MK1");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK2, "Mad Scientist Talisman MK2");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK3, "Mad Scientist Talisman MK3");
@@ -183,6 +190,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.GREEN_POWDER, "Green Powder");
         builder.add(ModItems.PINK_POWDER, "Pink Powder");
         builder.add(ModItems.PURPLE_POWDER, "Purple Powder");
+        builder.add(ModItems.BLUE_POWDER, "Blue Powder");
         builder.add(ModItems.RAINBOW_SMOOTHIE, "Rainbow Smoothie");
         builder.add(ModItems.EVIL_MIX, "Evil Mix");
         builder.add(ModItems.SUPER_EVIL_MIX, "Super Evil Mix");
@@ -204,6 +212,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.GREEN_POWDER.value(), "Green Powder");
         builder.add(ModMobEffects.PINK_POWDER.value(), "Pink Powder");
         builder.add(ModMobEffects.PURPLE_POWDER.value(), "Purple Powder");
+        builder.add(ModMobEffects.BLUE_POWDER.value(), "Blue Powder");
         builder.add(ModMobEffects.RAINBOW_SMOOTHIE.value(), "Rainbow Smoothie");
         builder.add(ModMobEffects.EVIL_MIX.value(), "Evil Mix");
         builder.add(ModMobEffects.SUPER_EVIL_MIX.value(), "Super Evil Mix");

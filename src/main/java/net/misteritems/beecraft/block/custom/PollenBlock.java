@@ -137,6 +137,8 @@ public class PollenBlock extends Block {
             number++;
         if (livingEntity.hasEffect(ModMobEffects.PURPLE_POWDER) && pollenType == PollenType.PURPLE)
             number++;
+        if (livingEntity.hasEffect(ModMobEffects.BLUE_POWDER) && pollenType == PollenType.BLUE)
+            number++;
         if (livingEntity.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE))
             number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
@@ -163,6 +165,16 @@ public class PollenBlock extends Block {
             for (ItemStack item : player.getInventory().items) {
 
                 if (item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F)
+                    number++;
+                if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
+                    number++;
+                if (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
+                    number++;
+                if (item.is(ModItems.WELL_FED_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.03F)
+                    number++;
+                if (item.is(ModItems.WELL_FED_TALISMAN_MK4) && level.getRandom().nextFloat() <= 0.04F)
+                    number++;
+                if (item.is(ModItems.WELL_FED_TALISMAN_MK5) && level.getRandom().nextFloat() <= 0.05F)
                     number++;
 
                 if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1)) {
