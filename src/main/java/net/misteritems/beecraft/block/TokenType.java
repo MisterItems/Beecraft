@@ -59,7 +59,7 @@ public enum TokenType implements StringRepresentable {
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
     CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
     ATOMIC("atomic", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), 0.5F, 1.0F, (level, pos, state, player) ->
-            atomicLayers(level, pos.above(2),
+            atomicLayers(level, pos.above(),
                     ModBlocks.ATOMIC_LAYER.defaultBlockState()
             )),
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
@@ -94,6 +94,8 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void bomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
+            scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) {
             if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))

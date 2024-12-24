@@ -7,6 +7,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
 import net.misteritems.beecraft.block.TokenType;
+import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.custom.CollectorItem;
 import net.misteritems.beecraft.util.PatternUtils;
 import net.misteritems.beecraft.util.PollenBreakPos;
@@ -69,11 +70,12 @@ public class BombChainEffect extends MobEffect {
                 TokenType.spawnBombParticle(serverLevel, cursor.above());
             }
         }
+        livingEntity.removeEffect(ModMobEffects.BOMB_CHAIN);
         return super.applyEffectTick(serverLevel, livingEntity, amplifier);
     }
 
     @Override
     public boolean shouldApplyEffectTickThisTick(int durationLeft, int amplifier) {
-        return durationLeft == 1;
+        return durationLeft == 1 || amplifier >= 9;
     }
 }
