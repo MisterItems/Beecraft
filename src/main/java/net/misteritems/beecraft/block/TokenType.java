@@ -501,7 +501,7 @@ public enum TokenType implements StringRepresentable {
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
             BlockState state = level.getBlockState(cursor);
             if (state.is(ModBlocks.POLLEN))
-                state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 3, PollenBlock.HEIGHT.min));
+                level.setBlock(cursor, state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 3, PollenBlock.HEIGHT.min)), 3);
         }
     }
 }
