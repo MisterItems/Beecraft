@@ -21,7 +21,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
-import net.minecraft.world.scores.Scoreboard;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.BeeType;
@@ -47,23 +46,19 @@ import java.util.*;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
-
     @Shadow
     @Final
-    private Inventory inventory;
+    Inventory inventory;
 
     @Shadow
     public abstract void tick();
-
-    @Shadow
-    public abstract Scoreboard getScoreboard();
 
     @Unique
     private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
     @Unique
     private static final EntityDataAccessor<boolean[]> DATA_SLOTS = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.BOOLEAN_ARRAY);
-
-    private TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
+    @Unique
+    private final TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -71,25 +66,26 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Inject(method = "serverAiStep", at = @At("TAIL"))
     private void tick(CallbackInfo ci) {
-        int i = 0;
-        int count = 0;
-        for (Set<BeecraftBee> beeb : bees.values())
-            count += beeb.size();
-
-        for (Set<BeecraftBee> beeb : bees.values()) {
-            for (BeecraftBee bee : beeb) {
-                if (bee.to == null && bee.from == null) {
+        if (!bees.isEmpty()) {
+            int i = 0;
+            int count = 0;
+            for (Set<BeecraftBee> beeb : bees.values())
+                count += beeb.size();
+            for (Set<BeecraftBee> beeb : bees.values()) {
+                for (BeecraftBee bee : beeb) {
                     Matrix4f matt = new Matrix4f().rotate(tickCount * 0.1F + i * (Mth.PI * 2.0F / count), 0, -1, 0);
                     Vector3f vector = new Vector3f(0, 1, 1);
                     vector.mulPosition(matt);
                     Vec3 pos = getEyePosition();
-                    bee.setPos(pos.x + vector.x, pos.y + vector.y, pos.z + vector.z);
-                    bee.setYRot(getYRot());
-                    i++;
+                    bee.from = new Vec3(pos.x + vector.x, pos.y + vector.y, pos.z + vector.z);
+                    if (bee.to == null) {
+                        bee.setPos(bee.from);
+                        bee.setYRot(getYRot());
+                        i++;
+                    }
                 }
             }
         }
-
         if (tickCount % 20 == 0) {
             if (inventory.contains(zoinks -> zoinks.is(ModItems.POLLEN_COMPRESSOR))) {
                 for (int i1 = 0; i1 < inventory.items.size(); i1++) {
@@ -207,7 +203,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             slots[i] = gatorade[i] != 0;
         beecraft$setSlots(slots);
 
-        this.bees.clear(); //!!!!
+        bees.clear(); //!!!!
         ListTag beesTag = tag.getList("bee_types", CompoundTag.TAG_COMPOUND);
         for (Tag in : beesTag) {
             CompoundTag entryTag = (CompoundTag) in;
@@ -222,7 +218,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 hashy.add(bee);
                 level().addFreshEntity(bee);
             }
-            this.bees.put(type, hashy);
+            bees.put(type, hashy);
         }
     }
 
@@ -259,9 +255,9 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             bee.setPos(position());
             bee.setBeeType(type);
             bee.setOwnerUUID(getUUID());
-            Set<BeecraftBee> hasher = this.bees.getOrDefault(type, new HashSet<>());
+            Set<BeecraftBee> hasher = bees.getOrDefault(type, new HashSet<>());
             hasher.add(bee);
-            this.bees.put(type, hasher);
+            bees.put(type, hasher);
             level().addFreshEntity(bee);
         }
     }

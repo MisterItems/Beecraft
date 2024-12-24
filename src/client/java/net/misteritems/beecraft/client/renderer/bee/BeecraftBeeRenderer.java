@@ -1,4 +1,4 @@
-package net.misteritems.beecraft.client.renderer;
+package net.misteritems.beecraft.client.renderer.bee;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -8,6 +8,7 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.resources.ResourceLocation;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.entity.custom.BeecraftBee;
+import org.jetbrains.annotations.NotNull;
 
 @Environment(EnvType.CLIENT)
 public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, BeecraftBeeRenderState, BeecraftBeeModel> {
@@ -40,6 +41,7 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
         super(context, new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE)), new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE_BABY)), 0.4F);
     }
 
+    @NotNull
     public ResourceLocation getTextureLocation(BeecraftBeeRenderState renderState) {
         return switch (renderState.beeType) {
             case BASIC -> BASIC;
@@ -72,13 +74,12 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
     @Override
     public void extractRenderState(BeecraftBee entity, BeecraftBeeRenderState gig, float f) {
         super.extractRenderState(entity, gig, f);
-        gig.isOnGround = entity.onGround() && entity.getDeltaMovement().lengthSqr() < 1.0E-7;
         gig.beeType = entity.getBeeType();
     }
 
+    @NotNull
     public BeecraftBeeRenderState createRenderState() {
         return new BeecraftBeeRenderState();
     }
-
 }
 

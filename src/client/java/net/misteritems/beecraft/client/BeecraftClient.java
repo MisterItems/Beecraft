@@ -3,12 +3,15 @@ package net.misteritems.beecraft.client;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.client.particle.*;
-import net.misteritems.beecraft.client.renderer.BeecraftBeeRenderer;
+import net.misteritems.beecraft.client.renderer.bee.BeecraftBeeRenderer;
+import net.misteritems.beecraft.client.renderer.sprout.SproutModel;
+import net.misteritems.beecraft.client.renderer.sprout.SproutRenderer;
 import net.misteritems.beecraft.client.screen.HoneyPackScreen;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.menu.ModMenuType;
@@ -29,5 +32,7 @@ public class BeecraftClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.RADIOACTIVE, RadioactiveParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME, SlimeParticle.Provider::new);
         EntityRendererRegistry.register(ModEntities.BEE, BeecraftBeeRenderer::new);
+        EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
+        EntityRendererRegistry.register(ModEntities.SPROUT, SproutRenderer::new);
     }
 }

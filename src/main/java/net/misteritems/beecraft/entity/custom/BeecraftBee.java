@@ -60,18 +60,17 @@ public class BeecraftBee extends Bee implements OwnableEntity {
     @Override
     public void aiStep() {
         super.aiStep();
-
         if (level() instanceof ServerLevel serverLevel) {
             BeeType type = getBeeType();
             if (collectionTimer < collectionTime)
                 collectionTimer++;
-
-            if (getOwner() != null) {
+            LivingEntity owner = getOwner();
+            if (owner != null) {
                 if (collectionTimer >= collectionTime) {
                     collectionTimer = 0;
                     collectionTime = type.collectionInterval.sample(random);
                     ArrayList<BlockPos> possibilities = new ArrayList<>(49);
-                    BlockPos playerPos = getOwner().blockPosition();
+                    BlockPos playerPos = owner.blockPosition();
                     for (BlockPos pos : BlockPos.betweenClosed(playerPos.offset(-3, -3, -3), playerPos.offset(3, 3, 3))) {
                         BlockState state = level().getBlockState(pos);
                         if (state.is(ModBlocks.POLLEN) && level().getBlockState(pos.above()).isAir() && !taken.contains(pos))
@@ -95,7 +94,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                 } else if (collectionTimer <= 80) {
                     if (collectionTimer == 60) {
                         BlockPos blow = BlockPos.containing(to).below();
-                        LivingEntity owner = getOwner();
                         if (owner instanceof Player player) {
                             if (player instanceof ServerPlayer serverPlayer) {
                                 ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.MOSS_BREAK), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.2F, 1, level().random.nextLong());

@@ -1,4 +1,4 @@
-package net.misteritems.beecraft.client.renderer;
+package net.misteritems.beecraft.client.renderer.bee;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
@@ -71,22 +71,20 @@ public class BeecraftBeeModel extends EntityModel<BeecraftBeeRenderState> {
 
     public void setupAnim(BeecraftBeeRenderState renderState) {
         super.setupAnim(renderState);
-        if (!renderState.isOnGround) {
-            float f = renderState.ageInTicks * 120.32113F * (float) (Math.PI / 180.0);
-            this.rightWing.yRot = 0.0F;
-            this.rightWing.zRot = Mth.cos(f) * (float) Math.PI * 0.15F;
-            this.leftWing.xRot = this.rightWing.xRot;
-            this.leftWing.yRot = this.rightWing.yRot;
-            this.leftWing.zRot = -this.rightWing.zRot;
-            this.midLeg.xRot = (float) (Math.PI / 4);
+        float f = renderState.ageInTicks * 120.32113F * (float) (Math.PI / 180.0);
+        this.rightWing.yRot = 0.0F;
+        this.rightWing.zRot = Mth.cos(f) * (float) Math.PI * 0.15F;
+        this.leftWing.xRot = this.rightWing.xRot;
+        this.leftWing.yRot = this.rightWing.yRot;
+        this.leftWing.zRot = -this.rightWing.zRot;
+        this.midLeg.xRot = (float) (Math.PI / 4);
 
-            float g = Mth.cos(renderState.ageInTicks * 0.18F);
-            this.bone.xRot = 0.1F + g * (float) Math.PI * 0.025F;
-            this.leftAntenna.xRot = g * (float) Math.PI * 0.03F;
-            this.rightAntenna.xRot = g * (float) Math.PI * 0.03F;
-            this.frontLeg.xRot = -g * (float) Math.PI * 0.1F + (float) (Math.PI / 8);
-            this.backLeg.xRot = -g * (float) Math.PI * 0.05F + (float) (Math.PI / 4);
-            this.bone.y = this.bone.y - Mth.cos(renderState.ageInTicks * 0.18F) * 0.9F;
-        }
+        float g = Mth.cos(renderState.ageInTicks * 0.18F);
+        this.bone.xRot = 0.1F + g * (float) Math.PI * 0.025F;
+        this.leftAntenna.xRot = g * (float) Math.PI * 0.03F;
+        this.rightAntenna.xRot = g * (float) Math.PI * 0.03F;
+        this.frontLeg.xRot = -g * (float) Math.PI * 0.1F + (float) (Math.PI / 8);
+        this.backLeg.xRot = -g * (float) Math.PI * 0.05F + (float) (Math.PI / 4);
+        this.bone.y = this.bone.y - Mth.cos(renderState.ageInTicks * 0.18F) * 0.9F;
     }
 }
