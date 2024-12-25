@@ -8,7 +8,8 @@ public class BeecraftDatagen implements DataGeneratorEntrypoint {
     public void onInitializeDataGenerator(FabricDataGenerator generator) {
         FabricDataGenerator.Pack pack = generator.createPack();
         pack.addProvider(ModModelProvider::new);
-        pack.addProvider(ModLootTableProvider::new);
+        pack.addProvider(ModBlockLootProvider::new);
+        pack.addProvider(ModSproutLootProvider::new);
         ModBlockTagProvider blockTagProvider = pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider((output, lookup) -> new ModItemTagProvider(output, lookup, blockTagProvider));
         pack.addProvider(ModLanguageProvider::new);

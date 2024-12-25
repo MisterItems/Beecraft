@@ -4,16 +4,40 @@ import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.util.Mth;
+import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.item.ItemEntity;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.loot.LootParams;
+import net.minecraft.world.level.storage.loot.LootTable;
+import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
+import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.entity.ModEntities;
+import net.misteritems.beecraft.entity.ModEntityDataSerializers;
+import net.misteritems.beecraft.entity.SproutRarity;
+
+import java.util.function.Consumer;
+import java.util.function.Supplier;
 
 public class Sprout extends Entity {
     public static final EntityDataAccessor<Integer> HEALTH = SynchedEntityData.defineId(Sprout.class, EntityDataSerializers.INT);
     public static final EntityDataAccessor<Integer> MAX_HEALTH = SynchedEntityData.defineId(Sprout.class, EntityDataSerializers.INT);
+    public static final EntityDataAccessor<Long> END = SynchedEntityData.defineId(Sprout.class, EntityDataSerializers.LONG);
+    public static final EntityDataAccessor<SproutRarity> RARITY = SynchedEntityData.defineId(Sprout.class, ModEntityDataSerializers.SPROUT_RARITY);
+    public static final SimpleWeightedRandomList<SproutRarity> RARITIES = SimpleWeightedRandomList.<SproutRarity>builder()
+            .add(SproutRarity.BASIC, 120)
+            .add(SproutRarity.RARE, 30)
+            .add(SproutRarity.EPIC, 14)
+            .add(SproutRarity.LEGENDARY, 6)
+            .add(SproutRarity.SUPREME, 1)
+            .build();
+    private int time = 0;
 
     public Sprout(EntityType<?> entityType, Level level) {
         super(entityType, level);
@@ -24,9 +48,62 @@ public class Sprout extends Entity {
     }
 
     @Override
+    public void tick() {
+        super.tick();
+        if (!level().isClientSide) {
+            if (getRarity() == SproutRarity.UNSET) setRarity(RARITIES.getRandomValue(level().random).get());
+            if (getHealth() == Integer.MIN_VALUE) setHealth(getMaxHealth());
+            long gameTime = level().getGameTime();
+            if (getEnd() == Long.MIN_VALUE) setEnd(gameTime + time);
+            long end = getEnd();
+            if (gameTime >= end) discard();
+            else if (getHealth() <= 0) pop();
+        }
+    }
+
+    public void pop() {
+        if (level() instanceof ServerLevel serverLevel) {
+            discard();
+            LootParams lootParams = new LootParams.Builder(serverLevel).create(LootContextParamSets.EMPTY);
+            for (String tag : getTags()) {
+                ResourceKey<LootTable> resourceKey = getRarity().lootTables.get(tag);
+                if (resourceKey != null) {
+                    LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceKey);
+                    for (ItemStack itemStack : lootTable.getRandomItems(lootParams)) {
+                        popResource(serverLevel, position(), itemEntity -> {
+                            itemEntity.setNoGravity(true);
+                        }, itemStack);
+                    }
+                }
+            }
+        }
+    }
+
+    public static void popResource(Level level, Vec3 pos, Consumer<ItemEntity> itemEntityConsumer, ItemStack stack) {
+        double x = pos.x + Mth.nextDouble(level.random, -0.25, 0.25);
+        double y = pos.y + Mth.nextDouble(level.random, -0.25, 0.25);
+        double z = pos.z + Mth.nextDouble(level.random, -0.25, 0.25);
+        popResource(level, () -> {
+            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.2 - 0.1, 0.01, level.random.nextDouble() * 0.2 - 0.1);
+            itemEntityConsumer.accept(itemEntity);
+            return itemEntity;
+        }, stack);
+    }
+
+    public static void popResource(Level level, Supplier<ItemEntity> itemEntitySupplier, ItemStack stack) {
+        if (level instanceof ServerLevel && !stack.isEmpty()) {
+            ItemEntity itemEntity = itemEntitySupplier.get();
+            itemEntity.setDefaultPickUpDelay();
+            level.addFreshEntity(itemEntity);
+        }
+    }
+
+    @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(HEALTH, 0);
+        builder.define(HEALTH, Integer.MIN_VALUE);
         builder.define(MAX_HEALTH, 0);
+        builder.define(END, Long.MIN_VALUE);
+        builder.define(RARITY, SproutRarity.UNSET);
     }
 
     @Override
@@ -36,14 +113,20 @@ public class Sprout extends Entity {
 
     @Override
     protected void readAdditionalSaveData(CompoundTag tag) {
-        setHealth(tag.getInt("health"));
+        if (tag.contains("health")) setHealth(tag.getInt("health"));
         setMaxHealth(tag.getInt("max_health"));
+        if (tag.contains("end")) setEnd(tag.getLong("end"));
+        time = tag.getInt("time");
+        if (tag.contains("rarity")) setRarity(SproutRarity.values()[tag.getInt("rarity")]);
     }
 
     @Override
     protected void addAdditionalSaveData(CompoundTag tag) {
         tag.putInt("health", getHealth());
         tag.putInt("max_health", getMaxHealth());
+        tag.putLong("end", getEnd());
+        tag.putInt("time", time);
+        tag.putInt("rarity", getRarity().ordinal());
     }
 
     public int getHealth() {
@@ -60,5 +143,21 @@ public class Sprout extends Entity {
 
     public void setMaxHealth(int maxHealth) {
         entityData.set(MAX_HEALTH, maxHealth);
+    }
+
+    public long getEnd() {
+        return entityData.get(END);
+    }
+
+    public void setEnd(long end) {
+        entityData.set(END, end);
+    }
+
+    public SproutRarity getRarity() {
+        return entityData.get(RARITY);
+    }
+
+    public void setRarity(SproutRarity rarity) {
+        entityData.set(RARITY, rarity);
     }
 }
