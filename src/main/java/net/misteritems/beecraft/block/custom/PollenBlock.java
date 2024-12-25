@@ -164,6 +164,7 @@ public class PollenBlock extends Block {
 
         boolean doubleAttribute = false;
         boolean doubleMadScientist = false;
+        boolean talisman = false;
         if (livingEntity instanceof ServerPlayer player) {
             for (ItemStack item : player.getInventory().items) {
 
@@ -199,13 +200,11 @@ public class PollenBlock extends Block {
                     if (level.getRandom().nextFloat() <= 0.15F)
                         doubleMadScientist = true;
                 }
-
-
+                
                 //TALISMAN ATTRIBUTES
-                if (item.getItem() instanceof TalismanItem talismanItem) {
+                if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                     List<BonusType> zooge = item.get(ModComponents.BONUSES);
                     int tier = talismanItem.tier;
-
 
                     for (BonusType type : zooge) {
                         float jerry = level.getRandom().nextFloat();
@@ -264,7 +263,7 @@ public class PollenBlock extends Block {
                             }
                         }
                     }
-                    break;
+                    talisman = true;
                 }
             }
 
