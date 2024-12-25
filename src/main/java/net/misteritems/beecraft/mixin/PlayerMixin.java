@@ -87,44 +87,38 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             }
         }
         if (tickCount % 20 == 0) {
-            if (inventory.contains(zoinks -> zoinks.is(ModItems.POLLEN_COMPRESSOR))) {
-                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
-                    ItemStack stack = inventory.items.get(i1);
-                    if (stack.is(ModItems.POLLEN) && stack.getCount() >= 16) {
-                        stack.setCount(stack.getCount() - 16);
-                        inventory.add(new ItemStack(ModItems.COMPRESSED_POLLEN, 1));
-                    }
-                }
-            }
-            if (inventory.contains(zoinks -> zoinks.is(ModItems.SUPER_POLLEN_COMPRESSOR))) {
-                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
-                    ItemStack stack = inventory.items.get(i1);
-                    if (stack.is(ModItems.COMPRESSED_POLLEN) && stack.getCount() >= 16) {
-                        stack.setCount(stack.getCount() - 16);
-                        inventory.add(new ItemStack(ModItems.SUPER_COMPRESSED_POLLEN, 1));
-                    }
-                }
-            }
-            if (inventory.contains(zoinks -> zoinks.is(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR))) {
-                for (int i1 = 0; i1 < inventory.items.size(); i1++) {
-                    ItemStack stack = inventory.items.get(i1);
-                    if (stack.is(ModItems.SUPER_COMPRESSED_POLLEN) && stack.getCount() >= 16) {
-                        stack.setCount(stack.getCount() - 16);
-                        inventory.add(new ItemStack(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 1));
-                    }
-                }
-            }
-
+            boolean compressor = false;
+            boolean superCompressor = false;
+            boolean superDuperCompressor = false;
+            boolean talisman = false;
             for (ItemStack item : inventory.items) {
                 if (item.is(ModItems.STRENGTH_TALISMAN))
                     addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true));
-
-                //TALISMAN
-                if (item.getItem() instanceof TalismanItem) {
+                else if (!talisman && item.getItem() instanceof TalismanItem) {
+                    talisman = true;
                     List<EffectBonus> eve = item.get(ModComponents.EFFECT_BONUSES);
                     for (EffectBonus bonus : eve)
                         addEffect(new MobEffectInstance(bonus.effect(), 60, bonus.level(), false, false, true));
-                    break;
+                } else if (!compressor && item.is(ModItems.POLLEN_COMPRESSOR))
+                    compressor = true;
+                else if (!superCompressor && item.is(ModItems.SUPER_POLLEN_COMPRESSOR))
+                    superCompressor = true;
+                else if (!superDuperCompressor && item.is(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR))
+                    superDuperCompressor = true;
+            }
+            if (compressor || superCompressor || superDuperCompressor) {
+                for (int i = 0; i < inventory.items.size(); i++) {
+                    ItemStack stack = inventory.items.get(i);
+                    if (compressor && stack.is(ModItems.POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.COMPRESSED_POLLEN, 1));
+                    } else if (superCompressor && stack.is(ModItems.COMPRESSED_POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.SUPER_COMPRESSED_POLLEN, 1));
+                    } else if (superDuperCompressor && stack.is(ModItems.SUPER_COMPRESSED_POLLEN) && stack.getCount() >= 16) {
+                        stack.setCount(stack.getCount() - 16);
+                        inventory.add(new ItemStack(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 1));
+                    }
                 }
             }
         }
