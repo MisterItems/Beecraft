@@ -72,11 +72,13 @@ public class PollenBlock extends Block {
         builder.add(HEIGHT, COUNT, TYPE);
     }
 
+    @NotNull
     @Override
     protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
         return SHAPE_BY_HEIGHT[blockState.getValue(HEIGHT) - 1];
     }
 
+    @NotNull
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         super.playerWillDestroy(level, blockPos, blockState, player);
@@ -201,7 +203,7 @@ public class PollenBlock extends Block {
                     if (level.getRandom().nextFloat() <= 0.15F)
                         doubleMadScientist = true;
                 }
-                
+
                 //TALISMAN ATTRIBUTES
                 if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                     List<BonusType> zooge = item.get(ModComponents.BONUSES);
