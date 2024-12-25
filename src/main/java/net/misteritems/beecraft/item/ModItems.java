@@ -413,7 +413,6 @@ public class ModItems {
                     "§7Also grants infinite speed I, (mine a pollen block to",
                     "§7activate the effect).")));
 
-
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Spawns no tokens. But still collects pollen.")));
     public static final Item HANK_BEE_ICON = registerItem("hank_bee_icon", properties -> new DescriptionItem(properties,

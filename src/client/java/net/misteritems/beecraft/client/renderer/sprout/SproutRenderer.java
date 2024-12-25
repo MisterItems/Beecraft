@@ -55,10 +55,10 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         AABB bog = new AABB(new BlockPos(Mth.floor(renderState.x), Mth.floor(renderState.y), Mth.floor(renderState.z))).inflate(14);
         PoseStack.Pose pose = poseStack.last();
         float minX = (float) (bog.minX - renderState.x);
-        float minY = 0.0F;
+        float minY = -1.0F;
         float minZ = (float) (bog.minZ - renderState.z);
         float maxX = (float) (bog.maxX - renderState.x);
-        float maxY = 50.0F;
+        float maxY = 49.0F;
         float maxZ = (float) (bog.maxZ - renderState.z);
         quad(builder, pose, minX, maxY, maxZ, maxX, maxY, maxZ, maxX, minY, maxZ, minX, minY, maxZ);
         quad(builder, pose, minX, maxY, minZ, maxX, maxY, minZ, maxX, minY, minZ, minX, minY, minZ);
