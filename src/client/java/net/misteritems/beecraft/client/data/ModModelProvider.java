@@ -70,6 +70,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PLATINUM_INGOT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.FROZEN_FEMUR, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.SPROUT_MATTER, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.HONEY_PACK, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HONEY_WORMHOLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
@@ -83,6 +85,10 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK4, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK5, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);

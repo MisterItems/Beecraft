@@ -5,6 +5,7 @@ import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.item.ModCreativeModeTabs;
 import net.misteritems.beecraft.item.ModItems;
 
@@ -21,6 +22,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
     @Override
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder builder) {
+        builder.add(ModEntities.BEE, "Bee");
+        builder.add(ModEntities.SPROUT, "Sprout");
+
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
         builder.add(ModBlocks.POLLEN, "Pollen");
         builder.add(ModBlocks.REDSTONE_LAYER, "Redstone Layer");
@@ -63,6 +67,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PLAGUED_SPIDER_EYE, "Plagued Spider Eye");
         builder.add(ModItems.PLATINUM_INGOT, "Platinum Ingot");
         builder.add(ModItems.FROZEN_FEMUR, "Frozen Femur");
+
+        builder.add(ModItems.SPROUT_MATTER, "Sprout Matter");
 
         builder.add(ModItems.HONEY_PACK, "Honey Pack");
         builder.add(ModItems.HONEY_WORMHOLE, "Honey Wormhole");

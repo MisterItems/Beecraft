@@ -170,6 +170,9 @@ public class ModItems {
     public static final Item FROZEN_FEMUR = registerItem("frozen_femur", properties -> new DescriptionItem(properties,
             List.of("§7Brr, his femur froze. Dropped by stray guards.")));
 
+    public static final Item SPROUT_MATTER = registerItem("sprout_matter", properties -> new DescriptionItem(properties,
+            List.of("§7A little bit of a sprout, left over after it explodes.")));
+
     public static final Item HONEY_PACK = registerItem("honey_pack", properties -> new HoneyPackItem(properties,
             List.of("§7Stores all of your bees, place royal jellies into the Honey", "§7pack to roll a random bee. Unlock new slots by getting higher tiers", "§7of royal jellies.", "§7You can also evict bees with the button next to the item input to", "§7get rid of any item or bee that you don't want in there.")));
     public static final Item HONEY_WORMHOLE = registerItem("honey_wormhole", properties -> new HoneyWormholeItem(properties,
@@ -224,6 +227,31 @@ public class ModItems {
                     "",
                     "§7Grants a measly 5% extra pollen.",
                     "§7Also gives a small 5% chance to double token pickups."
+            )));
+
+    public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
+            List.of("§7Powered by the determination to collect.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants 25% more pollen.",
+                    "§7Also grants 35% more blue pollen.",
+                    "§7Also grants you 20% more honey from slime."
+            )));
+    public static final Item COLLECTION_TALISMAN_MK2 = registerItem("collection_talisman_mk2", properties -> new DescriptionItem(properties,
+            List.of("§7Powered by the determination to collect.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants 50% more pollen.",
+                    "§7Also grants 55% more blue pollen.",
+                    "§7Also grants you 40% more honey from slime."
+            )));
+    public static final Item COLLECTION_TALISMAN_MK3 = registerItem("collection_talisman_mk3", properties -> new DescriptionItem(properties,
+            List.of("§7Powered by the determination to collect.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7Grants 75% more pollen.",
+                    "§7Also grants 75% more blue pollen.",
+                    "§7Also grants you 60% more honey from slime."
             )));
 
     public static final Item MAD_SCIENTIST_TALISMAN_MK1 = registerItem("mad_scientist_talisman_mk1", properties -> new DescriptionItem(properties,

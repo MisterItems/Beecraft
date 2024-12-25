@@ -65,6 +65,8 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.PLATINUM_INGOT));
                         output.accept(new ItemStack(ModItems.FROZEN_FEMUR));
 
+                        output.accept(new ItemStack(ModItems.SPROUT_MATTER));
+
                         output.accept(new ItemStack(ModItems.HONEY_PACK));
                         output.accept(new ItemStack(ModItems.HONEY_WORMHOLE));
                         output.accept(new ItemStack(ModItems.POLLEN_COMPRESSOR));
@@ -78,6 +80,10 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK3));
                         output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK4));
                         output.accept(new ItemStack(ModItems.WELL_FED_TALISMAN_MK5));
+
+                        output.accept(new ItemStack(ModItems.COLLECTION_TALISMAN_MK1));
+                        output.accept(new ItemStack(ModItems.COLLECTION_TALISMAN_MK2));
+                        output.accept(new ItemStack(ModItems.COLLECTION_TALISMAN_MK3));
 
                         output.accept(new ItemStack(ModItems.MAD_SCIENTIST_TALISMAN_MK1));
                         output.accept(new ItemStack(ModItems.MAD_SCIENTIST_TALISMAN_MK2));

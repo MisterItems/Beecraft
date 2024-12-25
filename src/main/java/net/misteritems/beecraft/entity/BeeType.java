@@ -92,7 +92,6 @@ public enum BeeType implements StringRepresentable {
         public void encode(ByteBuf buf, BeeType dop) {
             buf.writeInt(dop.ordinal());
         }
-
     };
     public final String name;
     public final IntProvider collectionInterval;

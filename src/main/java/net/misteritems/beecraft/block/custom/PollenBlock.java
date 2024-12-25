@@ -25,12 +25,14 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.RedstoneType;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.custom.Sprout;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -39,6 +41,7 @@ import net.misteritems.beecraft.particle.ModParticles;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Set;
 
 public class PollenBlock extends Block {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 10);
@@ -82,10 +85,10 @@ public class PollenBlock extends Block {
 
     public static @NotNull BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
         float number = switch (blockState.getValue(COUNT)) {
-            default -> 1;
             case 2 -> level.getRandom().nextIntBetweenInclusive(1, 2);
             case 3 -> 2;
             case 4 -> level.getRandom().nextIntBetweenInclusive(2, 3);
+            default -> 1;
         };
         float convert = level.getRandom().nextFloat();
         boolean instantConvert = false;
@@ -166,6 +169,7 @@ public class PollenBlock extends Block {
 
                 if (item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F)
                     number++;
+                
                 if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
                     number++;
                 if (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
@@ -421,6 +425,8 @@ public class PollenBlock extends Block {
                 popResource(level, blockPos, new ItemStack(ModItems.POLLEN, Math.round(number)));
             else
                 popResource(level, blockPos, new ItemStack(ModItems.HONEY, Math.round(number)));
+            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
+                sprout.setHealth(sprout.getHealth() - Math.round(number));
         }
 
         //THE FRUITS
@@ -439,37 +445,38 @@ public class PollenBlock extends Block {
             fruitChance *= 1.5F;
 
         if (level.getRandom().nextFloat() < fruitChance) {
-            if (livingEntity.getTags().contains("1"))
+            Set<String> tags = livingEntity.getTags();
+            if (tags.contains("1"))
                 popResource(level, blockPos, new ItemStack(ModItems.OAK_APPLE, 1));
-            if (livingEntity.getTags().contains("2"))
+            if (tags.contains("2"))
                 popResource(level, blockPos, new ItemStack(ModItems.APRICOT, 1));
-            if (livingEntity.getTags().contains("3"))
+            if (tags.contains("3"))
                 popResource(level, blockPos, new ItemStack(ModItems.ELDERBERRIES, 1));
-            if (livingEntity.getTags().contains("4"))
+            if (tags.contains("4"))
                 popResource(level, blockPos, new ItemStack(ModItems.GRAPES, 1));
-            if (livingEntity.getTags().contains("5"))
+            if (tags.contains("5"))
                 popResource(level, blockPos, new ItemStack(ModItems.OLIVE, 1));
-            if (livingEntity.getTags().contains("6"))
+            if (tags.contains("6"))
                 popResource(level, blockPos, new ItemStack(ModItems.FIG, 1));
-            if (livingEntity.getTags().contains("7"))
+            if (tags.contains("7"))
                 popResource(level, blockPos, new ItemStack(ModItems.BANANA, 1));
-            if (livingEntity.getTags().contains("8"))
+            if (tags.contains("8"))
                 popResource(level, blockPos, new ItemStack(ModItems.CHERRIES, 1));
-            if (livingEntity.getTags().contains("9"))
+            if (tags.contains("9"))
                 popResource(level, blockPos, new ItemStack(ModItems.AVOCADO, 1));
-            if (livingEntity.getTags().contains("10"))
+            if (tags.contains("10"))
                 popResource(level, blockPos, new ItemStack(ModItems.RAISINS, 1));
-            if (livingEntity.getTags().contains("11"))
+            if (tags.contains("11"))
                 popResource(level, blockPos, new ItemStack(ModItems.SQUASH, 1));
-            if (livingEntity.getTags().contains("12"))
+            if (tags.contains("12"))
                 popResource(level, blockPos, new ItemStack(ModItems.GUAVA, 1));
-            if (livingEntity.getTags().contains("13"))
+            if (tags.contains("13"))
                 popResource(level, blockPos, new ItemStack(ModItems.MULTI_HYPHAE, 1));
-            if (livingEntity.getTags().contains("14"))
+            if (tags.contains("14"))
                 popResource(level, blockPos, new ItemStack(ModItems.PEAR, 1));
-            if (livingEntity.getTags().contains("15"))
+            if (tags.contains("15"))
                 popResource(level, blockPos, new ItemStack(ModItems.PLUM, 1));
-            if (livingEntity.getTags().contains("16"))
+            if (tags.contains("16"))
                 popResource(level, blockPos, new ItemStack(ModItems.BEANS, 1));
         }
         if (level.getRandom().nextFloat() < 0.01F)

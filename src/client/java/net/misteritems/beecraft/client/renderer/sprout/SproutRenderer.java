@@ -5,24 +5,30 @@ import com.mojang.blaze3d.vertex.*;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.model.EntityModel;
+import net.minecraft.client.renderer.LightTexture;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.culling.Frustum;
 import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.Mth;
 import net.minecraft.world.phys.AABB;
+import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.client.renderer.ModShaders;
+import net.misteritems.beecraft.entity.SproutRarity;
 import net.misteritems.beecraft.entity.custom.Sprout;
 import org.jetbrains.annotations.NotNull;
+import org.joml.Matrix4f;
 
 @Environment(EnvType.CLIENT)
 public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRenderState> {
-    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/sprout/sprout.png");
+    public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/sprout/");
     public static final ResourceLocation BORDER = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/sprout/border.png");
     public final EntityModel<SproutRenderState> model;
 
@@ -33,14 +39,21 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
 
     @Override
     public void render(SproutRenderState renderState, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
+        if (renderState.maxHealth <= 0 || renderState.rarity == SproutRarity.UNSET) return;
+        ResourceLocation texture = TEXTURE.withSuffix(renderState.rarity.getSerializedName() + ".png");
+        float d = (float) renderState.health / renderState.maxHealth;
+        float scale = Mth.lerp(d, 5.0F, 1.0F);
         poseStack.pushPose();
-        poseStack.scale(-1.0F, -1.0F, 1.0F);
+        poseStack.scale(-scale, -scale, scale);
         poseStack.translate(0.0F, -1.501F, 0.0F);
         model.setupAnim(renderState);
-        VertexConsumer vertexConsumer = bufferSource.getBuffer(model.renderType(TEXTURE));
+        VertexConsumer vertexConsumer = bufferSource.getBuffer(model.renderType(texture));
         model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
-
+        if (renderState.timer >= 0) {
+            int seconds = Mth.ceil(renderState.timer / 20.0F);
+            renderNameTag(new Vec3(0, scale + 0.5F, 0), Component.literal(Mth.floor(seconds / 60.0F) + ":" + seconds % 60), poseStack, bufferSource, packedLight);
+        }
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
         RenderSystem.setShaderTexture(0, BORDER);
@@ -72,6 +85,20 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         RenderSystem.disablePolygonOffset();
         RenderSystem.disableBlend();
         RenderSystem.depthMask(true);
+    }
+
+    protected void renderNameTag(Vec3 pos, Component component, PoseStack poseStack, MultiBufferSource multiBufferSource, int i) {
+        poseStack.pushPose();
+        poseStack.translate(pos.x, pos.y + 0.5, pos.z);
+        poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
+        poseStack.scale(0.025F, -0.025F, 0.025F);
+        Matrix4f matrix4f = poseStack.last().pose();
+        Font font = this.getFont();
+        float f = (float) (-font.width(component)) / 2.0F;
+        int k = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.25F) * 255.0F) << 24;
+        font.drawInBatch(component, f, 0, -2130706433, false, matrix4f, multiBufferSource, Font.DisplayMode.SEE_THROUGH, k, i);
+        font.drawInBatch(component, f, 0, -1, false, matrix4f, multiBufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.lightCoordsWithEmission(i, 2));
+        poseStack.popPose();
     }
 
     public static void upload(BufferBuilder builder) {
@@ -106,5 +133,8 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         super.extractRenderState(entity, renderState, partialTick);
         renderState.health = entity.getHealth();
         renderState.maxHealth = entity.getMaxHealth();
+        long gameTime = entity.level().getGameTime();
+        renderState.timer = (int) (entity.getEnd() - gameTime);
+        renderState.rarity = entity.getRarity();
     }
 }
