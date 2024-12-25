@@ -69,11 +69,9 @@ public class Sprout extends Entity {
                 ResourceKey<LootTable> resourceKey = getRarity().lootTables.get(tag);
                 if (resourceKey != null) {
                     LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceKey);
-                    for (ItemStack itemStack : lootTable.getRandomItems(lootParams)) {
-                        popResource(serverLevel, position(), itemEntity -> {
-                            itemEntity.setNoGravity(true);
+                    for (ItemStack itemStack : lootTable.getRandomItems(lootParams))
+                        popResource(serverLevel, position().add(0, 1, 0), itemEntity -> {
                         }, itemStack);
-                    }
                 }
             }
         }
@@ -84,7 +82,7 @@ public class Sprout extends Entity {
         double y = pos.y + Mth.nextDouble(level.random, -0.25, 0.25);
         double z = pos.z + Mth.nextDouble(level.random, -0.25, 0.25);
         popResource(level, () -> {
-            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.2 - 0.1, 0.01, level.random.nextDouble() * 0.2 - 0.1);
+            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.2 - 0.1, 1.0, level.random.nextDouble() * 0.2 - 0.1);
             itemEntityConsumer.accept(itemEntity);
             return itemEntity;
         }, stack);
