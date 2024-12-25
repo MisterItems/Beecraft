@@ -169,7 +169,7 @@ public class PollenBlock extends Block {
 
                 if (item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F)
                     number++;
-                
+
                 if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
                     number++;
                 if (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
