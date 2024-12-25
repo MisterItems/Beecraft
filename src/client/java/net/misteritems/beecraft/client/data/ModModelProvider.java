@@ -207,6 +207,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.EVIL_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_EVIL_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.DASTARDLY_DAIQUIRI, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.COCA_COLA, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PEPSI, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.REDSTONE_DOOHICKEY, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);

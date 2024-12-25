@@ -84,6 +84,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.WELL_FED_TALISMAN_MK4, "Well Fed Talisman MK4");
         builder.add(ModItems.WELL_FED_TALISMAN_MK5, "Well Fed Talisman MK5");
 
+        builder.add(ModItems.COLLECTION_TALISMAN_MK1, "Collection Talisman MK1");
+        builder.add(ModItems.COLLECTION_TALISMAN_MK2, "Collection Talisman MK2");
+        builder.add(ModItems.COLLECTION_TALISMAN_MK3, "Collection Talisman MK3");
+
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK1, "Mad Scientist Talisman MK1");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK2, "Mad Scientist Talisman MK2");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK3, "Mad Scientist Talisman MK3");
@@ -201,6 +205,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.EVIL_MIX, "Evil Mix");
         builder.add(ModItems.SUPER_EVIL_MIX, "Super Evil Mix");
         builder.add(ModItems.DASTARDLY_DAIQUIRI, "Dastardly Daiquiri");
+        builder.add(ModItems.COCA_COLA, "Coca-cola");
+        builder.add(ModItems.PEPSI, "Pepsi");
 
         builder.add(ModMobEffects.INSTANT_CONVERSION.value(), "Instant Conversion");
         builder.add(ModMobEffects.LESSER_INSTANT_CONVERSION.value(), "Lesser Instant Conversion");
@@ -223,6 +229,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.EVIL_MIX.value(), "Evil Mix");
         builder.add(ModMobEffects.SUPER_EVIL_MIX.value(), "Super Evil Mix");
         builder.add(ModMobEffects.DASTARDLY_DAIQUIRI.value(), "Dastardly Daiquiri");
+        builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
 
         builder.add(ModItems.REDSTONE_DOOHICKEY, "Redstone Doohickey");
         builder.add(ModItems.EXPLOSCYTHE, "Exploscythe");

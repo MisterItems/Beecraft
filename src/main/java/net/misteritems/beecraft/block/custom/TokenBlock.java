@@ -93,6 +93,8 @@ public class TokenBlock extends BaseEntityBlock {
             }
             ///////////////////////
             if (entity instanceof ServerPlayer player) {
+                boolean talisman = false;
+
                 for (ItemStack item : player.getInventory().items) {
                     if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
                         tokenDoMultiplier++;
@@ -111,7 +113,7 @@ public class TokenBlock extends BaseEntityBlock {
                         tokenDoMultiplier++;
 
                     //TALISMANS
-                    if (item.getItem() instanceof TalismanItem talismanItem) {
+                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);
                         int tier = talismanItem.tier;
                         for (BonusType bonusType : zooge) {
@@ -119,7 +121,7 @@ public class TokenBlock extends BaseEntityBlock {
                             float chance = bonusType.chances[tier];
                             if (bonusType == BonusType.DOUBLE_TOKEN && jerry < chance) tokenDoMultiplier++;
                         }
-                        break;
+                        talisman = true;
                     }
                 }
             }

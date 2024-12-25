@@ -83,6 +83,7 @@ public class SlimeLayerBlock extends Block {
             ///////////////////////
 
             if (livingEntity instanceof ServerPlayer player) {
+                boolean talisman = false;
                 for (ItemStack item : player.getInventory().items) {
 
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.30F)
@@ -92,8 +93,15 @@ public class SlimeLayerBlock extends Block {
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3))
                         number++;
 
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.20F)
+                        number++;
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.40F)
+                        number++;
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.60F)
+                        number++;
+
                     //TALISMANS
-                    if (item.getItem() instanceof TalismanItem talismanItem) {
+                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);
                         int tier = talismanItem.tier;
                         for (BonusType type : zooge) {
@@ -109,13 +117,16 @@ public class SlimeLayerBlock extends Block {
                                 }
                             }
                         }
-                        break;
+                        talisman = true;
                     }
                 }
             }
 
             if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
                 number++;
+            if (livingEntity.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
+                number++;
+
             if (!livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && livingEntity.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.25F)
                 number++;
 

@@ -184,6 +184,25 @@ public class PollenBlock extends Block {
                 if (item.is(ModItems.WELL_FED_TALISMAN_MK5) && level.getRandom().nextFloat() <= 0.05F)
                     number++;
 
+                if (item.is(ModItems.COLLECTION_TALISMAN_MK1)) {
+                    if (level.getRandom().nextFloat() <= 0.25F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.35F && pollenType == PollenType.BLUE)
+                        number++;
+                }
+                if (item.is(ModItems.COLLECTION_TALISMAN_MK2)) {
+                    if (level.getRandom().nextFloat() <= 0.5F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.55F && pollenType == PollenType.BLUE)
+                        number++;
+                }
+                if (item.is(ModItems.COLLECTION_TALISMAN_MK3)) {
+                    if (level.getRandom().nextFloat() <= 0.75F)
+                        number++;
+                    if (level.getRandom().nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
+                        number++;
+                }
+
                 if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1)) {
                     if (level.getRandom().nextFloat() <= 0.35F)
                         number++;
@@ -416,7 +435,8 @@ public class PollenBlock extends Block {
             convert -= 0.25F;
         if (livingEntity.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
             convert -= 0.1F * (livingEntity.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
-
+        if (livingEntity.hasEffect(ModMobEffects.FIZZY_DRINK))
+            convert -= 0.25F;
         if (convert <= 0.0F || livingEntity.hasEffect(ModMobEffects.INSTANT_CONVERSION))
             instantConvert = true;
 
@@ -426,6 +446,7 @@ public class PollenBlock extends Block {
                 popResource(level, blockPos, new ItemStack(ModItems.POLLEN, Math.round(number)));
             else
                 popResource(level, blockPos, new ItemStack(ModItems.HONEY, Math.round(number)));
+
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - Math.round(number));
         }

@@ -158,6 +158,8 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.EVIL_MIX));
                         output.accept(new ItemStack(ModItems.SUPER_EVIL_MIX));
                         output.accept(new ItemStack(ModItems.DASTARDLY_DAIQUIRI));
+                        output.accept(new ItemStack(ModItems.COCA_COLA));
+                        output.accept(new ItemStack(ModItems.PEPSI));
 
                         output.accept(new ItemStack(ModItems.POLLEN_HELMET));
                         output.accept(new ItemStack(ModItems.POLLEN_CHESTPLATE));
