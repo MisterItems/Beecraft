@@ -1,11 +1,14 @@
 package net.misteritems.beecraft.entity.custom;
 
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.random.SimpleWeightedRandomList;
 import net.minecraft.world.damagesource.DamageSource;
@@ -63,17 +66,20 @@ public class Sprout extends Entity {
 
     public void pop() {
         if (level() instanceof ServerLevel serverLevel) {
+            serverLevel.playSound(null, blockPosition(), SoundEvents.FIREWORK_ROCKET_BLAST, SoundSource.PLAYERS, 1.0F, 1.0F);
             discard();
             LootParams lootParams = new LootParams.Builder(serverLevel).create(LootContextParamSets.EMPTY);
+            Vec3 pos = position();
             for (String tag : getTags()) {
                 ResourceKey<LootTable> resourceKey = getRarity().lootTables.get(tag);
                 if (resourceKey != null) {
                     LootTable lootTable = serverLevel.getServer().reloadableRegistries().getLootTable(resourceKey);
                     for (ItemStack itemStack : lootTable.getRandomItems(lootParams))
-                        popResource(serverLevel, position().add(0, 1, 0), itemEntity -> {
+                        popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
                         }, itemStack);
                 }
             }
+            serverLevel.sendParticles(ParticleTypes.END_ROD, true, true, pos.x, pos.y + 1, pos.z, 250, 0.5, 0.5, 0.5, 1.0);
         }
     }
 
@@ -82,7 +88,7 @@ public class Sprout extends Entity {
         double y = pos.y + Mth.nextDouble(level.random, -0.25, 0.25);
         double z = pos.z + Mth.nextDouble(level.random, -0.25, 0.25);
         popResource(level, () -> {
-            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.2 - 0.1, 1.0, level.random.nextDouble() * 0.2 - 0.1);
+            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.5 - 0.25, 1.0, level.random.nextDouble() * 0.5 - 0.25);
             itemEntityConsumer.accept(itemEntity);
             return itemEntity;
         }, stack);
