@@ -31,6 +31,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.TOKEN, "Token");
         builder.add(ModBlocks.BEE_FORCE_FIELD, "Bee Force Field");
 
+        builder.add(ModItems.POLLEN_BLOCK, "Pollen");
         //TOOLS
         builder.add(ModItems.SCOOPER, "Scooper");
         builder.add(ModItems.RAKE, "Rake");
@@ -208,6 +209,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.DASTARDLY_DAIQUIRI, "Dastardly Daiquiri");
         builder.add(ModItems.COCA_COLA, "Coca-cola");
         builder.add(ModItems.PEPSI, "Pepsi");
+
+        builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");
 
         builder.add(ModMobEffects.INSTANT_CONVERSION.value(), "Instant Conversion");
         builder.add(ModMobEffects.LESSER_INSTANT_CONVERSION.value(), "Lesser Instant Conversion");

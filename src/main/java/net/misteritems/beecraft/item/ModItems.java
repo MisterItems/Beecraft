@@ -617,6 +617,8 @@ public class ModItems {
     public static final Item PEPSI = registerItem("pepsi", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK),
             List.of("§7A fizzy drink, quite literary tastes the same as coca-cola.", "§7Grants a 25% instant conversion chance.", "§7Also grants 30% more honey from slime.", "§7This effect lasts for 5 minutes.")));
 
+    public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
+            List.of("spritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritespritesprite")));
 
     /// ///////////////////////////////////////////////
     private static Function<Item.Properties, Item> createBlockItemWithCustomItemName() {
