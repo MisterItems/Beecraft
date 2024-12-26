@@ -453,7 +453,7 @@ public class PollenBlock extends Block {
 
         //THE FRUITS
 
-        float fruitChance = 0.025F;
+        float fruitChance = 0.02F;
         for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (itemStack.is(ModItems.POLLEN_HELMET))
                 fruitChance *= 2F;
