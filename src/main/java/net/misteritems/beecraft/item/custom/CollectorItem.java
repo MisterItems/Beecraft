@@ -84,6 +84,17 @@ public class CollectorItem extends DescriptionItem {
                     }
                 }
             }
+            if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
+                if (!player.getCooldowns().isOnCooldown(itemStack)) {
+                    player.getCooldowns().addCooldown(itemStack, 700);
+                    player.addEffect(new MobEffectInstance(ModMobEffects.OPTIMISATION, 200, 0, false, false, true));
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+            }
             if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
                     player.getCooldowns().addCooldown(itemStack, 1200);
@@ -265,6 +276,52 @@ public class CollectorItem extends DescriptionItem {
 
                 cursor.move(down);
                 breakPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(right, 2);
+                breakPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(right, 3);
+                breakPollen(level, player, cursor);
+
+                cursor.move(right);
+                breakPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
+                cursor.move(up);
+                breakPollen(level, player, cursor);
+
+                cursor.move(right);
+                breakPollen(level, player, cursor);
+
+                cursor.move(right);
+                breakPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                breakPollen(level, player, cursor);
+
             } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 cursor.move(up);
                 breakPollen(level, player, cursor);

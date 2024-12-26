@@ -69,7 +69,7 @@ public class SlimeLayerBlock extends Block {
 
 
             ItemStack mainhand = livingEntity.getMainHandItem();
-            float rand = level.getRandom().nextFloat();
+            ItemStack offhand = livingEntity.getOffhandItem();
 
             /////////////////////////armor
             for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
@@ -122,6 +122,13 @@ public class SlimeLayerBlock extends Block {
                 }
             }
 
+            if (offhand.is(ModItems.POLLEN_CHARM) && level.getRandom().nextFloat() < 0.25F)
+                number++;
+            if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && level.getRandom().nextFloat() < 0.65F)
+                number++;
+            if (offhand.is(ModItems.PLATINUM_HONEY_CHARM))
+                number++;
+
             if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
                 number++;
             if (livingEntity.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
@@ -132,6 +139,10 @@ public class SlimeLayerBlock extends Block {
 
             if (mainhand.is(ModItems.COAGO_BALLER))
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
+
+            if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
+                number++;
+
 
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
                 number *= 2;

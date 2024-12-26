@@ -63,22 +63,28 @@ public class ModItems {
                     "§7You also have a 20% chance to instantly convert pollen.",
                     "§7Using this tool to break slime gives you 25% more of it.",
                     " ",
-                    "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five", "§7seconds, cooldown of 25 seconds.")));
-    public static final Item TRAJECTORIAL_NEWTONS_SCOOPER = registerItem("trajectorial_newtons_scooper", properties -> new CollectorItem(properties, 5.5F, -2.0F, 2F,
-            List.of("§7temp.", " ",
+                    "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five",
+                    "§7seconds, cooldown of 25 seconds."
+            )));
+    public static final Item TRAJECTORIAL_NEWTONS_SCOOPER = registerItem("trajectorial_newtons_scooper", properties -> new CollectorItem(properties, 7.5F, -2.3F, 2F,
+            List.of("§7A tool with great mathematical collecting.", " ",
                     "§7Collects pollen in an arrow pattern facing towards you.",
-                    "§7.",
-                    "§7.",
-                    "§7.",
-                    "§7.",
+                    "§7Grants 225% more pollen when breaking layers.",
+                    "§7You also get 135% more pollen from white flowers.",
+                    "§7Also grants 50% more honey from slime.",
+                    "§7And finally, you also have a 25% chance to instantly convert pollen.",
                     " ",
-                    "§7§l[RIGHT CLICK ABILITY]§7 ")));
+                    "§7§l[RIGHT CLICK ABILITY]§7 Grants you an effect for 10 seconds,",
+                    "§7which sets your instant conversion chance to 0%, but you get",
+                    "§7x1.5 pollen for the duration of the effect. Ability has a",
+                    "§7cooldown of 35 seconds."
+            )));
 
     public static final Item REDSTONE_DOOHICKEY = registerItem("redstone_doohickey", properties -> new CollectorItem(properties, 6.5F, -2.5F, 2.75F,
             List.of("§7The ultimate electrical collector - dedicated to pairing with redstone.",
                     "",
                     "§7Collects one layer from a three by three area very fast.",
-                    "§7Grants a massive boost of 200% more pollen.",
+                    "§7Grants a massive boost of 350% more pollen.",
                     "§7This doohickey also mechanically boosts yellow flowers by 150%.",
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
@@ -96,7 +102,7 @@ public class ModItems {
             List.of("§7An insanely cool scythe - made to provide explosive benefits to bombs.",
                     "",
                     "§7Collects one layer in a scythe shape pattern very fast.",
-                    "§7Grants a massive pollen boost of 250%.",
+                    "§7Grants a massive pollen boost of 400%.",
                     "§7For some reason - green flowers are boosted by a further 150%.",
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
@@ -117,7 +123,7 @@ public class ModItems {
             List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
                     "",
                     "§7Collects one layer of pollen in a target shape.",
-                    "§7To begin with, provides 150% extra pollen",
+                    "§7To begin with, provides 250% extra pollen",
                     "§7Since purple flowers holster many beneficiaries to slime,",
                     "§7purple flowers also get a boost of 150%.",
                     "",
@@ -138,6 +144,24 @@ public class ModItems {
                     "§7on cooldown for 60 seconds."
             )));
 
+    public static final Item POLLEN_CHARM = registerItem("pollen_charm", properties -> new DescriptionItem(properties,
+            List.of("§7Grants boosts when held in your offhand slot.",
+                    "",
+                    "§7Grants 30% more pollen.",
+                    "§7Also grants 25% more honey from slime."
+            )));
+    public static final Item GOLDEN_HONEY_CHARM = registerItem("golden_honey_charm", properties -> new DescriptionItem(properties,
+            List.of("§7Grants boosts when held in your offhand slot.",
+                    "",
+                    "§7Grants 85% more pollen.",
+                    "§7Also grants 65% more honey from slime."
+            )));
+    public static final Item PLATINUM_HONEY_CHARM = registerItem("platinum_honey_charm", properties -> new DescriptionItem(properties,
+            List.of("§7Grants boosts when held in your offhand slot.",
+                    "",
+                    "§7Grants 180% more pollen.",
+                    "§7Also grants 100% more honey from slime."
+            )));
 
     public static final Item POLLEN = registerItem("pollen", properties -> new DescriptionItem(properties,
             List.of("§7Exchange pollen at the hive in stacks of 4 or 64.")));

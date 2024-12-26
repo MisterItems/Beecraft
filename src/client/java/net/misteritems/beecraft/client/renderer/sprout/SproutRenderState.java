@@ -7,5 +7,6 @@ public class SproutRenderState extends EntityRenderState {
     public int health;
     public int maxHealth;
     public int timer;
+    public float rotation;
     public SproutRarity rarity;
 }

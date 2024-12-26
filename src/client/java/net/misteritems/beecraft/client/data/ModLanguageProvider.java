@@ -232,9 +232,6 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.DASTARDLY_DAIQUIRI.value(), "Dastardly Daiquiri");
         builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
 
-        builder.add(ModItems.REDSTONE_DOOHICKEY, "Redstone Doohickey");
-        builder.add(ModItems.EXPLOSCYTHE, "Exploscythe");
-        builder.add(ModItems.COAGO_BALLER, "Coago-Baller");
 
     }
 }

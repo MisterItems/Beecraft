@@ -2,6 +2,7 @@ package net.misteritems.beecraft.client.renderer.sprout;
 
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
+import com.mojang.math.Axis;
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;
 import net.minecraft.client.Minecraft;
@@ -26,6 +27,8 @@ import net.misteritems.beecraft.entity.custom.Sprout;
 import org.jetbrains.annotations.NotNull;
 import org.joml.Matrix4f;
 
+import java.text.DecimalFormat;
+
 @Environment(EnvType.CLIENT)
 public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRenderState> {
     public static final ResourceLocation TEXTURE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/sprout/");
@@ -37,6 +40,8 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         model = new SproutModel(context.bakeLayer(SproutModel.LAYER_LOCATION));
     }
 
+    public static final DecimalFormat DECIMAL_FORMAT = new DecimalFormat("00");
+
     @Override
     public void render(SproutRenderState renderState, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
         if (renderState.maxHealth <= 0 || renderState.rarity == SproutRarity.UNSET) return;
@@ -46,13 +51,18 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         poseStack.pushPose();
         poseStack.scale(-scale, -scale, scale);
         poseStack.translate(0.0F, -1.501F, 0.0F);
+        poseStack.mulPose(Axis.YP.rotationDegrees(renderState.rotation));
         model.setupAnim(renderState);
         VertexConsumer vertexConsumer = bufferSource.getBuffer(model.renderType(texture));
         model.renderToBuffer(poseStack, vertexConsumer, packedLight, OverlayTexture.NO_OVERLAY);
         poseStack.popPose();
         if (renderState.timer >= 0) {
             int seconds = Mth.ceil(renderState.timer / 20.0F);
-            renderNameTag(new Vec3(0, scale + 0.5F, 0), Component.literal(Mth.floor(seconds / 60.0F) + ":" + seconds % 60), poseStack, bufferSource, packedLight);
+            Vec3 cameraPos = entityRenderDispatcher.camera.getPosition();
+            Vec3 timerPos = cameraPos.subtract(new Vec3(renderState.x, renderState.y, renderState.z)).normalize();
+            Vec3 healthPos = cameraPos.subtract(new Vec3(renderState.x, renderState.y, renderState.z)).normalize();
+            renderNameTag(new Vec3(timerPos.x, scale * 1.5F, timerPos.z), Component.literal(DECIMAL_FORMAT.format(Mth.floor(seconds / 60.0F)) + ":" + DECIMAL_FORMAT.format(seconds % 60)), poseStack, bufferSource, packedLight);
+            renderNameTag(new Vec3(healthPos.x, scale * 0.75F, healthPos.z), Component.literal("Health: §c" + renderState.health), poseStack, bufferSource, packedLight);
         }
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
@@ -96,7 +106,7 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         poseStack.pushPose();
         poseStack.translate(pos.x, pos.y + 0.5, pos.z);
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
-        poseStack.scale(0.025F, -0.025F, 0.025F);
+        poseStack.scale(0.05F, -0.05F, 0.05F);
         Matrix4f matrix4f = poseStack.last().pose();
         Font font = this.getFont();
         float f = (float) (-font.width(component)) / 2.0F;
@@ -141,5 +151,6 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         long gameTime = entity.level().getGameTime();
         renderState.timer = (int) (entity.getEnd() - gameTime);
         renderState.rarity = entity.getRarity();
+        renderState.rotation = entity.getYRot();
     }
 }

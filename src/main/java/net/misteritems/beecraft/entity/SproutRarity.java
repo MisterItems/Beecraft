@@ -10,7 +10,7 @@ import net.misteritems.beecraft.loot.ModLootTables;
 import org.jetbrains.annotations.NotNull;
 
 public enum SproutRarity implements StringRepresentable {
-    UNSET("unset", ImmutableMap.of()),
+    UNSET("unset", ImmutableMap.of(), 1.0F),
     BASIC("basic", ImmutableMap.<String, ResourceKey<LootTable>>builder()
             .put("1", ModLootTables.SPROUT_APPLE_BASIC)
             .put("2", ModLootTables.SPROUT_APRICOT_BASIC)
@@ -28,7 +28,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_BASIC)
             .put("15", ModLootTables.SPROUT_PLUM_BASIC)
             .put("16", ModLootTables.SPROUT_BEANS_BASIC)
-            .build()),
+            .build(), 1.0F),
 
     RARE("rare", ImmutableMap.<String, ResourceKey<LootTable>>builder()
             .put("1", ModLootTables.SPROUT_APPLE_RARE)
@@ -47,7 +47,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_RARE)
             .put("15", ModLootTables.SPROUT_PLUM_RARE)
             .put("16", ModLootTables.SPROUT_BEANS_RARE)
-            .build()),
+            .build(), 2.0F),
 
     EPIC("epic", ImmutableMap.<String, ResourceKey<LootTable>>builder()
             .put("1", ModLootTables.SPROUT_APPLE_EPIC)
@@ -66,7 +66,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_EPIC)
             .put("15", ModLootTables.SPROUT_PLUM_EPIC)
             .put("16", ModLootTables.SPROUT_BEANS_EPIC)
-            .build()),
+            .build(), 5.0F),
 
     LEGENDARY("legendary", ImmutableMap.<String, ResourceKey<LootTable>>builder()
             .put("1", ModLootTables.SPROUT_APPLE_LEGENDARY)
@@ -85,7 +85,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_LEGENDARY)
             .put("15", ModLootTables.SPROUT_PLUM_LEGENDARY)
             .put("16", ModLootTables.SPROUT_BEANS_LEGENDARY)
-            .build()),
+            .build(), 10.0F),
 
     SUPREME("supreme", ImmutableMap.<String, ResourceKey<LootTable>>builder()
             .put("1", ModLootTables.SPROUT_APPLE_SUPREME)
@@ -104,8 +104,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_SUPREME)
             .put("15", ModLootTables.SPROUT_PLUM_SUPREME)
             .put("16", ModLootTables.SPROUT_BEANS_SUPREME)
-            .build());
-
+            .build(), 20.0F);
 
     public static final StreamCodec<ByteBuf, SproutRarity> STREAM_CODEC = new StreamCodec<>() {
         @NotNull
@@ -121,10 +120,12 @@ public enum SproutRarity implements StringRepresentable {
     };
     public final String name;
     public final ImmutableMap<String, ResourceKey<LootTable>> lootTables;
+    public final float healthScale;
 
-    SproutRarity(String name, ImmutableMap<String, ResourceKey<LootTable>> lootTables) {
+    SproutRarity(String name, ImmutableMap<String, ResourceKey<LootTable>> lootTables, float healthScale) {
         this.name = name;
         this.lootTables = lootTables;
+        this.healthScale = healthScale;
     }
 
     @NotNull
