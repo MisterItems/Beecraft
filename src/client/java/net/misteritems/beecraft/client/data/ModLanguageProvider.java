@@ -44,6 +44,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.GOLDEN_SAW, "Golden Saw");
         builder.add(ModItems.FRYING_PAN, "Frying Pan");
         builder.add(ModItems.PLATINUM_SCEPTRE, "Platinum Sceptre");
+        builder.add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, "Trajectorial Newton's Scooper");
 
         builder.add(ModItems.POLLEN, "Pollen");
         builder.add(ModItems.COMPRESSED_POLLEN, "Compressed Pollen");

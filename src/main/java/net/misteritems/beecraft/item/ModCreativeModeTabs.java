@@ -39,6 +39,7 @@ public class ModCreativeModeTabs {
                         output.accept(new ItemStack(ModItems.GOLDEN_SAW));
                         output.accept(new ItemStack(ModItems.FRYING_PAN));
                         output.accept(new ItemStack(ModItems.PLATINUM_SCEPTRE));
+                        output.accept(new ItemStack(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER));
                         output.accept(new ItemStack(ModItems.REDSTONE_DOOHICKEY));
                         output.accept(new ItemStack(ModItems.EXPLOSCYTHE));
                         output.accept(new ItemStack(ModItems.COAGO_BALLER));

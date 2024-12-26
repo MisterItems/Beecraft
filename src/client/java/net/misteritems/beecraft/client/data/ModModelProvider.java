@@ -47,6 +47,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GOLDEN_SAW, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.FRYING_PAN, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_SCEPTRE, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         generator.generateFlatItem(ModItems.POLLEN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);

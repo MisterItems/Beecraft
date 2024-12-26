@@ -64,6 +64,16 @@ public class ModItems {
                     "§7Using this tool to break slime gives you 25% more of it.",
                     " ",
                     "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five", "§7seconds, cooldown of 25 seconds.")));
+    public static final Item TRAJECTORIAL_NEWTONS_SCOOPER = registerItem("trajectorial_newtons_scooper", properties -> new CollectorItem(properties, 5.5F, -2.0F, 2F,
+            List.of("§7temp.", " ",
+                    "§7Collects pollen in an arrow pattern facing towards you.",
+                    "§7.",
+                    "§7.",
+                    "§7.",
+                    "§7.",
+                    " ",
+                    "§7§l[RIGHT CLICK ABILITY]§7 ")));
+
     public static final Item REDSTONE_DOOHICKEY = registerItem("redstone_doohickey", properties -> new CollectorItem(properties, 6.5F, -2.5F, 2.75F,
             List.of("§7The ultimate electrical collector - dedicated to pairing with redstone.",
                     "",
