@@ -61,8 +61,8 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
             Vec3 cameraPos = entityRenderDispatcher.camera.getPosition();
             Vec3 timerPos = cameraPos.subtract(new Vec3(renderState.x, renderState.y, renderState.z)).normalize();
             Vec3 healthPos = cameraPos.subtract(new Vec3(renderState.x, renderState.y, renderState.z)).normalize();
-            renderNameTag(new Vec3(timerPos.x, scale * 1.5F, timerPos.z), Component.literal(DECIMAL_FORMAT.format(Mth.floor(seconds / 60.0F)) + ":" + DECIMAL_FORMAT.format(seconds % 60)), poseStack, bufferSource, packedLight);
-            renderNameTag(new Vec3(healthPos.x, scale * 0.75F, healthPos.z), Component.literal("Health: §c" + renderState.health), poseStack, bufferSource, packedLight);
+            renderNameTag(new Vec3(timerPos.x, scale * 1.5F, timerPos.z), Component.literal(DECIMAL_FORMAT.format(Mth.floor(seconds / 60.0F)) + ":" + DECIMAL_FORMAT.format(seconds % 60)), poseStack, bufferSource, packedLight, 0.04375F);
+            renderNameTag(new Vec3(healthPos.x, scale * 0.75F, healthPos.z), Component.literal("Health: §c" + renderState.health), poseStack, bufferSource, packedLight, 0.05F);
         }
         RenderSystem.enableBlend();
         RenderSystem.enableDepthTest();
@@ -102,17 +102,17 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         RenderSystem.depthMask(true);
     }
 
-    protected void renderNameTag(Vec3 pos, Component component, PoseStack poseStack, MultiBufferSource multiBufferSource, int i) {
+    protected void renderNameTag(Vec3 pos, Component component, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, float scale) {
         poseStack.pushPose();
         poseStack.translate(pos.x, pos.y + 0.5, pos.z);
         poseStack.mulPose(this.entityRenderDispatcher.cameraOrientation());
-        poseStack.scale(0.05F, -0.05F, 0.05F);
+        poseStack.scale(scale, -scale, scale);
         Matrix4f matrix4f = poseStack.last().pose();
         Font font = this.getFont();
         float f = (float) (-font.width(component)) / 2.0F;
         int k = (int) (Minecraft.getInstance().options.getBackgroundOpacity(0.25F) * 255.0F) << 24;
-        font.drawInBatch(component, f, 0, -2130706433, false, matrix4f, multiBufferSource, Font.DisplayMode.SEE_THROUGH, k, i);
-        font.drawInBatch(component, f, 0, -1, false, matrix4f, multiBufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.lightCoordsWithEmission(i, 2));
+        font.drawInBatch(component, f, 0, -2130706433, false, matrix4f, multiBufferSource, Font.DisplayMode.SEE_THROUGH, k, packedLight);
+        font.drawInBatch(component, f, 0, -1, false, matrix4f, multiBufferSource, Font.DisplayMode.NORMAL, 0, LightTexture.lightCoordsWithEmission(packedLight, 2));
         poseStack.popPose();
     }
 

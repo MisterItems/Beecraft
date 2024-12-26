@@ -40,7 +40,7 @@ public class Sprout extends Entity {
             .add(SproutRarity.LEGENDARY, 6)
             .add(SproutRarity.SUPREME, 1)
             .build();
-    private int time = 0;
+    public int time = 0;
 
     public Sprout(EntityType<?> entityType, Level level) {
         super(entityType, level);

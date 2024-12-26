@@ -8,16 +8,21 @@ import net.minecraft.client.data.models.blockstates.MultiVariantGenerator;
 import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.blockstates.Variant;
 import net.minecraft.client.data.models.blockstates.VariantProperties;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.client.renderer.item.ItemModel;
+import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.ResourceLocation;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.item.ModItems;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class ModModelProvider extends FabricModelProvider {
     public ModModelProvider(FabricDataOutput output) {
@@ -211,6 +216,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.COCA_COLA, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PEPSI, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.MAGIC_SPROUT, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.REDSTONE_DOOHICKEY, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.COAGO_BALLER, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -227,6 +234,29 @@ public class ModModelProvider extends FabricModelProvider {
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
+        createPollenItem(generator);
+    }
+
+    private void createPollenItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.POLLEN, "_" + PollenType.WHITE.getSerializedName() + "_1_1"));
+        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+        for (PollenType type : PollenBlock.TYPE.getPossibleValues()) {
+            List<SelectItemModel.SwitchCase<String>> countSwitch = new ArrayList<>();
+            for (Integer count : PollenBlock.COUNT.getPossibleValues()) {
+                ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                        ModelLocationUtils.getModelLocation(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count + "_1")
+                );
+                countSwitch.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.COUNT.getName(count)), unbaked));
+            }
+            list.add(
+                    new SelectItemModel.SwitchCase<>(
+                            List.of(PollenBlock.TYPE.getName(type)),
+                            ItemModelUtils.select(new ItemBlockState(PollenBlock.COUNT.getName()), defaultModel, countSwitch)
+                    )
+            );
+        }
+
+        generator.itemModelOutput.accept(ModItems.POLLEN_BLOCK, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {
