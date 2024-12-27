@@ -27,8 +27,6 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-import net.minecraft.world.ticks.TickPriority;
-import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
@@ -157,7 +155,6 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     protected void onPlace(BlockState state, Level level, BlockPos pos, BlockState oldState, boolean movedByPiston) {
         super.onPlace(state, level, pos, oldState, movedByPiston);
-        level.scheduleTick(pos, ModBlocks.TOKEN, 2400, TickPriority.EXTREMELY_HIGH);
     }
 
     @Override
