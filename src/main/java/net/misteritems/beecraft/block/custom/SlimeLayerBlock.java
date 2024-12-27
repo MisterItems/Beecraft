@@ -65,7 +65,7 @@ public class SlimeLayerBlock extends Block {
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
         if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
-            int number = blockState.getValue(HEIGHT) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
+            int number = (2 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
 
 
             ItemStack mainhand = livingEntity.getMainHandItem();
@@ -146,6 +146,7 @@ public class SlimeLayerBlock extends Block {
 
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
                 number *= 2;
+
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED)
                 number *= 2;

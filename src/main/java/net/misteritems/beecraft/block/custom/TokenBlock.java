@@ -144,10 +144,14 @@ public class TokenBlock extends BaseEntityBlock {
 
             //RUN TOKENS
             for (int i = 0; i < tokenDoMultiplier; i++)
-                if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
-                    for (int r = 0; r < redstoneTokenBonus; r++)
-                        tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
-                else tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+                if (i >= 1) {
+                    ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
+                    serverPlayer.connection.send(sound);
+                }
+            if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
+                for (int r = 0; r < redstoneTokenBonus; r++)
+                    tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+            else tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
         }
         super.entityInside(blockState, l, blockPos, entity);
     }
