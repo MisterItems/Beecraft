@@ -18,6 +18,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -90,6 +91,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             boolean compressor = false;
             boolean superCompressor = false;
             boolean superDuperCompressor = false;
+            boolean fruitJammer = false;
             boolean talisman = false;
             for (ItemStack item : inventory.items) {
                 if (item.is(ModItems.STRENGTH_TALISMAN))
@@ -105,6 +107,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     superCompressor = true;
                 else if (!superDuperCompressor && item.is(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR))
                     superDuperCompressor = true;
+                else if (!fruitJammer && item.is(ModItems.FRUIT_JAMMER))
+                    fruitJammer = true;
             }
             if (compressor || superCompressor || superDuperCompressor) {
                 for (int i = 0; i < inventory.items.size(); i++) {
@@ -119,6 +123,28 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         stack.setCount(stack.getCount() - 16);
                         inventory.add(new ItemStack(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 1));
                     }
+                }
+            }
+
+            if (fruitJammer) {
+                for (int i = 0; i < inventory.items.size(); i++) {
+                    ItemStack item = inventory.items.get(i);
+                    turnToJam(item, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
+                    turnToJam(item, ModItems.APRICOT, ModItems.APRICOT_JAM);
+                    turnToJam(item, ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);
+                    turnToJam(item, ModItems.GRAPES, ModItems.GRAPE_JAM);
+                    turnToJam(item, ModItems.OLIVE, ModItems.OLIVE_JAM);
+                    turnToJam(item, ModItems.BANANA, ModItems.BANANA_JAM);
+                    turnToJam(item, ModItems.FIG, ModItems.FIG_JAM);
+                    turnToJam(item, ModItems.CHERRIES, ModItems.CHERRIES_JAM);
+                    turnToJam(item, ModItems.AVOCADO, ModItems.AVOCADO_JAM);
+                    turnToJam(item, ModItems.RAISINS, ModItems.RAISIN_JAM);
+                    turnToJam(item, ModItems.SQUASH, ModItems.SQUASH_JAM);
+                    turnToJam(item, ModItems.GUAVA, ModItems.GUAVA_JAM);
+                    turnToJam(item, ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM);
+                    turnToJam(item, ModItems.PEAR, ModItems.PEAR_JAM);
+                    turnToJam(item, ModItems.PLUM, ModItems.PLUM_JAM);
+                    turnToJam(item, ModItems.BEANS, ModItems.BEANS_JAM);
                 }
             }
         }
@@ -148,6 +174,13 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     i2++;
                 }
             }
+        }
+    }
+
+    private void turnToJam(ItemStack item, Item fruit, Item jam) {
+        if (item.is(fruit) && item.getCount() >= 64) {
+            item.setCount(item.getCount() - 64);
+            inventory.add(new ItemStack(jam, 1));
         }
     }
 

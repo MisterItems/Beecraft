@@ -46,11 +46,19 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.FRYING_PAN, "Frying Pan");
         builder.add(ModItems.PLATINUM_SCEPTRE, "Platinum Sceptre");
         builder.add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, "Trajectorial Newton's Scooper");
+        builder.add(ModItems.COAGO_BALLER, "Coago-Baller");
+        builder.add(ModItems.EXPLOSCYTHE, "Exploscythe");
+        builder.add(ModItems.REDSTONE_DOOHICKEY, "Redstone Doohickey");
+
+        builder.add(ModItems.POLLEN_CHARM, "Pollen Charm");
+        builder.add(ModItems.GOLDEN_HONEY_CHARM, "Golden Honey Charm");
+        builder.add(ModItems.PLATINUM_HONEY_CHARM, "Platinum Honey Charm");
 
         builder.add(ModItems.POLLEN, "Pollen");
         builder.add(ModItems.COMPRESSED_POLLEN, "Compressed Pollen");
         builder.add(ModItems.SUPER_COMPRESSED_POLLEN, "Super Compressed Pollen");
         builder.add(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, "Super Duper Compressed Pollen");
+        builder.add(ModItems.FRUIT_JAMMER, "Fruit Jammer");
         builder.add(ModBlocks.SLIME_LAYER, "Slime Layer");
         builder.add(ModItems.HONEY, "Honey");
         builder.add(ModItems.SLIME_DROPS, "Slime Drops");
