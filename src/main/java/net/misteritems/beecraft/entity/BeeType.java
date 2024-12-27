@@ -47,7 +47,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.TURBO_BEE_ICON)),
     MANLY("manly", UniformInt.of(150, 250), 0.0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.MANLY_BEE_ICON)),
-    COMPARATOR("comparator", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 50).add(TokenType.COMPARATOR, 50).build(),
+    COMPARATOR("comparator", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 35).add(TokenType.COMPARATOR, 65).build(),
             () -> new ItemStack(ModItems.COMPARATOR_BEE_ICON)),
 
     ATOMIC("atomic", UniformInt.of(250, 350), 0.8F, SimpleWeightedRandomList.single(TokenType.ATOMIC),

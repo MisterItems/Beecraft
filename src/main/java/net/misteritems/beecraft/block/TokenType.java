@@ -40,7 +40,7 @@ public enum TokenType implements StringRepresentable {
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
                             ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
-                            8
+                            12
                     )),
     SPEED("speed", SoundEvents.NOTE_BLOCK_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, MobEffects.MOVEMENT_SPEED, 300, 4)),
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
@@ -51,7 +51,7 @@ public enum TokenType implements StringRepresentable {
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
                     ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
-                    5
+                    7
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
     GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60)),
