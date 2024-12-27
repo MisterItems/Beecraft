@@ -436,8 +436,6 @@ public enum TokenType implements StringRepresentable {
 
     public static void slimeLayersSpawn(ServerLevel level, ServerPlayer serverPlayer) {
         if (!level.isClientSide) {
-            SlimeType type = SlimeType.SLIME;
-
             BlockPos pos = serverPlayer.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();
             RandomSource random = level.getRandom();
@@ -454,8 +452,6 @@ public enum TokenType implements StringRepresentable {
                         BlockState glockstate = level.getBlockState(cursor);
 
                         if (glockstate.is(ModBlocks.SLIME_LAYER)) {
-                            if (glockstate.getValue(SlimeLayerBlock.TYPE) == SlimeType.COAGULATED)
-                                type = SlimeType.COAGULATED;
                             spawn = true;
                             break;
                         }
@@ -463,8 +459,6 @@ public enum TokenType implements StringRepresentable {
                             cursor.move(Direction.UP);
                             BlockState glockstate2 = level.getBlockState(cursor);
                             if (glockstate2.is(ModBlocks.SLIME_LAYER)) {
-                                if (glockstate2.getValue(SlimeLayerBlock.TYPE) == SlimeType.COAGULATED)
-                                    type = SlimeType.COAGULATED;
                                 spawn = true;
                                 break;
                             }
@@ -481,11 +475,11 @@ public enum TokenType implements StringRepresentable {
                     }
                 if (spawn) {
                     BlockState glurgstate = level.getBlockState(cursor);
-                    BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState().setValue(SlimeLayerBlock.TYPE, type);
+                    BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState();
                     if (glurgstate.isAir())
                         level.setBlock(cursor, slimestate, Block.UPDATE_ALL);
                     else if (glurgstate.is(ModBlocks.SLIME_LAYER))
-                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)), Block.UPDATE_ALL);
+                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)).setValue(SlimeLayerBlock.TYPE, glurgstate.getValue(SlimeLayerBlock.TYPE)), Block.UPDATE_ALL);
                 }
             }
         }
