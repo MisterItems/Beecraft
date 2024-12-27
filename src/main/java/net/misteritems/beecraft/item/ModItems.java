@@ -171,6 +171,8 @@ public class ModItems {
             List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")));
     public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
             List.of("§7Exchange super duper compressed pollen at the hive in stacks of 1 or 4.")));
+    public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
+            List.of("§7Compresses fruits inside your inventory into jam.")));
     public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
             List.of("§7Yummy honey, if you have this, the command is still processing.")));
     public static final Item SLIME_DROPS = registerItem("slime_drops", properties -> new SlimeDropItem(properties,

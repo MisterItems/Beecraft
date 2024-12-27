@@ -58,6 +58,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FRUIT_JAMMER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HONEY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLIME_DROPS, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ROYAL_JELLY, ModelTemplates.FLAT_ITEM);
@@ -221,6 +222,10 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.REDSTONE_DOOHICKEY, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.COAGO_BALLER, ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        generator.generateFlatItem(ModItems.POLLEN_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 
     private void createPollen(BlockModelGenerators generator) {

@@ -44,10 +44,15 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EXPLOSCYTHE);
                         output.accept(ModItems.COAGO_BALLER);
 
+                        output.accept(ModItems.POLLEN_CHARM);
+                        output.accept(ModItems.GOLDEN_HONEY_CHARM);
+                        output.accept(ModItems.PLATINUM_HONEY_CHARM);
+
                         output.accept(ModItems.POLLEN);
                         output.accept(ModItems.COMPRESSED_POLLEN);
                         output.accept(ModItems.SUPER_COMPRESSED_POLLEN);
                         output.accept(ModItems.SUPER_DUPER_COMPRESSED_POLLEN);
+                        output.accept(ModItems.FRUIT_JAMMER);
                         output.accept(ModItems.HONEY);
                         output.accept(ModItems.SLIME_DROPS);
                         output.accept(ModItems.ROYAL_JELLY);
