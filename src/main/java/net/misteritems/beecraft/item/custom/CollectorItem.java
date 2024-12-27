@@ -30,7 +30,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.PollenType;
-import net.misteritems.beecraft.block.SlimeType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
@@ -124,7 +123,7 @@ public class CollectorItem extends DescriptionItem {
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
-                        for (int i = 0; i < 9; i++) TokenType.slimeLayersSpawn(level, serverPlayer, SlimeType.SLIME);
+                        for (int i = 0; i < 9; i++) TokenType.slimeLayersSpawn(level, serverPlayer);
                     }
                 }
             }

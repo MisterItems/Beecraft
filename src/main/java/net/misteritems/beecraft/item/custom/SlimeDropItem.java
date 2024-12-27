@@ -36,7 +36,7 @@ public class SlimeDropItem extends DescriptionItem {
                 BlockPos pos = player.blockPosition();
                 BlockPos.MutableBlockPos cursor = pos.mutable();
                 RandomSource random = level.getRandom();
-                for (int i = 0; i < 10; i++) {
+                for (int i = 0; i < 40; i++) {
                     cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
                     cursor.setY(pos.getY());
                     cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));

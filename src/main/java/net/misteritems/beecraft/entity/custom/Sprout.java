@@ -93,7 +93,7 @@ public class Sprout extends Entity {
         double y = pos.y + Mth.nextDouble(level.random, -0.25, 0.25);
         double z = pos.z + Mth.nextDouble(level.random, -0.25, 0.25);
         popResource(level, () -> {
-            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.5 - 0.25, 1.0, level.random.nextDouble() * 0.5 - 0.25);
+            ItemEntity itemEntity = new ItemEntity(level, x, y, z, stack, level.random.nextDouble() * 0.5 - 0.25, 0.5, level.random.nextDouble() * 0.5 - 0.25);
             itemEntityConsumer.accept(itemEntity);
             return itemEntity;
         }, stack);

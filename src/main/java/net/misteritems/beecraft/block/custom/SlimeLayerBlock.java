@@ -159,14 +159,14 @@ public class SlimeLayerBlock extends Block {
                     number = (int) Math.round(number * 1.5);
 
                     if (level.getRandom().nextFloat() <= 0.05F && type == SlimeType.COAGULATED) {
-                        TokenType.slimeLayersSpawn(level, serverPlayer, SlimeType.SLIME);
+                        TokenType.slimeLayersSpawn(level, serverPlayer);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                     }
                     if (blockState.getValue(HEIGHT) >= 7) {
                         number = (int) Math.round(number * 1.25);
-                        TokenType.slimeLayersSpawn(level, serverPlayer, SlimeType.SLIME);
+                        TokenType.slimeLayersSpawn(level, serverPlayer);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);

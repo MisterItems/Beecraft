@@ -28,7 +28,7 @@ public class TokenBlockEntity extends BlockEntity {
         long gameTime = level.getGameTime();
         if (!level.isClientSide) {
             if (blockEntity.disappearTime == Long.MIN_VALUE) {
-                blockEntity.disappearTime = gameTime + 600;
+                blockEntity.disappearTime = gameTime + 1200;
                 blockEntity.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
             } else if (gameTime >= blockEntity.disappearTime) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);

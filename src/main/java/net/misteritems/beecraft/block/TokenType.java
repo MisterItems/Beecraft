@@ -35,7 +35,7 @@ import java.util.HashSet;
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
     BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 9)),
-    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.SLIME)),
+    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player)),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
@@ -46,7 +46,7 @@ public enum TokenType implements StringRepresentable {
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
     REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
-    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, player, SlimeType.COAGULATED)),
+    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> setCoagulatedSlime(level, player)),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 0.75F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
@@ -434,12 +434,14 @@ public enum TokenType implements StringRepresentable {
                 10, 0.25, 0, 0.25, 1);
     }
 
-    public static void slimeLayersSpawn(ServerLevel level, ServerPlayer serverPlayer, SlimeType type) {
+    public static void slimeLayersSpawn(ServerLevel level, ServerPlayer serverPlayer) {
         if (!level.isClientSide) {
+            SlimeType type = SlimeType.SLIME;
+
             BlockPos pos = serverPlayer.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();
             RandomSource random = level.getRandom();
-            for (int i = 0; i <= 10; i++) {
+            for (int i = 0; i <= 25; i++) {
                 cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
                 cursor.setY(pos.getY());
                 cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));
@@ -452,13 +454,20 @@ public enum TokenType implements StringRepresentable {
                         BlockState glockstate = level.getBlockState(cursor);
 
                         if (glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            if (glockstate.getValue(SlimeLayerBlock.TYPE) == SlimeType.COAGULATED)
+                                type = SlimeType.COAGULATED;
                             spawn = true;
                             break;
                         }
                         if (glockstate.is(ModBlocks.POLLEN)) {
                             cursor.move(Direction.UP);
-                            spawn = true;
-                            break;
+                            BlockState glockstate2 = level.getBlockState(cursor);
+                            if (glockstate2.is(ModBlocks.SLIME_LAYER)) {
+                                if (glockstate2.getValue(SlimeLayerBlock.TYPE) == SlimeType.COAGULATED)
+                                    type = SlimeType.COAGULATED;
+                                spawn = true;
+                                break;
+                            }
                         }
                     }
                 else
@@ -482,6 +491,54 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
+    public static void setCoagulatedSlime(ServerLevel level, ServerPlayer serverPlayer) {
+        if (!level.isClientSide) {
+            BlockPos pos = serverPlayer.blockPosition();
+            BlockPos.MutableBlockPos cursor = pos.mutable();
+            RandomSource random = level.getRandom();
+            for (int i = 0; i <= 25; i++) {
+                cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
+                cursor.setY(pos.getY());
+                cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));
+
+                BlockState cursorState = level.getBlockState(cursor);
+                boolean spawn = false;
+                if (cursorState.isAir())
+                    for (int i1 = 0; i1 < 2; i1++) {
+                        cursor.move(Direction.DOWN);
+                        BlockState glockstate = level.getBlockState(cursor);
+
+                        if (glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            spawn = true;
+                            break;
+                        }
+                        if (glockstate.is(ModBlocks.POLLEN)) {
+                            cursor.move(Direction.UP);
+                            BlockState glockstate2 = level.getBlockState(cursor);
+                            if (glockstate2.is(ModBlocks.SLIME_LAYER)) {
+                                spawn = true;
+                                break;
+                            }
+                        }
+                    }
+                else
+                    for (int i1 = 0; i1 < 2; i1++) {
+                        cursor.move(Direction.UP);
+                        BlockState glockstate = level.getBlockState(cursor);
+                        if ((glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            spawn = true;
+                            break;
+                        }
+                    }
+                if (spawn) {
+                    BlockState glurgstate = level.getBlockState(cursor);
+                    BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState().setValue(SlimeLayerBlock.TYPE, SlimeType.COAGULATED);
+                    if (glurgstate.is(ModBlocks.SLIME_LAYER))
+                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT), SlimeLayerBlock.HEIGHT.max)), Block.UPDATE_ALL);
+                }
+            }
+        }
+    }
 
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
         for (int x = -1; x <= 1; x++) {

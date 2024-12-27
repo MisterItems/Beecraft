@@ -177,13 +177,13 @@ public class PollenBlock extends Block {
         if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
             RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
             if (type == RedstoneType.REDSTONE)
-                number += 1;
+                number += level.getRandom().nextIntBetweenInclusive(1, 2);
             if (type == RedstoneType.ELECTRIC)
-                number += 2;
-            if (type == RedstoneType.CRYSTAL_REDSTONE)
                 number += 3;
+            if (type == RedstoneType.CRYSTAL_REDSTONE)
+                number += level.getRandom().nextIntBetweenInclusive(4, 5);
             if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                number += 4;
+                number += 6;
         }
 
         if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))

@@ -482,7 +482,7 @@ public class ModItems {
     public static final Item HANK_BEE_ICON = registerItem("hank_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Spawns a bomb token, which collects pollen in a plus pattern.")));
     public static final Item SLIME_BEE_ICON = registerItem("slime_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.")));
+            List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.", "§7Slime layers can stack up to eight layers.")));
     public static final Item BOOST_BEE_ICON = registerItem("boost_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2GREAT", "§7Can spawn boost tokens, which grants 7.5% more pollen", "§7per token, up to 75%, (Effect lasts for 15 seconds).")));
     public static final Item SPEED_BEE_ICON = registerItem("speed_bee_icon", properties -> new DescriptionItem(properties,
@@ -496,7 +496,7 @@ public class ModItems {
     public static final Item FLOWER_BEE_ICON = registerItem("flower_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn lesser instant conversion tokens which", "§7grant the player a chance to instant convert pollen, up to the", "§7max lesser instant conversion V")));
     public static final Item COAGULATED_BEE_ICON = registerItem("coagulated_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dINCREDIBLE", "§7Can spawn coagulated tokens, which act like the", "§7slimedrop tokens, but spawn coagulated slime layers instead.")));
+            List.of("§dINCREDIBLE", "§7Can spawn coagulated tokens, which tries to", "§7convert nearby slime layers to coagulated slime layers.")));
     public static final Item KAMIKAZE_BEE_ICON = registerItem("kamikaze_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§dINCREDIBLE", "§7Can spawn two different tokens, being a regular bomb,", "§7and a bomb boost token, which makes bombs,", "§7and all bomb effects (like gunpowdery) trigger", "§7multiple times.")));
     public static final Item TURBO_BEE_ICON = registerItem("turbo_bee_icon", properties -> new DescriptionItem(properties,
@@ -507,9 +507,9 @@ public class ModItems {
             List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
 
     public static final Item ATOMIC_BEE_ICON = registerItem("atomic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white," + "§7and by four times if the flower isn't white.")));
+            List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white,", "§7and by four times if the flower isn't white.")));
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching" + "§7level X, or making the effect run out, causes" + "§7an explosion proportionate to the level of the effect.")));
+            List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching", "§7level X, or making the effect run out, causes", "§7an explosion proportionate to the level of the effect.")));
     public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
