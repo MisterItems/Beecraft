@@ -14,6 +14,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
@@ -477,13 +478,16 @@ public class PollenBlock extends Block {
 
         //THE BING
         if (blockState.getValue(HEIGHT) < 10) {
-            if (!instantConvert)
-                popResource(level, blockPos, new ItemStack(ModItems.POLLEN, Math.round(number)));
-            else
-                popResource(level, blockPos, new ItemStack(ModItems.HONEY, Math.round(number)));
-
+            Item item = instantConvert ? ModItems.HONEY : ModItems.POLLEN;
+            int intNumber = Math.round(number);
+            if (intNumber > 99) {
+                int ninetyNines = Mth.floor(number / 99.0F);
+                for (int i = 0; i < ninetyNines; i++)
+                    popResource(level, blockPos, new ItemStack(item, 99));
+                popResource(level, blockPos, new ItemStack(item, intNumber % 99));
+            } else popResource(level, blockPos, new ItemStack(item, intNumber));
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
-                sprout.setHealth(sprout.getHealth() - Math.round(number));
+                sprout.setHealth(sprout.getHealth() - intNumber);
         }
 
         //THE FRUITS

@@ -174,8 +174,11 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
-
-            popResource(level, blockPos, new ItemStack(ModItems.HONEY, number));
+            if (number > 99) {
+                int ninetyNines = Mth.floor(number / 99.0F);
+                for (int i = 0; i < ninetyNines; i++) popResource(level, blockPos, new ItemStack(ModItems.HONEY, 99));
+                popResource(level, blockPos, new ItemStack(ModItems.HONEY, number % 99));
+            } else popResource(level, blockPos, new ItemStack(ModItems.HONEY, number));
         }
     }
 }
