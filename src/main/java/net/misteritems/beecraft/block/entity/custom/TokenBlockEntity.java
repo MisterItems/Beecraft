@@ -6,7 +6,6 @@ import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -31,7 +30,7 @@ public class TokenBlockEntity extends BlockEntity {
                 blockEntity.disappearTime = gameTime + 1200;
                 blockEntity.setChanged();
                 level.sendBlockUpdated(pos, state, state, 3);
-            } else if (gameTime >= blockEntity.disappearTime) level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            } else if (gameTime >= blockEntity.disappearTime) level.removeBlock(pos, false);
         } else {
             long timer = blockEntity.disappearTime - gameTime;
             if (timer <= 200)

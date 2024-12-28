@@ -16,7 +16,6 @@ import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -71,7 +70,7 @@ public class TokenBlock extends BaseEntityBlock {
     protected void entityInside(BlockState blockState, Level l, BlockPos blockPos, Entity entity) {
         if (entity instanceof ServerPlayer serverPlayer) {
             ServerLevel level = (ServerLevel) l;
-            level.removeBlock(blockPos, true);
+            level.removeBlock(blockPos, false);
 
             TokenType tokenType = blockState.getValue(TYPE);
 
@@ -164,7 +163,7 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         super.tick(state, level, pos, random);
-        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        level.removeBlock(pos, false);
     }
 
     @Nullable
