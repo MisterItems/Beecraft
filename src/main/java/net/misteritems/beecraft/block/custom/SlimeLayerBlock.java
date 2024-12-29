@@ -19,6 +19,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -27,6 +28,7 @@ import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.SlimeType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.custom.Sprout;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -67,8 +69,7 @@ public class SlimeLayerBlock extends Block {
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
         if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
-            int number = (3 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
-
+            float number = (3 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
 
             ItemStack mainhand = livingEntity.getMainHandItem();
             ItemStack offhand = livingEntity.getOffhandItem();
@@ -77,9 +78,9 @@ public class SlimeLayerBlock extends Block {
             for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.10F)
                     number = number + 1;
-                if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.25F)
+                else if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.25F)
                     number = number + 1;
-                if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.55F)
+                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.55F)
                     number = number + 1;
             }
             ///////////////////////
@@ -87,7 +88,6 @@ public class SlimeLayerBlock extends Block {
             if (livingEntity instanceof ServerPlayer player) {
                 boolean talisman = false;
                 for (ItemStack item : player.getInventory().items) {
-
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.30F)
                         number++;
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.60F)
@@ -145,7 +145,6 @@ public class SlimeLayerBlock extends Block {
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
                 number++;
 
-
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
                 number *= 2;
 
@@ -159,7 +158,7 @@ public class SlimeLayerBlock extends Block {
 
             if (livingEntity instanceof ServerPlayer serverPlayer) {
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
-                    number = (int) Math.round(number * 1.5);
+                    number *= 1.5F;
 
                     if (level.getRandom().nextFloat() <= 0.05F && type == SlimeType.COAGULATED) {
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
@@ -176,11 +175,14 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
-            if (number > 99) {
-                int ninetyNines = Mth.floor(number / 99.0F);
+            int intNumber = Math.round(number);
+            if (intNumber > 99) {
+                int ninetyNines = Mth.floor(intNumber / 99.0F);
                 for (int i = 0; i < ninetyNines; i++) popResource(level, blockPos, new ItemStack(ModItems.HONEY, 99));
-                popResource(level, blockPos, new ItemStack(ModItems.HONEY, number % 99));
-            } else popResource(level, blockPos, new ItemStack(ModItems.HONEY, number));
+                popResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 99));
+            } else popResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber));
+            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
+                sprout.setHealth(sprout.getHealth() - intNumber);
         }
     }
 

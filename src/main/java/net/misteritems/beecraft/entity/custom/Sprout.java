@@ -54,12 +54,14 @@ public class Sprout extends Entity {
     public void tick() {
         super.tick();
         if (!level().isClientSide) {
-            if (getRarity() == SproutRarity.UNSET) setRarity(RARITIES.getRandomValue(level().random).get());
+            if (getRarity() == SproutRarity.UNSET)
+                setRarity(RARITIES.getRandomValue(level().random).orElse(SproutRarity.BASIC));
             if (getHealth() == Integer.MIN_VALUE) {
                 setYRot(level().random.nextFloat() * 360.0F);
                 float healthScale = getRarity().healthScale;
-                setMaxHealth((int) (getMaxHealth() * healthScale));
-                setHealth(getMaxHealth());
+                int theDog = (int) (getMaxHealth() * healthScale);
+                setMaxHealth(theDog);
+                setHealth(theDog);
             }
             long gameTime = level().getGameTime();
             if (getEnd() == Long.MIN_VALUE) setEnd(gameTime + time);

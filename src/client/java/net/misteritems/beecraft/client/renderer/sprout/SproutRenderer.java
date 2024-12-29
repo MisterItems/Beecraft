@@ -44,7 +44,7 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
 
     @Override
     public void render(SproutRenderState renderState, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-        if (renderState.maxHealth <= 0 || renderState.rarity == SproutRarity.UNSET) return;
+        if (renderState.maxHealth <= 0 || renderState.rarity == SproutRarity.UNSET || renderState.timer <= 0) return;
         ResourceLocation texture = TEXTURE.withSuffix(renderState.rarity.getSerializedName() + ".png");
         float d = (float) renderState.health / renderState.maxHealth;
         float scale = Mth.lerp(d, 5.0F, 1.0F);
