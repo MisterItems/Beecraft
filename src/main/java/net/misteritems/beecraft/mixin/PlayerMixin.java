@@ -125,6 +125,9 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
                     else if ((superCompressor || multiPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
                         convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
+                    else if (multiPurposeCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
+
                     if (fruitJammer || multiPurposeCompressor) {
                         turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
                         turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
@@ -142,6 +145,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
                         turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
                         turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
+
+                        turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
                     }
                     if (honeyCondenser || multiPurposeCompressor)
                         convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 64, 1);

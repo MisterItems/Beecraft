@@ -172,7 +172,7 @@ public class ModItems {
     public static final Item SUPER_COMPRESSED_POLLEN = registerItem("super_compressed_pollen", properties -> new DescriptionItem(properties,
             List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")));
     public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
-            List.of("§7Exchange super duper compressed pollen at the hive in stacks of 1 or 4.")));
+            List.of("§7Exchange super duper compressed pollen at the hive in stacks of 4 or 64.")));
     public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
             List.of("§7Yummy honey, if you have this, the command is still processing.")));
     public static final Item HONEY_JAR = registerItem("honey_jar", properties -> new DescriptionItem(properties,
@@ -220,7 +220,16 @@ public class ModItems {
     public static final Item SUPER_POLLEN_COMPRESSOR = registerItem("super_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Automatically compresses sixteen compressed pollen into a super compressed pollen.", "§7Super compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
     public static final Item MULTI_PURPOSE_COMPRESSOR = registerItem("multi_purpose_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
-            List.of("§7Automatically compresses sixteen super compressed pollen into a super duper compressed pollen.")));
+            List.of("§7The ultimate inventory saver.",
+                    "",
+                    "§7Combines all of the compressors used to make this item.",
+                    "§7Turns 16 pollen to one compressed pollen.",
+                    "§7Turns 16 compressed pollen to one super compressed pollen.",
+                    "§7Turns 16 super compressed pollen to one super duper compressed pollen.",
+                    "",
+                    "§7Turns 64 of any fruit into its jam type.",
+                    "§7Condenses 64 honey into a honey jar"
+            )));
     public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
             List.of("§7Compresses fruits inside your inventory into jam.")));
     public static final Item HONEY_CONDENSER = registerItem("honey_condenser", properties -> new DescriptionItem(properties,
