@@ -111,6 +111,9 @@ public class TokenBlock extends BaseEntityBlock {
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.10F)
                         tokenDoMultiplier++;
 
+                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF) && level.getRandom().nextFloat() <= 0.10F)
+                        tokenDoMultiplier++;
+
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);

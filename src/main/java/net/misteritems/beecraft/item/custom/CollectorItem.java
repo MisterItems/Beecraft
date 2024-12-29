@@ -122,7 +122,7 @@ public class CollectorItem extends DescriptionItem {
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
-                        for (int i = 0; i < 9; i++)
+                        for (int i = 0; i < 15; i++)
                             TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
                     }
                 }

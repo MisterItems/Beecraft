@@ -281,34 +281,54 @@ public class ModItems {
                     "§7Also gives a small 5% chance to double token pickups."
             )));
 
+    public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new DescriptionItem(properties,
+            List.of("§7I can feel the hunger growing...",
+                    "§7Grants an effect when inside your inventory.",
+                    "",
+                    "§7You can no longer get fruits from pollen.",
+                    "§cDo not leave this in your inventory accidentaly."
+            )));
+
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
                     "",
-                    "§7",
-                    "§7"
+                    "§7Grants 30% more pollen from breaking layers.",
+                    "§7Also grants a 4% chance to double the pollen",
+                    "§7that you just collected.",
+                    "§7Also increases fruit chances by 15%."
             )));
     public static final Item WEST_TALISMAN_MK2 = registerItem("west_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
                     "",
-                    "§7",
-                    "§7"
+                    "§7Grants 60% more pollen from breaking layers.",
+                    "§7Also grants a 8% chance to double the pollen",
+                    "§7that you just collected.",
+                    "§7Also increases fruit chances by 30%."
             )));
     public static final Item WEST_TALISMAN_MK3 = registerItem("west_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
                     "",
-                    "§7",
-                    "§7"
+                    "§7Grants 100% more pollen from breaking layers.",
+                    "§7Also grants a 15% chance to double the pollen",
+                    "§7that you just collected.",
+                    "§7Also increases fruit chances by 50%."
             )));
 
     public static final Item ULTIMATE_TALISMAN_MKINF = registerItem("ultimate_talisman_mkinf", properties -> new DescriptionItem(properties,
             List.of("§7Holy &$?%.",
                     "§7Grants boosts when inside your inventory.",
                     "",
-                    "§7",
-                    "§7"
+                    "§7Grants a massive 335% pollen boost.",
+                    "§7Also grants a 27% chance to double pollen.",
+                    "§7Also grants 75% more blue pollen.",
+                    "§7Also makes it so theres a 10% chance to",
+                    "§7double token activation",
+                    "§7Chances of getting fruit from pollen is also",
+                    "§7increased by 50%.",
+                    "§7And finally, grants 160% more slime."
             )));
 
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,

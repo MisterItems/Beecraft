@@ -96,6 +96,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.WELL_FED_TALISMAN_MK4, "Well Fed Talisman MK4");
         builder.add(ModItems.WELL_FED_TALISMAN_MK5, "Well Fed Talisman MK5");
 
+        builder.add(ModItems.IRISH_FAMINE_TALISMAN, "Irish Famene Talisman");
+
         builder.add(ModItems.WEST_TALISMAN_MK1, "West Talisman MK1");
         builder.add(ModItems.WEST_TALISMAN_MK2, "West Talisman MK2");
         builder.add(ModItems.WEST_TALISMAN_MK3, "West Talisman MK3");

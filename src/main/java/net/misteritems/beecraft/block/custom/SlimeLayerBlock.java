@@ -102,6 +102,12 @@ public class SlimeLayerBlock extends Block {
                     if (item.is(ModItems.COLLECTION_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.60F)
                         number++;
 
+                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
+                        number++;
+                        if (level.getRandom().nextFloat() <= 0.60F)
+                            number++;
+                    }
+
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);
@@ -160,13 +166,13 @@ public class SlimeLayerBlock extends Block {
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
                     number *= 1.5F;
 
-                    if (level.getRandom().nextFloat() <= 0.05F && type == SlimeType.COAGULATED) {
+                    if (level.getRandom().nextFloat() <= 0.01F && type == SlimeType.COAGULATED) {
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                     }
-                    if (blockState.getValue(HEIGHT) >= 7) {
+                    if (blockState.getValue(HEIGHT) >= 8) {
                         number = (int) Math.round(number * 1.25);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 

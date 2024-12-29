@@ -94,6 +94,7 @@ public class PollenBlock extends Block {
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
         PollenType pollenType = blockState.getValue(TYPE);
         int height = blockState.getValue(HEIGHT);
+        float fruitChance = 0.02F;
         if (height < HEIGHT.max) {
             float number = switch (blockState.getValue(COUNT)) {
                 case 2 -> level.getRandom().nextIntBetweenInclusive(1, 2);
@@ -198,12 +199,15 @@ public class PollenBlock extends Block {
                     number++;
 
             boolean doubleAttribute = false;
+            boolean doubleWestAttribute = false;
             boolean doubleMadScientist = false;
+            boolean doubleUltimateAttribute = false;
             boolean talisman = false;
             if (livingEntity instanceof ServerPlayer player) {
                 for (ItemStack item : player.getInventory().items) {
-                    if ((item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F)
-                            || (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
+                    if ((item.is(ModItems.STRENGTH_TALISMAN) && level.getRandom().nextFloat() <= 0.40F))
+                        number++;
+                    if ((item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
                             || (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
                             || (item.is(ModItems.WELL_FED_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.03F)
                             || (item.is(ModItems.WELL_FED_TALISMAN_MK4) && level.getRandom().nextFloat() <= 0.04F)
@@ -240,6 +244,34 @@ public class PollenBlock extends Block {
                             number++;
                         if (level.getRandom().nextFloat() <= 0.15F)
                             doubleMadScientist = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
+                        fruitChance += 0.0015F;
+                        if (level.getRandom().nextFloat() <= 0.60F)
+                            number++;
+                        if (level.getRandom().nextFloat() <= 0.04F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
+                        fruitChance += 0.0030F;
+                        if (level.getRandom().nextFloat() <= 0.30F)
+                            number++;
+                        if (level.getRandom().nextFloat() <= 0.08F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
+                        fruitChance += 0.0050F;
+                        number++;
+                        if (level.getRandom().nextFloat() <= 0.15F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
+                        number += 3;
+                        fruitChance += 0.0050F;
+                        if (level.getRandom().nextFloat() <= 0.35F)
+                            number++;
+                        if (level.getRandom().nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
+                            number++;
+                        if (level.getRandom().nextFloat() <= 0.27F)
+                            doubleUltimateAttribute = true;
+                    } else if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
+                        fruitChance -= 999F;
                     }
 
                     //TALISMAN ATTRIBUTES
@@ -391,8 +423,11 @@ public class PollenBlock extends Block {
 
             if (doubleAttribute)
                 number *= 2;
-
+            if (doubleWestAttribute)
+                number *= 2;
             if (doubleMadScientist)
+                number *= 2;
+            if (doubleUltimateAttribute)
                 number *= 2;
 
             if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.15F)
@@ -469,14 +504,13 @@ public class PollenBlock extends Block {
         }
 
         //THE FRUITS
-        float fruitChance = 0.02F;
         for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (itemStack.is(ModItems.POLLEN_HELMET))
-                fruitChance *= 2F;
+                fruitChance += 0.02F;
             if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                fruitChance *= 2.5F;
+                fruitChance *= 0.025F;
             if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
-                fruitChance *= 3F;
+                fruitChance *= 0.03F;
         }
 
         if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
@@ -517,8 +551,8 @@ public class PollenBlock extends Block {
             if (tags.contains("16"))
                 popResource(level, blockPos, new ItemStack(ModItems.BEANS, 1));
         }
-        
-        if (level.getRandom().nextFloat() < 0.01F)
+
+        if (level.getRandom().nextFloat() < (fruitChance / 2))
             popResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1));
 
         return blockState;
