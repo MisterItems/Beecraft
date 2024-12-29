@@ -118,7 +118,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 else if (!honeyCondenser && item.is(ModItems.HONEY_CONDENSER))
                     honeyCondenser = true;
             }
-            if (compressor || superCompressor || superDuperCompressor || fruitJammer) {
+            if (compressor || superCompressor || superDuperCompressor || fruitJammer || honeyCondenser) {
                 for (int i = 0; i < inventory.items.size(); i++) {
                     ItemStack itemStack = inventory.items.get(i);
                     if (compressor && itemStack.is(ModItems.POLLEN) && itemStack.getCount() >= 16) {
@@ -170,7 +170,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
                         turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
                     }
-                    if (honeyCondenser) convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 4);
+                    if (honeyCondenser) convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 64, 1);
                 }
             }
         }
@@ -205,14 +205,16 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Unique
     private void turnToJam(ItemStack item, Item fruit, Item jam) {
-        convert(item, fruit, jam, 1);
+        convert(item, fruit, jam, 64, 1);
     }
 
     @Unique
-    private void convert(ItemStack item, Item fruit, Item jam, int jammount) {
-        if (item.is(fruit) && item.getCount() >= 64) {
-            item.setCount(item.getCount() - 64);
-            inventory.add(new ItemStack(jam, jammount));
+    private void convert(ItemStack item, Item fruit, Item jam, int fruitmount, int jammount) {
+        int count = item.getCount();
+        int jams = Mth.floorDiv(count, fruitmount);
+        if (item.is(fruit) && jams > 0) {
+            item.setCount(count - fruitmount * jams);
+            inventory.add(new ItemStack(jam, jammount * jams));
         }
     }
 
