@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RenderShape;
@@ -46,8 +47,7 @@ public class BeeForceFieldBlock extends Block {
                 int i = 0;
                 for (ItemStack item : modPlayer.beecraft$getBees().items) {
                     BeeType type = BeeType.BY_ICON.get(item.getItem());
-                    if (type != null)
-                        i++;
+                    if (type != null && !type.ignoreCount) i++;
                 }
                 if (i >= required) return Shapes.empty();
             }
@@ -64,7 +64,7 @@ public class BeeForceFieldBlock extends Block {
     @NotNull
     @Override
     protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return collisionContext.isHoldingItem(ModItems.BEE_FORCE_FIELD) ? Shapes.block() : Shapes.empty();
+        return collisionContext.isHoldingItem(ModItems.BEE_FORCE_FIELD) || collisionContext.isHoldingItem(Items.DEBUG_STICK) ? Shapes.block() : Shapes.empty();
     }
 
     @Override
