@@ -1,6 +1,7 @@
 package net.misteritems.beecraft.util;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
 import java.util.ArrayList;
 
@@ -34,14 +35,8 @@ public class PatternUtils {
         }
         return positions.toArray(new PollenBreakPos[0]);
     }
-
-    /**
-     * Rotates the point 90 degrees around the specified axis
-     *
-     * @param times  number of 90-degree rotations (can be negative)
-     * @param center point to rotate around
-     */
-    public BlockPos rotate90(BlockPos pos, int times, BlockPos center) {
+    
+    public BlockPos rotate(BlockPos pos, int times, BlockPos center) {
         times = ((times % 4) + 4) % 4;
         if (times == 0) return pos;
         BlockPos.MutableBlockPos cursor = pos.mutable();
@@ -53,5 +48,9 @@ public class PatternUtils {
         }
         cursor.move(center.getX(), 0, center.getZ());
         return cursor.immutable();
+    }
+
+    public BlockPos rotate(BlockPos pos, Direction direction, BlockPos center) {
+        return rotate(pos, direction.get2DDataValue(), center);
     }
 }

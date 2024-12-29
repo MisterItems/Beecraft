@@ -121,37 +121,12 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             if (compressor || superCompressor || superDuperCompressor || fruitJammer || honeyCondenser) {
                 for (int i = 0; i < inventory.items.size(); i++) {
                     ItemStack itemStack = inventory.items.get(i);
-                    if (compressor && itemStack.is(ModItems.POLLEN) && itemStack.getCount() >= 16) {
-                        itemStack.setCount(itemStack.getCount() - 16);
-                        ItemStack compressed = new ItemStack(ModItems.COMPRESSED_POLLEN, 1);
-                        if (!inventory.add(compressed)) {
-                            ItemEntity itemEntity = drop(compressed, false);
-                            if (itemEntity != null) {
-                                itemEntity.setNoPickUpDelay();
-                                itemEntity.setTarget(getUUID());
-                            }
-                        }
-                    } else if (superCompressor && itemStack.is(ModItems.COMPRESSED_POLLEN) && itemStack.getCount() >= 16) {
-                        itemStack.setCount(itemStack.getCount() - 16);
-                        ItemStack compressed = new ItemStack(ModItems.SUPER_COMPRESSED_POLLEN, 1);
-                        if (!inventory.add(compressed)) {
-                            ItemEntity itemEntity = drop(compressed, false);
-                            if (itemEntity != null) {
-                                itemEntity.setNoPickUpDelay();
-                                itemEntity.setTarget(getUUID());
-                            }
-                        }
-                    } else if (superDuperCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN) && itemStack.getCount() >= 16) {
-                        itemStack.setCount(itemStack.getCount() - 16);
-                        ItemStack compressed = new ItemStack(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 1);
-                        if (!inventory.add(compressed)) {
-                            ItemEntity itemEntity = drop(compressed, false);
-                            if (itemEntity != null) {
-                                itemEntity.setNoPickUpDelay();
-                                itemEntity.setTarget(getUUID());
-                            }
-                        }
-                    }
+                    if (compressor && itemStack.is(ModItems.POLLEN))
+                        convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
+                    else if (superCompressor && itemStack.is(ModItems.COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
+                    else if (superDuperCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
                     if (fruitJammer) {
                         turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
                         turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
