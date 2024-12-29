@@ -56,7 +56,7 @@ public class Sprout extends Entity {
         if (!level().isClientSide) {
             if (getRarity() == SproutRarity.UNSET)
                 setRarity(RARITIES.getRandomValue(level().random).orElse(SproutRarity.BASIC));
-            if (getHealth() == Integer.MIN_VALUE) {
+            if (getHealth() > getMaxHealth()) {
                 setYRot(level().random.nextFloat() * 360.0F);
                 float healthScale = getRarity().healthScale;
                 int theDog = (int) (getMaxHealth() * healthScale);
@@ -111,7 +111,7 @@ public class Sprout extends Entity {
 
     @Override
     protected void defineSynchedData(SynchedEntityData.Builder builder) {
-        builder.define(HEALTH, Integer.MIN_VALUE);
+        builder.define(HEALTH, Integer.MAX_VALUE);
         builder.define(MAX_HEALTH, 0);
         builder.define(END, Long.MIN_VALUE);
         builder.define(RARITY, SproutRarity.UNSET);
