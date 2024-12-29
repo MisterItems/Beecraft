@@ -223,9 +223,11 @@ public class ModItems {
             List.of("§7The ultimate inventory saver.",
                     "",
                     "§7Combines all of the compressors used to make this item.",
-                    "§7Turns 16 pollen to one compressed pollen.",
-                    "§7Turns 16 compressed pollen to one super compressed pollen.",
-                    "§7Turns 16 super compressed pollen to one super duper compressed pollen.",
+                    "§7Turns sixteen pollen to one compressed pollen.",
+                    "§7Turns sixteen compressed pollen to one super compressed",
+                    "§7pollen.",
+                    "§7Turns sixteen super compressed pollen to one super duper",
+                    "compressed pollen.",
                     "",
                     "§7Turns 64 of any fruit into its jam type.",
                     "§7Condenses 64 honey into a honey jar"
@@ -277,6 +279,36 @@ public class ModItems {
                     "",
                     "§7Grants a measly 5% extra pollen.",
                     "§7Also gives a small 5% chance to double token pickups."
+            )));
+
+    public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
+            List.of("§7Best talisman in the western hemisphere.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7",
+                    "§7"
+            )));
+    public static final Item WEST_TALISMAN_MK2 = registerItem("west_talisman_mk2", properties -> new DescriptionItem(properties,
+            List.of("§7Best talisman in the western hemisphere.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7",
+                    "§7"
+            )));
+    public static final Item WEST_TALISMAN_MK3 = registerItem("west_talisman_mk3", properties -> new DescriptionItem(properties,
+            List.of("§7Best talisman in the western hemisphere.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7",
+                    "§7"
+            )));
+
+    public static final Item ULTIMATE_TALISMAN_MKINF = registerItem("ultimate_talisman_mkinf", properties -> new DescriptionItem(properties,
+            List.of("§7Holy &$?%.",
+                    "§7Grants boosts when inside your inventory.",
+                    "",
+                    "§7",
+                    "§7"
             )));
 
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,

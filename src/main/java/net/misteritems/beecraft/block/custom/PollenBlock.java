@@ -461,64 +461,66 @@ public class PollenBlock extends Block {
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
 
-            //THE FRUITS
-            float fruitChance = 0.02F;
-            for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
-                if (itemStack.is(ModItems.POLLEN_HELMET))
-                    fruitChance *= 2F;
-                if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                    fruitChance *= 2.5F;
-                if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
-                    fruitChance *= 3F;
-            }
-
-            if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
-                fruitChance *= 1.5F;
-
-            if (level.getRandom().nextFloat() < fruitChance) {
-                Set<String> tags = livingEntity.getTags();
-                if (tags.contains("1"))
-                    popResource(level, blockPos, new ItemStack(ModItems.OAK_APPLE, 1));
-                if (tags.contains("2"))
-                    popResource(level, blockPos, new ItemStack(ModItems.APRICOT, 1));
-                if (tags.contains("3"))
-                    popResource(level, blockPos, new ItemStack(ModItems.ELDERBERRIES, 1));
-                if (tags.contains("4"))
-                    popResource(level, blockPos, new ItemStack(ModItems.GRAPES, 1));
-                if (tags.contains("5"))
-                    popResource(level, blockPos, new ItemStack(ModItems.OLIVE, 1));
-                if (tags.contains("6"))
-                    popResource(level, blockPos, new ItemStack(ModItems.FIG, 1));
-                if (tags.contains("7"))
-                    popResource(level, blockPos, new ItemStack(ModItems.BANANA, 1));
-                if (tags.contains("8"))
-                    popResource(level, blockPos, new ItemStack(ModItems.CHERRIES, 1));
-                if (tags.contains("9"))
-                    popResource(level, blockPos, new ItemStack(ModItems.AVOCADO, 1));
-                if (tags.contains("10"))
-                    popResource(level, blockPos, new ItemStack(ModItems.RAISINS, 1));
-                if (tags.contains("11"))
-                    popResource(level, blockPos, new ItemStack(ModItems.SQUASH, 1));
-                if (tags.contains("12"))
-                    popResource(level, blockPos, new ItemStack(ModItems.GUAVA, 1));
-                if (tags.contains("13"))
-                    popResource(level, blockPos, new ItemStack(ModItems.MULTI_HYPHAE, 1));
-                if (tags.contains("14"))
-                    popResource(level, blockPos, new ItemStack(ModItems.PEAR, 1));
-                if (tags.contains("15"))
-                    popResource(level, blockPos, new ItemStack(ModItems.PLUM, 1));
-                if (tags.contains("16"))
-                    popResource(level, blockPos, new ItemStack(ModItems.BEANS, 1));
-            }
-            if (level.getRandom().nextFloat() < 0.01F)
-                popResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1));
-
             level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
 
             blockState = blockState.setValue(HEIGHT, Math.min(height + getProportionateNumber(blockState.getValue(COUNT), level.getRandom().nextIntBetweenInclusive(1, 2)), HEIGHT.max));
             if (pollenType == PollenType.BLUE)
                 blockState = dropAndSetHeight(level, blockPos, blockState, livingEntity);
         }
+
+        //THE FRUITS
+        float fruitChance = 0.02F;
+        for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
+            if (itemStack.is(ModItems.POLLEN_HELMET))
+                fruitChance *= 2F;
+            if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
+                fruitChance *= 2.5F;
+            if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                fruitChance *= 3F;
+        }
+
+        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
+            fruitChance *= 1.5F;
+
+        if (level.getRandom().nextFloat() < fruitChance) {
+            Set<String> tags = livingEntity.getTags();
+            if (tags.contains("1"))
+                popResource(level, blockPos, new ItemStack(ModItems.OAK_APPLE, 1));
+            if (tags.contains("2"))
+                popResource(level, blockPos, new ItemStack(ModItems.APRICOT, 1));
+            if (tags.contains("3"))
+                popResource(level, blockPos, new ItemStack(ModItems.ELDERBERRIES, 1));
+            if (tags.contains("4"))
+                popResource(level, blockPos, new ItemStack(ModItems.GRAPES, 1));
+            if (tags.contains("5"))
+                popResource(level, blockPos, new ItemStack(ModItems.OLIVE, 1));
+            if (tags.contains("6"))
+                popResource(level, blockPos, new ItemStack(ModItems.FIG, 1));
+            if (tags.contains("7"))
+                popResource(level, blockPos, new ItemStack(ModItems.BANANA, 1));
+            if (tags.contains("8"))
+                popResource(level, blockPos, new ItemStack(ModItems.CHERRIES, 1));
+            if (tags.contains("9"))
+                popResource(level, blockPos, new ItemStack(ModItems.AVOCADO, 1));
+            if (tags.contains("10"))
+                popResource(level, blockPos, new ItemStack(ModItems.RAISINS, 1));
+            if (tags.contains("11"))
+                popResource(level, blockPos, new ItemStack(ModItems.SQUASH, 1));
+            if (tags.contains("12"))
+                popResource(level, blockPos, new ItemStack(ModItems.GUAVA, 1));
+            if (tags.contains("13"))
+                popResource(level, blockPos, new ItemStack(ModItems.MULTI_HYPHAE, 1));
+            if (tags.contains("14"))
+                popResource(level, blockPos, new ItemStack(ModItems.PEAR, 1));
+            if (tags.contains("15"))
+                popResource(level, blockPos, new ItemStack(ModItems.PLUM, 1));
+            if (tags.contains("16"))
+                popResource(level, blockPos, new ItemStack(ModItems.BEANS, 1));
+        }
+        
+        if (level.getRandom().nextFloat() < 0.01F)
+            popResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1));
+
         return blockState;
     }
 

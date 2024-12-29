@@ -98,6 +98,12 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WELL_FED_TALISMAN_MK4);
                         output.accept(ModItems.WELL_FED_TALISMAN_MK5);
 
+                        output.accept(ModItems.WEST_TALISMAN_MK1);
+                        output.accept(ModItems.WEST_TALISMAN_MK2);
+                        output.accept(ModItems.WEST_TALISMAN_MK3);
+
+                        output.accept(ModItems.ULTIMATE_TALISMAN_MKINF);
+
                         output.accept(ModItems.COLLECTION_TALISMAN_MK1);
                         output.accept(ModItems.COLLECTION_TALISMAN_MK2);
                         output.accept(ModItems.COLLECTION_TALISMAN_MK3);
