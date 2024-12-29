@@ -219,7 +219,7 @@ public class ModItems {
             List.of("§7Automatically compresses sixteen pollen into a compressed pollen.", "§7Compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
     public static final Item SUPER_POLLEN_COMPRESSOR = registerItem("super_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Automatically compresses sixteen compressed pollen into a super compressed pollen.", "§7Super compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
-    public static final Item SUPER_DUPER_POLLEN_COMPRESSOR = registerItem("super_duper_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
+    public static final Item MULTI_PURPOSE_COMPRESSOR = registerItem("multi_purpose_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Automatically compresses sixteen super compressed pollen into a super duper compressed pollen.", "§7Super duper compressed pollen can be converted to honey at the hives", "§7just like normal pollen, but in stacks of 1 or 4.")));
     public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
             List.of("§7Compresses fruits inside your inventory into jam.")));

@@ -86,7 +86,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.HONEY_WORMHOLE);
                         output.accept(ModItems.POLLEN_COMPRESSOR);
                         output.accept(ModItems.SUPER_POLLEN_COMPRESSOR);
-                        output.accept(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR);
+                        output.accept(ModItems.MULTI_PURPOSE_COMPRESSOR);
                         output.accept(ModItems.FRUIT_JAMMER);
                         output.accept(ModItems.HONEY_CONDENSER);
 

@@ -86,7 +86,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.HONEY_WORMHOLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
-        generator.generateFlatItem(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MULTI_PURPOSE_COMPRESSOR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.FRUIT_JAMMER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HONEY_CONDENSER, ModelTemplates.FLAT_ITEM);
 
