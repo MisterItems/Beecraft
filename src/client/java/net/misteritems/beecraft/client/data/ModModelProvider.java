@@ -13,8 +13,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.ResourceLocation;
-import net.misteritems.beecraft.block.ModBlocks;
-import net.misteritems.beecraft.block.PollenType;
+import net.misteritems.beecraft.block.*;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
@@ -36,10 +35,14 @@ public class ModModelProvider extends FabricModelProvider {
         createRedstoneLayer(generator);
         createAtomicLayer(generator);
         createToken(generator);
+
+        generator.createAirLikeBlock(ModBlocks.BEE_FORCE_FIELD, ModItems.BEE_FORCE_FIELD);
     }
 
     @Override
     public void generateItemModels(ItemModelGenerators generator) {
+        generator.generateFlatItem(ModItems.BEE_FORCE_FIELD, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.SCOOPER, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.RAKE, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.MAGNET, ModelTemplates.FLAT_HANDHELD_ITEM);
@@ -260,7 +263,6 @@ public class ModModelProvider extends FabricModelProvider {
                     )
             );
         }
-
         generator.itemModelOutput.accept(ModItems.POLLEN_BLOCK, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
@@ -268,38 +270,78 @@ public class ModModelProvider extends FabricModelProvider {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.SLIME_LAYER).with(PropertyDispatch.properties(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE)
                         .generate((height, type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.name));
-                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.name + "_" + height, textureMapping, generator.modelOutput);
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName()));
+                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
+        createSlimeLayerItem(generator);
+    }
+
+    private void createSlimeLayerItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.SLIME_LAYER, "_" + SlimeType.SLIME.getSerializedName() + "_1"));
+        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        for (SlimeType type : SlimeLayerBlock.TYPE.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_1")
+            );
+            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(SlimeLayerBlock.TYPE.getName(type)), unbaked));
+        }
+        generator.itemModelOutput.accept(ModItems.SLIME_LAYER, ItemModelUtils.select(new ItemBlockState(SlimeLayerBlock.TYPE.getName()), defaultModel, typeSwitch));
     }
 
     private void createRedstoneLayer(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.REDSTONE_LAYER).with(PropertyDispatch.property(RedstoneLayerBlock.TYPE)
                         .generate((type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type.name));
-                            ResourceLocation resourceLocation = ModModelTemplates.REDSTONE_LAYER.createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type.name, textureMapping, generator.modelOutput);
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName()));
+                            ResourceLocation resourceLocation = ModModelTemplates.REDSTONE_LAYER.createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName(), textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
+        createRedstoneLayerItem(generator);
+    }
+
+    private void createRedstoneLayerItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.REDSTONE_LAYER, "_" + RedstoneType.REDSTONE.getSerializedName()));
+        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        for (RedstoneType type : RedstoneLayerBlock.TYPE.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName())
+            );
+            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(RedstoneLayerBlock.TYPE.getName(type)), unbaked));
+        }
+        generator.itemModelOutput.accept(ModItems.REDSTONE_LAYER, ItemModelUtils.select(new ItemBlockState(RedstoneLayerBlock.TYPE.getName()), defaultModel, typeSwitch));
     }
 
     private void createAtomicLayer(BlockModelGenerators generator) {
         TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.ATOMIC_LAYER));
         ResourceLocation resourceLocation = ModModelTemplates.ATOMIC_LAYER.create(ModBlocks.ATOMIC_LAYER, textureMapping, generator.modelOutput);
         generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.ATOMIC_LAYER, resourceLocation));
+        generator.registerSimpleItemModel(ModBlocks.ATOMIC_LAYER, resourceLocation);
     }
 
     private void createToken(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.multiVariant(ModBlocks.TOKEN).with(PropertyDispatch.property(TokenBlock.TYPE)
                         .generate((type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.TOKEN, "_" + type.name));
-                            ResourceLocation resourceLocation = ModModelTemplates.TOKEN.createWithSuffix(ModBlocks.TOKEN, "_" + type.name, textureMapping, generator.modelOutput);
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.TOKEN, "_" + type.getSerializedName()));
+                            ResourceLocation resourceLocation = ModModelTemplates.TOKEN.createWithSuffix(ModBlocks.TOKEN, "_" + type.getSerializedName(), textureMapping, generator.modelOutput);
                             return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
                         })
                 ));
+        createTokenItem(generator);
+    }
+
+    private void createTokenItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.TOKEN, "_" + TokenType.BOMB.getSerializedName()));
+        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        for (TokenType type : TokenBlock.TYPE.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(ModBlocks.TOKEN, "_" + type.getSerializedName())
+            );
+            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(TokenBlock.TYPE.getName(type)), unbaked));
+        }
+        generator.itemModelOutput.accept(ModItems.TOKEN, ItemModelUtils.select(new ItemBlockState(TokenBlock.TYPE.getName()), defaultModel, typeSwitch));
     }
 }
