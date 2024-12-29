@@ -58,9 +58,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.COMPRESSED_POLLEN, "Compressed Pollen");
         builder.add(ModItems.SUPER_COMPRESSED_POLLEN, "Super Compressed Pollen");
         builder.add(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, "Super Duper Compressed Pollen");
-        builder.add(ModItems.FRUIT_JAMMER, "Fruit Jammer");
         builder.add(ModBlocks.SLIME_LAYER, "Slime Layer");
         builder.add(ModItems.HONEY, "Honey");
+        builder.add(ModItems.HONEY_JAR, "Honey Jar");
         builder.add(ModItems.SLIME_DROPS, "Slime Drops");
         builder.add(ModItems.ROYAL_JELLY, "Royal Jelly");
         builder.add(ModItems.MAJESTIC_JELLY, "Majestic Jelly");
@@ -85,6 +85,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.POLLEN_COMPRESSOR, "Pollen Compressor");
         builder.add(ModItems.SUPER_POLLEN_COMPRESSOR, "Super Pollen Compressor");
         builder.add(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR, "Super Duper Pollen Compressor");
+        builder.add(ModItems.FRUIT_JAMMER, "Fruit Jammer");
+        builder.add(ModItems.HONEY_CONDENSER, "Honey Condenser");
 
         builder.add(ModItems.STRENGTH_TALISMAN, "Strength Talisman");
 

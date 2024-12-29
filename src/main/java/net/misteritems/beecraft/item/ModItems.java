@@ -173,10 +173,10 @@ public class ModItems {
             List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")));
     public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
             List.of("§7Exchange super duper compressed pollen at the hive in stacks of 1 or 4.")));
-    public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
-            List.of("§7Compresses fruits inside your inventory into jam.")));
     public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
             List.of("§7Yummy honey, if you have this, the command is still processing.")));
+    public static final Item HONEY_JAR = registerItem("honey_jar", properties -> new DescriptionItem(properties,
+            List.of("§7Condensed honey, if you have this, the command is still processing.")));
     public static final Item SLIME_DROPS = registerItem("slime_drops", properties -> new SlimeDropItem(properties,
             List.of("§7Right click to place slime drops on your field at random.", "§7Works better when standing in the middle of a field.")));
     public static final Item ROYAL_JELLY = registerItem("royal_jelly", properties -> new DescriptionItem(properties,
@@ -221,7 +221,10 @@ public class ModItems {
             List.of("§7Automatically compresses sixteen compressed pollen into a super compressed pollen.", "§7Super compressed pollen can be converted to honey at the hives", "§7just like normal pollen, in stacks of 4 or 64.")));
     public static final Item SUPER_DUPER_POLLEN_COMPRESSOR = registerItem("super_duper_pollen_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Automatically compresses sixteen super compressed pollen into a super duper compressed pollen.", "§7Super duper compressed pollen can be converted to honey at the hives", "§7just like normal pollen, but in stacks of 1 or 4.")));
-
+    public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
+            List.of("§7Compresses fruits inside your inventory into jam.")));
+    public static final Item HONEY_CONDENSER = registerItem("honey_condenser", properties -> new DescriptionItem(properties,
+            List.of("§7Condenses honey into jars")));
 
     public static final Item STRENGTH_TALISMAN = registerItem("strength_talisman", properties -> new DescriptionItem(properties,
             List.of("§7A magical talisman, rewarded by the Coal Miner.",

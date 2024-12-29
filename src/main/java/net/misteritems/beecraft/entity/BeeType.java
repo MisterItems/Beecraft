@@ -65,7 +65,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON)),
     MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 65).add(TokenType.SPEED, 35).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON)),
-    MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 0.5F, SimpleWeightedRandomList.<TokenType>builder()
+    MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 1.0F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
             .add(TokenType.BOOST, 10)
             .add(TokenType.SLIME, 10)

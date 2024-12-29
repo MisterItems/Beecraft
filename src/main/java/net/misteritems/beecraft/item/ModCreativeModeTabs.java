@@ -61,8 +61,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.COMPRESSED_POLLEN);
                         output.accept(ModItems.SUPER_COMPRESSED_POLLEN);
                         output.accept(ModItems.SUPER_DUPER_COMPRESSED_POLLEN);
-                        output.accept(ModItems.FRUIT_JAMMER);
                         output.accept(ModItems.HONEY);
+                        output.accept(ModItems.HONEY_JAR);
                         output.accept(ModItems.SLIME_DROPS);
                         output.accept(ModItems.ROYAL_JELLY);
                         output.accept(ModItems.MAJESTIC_JELLY);
@@ -87,6 +87,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.POLLEN_COMPRESSOR);
                         output.accept(ModItems.SUPER_POLLEN_COMPRESSOR);
                         output.accept(ModItems.SUPER_DUPER_POLLEN_COMPRESSOR);
+                        output.accept(ModItems.FRUIT_JAMMER);
+                        output.accept(ModItems.HONEY_CONDENSER);
 
                         output.accept(ModItems.STRENGTH_TALISMAN);
 
