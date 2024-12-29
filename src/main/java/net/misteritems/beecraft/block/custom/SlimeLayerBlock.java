@@ -1,6 +1,7 @@
 package net.misteritems.beecraft.block.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -10,6 +11,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -65,7 +67,7 @@ public class SlimeLayerBlock extends Block {
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
         if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
-            int number = (2 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
+            int number = (3 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
 
 
             ItemStack mainhand = livingEntity.getMainHandItem();
@@ -149,7 +151,7 @@ public class SlimeLayerBlock extends Block {
 
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED)
-                number *= 2;
+                number *= 3;
 
             if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
                 number = (int) Math.round(number * 1.25);
@@ -160,14 +162,14 @@ public class SlimeLayerBlock extends Block {
                     number = (int) Math.round(number * 1.5);
 
                     if (level.getRandom().nextFloat() <= 0.05F && type == SlimeType.COAGULATED) {
-                        TokenType.slimeLayersSpawn(level, serverPlayer);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                     }
                     if (blockState.getValue(HEIGHT) >= 7) {
                         number = (int) Math.round(number * 1.25);
-                        TokenType.slimeLayersSpawn(level, serverPlayer);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -180,5 +182,11 @@ public class SlimeLayerBlock extends Block {
                 popResource(level, blockPos, new ItemStack(ModItems.HONEY, number % 99));
             } else popResource(level, blockPos, new ItemStack(ModItems.HONEY, number));
         }
+    }
+
+    public static ItemStack itemStack(ItemStack itemStack, SlimeType type) {
+        if (type == SlimeType.SLIME) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
+        return itemStack;
     }
 }

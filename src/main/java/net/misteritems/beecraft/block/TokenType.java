@@ -35,7 +35,7 @@ import java.util.HashSet;
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
     BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 9)),
-    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, player)),
+    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, false)),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
@@ -46,7 +46,7 @@ public enum TokenType implements StringRepresentable {
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
     REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
-    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> setCoagulatedSlime(level, player)),
+    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, true)),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 0.75F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
@@ -251,7 +251,7 @@ public enum TokenType implements StringRepresentable {
     private static void spawnRedstoneParticle(ServerLevel serverLevel, BlockPos above) {
         serverLevel.sendParticles(ModParticles.REDSTONE,
                 above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                10, 0.25, 0, 0.25, 1);
+                5, 0.25, 0, 0.25, 1);
     }
 
     public static void basicBombBreakPollen(Level level, Player player, BlockPos blockPos) {
@@ -416,7 +416,7 @@ public enum TokenType implements StringRepresentable {
             serverPlayer.connection.send(soundPacket);
         }
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
-        if (level instanceof ServerLevel serverLevel) {
+        if (level instanceof ServerLevel) {
             CollectorItem.breakPollen(level, player, cursor.below(3));
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST)) {
                 int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
@@ -431,104 +431,59 @@ public enum TokenType implements StringRepresentable {
     public static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
         serverLevel.sendParticles(ModParticles.BOMB,
                 above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                10, 0.25, 0, 0.25, 1);
+                5, 0.25, 0, 0.25, 1);
     }
 
-    public static void slimeLayersSpawn(ServerLevel level, ServerPlayer serverPlayer) {
+    public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated) {
         if (!level.isClientSide) {
-            BlockPos pos = serverPlayer.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();
             RandomSource random = level.getRandom();
-            for (int i = 0; i <= 25; i++) {
-                cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
-                cursor.setY(pos.getY());
-                cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));
-
+            for (int i = 0; i <= count; i++) {
+                cursor.setWithOffset(pos, random.nextIntBetweenInclusive(-3, 3), 0, random.nextIntBetweenInclusive(-3, 3));
                 BlockState cursorState = level.getBlockState(cursor);
                 boolean spawn = false;
-                if (cursorState.isAir())
-                    for (int i1 = 0; i1 < 2; i1++) {
-                        cursor.move(Direction.DOWN);
-                        BlockState glockstate = level.getBlockState(cursor);
-
-                        if (glockstate.is(ModBlocks.SLIME_LAYER)) {
-                            spawn = true;
-                            break;
-                        }
-                        if (glockstate.is(ModBlocks.POLLEN)) {
-                            cursor.move(Direction.UP);
-                            BlockState glockstate2 = level.getBlockState(cursor);
-                            if (glockstate2.is(ModBlocks.SLIME_LAYER)) {
+                if (cursorState.is(ModBlocks.SLIME_LAYER)) spawn = true;
+                else {
+                    if (cursorState.isAir())
+                        for (int i1 = 0; i1 < 2; i1++) {
+                            cursor.move(Direction.DOWN);
+                            BlockState glockstate = level.getBlockState(cursor);
+                            if (glockstate.is(ModBlocks.POLLEN)) {
+                                cursor.move(Direction.UP);
+                                if (!coagulated || level.getBlockState(cursor).is(ModBlocks.SLIME_LAYER)) spawn = true;
+                                break;
+                            } else if (glockstate.is(ModBlocks.SLIME_LAYER)) {
                                 spawn = true;
                                 break;
                             }
                         }
-                    }
-                else
-                    for (int i1 = 0; i1 < 2; i1++) {
-                        cursor.move(Direction.UP);
-                        BlockState glockstate = level.getBlockState(cursor);
-                        if ((glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
-                            spawn = true;
-                            break;
+                    else
+                        for (int i1 = 0; i1 < 2; i1++) {
+                            cursor.move(Direction.UP);
+                            BlockState glockstate = level.getBlockState(cursor);
+                            if ((!coagulated && glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
+                                spawn = true;
+                                break;
+                            }
                         }
-                    }
+                }
                 if (spawn) {
                     BlockState glurgstate = level.getBlockState(cursor);
                     BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState();
-                    if (glurgstate.isAir())
+                    BlockPos above = cursor.above();
+                    if (!coagulated && glurgstate.isAir()) {
                         level.setBlock(cursor, slimestate, Block.UPDATE_ALL);
-                    else if (glurgstate.is(ModBlocks.SLIME_LAYER))
-                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)).setValue(SlimeLayerBlock.TYPE, glurgstate.getValue(SlimeLayerBlock.TYPE)), Block.UPDATE_ALL);
-                }
-            }
-        }
-    }
-
-    public static void setCoagulatedSlime(ServerLevel level, ServerPlayer serverPlayer) {
-        if (!level.isClientSide) {
-            BlockPos pos = serverPlayer.blockPosition();
-            BlockPos.MutableBlockPos cursor = pos.mutable();
-            RandomSource random = level.getRandom();
-            for (int i = 0; i <= 25; i++) {
-                cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-3, 3));
-                cursor.setY(pos.getY());
-                cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-3, 3));
-
-                BlockState cursorState = level.getBlockState(cursor);
-                boolean spawn = false;
-                if (cursorState.isAir())
-                    for (int i1 = 0; i1 < 2; i1++) {
-                        cursor.move(Direction.DOWN);
-                        BlockState glockstate = level.getBlockState(cursor);
-
-                        if (glockstate.is(ModBlocks.SLIME_LAYER)) {
-                            spawn = true;
-                            break;
-                        }
-                        if (glockstate.is(ModBlocks.POLLEN)) {
-                            cursor.move(Direction.UP);
-                            BlockState glockstate2 = level.getBlockState(cursor);
-                            if (glockstate2.is(ModBlocks.SLIME_LAYER)) {
-                                spawn = true;
-                                break;
-                            }
-                        }
+                        if (particles)
+                            level.sendParticles(ModParticles.SLIME,
+                                    above.getX() + 0.5, above.getY() - 0.25, above.getZ() + 0.5,
+                                    10, 0.25, 0, 0.25, 1);
+                    } else if (glurgstate.is(ModBlocks.SLIME_LAYER)) {
+                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, coagulated ? glurgstate.getValue(SlimeLayerBlock.HEIGHT) : Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)).setValue(SlimeLayerBlock.TYPE, coagulated ? SlimeType.COAGULATED : glurgstate.getValue(SlimeLayerBlock.TYPE)), Block.UPDATE_ALL);
+                        if (particles)
+                            level.sendParticles(ModParticles.SLIME,
+                                    above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+                                    10, 0.25, 0, 0.25, 1);
                     }
-                else
-                    for (int i1 = 0; i1 < 2; i1++) {
-                        cursor.move(Direction.UP);
-                        BlockState glockstate = level.getBlockState(cursor);
-                        if ((glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
-                            spawn = true;
-                            break;
-                        }
-                    }
-                if (spawn) {
-                    BlockState glurgstate = level.getBlockState(cursor);
-                    BlockState slimestate = ModBlocks.SLIME_LAYER.defaultBlockState().setValue(SlimeLayerBlock.TYPE, SlimeType.COAGULATED);
-                    if (glurgstate.is(ModBlocks.SLIME_LAYER))
-                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT), SlimeLayerBlock.HEIGHT.max)), Block.UPDATE_ALL);
                 }
             }
         }

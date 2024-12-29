@@ -56,7 +56,7 @@ public class ModModelTemplates {
 
     public static final ModelTemplate ATOMIC_LAYER = create("template_atomic_layer", TextureSlot.ALL);
 
-    public static final ModelTemplate TOKEN = create("token", TextureSlot.ALL);
+    public static final ModelTemplate TOKEN = create("template_token", TextureSlot.ALL);
 
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);

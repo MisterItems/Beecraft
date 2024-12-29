@@ -2,6 +2,7 @@ package net.misteritems.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -12,11 +13,11 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityTicker;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -71,7 +72,7 @@ public class TokenBlock extends BaseEntityBlock {
     protected void entityInside(BlockState blockState, Level l, BlockPos blockPos, Entity entity) {
         if (entity instanceof ServerPlayer serverPlayer) {
             ServerLevel level = (ServerLevel) l;
-            level.removeBlock(blockPos, true);
+            level.removeBlock(blockPos, false);
 
             TokenType tokenType = blockState.getValue(TYPE);
 
@@ -164,7 +165,7 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     protected void tick(BlockState state, ServerLevel level, BlockPos pos, RandomSource random) {
         super.tick(state, level, pos, random);
-        level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+        level.removeBlock(pos, false);
     }
 
     @Nullable
@@ -177,5 +178,11 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
         return createTickerHelper(blockEntityType, ModBlockEntities.TOKEN, TokenBlockEntity::tick);
+    }
+
+    public static ItemStack itemStack(ItemStack itemStack, TokenType type) {
+        if (type == TokenType.BOMB) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
+        return itemStack;
     }
 }
