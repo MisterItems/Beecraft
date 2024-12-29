@@ -28,7 +28,6 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
-import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
@@ -512,15 +511,15 @@ public class CollectorItem extends DescriptionItem {
         }
     }
 
-    public static void breakPollen(Level level, Player player, BlockPos cursor) {
-        BlockState glockstate = level.getBlockState(cursor);
-        if (glockstate.is(ModBlocks.POLLEN) && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
-            level.setBlock(cursor, glockstate.getBlock().playerWillDestroy(level, cursor, glockstate, player), Block.UPDATE_ALL);
+    public static void breakPollen(Level level, Player player, BlockPos pos) {
+        BlockState glockstate = level.getBlockState(pos);
+        if (glockstate.getBlock() instanceof PollenBlock && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
+            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player), Block.UPDATE_ALL);
     }
 
-    public static void redstoneAbilityBreakPollen(Level level, Player player, BlockPos cursor) {
-        BlockState glockstate = level.getBlockState(cursor);
-        if (glockstate.is(ModBlocks.POLLEN))
-            level.setBlock(cursor, glockstate.getBlock().playerWillDestroy(level, cursor, glockstate, player), Block.UPDATE_ALL);
+    public static void redstoneAbilityBreakPollen(Level level, Player player, BlockPos pos) {
+        BlockState glockstate = level.getBlockState(pos);
+        if (glockstate.getBlock() instanceof PollenBlock)
+            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player), Block.UPDATE_ALL);
     }
 }

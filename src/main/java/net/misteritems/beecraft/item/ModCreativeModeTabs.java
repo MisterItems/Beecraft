@@ -10,7 +10,13 @@ import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.PollenType;
+import net.misteritems.beecraft.block.RedstoneType;
+import net.misteritems.beecraft.block.SlimeType;
+import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
+import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
+import net.misteritems.beecraft.block.custom.TokenBlock;
 
 public class ModCreativeModeTabs {
     public static final ResourceKey<CreativeModeTab> BEECRAFT_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "beecraft"));
@@ -18,13 +24,16 @@ public class ModCreativeModeTabs {
             FabricItemGroup.builder()
                     .icon(() -> new ItemStack(ModItems.POLLEN_BLOCK))
                     .displayItems((parameters, output) -> {
-                        for (PollenType type : PollenType.values())
+                        for (PollenType type : PollenBlock.TYPE.getPossibleValues())
                             for (int i = PollenBlock.COUNT.min; i <= PollenBlock.COUNT.max; i++)
                                 output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK), type, i));
+                        for (SlimeType type : SlimeLayerBlock.TYPE.getPossibleValues())
+                            output.accept(SlimeLayerBlock.itemStack(new ItemStack(ModItems.SLIME_LAYER), type));
+                        for (RedstoneType type : RedstoneLayerBlock.TYPE.getPossibleValues())
+                            output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type));
+                        for (TokenType type : TokenBlock.TYPE.getPossibleValues())
+                            output.accept(TokenBlock.itemStack(new ItemStack(ModItems.TOKEN), type));
 
-                        output.accept(ModItems.SLIME_LAYER);
-                        output.accept(ModItems.REDSTONE_LAYER);
-                        output.accept(ModItems.TOKEN);
                         output.accept(ModItems.BEE_FORCE_FIELD);
 
                         output.accept(ModItems.SCOOPER);

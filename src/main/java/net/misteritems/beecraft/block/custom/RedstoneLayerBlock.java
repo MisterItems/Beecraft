@@ -1,9 +1,12 @@
 package net.misteritems.beecraft.block.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.TransparentBlock;
@@ -60,5 +63,11 @@ public class RedstoneLayerBlock extends TransparentBlock {
             serverLevel.sendParticles(ModParticles.REDSTONE,
                     pos.getX(), pos.getY(), pos.getZ(),
                     1, 0, 0.3, 0, 1);
+    }
+
+    public static ItemStack itemStack(ItemStack itemStack, RedstoneType type) {
+        if (type == RedstoneType.REDSTONE) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
+        return itemStack;
     }
 }

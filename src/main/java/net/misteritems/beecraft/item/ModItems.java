@@ -13,6 +13,9 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
+import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.food.ModFoods;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -25,11 +28,10 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class ModItems {
-
     public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName());
-    public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER);
-    public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER);
-    public static final Item TOKEN = registerBlock(ModBlocks.TOKEN);
+    public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SlimeLayerBlock.TYPE));
+    public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, RedstoneLayerBlock.TYPE));
+    public static final Item TOKEN = registerBlock(ModBlocks.TOKEN, (block, properties) -> new PropertyDescriptionItem<>(block, properties, TokenBlock.TYPE));
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
 
     //TOOLS
