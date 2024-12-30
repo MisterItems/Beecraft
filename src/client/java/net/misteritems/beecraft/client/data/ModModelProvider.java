@@ -175,6 +175,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.MISSING_TEXTURE_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.FORMIDI_BOMB_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CRYSTAL_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.OOZED_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MONSOON_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.NOTE_BLOCK_BEE_ICON, ModelTemplates.FLAT_ITEM);

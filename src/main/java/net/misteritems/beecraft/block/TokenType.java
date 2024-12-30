@@ -63,6 +63,7 @@ public enum TokenType implements StringRepresentable {
                     ModBlocks.ATOMIC_LAYER.defaultBlockState()
             )),
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
+    OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.OOZED, 300, 4)),
 
     ;
     public final String name;
@@ -505,7 +506,7 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void growFlowers(ServerLevel level, BlockPos pos) {
-        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 0, 1))) {
+        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
             BlockState state = level.getBlockState(cursor);
             if (state.is(ModBlocks.POLLEN))
                 level.setBlock(cursor, state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 5, PollenBlock.HEIGHT.min)), 3);
