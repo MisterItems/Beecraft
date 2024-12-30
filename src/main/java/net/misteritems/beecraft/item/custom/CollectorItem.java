@@ -133,7 +133,7 @@ public class CollectorItem extends DescriptionItem {
         return super.use(l, p, interactionHand);
     }
 
-    public static final PollenModification[] NEWTON = PatternUtils.readPattern(new BlockPos(2, 0, 4),
+    public static final PollenModification[] TRAJECTORIAL_NEWTONS_SCOOPER = PatternUtils.readPattern(new BlockPos(2, 0, 4),
             " | |1| | ",
             " |1|1|1| ",
             " |1|1|1| ",
@@ -286,7 +286,7 @@ public class CollectorItem extends DescriptionItem {
                 cursor.move(down);
                 breakPollen(level, player, cursor);
             } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
-                for (PollenModification modification : NEWTON)
+                for (PollenModification modification : TRAJECTORIAL_NEWTONS_SCOOPER)
                     breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
             } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 cursor.move(up);
