@@ -26,6 +26,7 @@ import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import net.misteritems.beecraft.entity.BeeType;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.entity.ModEntityDataSerializers;
@@ -111,7 +112,10 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 Optional<TokenType> optionalType = type.whatever.getRandomValue(random);
                                 if (optionalType.isPresent()) {
                                     BlockState tokenState = ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, optionalType.get());
-                                    level().setBlock(blow.above(), tokenState, 3);
+                                    BlockPos tokenPos = blow.above();
+                                    level().setBlock(tokenPos, tokenState, 3);
+                                    if (level().getBlockEntity(tokenPos) instanceof TokenBlockEntity blockEntity)
+                                        blockEntity.ownerUUID = getOwnerUUID();
                                 }
                             }
                         }
@@ -171,8 +175,9 @@ public class BeecraftBee extends Bee implements OwnableEntity {
         entityData.set(DATA_TYPE, type);
     }
 
+    @Nullable
     @Override
-    public @Nullable UUID getOwnerUUID() {
+    public UUID getOwnerUUID() {
         return entityData.get(DATA_OWNERUUID_ID).orElse(null);
     }
 

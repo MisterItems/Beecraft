@@ -685,7 +685,7 @@ public class ModItems {
     public static final Item PEPSI = registerItem("pepsi", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK),
             List.of("§7A fizzy drink, quite literary tastes the same as coca-cola.", "§7Grants a 25% instant conversion chance.", "§7Also grants 30% more honey from slime.", "§7This effect lasts for 5 minutes.")));
     public static final Item VIAL_OF_UNSTABLE_SLIME = registerItem("vial_of_unstable_slime", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.UNSTABLE_SLIME),
-            List.of("§7A very unstable substance, which tastes... Sweet?.", "§7Grants 100% more slime.", "§7Also multiplies slime by x1.25.", "§7This effect lasts for 10 minutes.")));
+            List.of("§7A very unstable substance, which tastes... Sweet?.", "§7Grants 100% more honey from slime.", "§7Also multiplies honey from slime by x1.25.", "§7This effect lasts for 10 minutes.")));
 
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",

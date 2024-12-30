@@ -23,6 +23,7 @@ import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
+import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.custom.CollectorItem;
@@ -103,15 +104,23 @@ public enum TokenType implements StringRepresentable {
                 advancedBombBreakPollen(level, player, found);
             else basicBombBreakPollen(level, player, found);
         }
-        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F)
-            level.setBlock(pos.above(), ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F) {
+            BlockPos above = pos.above();
+            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+        }
     }
 
     public static void megaBomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) advancedBombBreakPollen(level, player, found);
-        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F)
-            level.setBlock(pos.above(), ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F) {
+            BlockPos above = pos.above();
+            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+        }
     }
 
     @Nullable

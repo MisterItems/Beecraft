@@ -5,14 +5,20 @@ import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.level.EntityGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class TokenBlockEntity extends BlockEntity {
+import java.util.UUID;
+
+public class TokenBlockEntity extends BlockEntity implements OwnableEntity {
+    public UUID ownerUUID = null;
     public long disappearTime = Long.MIN_VALUE;
 
     public TokenBlockEntity(BlockPos pos, BlockState blockState) {
@@ -41,13 +47,14 @@ public class TokenBlockEntity extends BlockEntity {
     @Override
     protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.saveAdditional(tag, registries);
-        saveDisappearTime(tag);
+        saveSynched(tag);
     }
 
     @Override
     protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
         super.loadAdditional(tag, registries);
         if (tag.contains("disappear_time")) disappearTime = tag.getLong("disappear_time");
+        if (tag.contains("owner")) ownerUUID = tag.getUUID("owner");
     }
 
     @Override
@@ -59,11 +66,23 @@ public class TokenBlockEntity extends BlockEntity {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         CompoundTag tag = new CompoundTag();
-        saveDisappearTime(tag);
+        saveSynched(tag);
         return tag;
     }
 
-    public void saveDisappearTime(CompoundTag tag) {
+    public void saveSynched(CompoundTag tag) {
         tag.putLong("disappear_time", disappearTime);
+        if (getOwnerUUID() != null) tag.putUUID("owner", getOwnerUUID());
+    }
+
+    @Nullable
+    @Override
+    public UUID getOwnerUUID() {
+        return ownerUUID;
+    }
+
+    @Override
+    public EntityGetter level() {
+        return getLevel();
     }
 }
