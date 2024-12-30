@@ -139,6 +139,8 @@ public class SlimeLayerBlock extends Block {
 
             if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
                 number++;
+            if (livingEntity.hasEffect(ModMobEffects.UNSTABLE_SLIME))
+                number++;
             if (livingEntity.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
                 number++;
 
@@ -150,6 +152,10 @@ public class SlimeLayerBlock extends Block {
 
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
                 number++;
+
+//mult
+            if (livingEntity.hasEffect(ModMobEffects.UNSTABLE_SLIME))
+                number *= 1.25F;
 
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
                 number *= 2;

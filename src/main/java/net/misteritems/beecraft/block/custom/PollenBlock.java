@@ -508,9 +508,9 @@ public class PollenBlock extends Block {
             if (itemStack.is(ModItems.POLLEN_HELMET))
                 fruitChance += 0.02F;
             if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                fruitChance *= 0.025F;
+                fruitChance += 0.025F;
             if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
-                fruitChance *= 0.03F;
+                fruitChance += 0.03F;
         }
 
         if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
