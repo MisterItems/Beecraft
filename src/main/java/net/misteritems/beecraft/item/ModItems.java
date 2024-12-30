@@ -227,7 +227,7 @@ public class ModItems {
                     "§7Turns sixteen compressed pollen to one super compressed",
                     "§7pollen.",
                     "§7Turns sixteen super compressed pollen to one super duper",
-                    "compressed pollen.",
+                    "§7compressed pollen.",
                     "",
                     "§7Turns 64 of any fruit into its jam type.",
                     "§7Condenses 64 honey into a honey jar"
