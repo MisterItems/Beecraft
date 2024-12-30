@@ -153,7 +153,10 @@ public class SlimeLayerBlock extends Block {
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
                 number++;
 
-//mult
+            //mult
+            if (livingEntity.hasEffect(ModMobEffects.OOZED))
+                number *= (float) (1 + ((livingEntity.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.1));
+
             if (livingEntity.hasEffect(ModMobEffects.UNSTABLE_SLIME))
                 number *= 1.25F;
 

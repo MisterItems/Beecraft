@@ -173,6 +173,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MISSING_TEXTURE_BEE_ICON, "Missing Texture Bee");
         builder.add(ModItems.FORMIDI_BOMB_BEE_ICON, "Formidi-Bomb Bee");
         builder.add(ModItems.CRYSTAL_BEE_ICON, "Crystal Bee");
+        builder.add(ModItems.OOZED_BEE_ICON, "Oozed Bee");
 
         builder.add(ModItems.MONSOON_BEE_ICON, "Monsoon Bee");
         builder.add(ModItems.NOTE_BLOCK_BEE_ICON, "Note Block Bee");
@@ -242,6 +243,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.CRIT_CHANCE.value(), "Crit Chance");
         builder.add(ModMobEffects.BOMB_CHAIN.value(), "Bomb Chain");
         builder.add(ModMobEffects.OPTIMISATION.value(), "Optimisation");
+        builder.add(ModMobEffects.OOZED.value(), "Oozed");
 
         builder.add(ModMobEffects.WHITE_POWDER.value(), "White Powder");
         builder.add(ModMobEffects.YELLOW_POWDER.value(), "Yellow Powder");

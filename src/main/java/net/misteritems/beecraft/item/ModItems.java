@@ -580,6 +580,8 @@ public class ModItems {
             List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
+    public static final Item OOZED_BEE_ICON = registerItem("oozed_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§bOUTSTANDING", "§7Can spawn either - slimedrop tokens, or oozed tokens.", "§7Oozing tokens can stack to V, and gives you a", "§7small speed reduction, but grants you x1.1 slime per level.")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Doesn't spawn any tokens, but whenever this bee", "§7collects, it grows the flowers around the collection spot", "§7in a 3x3 area by quite a lot.", "§7This bee collects extremely fast!")));

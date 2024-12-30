@@ -31,6 +31,7 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
     private static final ResourceLocation MISSING_TEXTURE = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/missing_texture_bee.png");
     private static final ResourceLocation FORMIDI_BOMB = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/formidi_bomb_bee.png");
     private static final ResourceLocation CRYSTAL = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/crystal_bee.png");
+    private static final ResourceLocation OOZED = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/oozed_bee.png");
 
     private static final ResourceLocation MONSOON = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/monsoon_bee.png");
     private static final ResourceLocation METALLIC = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/note_block_bee.png");
@@ -63,6 +64,7 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
             case NOTE_BLOCK -> METALLIC;
             case FORMIDI_BOMB -> FORMIDI_BOMB;
             case CRYSTAL -> CRYSTAL;
+            case OOZED -> OOZED;
 
             case MONSOON -> MONSOON;
             case MISSING_TEXTURE -> MISSING_TEXTURE;

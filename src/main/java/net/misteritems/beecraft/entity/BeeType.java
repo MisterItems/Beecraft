@@ -58,6 +58,8 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.FORMIDI_BOMB_BEE_ICON), false),
     CRYSTAL("crystal", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.CRYSTAL),
             () -> new ItemStack(ModItems.CRYSTAL_BEE_ICON), false),
+    OOZED("oozed", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.SLIME, 50).add(TokenType.OOZED, 50).build(),
+            () -> new ItemStack(ModItems.OOZED_BEE_ICON), false),
 
     MONSOON("monsoon", UniformInt.of(100, 150), 0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON), true),
@@ -126,10 +128,11 @@ public enum BeeType implements StringRepresentable {
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> blasphemousJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
-            .add(NOTE_BLOCK, 30)
-            .add(FORMIDI_BOMB, 25)
-            .add(CRYSTAL, 25)
-            .add(ATOMIC, 20)
+            .add(NOTE_BLOCK, 25)
+            .add(ATOMIC, 25)
+            .add(OOZED, 20)
+            .add(FORMIDI_BOMB, 15)
+            .add(CRYSTAL, 15)
             .build();
 
     public static final SimpleWeightedRandomList<BeeType> eventJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
