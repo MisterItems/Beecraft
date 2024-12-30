@@ -34,6 +34,8 @@ import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.util.PatternUtils;
+import net.misteritems.beecraft.util.PollenModification;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -130,6 +132,14 @@ public class CollectorItem extends DescriptionItem {
         }
         return super.use(l, p, interactionHand);
     }
+
+    public static final PollenModification[] NEWTON = PatternUtils.readPattern(new BlockPos(2, 0, 4),
+            " | |1| | ",
+            " |1|1|1| ",
+            " |1|1|1| ",
+            "1|1|1|1|1",
+            " |1| |1| "
+    );
 
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
@@ -276,51 +286,8 @@ public class CollectorItem extends DescriptionItem {
                 cursor.move(down);
                 breakPollen(level, player, cursor);
             } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(right, 2);
-                breakPollen(level, player, cursor);
-
-                cursor.move(up);
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(right, 3);
-                breakPollen(level, player, cursor);
-
-                cursor.move(right);
-                breakPollen(level, player, cursor);
-
-                cursor.move(up);
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
-                cursor.move(up);
-                breakPollen(level, player, cursor);
-
-                cursor.move(right);
-                breakPollen(level, player, cursor);
-
-                cursor.move(right);
-                breakPollen(level, player, cursor);
-
-                cursor.move(up);
-                cursor.move(left);
-                breakPollen(level, player, cursor);
-
+                for (PollenModification modification : NEWTON)
+                    breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
             } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 cursor.move(up);
                 breakPollen(level, player, cursor);

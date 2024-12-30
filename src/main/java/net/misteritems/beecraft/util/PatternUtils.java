@@ -19,8 +19,8 @@ public class PatternUtils {
      * <p>
      * | -> separator
      */
-    public static PollenBreakPos[] readPattern(BlockPos center, String... pattern) {
-        ArrayList<PollenBreakPos> positions = new ArrayList<>();
+    public static PollenModification[] readPattern(BlockPos center, String... pattern) {
+        ArrayList<PollenModification> positions = new ArrayList<>();
         for (int z = pattern.length - 1; z >= 0; z--) {
             String zSlice = pattern[z];
             String[] values = zSlice.split("\\|");
@@ -28,15 +28,15 @@ public class PatternUtils {
                 String value = values[x];
                 if (value.matches("\\d")) {
                     int layers = Integer.parseInt(value);
-                    PollenBreakPos pos = new PollenBreakPos(new BlockPos(x - center.getX(), 0, z - center.getZ()), layers);
+                    PollenModification pos = new PollenModification(new BlockPos(x - center.getX(), 0, z - center.getZ()), layers);
                     positions.add(pos);
                 }
             }
         }
-        return positions.toArray(new PollenBreakPos[0]);
+        return positions.toArray(new PollenModification[0]);
     }
-    
-    public BlockPos rotate(BlockPos pos, int times, BlockPos center) {
+
+    public static BlockPos rotate(BlockPos pos, int times, BlockPos center) {
         times = ((times % 4) + 4) % 4;
         if (times == 0) return pos;
         BlockPos.MutableBlockPos cursor = pos.mutable();
@@ -50,7 +50,33 @@ public class PatternUtils {
         return cursor.immutable();
     }
 
-    public BlockPos rotate(BlockPos pos, Direction direction, BlockPos center) {
-        return rotate(pos, direction.get2DDataValue(), center);
+    public static BlockPos rotate(BlockPos pos, int times) {
+        times = ((times % 4) + 4) % 4;
+        if (times == 0) return pos;
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        for (int i = 0; i < times; i++) {
+            int temp = cursor.getX();
+            cursor.setX(cursor.getZ());
+            cursor.setZ(-temp);
+        }
+        return cursor.immutable();
+    }
+
+    public static int toRotations(Direction direction) {
+        return switch (direction) {
+            case NORTH -> 0;
+            case SOUTH -> 2;
+            case WEST -> 1;
+            case EAST -> 3;
+            default -> -1;
+        };
+    }
+
+    public static BlockPos rotate(BlockPos pos, Direction direction, BlockPos center) {
+        return rotate(pos, toRotations(direction), center);
+    }
+
+    public static BlockPos rotate(BlockPos pos, Direction direction) {
+        return rotate(pos, toRotations(direction));
     }
 }

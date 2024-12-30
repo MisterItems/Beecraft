@@ -10,38 +10,38 @@ import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.custom.CollectorItem;
 import net.misteritems.beecraft.util.PatternUtils;
-import net.misteritems.beecraft.util.PollenBreakPos;
+import net.misteritems.beecraft.util.PollenModification;
 
 public class BombChainEffect extends MobEffect {
     public BombChainEffect(MobEffectCategory category, int color) {
         super(category, color);
     }
 
-    public static final PollenBreakPos[] I_II = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] I_II = PatternUtils.readPattern(new BlockPos(1, 0, 1),
             " |2| ",
             "2|2|2",
             " |2| "
     );
-    public static final PollenBreakPos[] III_V = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] III_V = PatternUtils.readPattern(new BlockPos(1, 0, 1),
             "2|3|2",
             "3|3|3",
             "2|3|2"
     );
-    public static final PollenBreakPos[] VI_VII = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+    public static final PollenModification[] VI_VII = PatternUtils.readPattern(new BlockPos(2, 0, 2),
             " | |2| | ",
             " |3|4|3| ",
             "2|4|4|4|2",
             " |3|4|3| ",
             " | |2| | "
     );
-    public static final PollenBreakPos[] VIII_IX = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+    public static final PollenModification[] VIII_IX = PatternUtils.readPattern(new BlockPos(2, 0, 2),
             " |3|4|3| ",
             "3|4|4|4|3",
             "4|4|4|4|4",
             "3|4|4|4|3",
             " |3|4|3| "
     );
-    public static final PollenBreakPos[] X = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+    public static final PollenModification[] X = PatternUtils.readPattern(new BlockPos(2, 0, 2),
             "5|5|5|5|5",
             "5|5|5|5|5",
             "5|5|5|5|5",
@@ -52,7 +52,7 @@ public class BombChainEffect extends MobEffect {
     @Override
     public boolean applyEffectTick(ServerLevel serverLevel, LivingEntity livingEntity, int amplifier) {
         if (!livingEntity.level().isClientSide && livingEntity instanceof ServerPlayer player) {
-            PollenBreakPos[] positions = switch (amplifier) {
+            PollenModification[] positions = switch (amplifier) {
                 case 0, 1 -> I_II;
                 case 2, 3, 4 -> III_V;
                 case 5, 6 -> VI_VII;
@@ -62,7 +62,7 @@ public class BombChainEffect extends MobEffect {
             BlockPos pos = TokenType.findFirstPollenBelow(serverLevel, livingEntity.blockPosition(), 8);
             if (pos == null) pos = livingEntity.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();
-            for (PollenBreakPos destroyPos : positions) {
+            for (PollenModification destroyPos : positions) {
                 BlockPos offset = destroyPos.pos();
                 int layers = destroyPos.layers();
                 cursor.setWithOffset(pos, offset);
