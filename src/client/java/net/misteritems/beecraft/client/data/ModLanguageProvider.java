@@ -258,6 +258,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
         builder.add(ModMobEffects.UNSTABLE_SLIME.value(), "Unstable Slime");
 
+        builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 
+        builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
     }
 }

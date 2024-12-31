@@ -651,7 +651,7 @@ public class ModItems {
             List.of("§7Some squash jam, made from 64 squashes.")));
     public static final Item GUAVA_JAM = registerItem("guava_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some guava jam, made from 64 guavas.")));
-    public static final Item MULTI_HYPHAE_JAM = registerItem("multi_hyphae_jam", properties -> new DescriptionItem(properties,
+    public static final Item MULTI_HYPHAE_JAM = registerItem("multi_hyphae_jam", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.MULTI_HYPHAE_JAM),
             List.of("§7Some multi-hyphae jam, made from 64 multi-hyphaes.", "§cThis is poison.")));
     public static final Item PEAR_JAM = registerItem("pear_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some pear jam, made from 64 pears.")));

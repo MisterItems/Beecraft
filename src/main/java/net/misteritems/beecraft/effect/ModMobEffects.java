@@ -10,6 +10,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.effect.custom.BombChainEffect;
+import net.misteritems.beecraft.effect.custom.HyphaeJamMobEffect;
 
 public class ModMobEffects {
     public static final Holder<MobEffect> INSTANT_CONVERSION = register("instant_conversion", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
@@ -41,6 +42,7 @@ public class ModMobEffects {
     public static final Holder<MobEffect> DASTARDLY_DAIQUIRI = register("dastardly_daiquiri", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> FIZZY_DRINK = register("fizzy_drink", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> UNSTABLE_SLIME = register("unstable_slime", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> REALLY_DRANK_IT = register("really_drank_it", new HyphaeJamMobEffect(MobEffectCategory.HARMFUL, 0x888888));
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string), mobEffect);

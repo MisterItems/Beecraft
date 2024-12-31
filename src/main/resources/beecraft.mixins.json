@@ -4,6 +4,7 @@
   "package": "net.misteritems.beecraft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
+    "DamageSourcesMixin",
     "PlayerListMixin",
     "PlayerMixin",
     "ServerPlayerMixin"
