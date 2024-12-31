@@ -7,10 +7,13 @@ import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import net.misteritems.beecraft.client.particle.*;
 import net.misteritems.beecraft.client.renderer.ModShaders;
 import net.misteritems.beecraft.client.renderer.bee.BeecraftBeeRenderer;
+import net.misteritems.beecraft.client.renderer.blockentity.TokenBlockEntityRenderer;
 import net.misteritems.beecraft.client.renderer.sprout.SproutModel;
 import net.misteritems.beecraft.client.renderer.sprout.SproutRenderer;
 import net.misteritems.beecraft.client.screen.HoneyPackScreen;
@@ -36,5 +39,6 @@ public class BeecraftClient implements ClientModInitializer {
         EntityRendererRegistry.register(ModEntities.BEE, BeecraftBeeRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.SPROUT, SproutRenderer::new);
+        BlockEntityRenderers.register(ModBlockEntities.TOKEN, TokenBlockEntityRenderer::new);
     }
 }

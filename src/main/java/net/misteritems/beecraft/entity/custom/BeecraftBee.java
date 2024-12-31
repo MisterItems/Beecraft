@@ -88,12 +88,14 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                     }
                 }
             }
+            int avgCollectionTime = (type.collectionInterval.getMinValue() + type.collectionInterval.getMaxValue()) / 2;
             if (from != null && to != null) {
-                if (collectionTimer <= 40) {
-                    float factor = collectionTimer * 0.025F;
+                float forty = avgCollectionTime / 7.5F;
+                if (collectionTimer <= forty) {
+                    float factor = collectionTimer / forty;
                     setPos(Mth.lerp(factor, from, to));
-                } else if (collectionTimer <= 80) {
-                    if (collectionTimer == 60) {
+                } else if (collectionTimer <= avgCollectionTime / 3.75F) {
+                    if (collectionTimer == avgCollectionTime / 5.0F) {
                         BlockPos blow = BlockPos.containing(to).below();
                         if (owner instanceof Player player) {
                             if (player instanceof ServerPlayer serverPlayer) {
@@ -120,8 +122,8 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                             }
                         }
                     }
-                } else if (collectionTimer <= 120) {
-                    float factor = (collectionTimer - 80) * 0.025F;
+                } else if (collectionTimer <= avgCollectionTime / 2.5F) {
+                    float factor = (collectionTimer - 2 * forty) / forty;
                     setPos(Mth.lerp(factor, to, from));
                     BlockPos blow = BlockPos.containing(to).below();
                     taken.remove(blow);
