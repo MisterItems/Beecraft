@@ -16,7 +16,6 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -34,7 +33,6 @@ import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
-import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
@@ -57,7 +55,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     public abstract void tick();
 
     @Shadow
-    public abstract @Nullable ItemEntity drop(ItemStack itemStack, boolean includeThrowerName);
+    public abstract Inventory getInventory();
 
     @Unique
     private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);

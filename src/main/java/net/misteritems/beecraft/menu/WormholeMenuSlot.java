@@ -4,10 +4,10 @@ import net.minecraft.world.Container;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
-public class HoneyWormholeMenuSlot extends Slot {
+public class WormholeMenuSlot extends Slot {
     private final WormholeMenu menu;
 
-    public HoneyWormholeMenuSlot(WormholeMenu menu, Container container, int i, int j, int k) {
+    public WormholeMenuSlot(WormholeMenu menu, Container container, int i, int j, int k) {
         super(container, i, j, k);
         this.menu = menu;
     }

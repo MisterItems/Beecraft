@@ -70,7 +70,7 @@ public class TokenBlock extends BaseEntityBlock {
 
     @Override
     protected void entityInside(BlockState blockState, Level l, BlockPos blockPos, Entity entity) {
-        if (entity instanceof ServerPlayer serverPlayer && l.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.ownerUUID == null || serverPlayer.equals(blockEntity.getOwner()))) {
+        if (entity instanceof ServerPlayer serverPlayer && l.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.getOwner() == null || serverPlayer.equals(blockEntity.getOwner()))) {
             ServerLevel level = (ServerLevel) l;
             level.removeBlock(blockPos, false);
 
