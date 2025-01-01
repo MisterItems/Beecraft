@@ -34,11 +34,11 @@ public class Sprout extends Entity {
     public static final EntityDataAccessor<Long> END = SynchedEntityData.defineId(Sprout.class, EntityDataSerializers.LONG);
     public static final EntityDataAccessor<SproutRarity> RARITY = SynchedEntityData.defineId(Sprout.class, ModEntityDataSerializers.SPROUT_RARITY);
     public static final SimpleWeightedRandomList<SproutRarity> RARITIES = SimpleWeightedRandomList.<SproutRarity>builder()
-            .add(SproutRarity.BASIC, 120)
-            .add(SproutRarity.RARE, 30)
-            .add(SproutRarity.EPIC, 14)
+            .add(SproutRarity.BASIC, 75)
+            .add(SproutRarity.RARE, 25)
+            .add(SproutRarity.EPIC, 12)
             .add(SproutRarity.LEGENDARY, 6)
-            .add(SproutRarity.SUPREME, 1)
+            .add(SproutRarity.SUPREME, 3)
             .build();
     public int time = 0;
 

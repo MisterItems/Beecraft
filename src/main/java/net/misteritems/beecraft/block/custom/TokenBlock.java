@@ -80,6 +80,14 @@ public class TokenBlock extends BaseEntityBlock {
             serverPlayer.connection.send(soundPacket);
 
             int tokenDoMultiplier = 1;
+            ItemStack mainhand = serverPlayer.getMainHandItem();
+
+            if (level.getRandom().nextFloat() <= 0.1F &&
+                    (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ||
+                            mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) ||
+                            mainhand.is(ModItems.EXPLOSCYTHE_EX)))
+                tokenDoMultiplier++;
+
 
             /////////////////////////armor
             for (ItemStack itemStack : serverPlayer.getArmorAndBodyArmorSlots()) {

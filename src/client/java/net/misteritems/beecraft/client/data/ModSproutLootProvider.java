@@ -75,7 +75,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         output.accept(ModLootTables.SPROUT_BANANA_BASIC, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(50.0F))
-                        .add(LootItem.lootTableItem(ModItems.BANANA))
+                        .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -84,8 +84,8 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_FIG_BASIC, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
+                        .add(LootItem.lootTableItem(ModItems.BANANA))
                         .setRolls(ConstantValue.exactly(50.0F))
-                        .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -188,7 +188,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         /// //////////////////////////////////
         output.accept(ModLootTables.SPROUT_APPLE_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.OAK_APPLE))
                 )
                 .withPool(LootPool.lootPool()
@@ -198,7 +198,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_APRICOT_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.APRICOT))
                 )
                 .withPool(LootPool.lootPool()
@@ -208,7 +208,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_ELDERBERRY_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.ELDERBERRIES))
                 )
                 .withPool(LootPool.lootPool()
@@ -218,7 +218,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_GRAPES_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.GRAPES))
                 )
                 .withPool(LootPool.lootPool()
@@ -228,7 +228,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_OLIVE_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.OLIVE))
                 )
                 .withPool(LootPool.lootPool()
@@ -238,7 +238,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_BANANA_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.BANANA))
                 )
                 .withPool(LootPool.lootPool()
@@ -248,7 +248,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_FIG_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
@@ -258,7 +258,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_CHERRY_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.CHERRIES))
                 )
                 .withPool(LootPool.lootPool()
@@ -268,7 +268,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_AVOCADO_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.AVOCADO))
                 )
                 .withPool(LootPool.lootPool()
@@ -278,7 +278,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_RAISINS_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.RAISINS))
                 )
                 .withPool(LootPool.lootPool()
@@ -288,7 +288,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_SQUASH_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.SQUASH))
                 )
                 .withPool(LootPool.lootPool()
@@ -298,7 +298,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_GUAVA_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.GUAVA))
                 )
                 .withPool(LootPool.lootPool()
@@ -308,7 +308,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_MULTI_HYPHAE_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.MULTI_HYPHAE))
                 )
                 .withPool(LootPool.lootPool()
@@ -318,7 +318,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_PEAR_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.PEAR))
                 )
                 .withPool(LootPool.lootPool()
@@ -328,7 +328,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_PLUM_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.PLUM))
                 )
                 .withPool(LootPool.lootPool()
@@ -338,7 +338,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_BEANS_RARE, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(100.0F))
+                        .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.BEANS))
                 )
                 .withPool(LootPool.lootPool()
@@ -679,7 +679,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         /// ////////////////////////////////////
         output.accept(ModLootTables.SPROUT_APPLE_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.OAK_APPLE))
                 )
                 .withPool(LootPool.lootPool()
@@ -689,7 +689,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_APRICOT_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.APRICOT))
                 )
                 .withPool(LootPool.lootPool()
@@ -699,7 +699,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_ELDERBERRY_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.ELDERBERRIES))
                 )
                 .withPool(LootPool.lootPool()
@@ -709,7 +709,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_GRAPES_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.GRAPES))
                 )
                 .withPool(LootPool.lootPool()
@@ -719,7 +719,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_OLIVE_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.OLIVE))
                 )
                 .withPool(LootPool.lootPool()
@@ -729,7 +729,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_BANANA_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.BANANA))
                 )
                 .withPool(LootPool.lootPool()
@@ -739,7 +739,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_FIG_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
@@ -749,7 +749,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_CHERRY_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.CHERRIES))
                 )
                 .withPool(LootPool.lootPool()
@@ -759,7 +759,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_AVOCADO_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.AVOCADO))
                 )
                 .withPool(LootPool.lootPool()
@@ -769,7 +769,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_RAISINS_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.RAISINS))
                 )
                 .withPool(LootPool.lootPool()
@@ -779,7 +779,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_SQUASH_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.SQUASH))
                 )
                 .withPool(LootPool.lootPool()
@@ -789,7 +789,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_GUAVA_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.GUAVA))
                 )
                 .withPool(LootPool.lootPool()
@@ -799,7 +799,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_MULTI_HYPHAE_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.MULTI_HYPHAE))
                 )
                 .withPool(LootPool.lootPool()
@@ -809,7 +809,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_PEAR_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.PEAR))
                 )
                 .withPool(LootPool.lootPool()
@@ -819,7 +819,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_PLUM_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.PLUM))
                 )
                 .withPool(LootPool.lootPool()
@@ -829,7 +829,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         );
         output.accept(ModLootTables.SPROUT_BEANS_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
-                        .setRolls(ConstantValue.exactly(1100.0F))
+                        .setRolls(ConstantValue.exactly(1200.0F))
                         .add(LootItem.lootTableItem(ModItems.BEANS))
                 )
                 .withPool(LootPool.lootPool()

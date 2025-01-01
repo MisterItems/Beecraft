@@ -1,8 +1,11 @@
 package net.misteritems.beecraft.effect.custom;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.entity.LivingEntity;
@@ -59,6 +62,10 @@ public class BombChainEffect extends MobEffect {
                 case 7, 8 -> VIII_IX;
                 default -> X;
             };
+
+            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.4F, 0.5F, serverLevel.random.nextLong());
+            player.connection.send(soundPacket);
+
             BlockPos pos = TokenType.findFirstPollenBelow(serverLevel, livingEntity.blockPosition(), 8);
             if (pos == null) pos = livingEntity.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();

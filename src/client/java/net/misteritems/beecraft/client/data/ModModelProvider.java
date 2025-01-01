@@ -238,6 +238,10 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.COAGO_BALLER, ModelTemplates.FLAT_HANDHELD_ITEM);
 
+        generator.generateFlatItem(ModItems.OOZED_OUT_COAGO_BALLER, ModModelTemplates.LARGE_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.EXPLOSCYTHE_EX, ModModelTemplates.LARGE_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.REDSTONE_THINGAMAJIG, ModModelTemplates.LARGE_HANDHELD_ITEM);
+
         generator.generateFlatItem(ModItems.POLLEN_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);

@@ -50,6 +50,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.EXPLOSCYTHE, "Exploscythe");
         builder.add(ModItems.REDSTONE_DOOHICKEY, "Redstone Doohickey");
 
+        builder.add(ModItems.OOZED_OUT_COAGO_BALLER, "Oozed-out Coago-Baller");
+        builder.add(ModItems.EXPLOSCYTHE_EX, "Exploscythe Ex");
+        builder.add(ModItems.REDSTONE_THINGAMAJIG, "Redstone Thingamajig");
+
         builder.add(ModItems.POLLEN_CHARM, "Pollen Charm");
         builder.add(ModItems.GOLDEN_HONEY_CHARM, "Golden Honey Charm");
         builder.add(ModItems.PLATINUM_HONEY_CHARM, "Platinum Honey Charm");
@@ -235,6 +239,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.INSTANT_CONVERSION.value(), "Instant Conversion");
         builder.add(ModMobEffects.LESSER_INSTANT_CONVERSION.value(), "Lesser Instant Conversion");
         builder.add(ModMobEffects.POLLEN_BOOST.value(), "Pollen Boost");
+        builder.add(ModMobEffects.POLLEN_BOOST_PLUS.value(), "Pollen Boost+");
         builder.add(ModMobEffects.BOMB_BOOST.value(), "Bomb Boost");
         builder.add(ModMobEffects.COMPARING.value(), "Comparing");
         builder.add(ModMobEffects.OVERCLOCKED.value(), "Overclocked");
