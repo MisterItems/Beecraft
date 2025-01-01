@@ -11,6 +11,7 @@ import net.minecraft.world.SimpleContainer;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.EffectBonus;
+import net.misteritems.beecraft.item.Paraphernalia;
 
 import java.util.List;
 import java.util.function.UnaryOperator;
@@ -34,6 +35,10 @@ public class ModComponents {
 
     public static final DataComponentType<BlockPos> TELEPORT_POS = register(
             "teleport_pos", builder -> builder.persistent(BlockPos.CODEC).networkSynchronized(BlockPos.STREAM_CODEC)
+    );
+
+    public static final DataComponentType<Paraphernalia> PARAPHERNALIA = register(
+            "paraphernalia", builder -> builder.persistent(Paraphernalia.CODEC).networkSynchronized(Paraphernalia.STREAM_CODEC)
     );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

@@ -5,6 +5,8 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DamageSourcesMixin",
+    "InventoryMenuMixin",
+    "ItemMixin",
     "PlayerListMixin",
     "PlayerMixin",
     "ServerPlayerMixin"

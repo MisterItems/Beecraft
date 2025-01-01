@@ -15,7 +15,7 @@ public interface ModArmorMaterials {
         enumMap.put(ArmorType.CHESTPLATE, 2);
         enumMap.put(ArmorType.HELMET, 1);
         enumMap.put(ArmorType.BODY, 1);
-    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.POLLEN);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.STAIRS, ModEquipmentAssets.POLLEN);
 
     ArmorMaterial GOLDEN_HONEY = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
         enumMap.put(ArmorType.BOOTS, 2);
@@ -23,7 +23,7 @@ public interface ModArmorMaterials {
         enumMap.put(ArmorType.CHESTPLATE, 3);
         enumMap.put(ArmorType.HELMET, 2);
         enumMap.put(ArmorType.BODY, 2);
-    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.GOLDEN_HONEY);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.STAIRS, ModEquipmentAssets.GOLDEN_HONEY);
 
     ArmorMaterial PLATINUM_HONEY = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
         enumMap.put(ArmorType.BOOTS, 3);
@@ -31,6 +31,6 @@ public interface ModArmorMaterials {
         enumMap.put(ArmorType.CHESTPLATE, 4);
         enumMap.put(ArmorType.HELMET, 7);
         enumMap.put(ArmorType.BODY, 3);
-    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.REPAIRS_WOLF_ARMOR, ModEquipmentAssets.PLATINUM_HONEY);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.STAIRS, ModEquipmentAssets.PLATINUM_HONEY);
 
 }

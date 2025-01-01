@@ -30,6 +30,12 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
         biConsumer.accept(ModEquipmentAssets.GOLDEN_HONEY, onlyHumanoid("golden_honey"));
         biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY, onlyHumanoid("ultimate"));
 
+        biConsumer.accept(ModEquipmentAssets.FUNNY_BOINGLER, paraphernalia("funny_boingler"));
+        biConsumer.accept(ModEquipmentAssets.GLEEBY_GLORBLER, paraphernalia("gleeby_glorbler"));
+    }
+
+    private static EquipmentClientInfo paraphernalia(String string) {
+        return EquipmentClientInfo.builder().addMainHumanoidLayer(ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string), false).build();
     }
 
     private static EquipmentClientInfo onlyHumanoid(String string) {
@@ -44,7 +50,7 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
             if (map.putIfAbsent(resourceKey, equipmentClientInfo) != null)
                 throw new IllegalStateException("Tried to register equipment asset twice for id: " + resourceKey);
         });
-        return DataProvider.saveAll(output, EquipmentClientInfo.CODEC, this.pathProvider::json, map);
+        return DataProvider.saveAll(output, EquipmentClientInfo.CODEC, pathProvider::json, map);
     }
 
     @NotNull

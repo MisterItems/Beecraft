@@ -47,7 +47,7 @@ public abstract class ServerPlayerMixin extends PlayerMixin {
                 if (includeThrowerName && cur.equals(itemEntity.getItem()) && cur.getCount() < cur.getMaxStackSize() && itemEntity.getItem().getCount() == 1) {
                     cur.setCount(cur.getCount() + 1);
                     setItemInHand(InteractionHand.MAIN_HAND, cur);
-                } else getInventory().add(itemEntity.getItem());
+                } else if (!getInventory().add(itemEntity.getItem())) return original.call(instance, entity);
             } else setItemInHand(InteractionHand.MAIN_HAND, itemEntity.getItem());
             return false;
         }

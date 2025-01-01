@@ -1,8 +1,6 @@
 package net.misteritems.beecraft.mixin;
 
 import net.minecraft.nbt.CompoundTag;
-import net.minecraft.nbt.ListTag;
-import net.minecraft.nbt.Tag;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -10,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -28,6 +27,7 @@ import net.misteritems.beecraft.entity.BeeType;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.entity.ModEntityDataSerializers;
 import net.misteritems.beecraft.entity.custom.BeecraftBee;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.EffectBonus;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -43,7 +43,10 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.*;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+import java.util.TreeMap;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
@@ -63,6 +66,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private static final EntityDataAccessor<boolean[]> DATA_SLOTS = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.BOOLEAN_ARRAY);
     @Unique
     private final TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
+    @Unique
+    private SimpleContainer paraphernalia = new SimpleContainer(2);
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -209,20 +214,20 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Unique
     private void addAdditional(CompoundTag tag) {
         tag.put("honey_pack", ContainerHelper.saveAllItems(new CompoundTag(), beecraft$getBees().items, registryAccess()));
+        tag.put("paraphernalia", ContainerHelper.saveAllItems(new CompoundTag(), paraphernalia.items, registryAccess()));
         boolean[] slots = beecraft$getSlots();
         byte[] gatorade = new byte[slots.length];
         for (int i = 0; i < slots.length; i++)
             gatorade[i] = slots[i] ? (byte) 1 : (byte) 0;
         tag.putByteArray("slots", gatorade);
-
-        ListTag beesTag = new ListTag();
-        for (Map.Entry<BeeType, Set<BeecraftBee>> entry : bees.entrySet()) {
-            CompoundTag entryTag = new CompoundTag();
-            entryTag.putInt("type", entry.getKey().ordinal());
-            entryTag.putInt("count", entry.getValue().size());
-            beesTag.add(entryTag);
-        }
-        tag.put("bee_types", beesTag);
+//        ListTag beesTag = new ListTag();
+//        for (Map.Entry<BeeType, Set<BeecraftBee>> entry : bees.entrySet()) {
+//            CompoundTag entryTag = new CompoundTag();
+//            entryTag.putInt("type", entry.getKey().ordinal());
+//            entryTag.putInt("count", entry.getValue().size());
+//            beesTag.add(entryTag);
+//        }
+//        tag.put("bee_types", beesTag);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -234,6 +239,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private void readAdditional(CompoundTag tag) {
         SimpleContainer beesContainer = beecraft$getBees();
         ContainerHelper.loadAllItems(tag.getCompound("honey_pack"), beesContainer.items, registryAccess());
+        ContainerHelper.loadAllItems(tag.getCompound("paraphernalia"), paraphernalia.items, registryAccess());
         beecraft$setBees(beesContainer);
         byte[] gatorade = tag.getByteArray("slots");
         boolean[] slots = new boolean[13];
@@ -241,23 +247,24 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             slots[i] = gatorade[i] != 0;
         beecraft$setSlots(slots);
 
-        bees.clear(); //!!!!
-        ListTag beesTag = tag.getList("bee_types", CompoundTag.TAG_COMPOUND);
-        for (Tag in : beesTag) {
-            CompoundTag entryTag = (CompoundTag) in;
-            BeeType type = BeeType.values()[entryTag.getInt("type")];
-            int count = entryTag.getInt("count");
-            HashSet<BeecraftBee> hashy = new HashSet<>();
-            for (int i = 0; i < count; i++) {
-                BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
-                bee.setPos(position());
-                bee.setBeeType(type);
-                bee.setOwnerUUID(getUUID());
-                hashy.add(bee);
-                level().addFreshEntity(bee);
-            }
-            bees.put(type, hashy);
-        }
+//        bees.clear(); //!!!!
+//        ListTag beesTag = tag.getList("bee_types", CompoundTag.TAG_COMPOUND);
+//        for (Tag in : beesTag) {
+//            CompoundTag entryTag = (CompoundTag) in;
+//            BeeType type = BeeType.values()[entryTag.getInt("type")];
+//            int count = entryTag.getInt("count");
+//            HashSet<BeecraftBee> hashy = new HashSet<>();
+//            for (int i = 0; i < count; i++) {
+//                BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
+//                bee.setPos(position());
+//                bee.setBeeType(type);
+//                bee.setOwnerUUID(getUUID());
+//                hashy.add(bee);
+//                level().addFreshEntity(bee);
+//            }
+//            bees.put(type, hashy);
+//        }
+        beecraft$respawnBees();
     }
 
     @Override
@@ -313,5 +320,15 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 DATA_BEES,
                 DATA_SLOTS
         );
+    }
+
+    @Override
+    public Container beecraft$getParaphernalia() {
+        return paraphernalia;
+    }
+
+    @Override
+    public ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot) {
+        return paraphernalia.getItem(slot.ordinal());
     }
 }

@@ -5,7 +5,12 @@
   "compatibilityLevel": "JAVA_21",
   "client": [
     "AbstractContainerScreenMixin",
-    "ClientLevelMixin"
+    "ClientLevelMixin",
+    "CreativeModeInventoryScreenMixin",
+    "HumanoidMobRendererMixin",
+    "HumanoidRenderStateMixin",
+    "PlayerRendererMixin",
+    "SlotWrapperMixin"
   ],
   "injectors": {
     "defaultRequire": 1

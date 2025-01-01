@@ -5,6 +5,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
@@ -17,6 +18,7 @@ import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.food.ModFoods;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.component.ModConsumables;
@@ -542,6 +544,11 @@ public class ModItems {
                     "§7Pollen from purple flowers are also boosted by 90%.",
                     "§7Also grants infinite speed I, (mine a pollen block to",
                     "§7activate the effect).")));
+
+    public static final Item FUNNY_BOINGLER = registerItem("funny_boingler", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.FUNNY_BOINGLER, properties));
+    public static final Item GLEEBY_GLORBLER = registerItem("gleeby_glorbler", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.GLEEBY_GLORBLER, properties));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Spawns no tokens. But still collects pollen.")));
