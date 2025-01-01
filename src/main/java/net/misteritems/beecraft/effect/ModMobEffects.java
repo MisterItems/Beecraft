@@ -16,6 +16,7 @@ public class ModMobEffects {
     public static final Holder<MobEffect> INSTANT_CONVERSION = register("instant_conversion", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> LESSER_INSTANT_CONVERSION = register("lesser_instant_conversion", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> POLLEN_BOOST = register("pollen_boost", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> POLLEN_BOOST_PLUS = register("pollen_boost_plus", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> BOMB_BOOST = register("bomb_boost", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> COMPARING = register("comparing", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> OVERCLOCKED = register("overclocked", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));

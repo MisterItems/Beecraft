@@ -105,7 +105,13 @@ public enum TokenType implements StringRepresentable {
                 advancedBombBreakPollen(level, player, found);
             else basicBombBreakPollen(level, player, found);
         }
-        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F) {
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.10F) {
+            BlockPos above = pos.above();
+            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+        }
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
             level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
@@ -116,7 +122,13 @@ public enum TokenType implements StringRepresentable {
     public static void megaBomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) advancedBombBreakPollen(level, player, found);
-        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.25F) {
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.10F) {
+            BlockPos above = pos.above();
+            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+        }
+        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
             level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
@@ -430,8 +442,17 @@ public enum TokenType implements StringRepresentable {
             CollectorItem.breakPollen(level, player, cursor.below(3));
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST)) {
                 int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
-                if (amplifier >= 4)
-                    amplifier = 3;
+                if (amplifier >= 9) {
+                    player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, 9, false, false, true));
+                    amplifier = 4;
+                    if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS)) {
+                        int plusAmplifier = player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier();
+                        if (plusAmplifier >= 9)
+                            plusAmplifier = 4;
+                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 300, plusAmplifier + 1, false, false, true));
+                    } else
+                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 300, 0, false, false, true));
+                }
                 player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, amplifier + 1, false, false, true));
             } else
                 player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, 0, false, false, true));

@@ -129,17 +129,36 @@ public class PollenBlock extends Block {
             if (mainhand.is(ModItems.REDSTONE_DOOHICKEY) && pollenType == PollenType.YELLOW)
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
+            if (mainhand.is(ModItems.REDSTONE_DOOHICKEY)) {
+                number += level.getRandom().nextIntBetweenInclusive(7, 8);
+                if (pollenType == PollenType.YELLOW)
+                    number += level.getRandom().nextIntBetweenInclusive(3, 4);
+            }
+
             if (mainhand.is(ModItems.COAGO_BALLER))
                 number += level.getRandom().nextIntBetweenInclusive(2, 3);
             if (mainhand.is(ModItems.COAGO_BALLER) && pollenType == PollenType.PURPLE)
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
+            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
+                livingEntity.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
+                number += 5;
+                if (pollenType == PollenType.PURPLE)
+                    number += 3;
+            }
+
             if (mainhand.is(ModItems.EXPLOSCYTHE)) {
                 livingEntity.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
                 number += 4;
+                if (pollenType == PollenType.GREEN)
+                    number += level.getRandom().nextIntBetweenInclusive(1, 2);
             }
-            if (mainhand.is(ModItems.EXPLOSCYTHE) && pollenType == PollenType.GREEN)
-                number += level.getRandom().nextIntBetweenInclusive(1, 2);
+            if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) {
+                livingEntity.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
+                number += 7;
+                if (pollenType == PollenType.GREEN)
+                    number += 4;
+            }
 
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
                 number += 2;
@@ -196,6 +215,9 @@ public class PollenBlock extends Block {
 
             if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
                 if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.075)
+                    number++;
+            if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS))
+                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.075)
                     number++;
 
             boolean doubleAttribute = false;
@@ -467,9 +489,11 @@ public class PollenBlock extends Block {
                 convert -= 0.2F;
             if (mainhand.is(ModItems.REDSTONE_DOOHICKEY))
                 convert -= 0.15F;
+            if (mainhand.is(ModItems.REDSTONE_THINGAMAJIG))
+                convert -= 0.25F;
             if (mainhand.is(ModItems.EXPLOSCYTHE))
                 convert -= 0.15F;
-            if (mainhand.is(ModItems.EXPLOSCYTHE))
+            if (mainhand.is(ModItems.EXPLOSCYTHE_EX))
                 convert -= 0.25F;
             if (livingEntity.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
                 convert -= 0.1F * (livingEntity.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);

@@ -148,7 +148,10 @@ public class SlimeLayerBlock extends Block {
                 number++;
 
             if (mainhand.is(ModItems.COAGO_BALLER))
-                number += level.getRandom().nextIntBetweenInclusive(1, 2);
+                number += 2;
+
+            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER))
+                number += 5;
 
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
                 number++;
@@ -172,20 +175,34 @@ public class SlimeLayerBlock extends Block {
 
 
             if (livingEntity instanceof ServerPlayer serverPlayer) {
+                boolean trySlime = false;
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
                     number *= 1.5F;
-
-                    if (level.getRandom().nextFloat() <= 0.01F && type == SlimeType.COAGULATED) {
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
-
-                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
-                        serverPlayer.connection.send(soundPacket);
-                    }
-                    if (blockState.getValue(HEIGHT) >= 8) {
+                    trySlime = true;
+                    if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
                         number = (int) Math.round(number * 1.25);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+                if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
+                    number *= 2F;
+                    trySlime = true;
+                    if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
+                        number = (int) Math.round(number * 1.5);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+                if (trySlime) {
+                    if (level.getRandom().nextFloat() <= 0.005F && type == SlimeType.COAGULATED) {
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                     }
                 }

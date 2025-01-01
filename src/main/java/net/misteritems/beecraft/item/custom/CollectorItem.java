@@ -28,9 +28,12 @@ import net.minecraft.world.item.component.Tool;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.PollenType;
+import net.misteritems.beecraft.block.RedstoneType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
+import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -106,10 +109,47 @@ public class CollectorItem extends DescriptionItem {
                     }
                 }
             }
+            if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
+                if (!player.getCooldowns().isOnCooldown(itemStack)) {
+                    player.getCooldowns().addCooldown(itemStack, 1200);
+                    player.addEffect(new MobEffectInstance(ModMobEffects.OVERCLOCKED, 300, 0, false, false, true));
+
+                    BlockPos pos = p.blockPosition().above(3);
+                    for (int x = -3; x <= 3; x++) {
+                        for (int z = -3; z <= 3; z++) {
+                            BlockPos newPos = pos.mutable().setX(pos.getX() + x).setZ(pos.getZ() + z);
+                            BlockState state = level.getBlockState(newPos);
+                            if (state.is(ModBlocks.REDSTONE_LAYER)) {
+                                if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.REDSTONE)
+                                    level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTAL_REDSTONE), Block.UPDATE_ALL);
+                                if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.ELECTRIC)
+                                    level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTALLIZED_ELECTRIC), Block.UPDATE_ALL);
+                            }
+                        }
+                    }
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+            }
             if (itemStack.is(ModItems.EXPLOSCYTHE)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
                     player.getCooldowns().addCooldown(itemStack, 1600);
                     player.addEffect(new MobEffectInstance(ModMobEffects.EXPLOSIVE, 80, 0, false, false, true));
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+            }
+            if (itemStack.is(ModItems.EXPLOSCYTHE_EX)) {
+                if (!player.getCooldowns().isOnCooldown(itemStack)) {
+                    player.getCooldowns().addCooldown(itemStack, 800);
+                    player.addEffect(new MobEffectInstance(ModMobEffects.EXPLOSIVE, 160, 0, false, false, true));
+                    player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 200, 9, false, false, true));
 
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
@@ -129,6 +169,20 @@ public class CollectorItem extends DescriptionItem {
                     }
                 }
             }
+            if (itemStack.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
+                if (!player.getCooldowns().isOnCooldown(itemStack)) {
+                    player.getCooldowns().addCooldown(itemStack, 1200);
+
+                    player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 400, 9, false, false, true));
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                        for (int i = 0; i < 25; i++)
+                            TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                    }
+                }
+            }
         }
         return super.use(l, p, interactionHand);
     }
@@ -139,6 +193,25 @@ public class CollectorItem extends DescriptionItem {
             " |1|1|1| ",
             "1|1|1|1|1",
             " |1| |1| "
+    );
+
+    public static final PollenModification[] OOZED_OUT_COAGO_BALLER = PatternUtils.readPattern(new BlockPos(4, 0, 2),
+            " | | | |2| | | | ",
+            " |2| |2|2|2| |2| ",
+            "2|2|2| |2| |2|2|2",
+            " |2| | | | | |2| "
+    );
+
+    public static final PollenModification[] EXPLOSCYTHE_EX = PatternUtils.readPattern(new BlockPos(4, 0, 1),
+            " | | | |1|2| | ",
+            " |1|1|2|1|2|2|2",
+            "1|1|1| | |2|2| "
+    );
+
+    public static final PollenModification[] REDSTONE_THINGAMAJIG = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+            "3|3|3",
+            "3|2|3",
+            "3|3|3"
     );
 
     @Override
@@ -374,6 +447,18 @@ public class CollectorItem extends DescriptionItem {
                 cursor.move(right);
                 cursor.move(up);
                 breakPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
+                for (PollenModification modification : OOZED_OUT_COAGO_BALLER)
+                    for (int i = 0; i < modification.layers(); i++)
+                        breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.EXPLOSCYTHE_EX)) {
+                for (PollenModification modification : EXPLOSCYTHE_EX)
+                    for (int i = 0; i < modification.layers(); i++)
+                        breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
+                for (PollenModification modification : REDSTONE_THINGAMAJIG)
+                    for (int i = 0; i < modification.layers(); i++)
+                        breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
             }
         }
         return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
