@@ -220,14 +220,6 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         for (int i = 0; i < slots.length; i++)
             gatorade[i] = slots[i] ? (byte) 1 : (byte) 0;
         tag.putByteArray("slots", gatorade);
-//        ListTag beesTag = new ListTag();
-//        for (Map.Entry<BeeType, Set<BeecraftBee>> entry : bees.entrySet()) {
-//            CompoundTag entryTag = new CompoundTag();
-//            entryTag.putInt("type", entry.getKey().ordinal());
-//            entryTag.putInt("count", entry.getValue().size());
-//            beesTag.add(entryTag);
-//        }
-//        tag.put("bee_types", beesTag);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -246,24 +238,6 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         for (int i = 0; i < gatorade.length; i++)
             slots[i] = gatorade[i] != 0;
         beecraft$setSlots(slots);
-
-//        bees.clear(); //!!!!
-//        ListTag beesTag = tag.getList("bee_types", CompoundTag.TAG_COMPOUND);
-//        for (Tag in : beesTag) {
-//            CompoundTag entryTag = (CompoundTag) in;
-//            BeeType type = BeeType.values()[entryTag.getInt("type")];
-//            int count = entryTag.getInt("count");
-//            HashSet<BeecraftBee> hashy = new HashSet<>();
-//            for (int i = 0; i < count; i++) {
-//                BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
-//                bee.setPos(position());
-//                bee.setBeeType(type);
-//                bee.setOwnerUUID(getUUID());
-//                hashy.add(bee);
-//                level().addFreshEntity(bee);
-//            }
-//            bees.put(type, hashy);
-//        }
         beecraft$respawnBees();
     }
 

@@ -10,7 +10,8 @@
     "HumanoidMobRendererMixin",
     "HumanoidRenderStateMixin",
     "PlayerRendererMixin",
-    "SlotWrapperMixin"
+    "SlotWrapperMixin",
+    "TitleScreenMixin"
   ],
   "injectors": {
     "defaultRequire": 1

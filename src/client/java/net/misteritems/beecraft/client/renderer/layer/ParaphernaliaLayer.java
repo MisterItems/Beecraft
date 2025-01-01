@@ -15,6 +15,7 @@ import net.misteritems.beecraft.client.mixingainsboro.ModHumanoidRenderState;
 import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.Paraphernalia;
 import net.misteritems.beecraft.item.component.ModComponents;
+import org.joml.Vector3f;
 
 @Environment(EnvType.CLIENT)
 public class ParaphernaliaLayer<S extends HumanoidRenderState, M extends HumanoidModel<S>, A extends HumanoidModel<S>> extends RenderLayer<S, M> {
@@ -50,6 +51,7 @@ public class ParaphernaliaLayer<S extends HumanoidRenderState, M extends Humanoi
         Paraphernalia paraphernalia = itemStack.get(ModComponents.PARAPHERNALIA);
         if (paraphernalia != null && shouldRender(paraphernalia, slot)) {
             getParentModel().copyPropertiesTo(humanoidModel);
+            humanoidModel.body.offsetScale(new Vector3f(0.1F));
             setPartVisibility(humanoidModel, slot);
             equipmentRenderer.renderLayers(EquipmentClientInfo.LayerType.HUMANOID, paraphernalia.assetId().orElseThrow(), humanoidModel, itemStack, poseStack, multiBufferSource, i);
         }
