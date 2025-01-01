@@ -32,10 +32,12 @@ import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -80,7 +82,14 @@ public class TokenBlock extends BaseEntityBlock {
             serverPlayer.connection.send(soundPacket);
 
             int tokenDoMultiplier = 1;
+
             ItemStack mainhand = serverPlayer.getMainHandItem();
+            ItemStack belt = ((ModPlayer) entity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+
+            if (belt.is(ModItems.GOLDEN_HONEY_BELT) && level.getRandom().nextFloat() <= 0.04F)
+                tokenDoMultiplier++;
+            if (belt.is(ModItems.PLATINUM_HONEY_BELT) && level.getRandom().nextFloat() <= 0.08F)
+                tokenDoMultiplier++;
 
             if (level.getRandom().nextFloat() <= 0.1F &&
                     (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ||

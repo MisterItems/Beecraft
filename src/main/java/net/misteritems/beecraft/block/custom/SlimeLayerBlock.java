@@ -29,10 +29,12 @@ import net.misteritems.beecraft.block.SlimeType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.custom.Sprout;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -73,8 +75,15 @@ public class SlimeLayerBlock extends Block {
 
             ItemStack mainhand = livingEntity.getMainHandItem();
             ItemStack offhand = livingEntity.getOffhandItem();
+            ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+            ItemStack gloves = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
             /////////////////////////armor
+            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.25F)
+                number++;
+            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.65F)
+                number++;
+
             for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.10F)
                     number = number + 1;

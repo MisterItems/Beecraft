@@ -201,6 +201,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PLATINUM_HONEY_CHESTPLATE);
                         output.accept(ModItems.PLATINUM_HONEY_LEGGINGS);
                         output.accept(ModItems.PLATINUM_HONEY_BOOTS);
+
+                        output.accept(ModItems.POLLEN_BELT);
+                        output.accept(ModItems.POLLEN_GLOVES);
+                        output.accept(ModItems.GOLDEN_HONEY_BELT);
+                        output.accept(ModItems.GOLDEN_HONEY_GLOVES);
+                        output.accept(ModItems.PLATINUM_HONEY_BELT);
+                        output.accept(ModItems.PLATINUM_HONEY_GLOVES);
                     })
                     .title(Component.translatable("itemGroup.beecraft.beecraft"))
                     .build()

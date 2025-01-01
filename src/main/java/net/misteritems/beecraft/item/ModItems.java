@@ -647,10 +647,48 @@ public class ModItems {
                     "§7Also grants infinite speed I, (mine a pollen block to",
                     "§7activate the effect).")));
 
-    public static final Item FUNNY_BOINGLER = registerItem("funny_boingler", properties -> new ParaphernaliaItem(
-            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.FUNNY_BOINGLER, properties));
-    public static final Item GLEEBY_GLORBLER = registerItem("gleeby_glorbler", properties -> new ParaphernaliaItem(
-            ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.GLEEBY_GLORBLER, properties));
+    public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.POLLEN_BELT, properties,
+            List.of("§7A basic pollen belt, covered in honey for some reason.", "",
+                    "§7Grants 15% more pollen when in your belt slot.",
+                    "§7Also grants 5% chance to instantly convert pollen to honey."
+            )));
+    public static final Item POLLEN_GLOVES = registerItem("pollen_gloves", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.POLLEN_GLOVES, properties,
+            List.of("§7A pair of basic pollen gloves, covered in honey for some reason.", "",
+                    "§7Grants 15% more pollen when in your gloves slot.",
+                    "§7Also grants 4% chance to double the pollen."
+            )));
+
+    public static final Item GOLDEN_HONEY_BELT = registerItem("golden_honey_belt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.GOLDEN_HONEY_BELT, properties,
+            List.of("§7A crisp, golden honey belt, shining in glistening honey.", "",
+                    "§7Grants 45% more pollen when in your belt slot.",
+                    "§7Also grants 10% chance to instantly convert pollen to honey.",
+                    "§7And finally, grants a 4% chance to double token pickups."
+            )));
+    public static final Item GOLDEN_HONEY_GLOVES = registerItem("golden_honey_gloves", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.GOLDEN_HONEY_GLOVES, properties,
+            List.of("§7A pair of crisp, golden honey gloves, shining in glistening honey.", "",
+                    "§7Grants 50% more pollen when in your gloves slot.",
+                    "§7Also grants 8% chance to double the pollen.",
+                    "§7Finally, grants 25% more honey from slime."
+            )));
+
+    public static final Item PLATINUM_HONEY_BELT = registerItem("platinum_honey_belt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PLATINUM_HONEY_BELT, properties,
+            List.of("§7The shiniest, most glorious belt ever made.", "",
+                    "§7Grants 110% more pollen when in your belt slot.",
+                    "§7Also grants 15% chance to instantly convert pollen to honey.",
+                    "§7And finally, grants a 8% chance to double token pickups."
+            )));
+    public static final Item PLATINUM_HONEY_GLOVES = registerItem("platinum_honey_gloves", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PLATINUM_HONEY_GLOVES, properties,
+            List.of("§7The shiniest, most glorious pair of gloves ever made.", "",
+                    "§7Grants 125% more pollen when in your gloves slot.",
+                    "§7Also grants 15% chance to double the pollen.",
+                    "§7Finally, grants 65% more honey from slime."
+            )));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Spawns no tokens. But still collects pollen.")));

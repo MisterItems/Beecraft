@@ -28,10 +28,16 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
     private static void bootstrap(BiConsumer<ResourceKey<EquipmentAsset>, EquipmentClientInfo> biConsumer) {
         biConsumer.accept(ModEquipmentAssets.POLLEN, onlyHumanoid("pollen"));
         biConsumer.accept(ModEquipmentAssets.GOLDEN_HONEY, onlyHumanoid("golden_honey"));
-        biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY, onlyHumanoid("ultimate"));
+        biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY, onlyHumanoid("platinum_honey"));
 
-        biConsumer.accept(ModEquipmentAssets.FUNNY_BOINGLER, paraphernalia("funny_boingler"));
-        biConsumer.accept(ModEquipmentAssets.GLEEBY_GLORBLER, paraphernalia("gleeby_glorbler"));
+        biConsumer.accept(ModEquipmentAssets.POLLEN_BELT, paraphernalia("pollen_belt"));
+        biConsumer.accept(ModEquipmentAssets.POLLEN_GLOVES, paraphernalia("pollen_gloves"));
+
+        biConsumer.accept(ModEquipmentAssets.GOLDEN_HONEY_BELT, paraphernalia("golden_honey_belt"));
+        biConsumer.accept(ModEquipmentAssets.GOLDEN_HONEY_GLOVES, paraphernalia("golden_honey_gloves"));
+
+        biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY_BELT, paraphernalia("platinum_honey_belt"));
+        biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY_GLOVES, paraphernalia("platinum_honey_gloves"));
     }
 
     private static EquipmentClientInfo paraphernalia(String string) {

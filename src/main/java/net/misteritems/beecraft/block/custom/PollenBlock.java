@@ -34,10 +34,12 @@ import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.RedstoneType;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.custom.Sprout;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.BonusType;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.particle.ModParticles;
 import org.jetbrains.annotations.NotNull;
 
@@ -106,6 +108,8 @@ public class PollenBlock extends Block {
             boolean instantConvert = false;
             ItemStack mainhand = livingEntity.getMainHandItem();
             ItemStack offhand = livingEntity.getOffhandItem();
+            ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+            ItemStack gloves = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
             float rand = level.getRandom().nextFloat();
 
             //POLLEN BONUSES
@@ -366,6 +370,28 @@ public class PollenBlock extends Block {
 
 
             /////////////////////////armor
+
+            if (belt.is(ModItems.POLLEN_BELT) && level.getRandom().nextFloat() <= 0.15F)
+                number++;
+            if (belt.is(ModItems.GOLDEN_HONEY_BELT) && level.getRandom().nextFloat() <= 0.55F)
+                number++;
+            if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.10F)
+                    number++;
+            }
+
+            if (gloves.is(ModItems.POLLEN_GLOVES) && level.getRandom().nextFloat() <= 0.15F)
+                number++;
+            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.50F)
+                number++;
+            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
+                number++;
+                if (level.getRandom().nextFloat() <= 0.25F)
+                    number++;
+            }
+
+
             for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_HELMET)) {
                     if (level.getRandom().nextFloat() <= 0.2F)
@@ -443,6 +469,13 @@ public class PollenBlock extends Block {
             }
             ///////////////////////
 
+            if (gloves.is(ModItems.POLLEN_GLOVES) && level.getRandom().nextFloat() <= 0.04F)
+                number *= 2;
+            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.08F)
+                number *= 2;
+            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.15F)
+                number *= 2;
+
             if (doubleAttribute)
                 number *= 2;
             if (doubleWestAttribute)
@@ -480,6 +513,13 @@ public class PollenBlock extends Block {
             }
 
             //INSTA CONVERT CHANCES
+
+            if (belt.is(ModItems.POLLEN_BELT))
+                convert -= 0.05F;
+            if (belt.is(ModItems.GOLDEN_HONEY_BELT))
+                convert -= 0.10F;
+            if (belt.is(ModItems.PLATINUM_HONEY_GLOVES))
+                convert -= 0.15F;
 
             if (pollenType == PollenType.PINK)
                 convert -= 0.5F;

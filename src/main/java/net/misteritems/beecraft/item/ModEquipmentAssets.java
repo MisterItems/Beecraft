@@ -11,8 +11,14 @@ public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> GOLDEN_HONEY = createId("golden_honey");
     ResourceKey<EquipmentAsset> PLATINUM_HONEY = createId("platinum_honey");
 
-    ResourceKey<EquipmentAsset> FUNNY_BOINGLER = createId("funny_boingler");
-    ResourceKey<EquipmentAsset> GLEEBY_GLORBLER = createId("bleeby_glorbler");
+    ResourceKey<EquipmentAsset> POLLEN_BELT = createId("pollen_belt");
+    ResourceKey<EquipmentAsset> POLLEN_GLOVES = createId("pollen_gloves");
+
+    ResourceKey<EquipmentAsset> GOLDEN_HONEY_BELT = createId("golden_honey_belt");
+    ResourceKey<EquipmentAsset> GOLDEN_HONEY_GLOVES = createId("golden_honey_gloves");
+
+    ResourceKey<EquipmentAsset> PLATINUM_HONEY_BELT = createId("platinum_honey_belt");
+    ResourceKey<EquipmentAsset> PLATINUM_HONEY_GLOVES = createId("platinum_honey_gloves");
 
     static ResourceKey<EquipmentAsset> createId(String string) {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string));

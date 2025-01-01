@@ -9,8 +9,10 @@ import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.Paraphernalia;
 import net.misteritems.beecraft.item.component.ModComponents;
 
-public class ParaphernaliaItem extends Item {
-    public ParaphernaliaItem(ParaphernaliaSlot slot, Holder<SoundEvent> equipSound, ResourceKey<EquipmentAsset> assetId, Item.Properties properties) {
-        super(properties.component(ModComponents.PARAPHERNALIA, Paraphernalia.builder(slot).setEquipSound(equipSound).setAsset(assetId).build()));
+import java.util.List;
+
+public class ParaphernaliaItem extends DescriptionItem {
+    public ParaphernaliaItem(ParaphernaliaSlot slot, Holder<SoundEvent> equipSound, ResourceKey<EquipmentAsset> assetId, Item.Properties properties, List<String> description) {
+        super(properties.component(ModComponents.PARAPHERNALIA, Paraphernalia.builder(slot).setEquipSound(equipSound).setAsset(assetId).build()), description);
     }
 }
