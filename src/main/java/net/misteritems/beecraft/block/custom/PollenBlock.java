@@ -112,6 +112,7 @@ public class PollenBlock extends Block {
             ItemStack gloves = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
             float rand = level.getRandom().nextFloat();
 
+
             //POLLEN BONUSES
             if (mainhand.is(ModItems.GOLDEN_SAW) && rand < 0.2F)
                 number++;
@@ -175,7 +176,6 @@ public class PollenBlock extends Block {
                         number++;
                 }
             }
-            number += level.getRandom().nextIntBetweenInclusive(1, 2);
             if (mainhand.is(ModItems.COAGO_BALLER) && pollenType == PollenType.PURPLE)
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
 
