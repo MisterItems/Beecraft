@@ -91,8 +91,8 @@ public class ModItems {
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
                     "",
-                    "§7§l[ABILITY] §7Redstone Layers are breakable, and when broken, it",
-                    "§7breaks the pollen below the layer, and effects you",
+                    "§7§l[ABILITY] §7Redstone Layers are breakable, and when you break it,",
+                    "§7it will break the pollen below the layer, and effects you",
                     "§7with an incrementing amount of the pollen boost effect.",
                     "§7Electrical layers breaks extra blocks.",
                     "",
@@ -652,7 +652,7 @@ public class ModItems {
     public static final Item SLIME_BEE_ICON = registerItem("slime_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.", "§7Slime layers can stack up to eight layers.")));
     public static final Item BOOST_BEE_ICON = registerItem("boost_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 7.5% more pollen", "§7per token, up to 75%, (Effect lasts for 15 seconds).")));
+            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 10% more pollen", "§7per token, up to 100%, (Effect lasts for 15 seconds).")));
     public static final Item SPEED_BEE_ICON = registerItem("speed_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Can spawn speed tokens, which gives you the", "§7speed effect, up to speed V at five tokens, (Effect lasts for 15 seconds).", "", "§7This bee also collects pollen at a faster rate than a normal bee.")));
     public static final Item REDSTONE_BEE_ICON = registerItem("redstone_bee_icon", properties -> new DescriptionItem(properties,

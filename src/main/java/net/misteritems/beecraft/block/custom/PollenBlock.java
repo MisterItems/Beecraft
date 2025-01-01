@@ -214,10 +214,10 @@ public class PollenBlock extends Block {
             }
 
             if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
-                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.075)
+                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.1)
                     number++;
             if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS))
-                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.075)
+                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.1)
                     number++;
 
             boolean doubleAttribute = false;
