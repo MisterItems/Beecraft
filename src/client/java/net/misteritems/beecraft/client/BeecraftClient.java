@@ -6,6 +6,7 @@ import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
 import net.minecraft.client.gui.screens.MenuScreens;
+import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.misteritems.beecraft.block.ModBlocks;
@@ -31,6 +32,7 @@ public class BeecraftClient implements ClientModInitializer {
         );
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REDSTONE_LAYER, RenderType.cutout());
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
+        MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);

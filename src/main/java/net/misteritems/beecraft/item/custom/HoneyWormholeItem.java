@@ -6,7 +6,6 @@ import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -26,7 +25,7 @@ public class HoneyWormholeItem extends DescriptionItem {
         if (!level.isClientSide) {
             ItemStack item = player.getItemInHand(interactionHand);
             SimpleContainer container = item.get(ModComponents.CONTAINER);
-            player.openMenu(new SimpleMenuProvider((i, inventory, p) -> new WormholeMenu(MenuType.GENERIC_9x6, i, inventory, new SimpleContainer(container.items.toArray(new ItemStack[0])), 6, item), Component.literal("Honey Wormhole")));
+            player.openMenu(new SimpleMenuProvider((i, inventory, p) -> new WormholeMenu(i, inventory, new SimpleContainer(container.items.toArray(new ItemStack[0])), 6, item), Component.literal("Honey Wormhole")));
         }
         return super.use(level, player, interactionHand);
     }

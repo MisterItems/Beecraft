@@ -22,6 +22,7 @@ import net.minecraft.world.entity.animal.Bee;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.TokenType;
@@ -34,6 +35,7 @@ import net.misteritems.beecraft.item.custom.CollectorItem;
 import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -46,7 +48,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
     public Vec3 from;
     public Vec3 to;
     public int collectionTime = 0;
-    public static ArrayList<BlockPos> taken = new ArrayList<>(9);
 
     public BeecraftBee(EntityType<? extends BeecraftBee> entityType, Level level) {
         super(entityType, level);
@@ -72,6 +73,9 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                     collectionTime = type.collectionInterval.sample(random);
                     ArrayList<BlockPos> possibilities = new ArrayList<>(49);
                     BlockPos playerPos = owner.blockPosition();
+                    HashSet<BlockPos> taken = new HashSet<>();
+                    for (BeecraftBee bee : level().getEntitiesOfClass(getClass(), new AABB(playerPos).inflate(7)))
+                        if (bee.to != null) taken.add(BlockPos.containing(bee.to).below());
                     for (BlockPos pos : BlockPos.betweenClosed(playerPos.offset(-3, -3, -3), playerPos.offset(3, 3, 3))) {
                         BlockState state = level().getBlockState(pos);
                         if (state.is(ModBlocks.POLLEN) && level().getBlockState(pos.above()).isAir() && !taken.contains(pos))
@@ -82,7 +86,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                         to = null;
                     } else {
                         BlockPos randPos = possibilities.get(random.nextInt(possibilities.size()));
-                        taken.add(randPos);
                         from = position();
                         to = Vec3.atLowerCornerWithOffset(randPos, 0.5, 1.0, 0.5);
                     }
@@ -126,7 +129,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                     float factor = (collectionTimer - 2 * forty) / forty;
                     setPos(Mth.lerp(factor, to, from));
                     BlockPos blow = BlockPos.containing(to).below();
-                    taken.remove(blow);
                 } else {
                     from = null;
                     to = null;

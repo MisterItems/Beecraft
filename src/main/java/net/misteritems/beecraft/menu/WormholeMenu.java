@@ -19,6 +19,10 @@ public class WormholeMenu extends ChestMenu {
         this.itemStack = itemStack;
     }
 
+    public WormholeMenu(int i, Inventory inventory, SimpleContainer container, int j, ItemStack itemStack) {
+        this(ModMenuType.WORMHOLE, i, inventory, container, j, itemStack);
+    }
+
     @Override
     public void addChestGrid(Container container, int i, int j) {
         for (int k = 0; k < getRowCount(); k++) {
@@ -37,14 +41,14 @@ public class WormholeMenu extends ChestMenu {
 
     @Override
     public void clicked(int slotId, int button, ClickType clickType, Player player) {
-        if (slotId >= 0 && itemStack.equals(slots.get(slotId).getItem())) return;
+        if (itemStack != null && slotId >= 0 && itemStack.equals(slots.get(slotId).getItem())) return;
         super.clicked(slotId, button, clickType, player);
     }
 
     @Override
     public void removed(Player player) {
         super.removed(player);
-        itemStack.set(ModComponents.CONTAINER, ((SimpleContainer) getContainer()));
+        if (itemStack != null) itemStack.set(ModComponents.CONTAINER, ((SimpleContainer) getContainer()));
     }
 
     public boolean mayPlace(ItemStack itemStack) {
