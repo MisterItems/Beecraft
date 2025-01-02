@@ -1,14 +1,17 @@
 package net.misteritems.beecraft.mixin;
 
+import com.mojang.datafixers.util.Pair;
+import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.Container;
 import net.minecraft.world.ContainerHelper;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -32,7 +35,9 @@ import net.misteritems.beecraft.item.EffectBonus;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.mixingainsboro.ModInventory;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
+import net.misteritems.beecraft.networking.payload.SetParaphernaliaPayload;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
@@ -43,10 +48,7 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
-import java.util.HashSet;
-import java.util.List;
-import java.util.Set;
-import java.util.TreeMap;
+import java.util.*;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
@@ -67,14 +69,33 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Unique
     private final TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
     @Unique
-    private SimpleContainer paraphernalia = new SimpleContainer(2);
+    private final NonNullList<ItemStack> lastParaphernalia = NonNullList.withSize(ParaphernaliaSlot.values().length, ItemStack.EMPTY);
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
     }
 
-    @Inject(method = "serverAiStep", at = @At("TAIL"))
+    @Inject(method = "tick", at = @At("TAIL"))
     private void tick(CallbackInfo ci) {
+        if (!level().isClientSide) {
+            ArrayList<Pair<ParaphernaliaSlot, ItemStack>> changes = null;
+            NonNullList<ItemStack> paraphernalia = ((ModInventory) inventory).beecraft$getParaphernalia();
+            for (int i = 0; i < ParaphernaliaSlot.values().length; i++) {
+                ItemStack current = beecraft$getParaphernalia(ParaphernaliaSlot.values()[i]);
+                if (!current.equals(lastParaphernalia.get(i))) {
+                    if (changes == null) changes = new ArrayList<>(paraphernalia.size());
+                    changes.add(Pair.of(ParaphernaliaSlot.values()[i], current));
+                }
+            }
+            if (!paraphernalia.equals(lastParaphernalia)) {
+                ((ServerLevel) level()).getChunkSource().broadcast(this, new ClientboundCustomPayloadPacket(new SetParaphernaliaPayload(getId(), changes)));
+                for (int i = 0; i < lastParaphernalia.size(); i++) lastParaphernalia.set(i, paraphernalia.get(i));
+            }
+        }
+    }
+
+    @Inject(method = "serverAiStep", at = @At("TAIL"))
+    private void serverAiStep(CallbackInfo ci) {
         if (!bees.isEmpty()) {
             int i = 0;
             int count = 0;
@@ -208,13 +229,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void addAdditional(CompoundTag tag, CallbackInfo ci) {
-        addAdditional(tag);
-    }
-
-    @Unique
-    private void addAdditional(CompoundTag tag) {
         tag.put("honey_pack", ContainerHelper.saveAllItems(new CompoundTag(), beecraft$getBees().items, registryAccess()));
-        tag.put("paraphernalia", ContainerHelper.saveAllItems(new CompoundTag(), paraphernalia.items, registryAccess()));
         boolean[] slots = beecraft$getSlots();
         byte[] gatorade = new byte[slots.length];
         for (int i = 0; i < slots.length; i++)
@@ -224,14 +239,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
     private void readAdditional(CompoundTag tag, CallbackInfo ci) {
-        readAdditional(tag);
-    }
-
-    @Unique
-    private void readAdditional(CompoundTag tag) {
         SimpleContainer beesContainer = beecraft$getBees();
         ContainerHelper.loadAllItems(tag.getCompound("honey_pack"), beesContainer.items, registryAccess());
-        ContainerHelper.loadAllItems(tag.getCompound("paraphernalia"), paraphernalia.items, registryAccess());
         beecraft$setBees(beesContainer);
         byte[] gatorade = tag.getByteArray("slots");
         boolean[] slots = new boolean[13];
@@ -297,12 +306,12 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     }
 
     @Override
-    public Container beecraft$getParaphernalia() {
-        return paraphernalia;
+    public ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot) {
+        return ((ModInventory) inventory).beecraft$getParaphernalia().get(slot.ordinal());
     }
 
     @Override
-    public ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot) {
-        return paraphernalia.getItem(slot.ordinal());
+    public void beecraft$setParaphernalia(ParaphernaliaSlot slot, ItemStack itemStack) {
+        ((ModInventory) inventory).beecraft$getParaphernalia().set(slot.ordinal(), itemStack);
     }
 }

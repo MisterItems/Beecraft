@@ -14,7 +14,6 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.stats.Stats;
-import net.minecraft.world.Container;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
@@ -92,21 +91,20 @@ public record Paraphernalia(
 
     public InteractionResult swapWithEquipmentSlot(ItemStack itemStack, Player player) {
         ModPlayer modPlayer = (ModPlayer) player;
-        Container paraphernalia = modPlayer.beecraft$getParaphernalia();
-        ItemStack itemStack2 = paraphernalia.getItem(slot.ordinal());
+        ItemStack itemStack2 = modPlayer.beecraft$getParaphernalia(slot);
         if ((!EnchantmentHelper.has(itemStack2, EnchantmentEffectComponents.PREVENT_ARMOR_CHANGE) || player.isCreative()) && !ItemStack.isSameItemSameComponents(itemStack, itemStack2)) {
             if (!player.level().isClientSide()) player.awardStat(Stats.ITEM_USED.get(itemStack.getItem()));
             if (itemStack.getCount() <= 1) {
                 ItemStack itemStack3 = itemStack2.isEmpty() ? itemStack : itemStack2.copyAndClear();
                 ItemStack itemStack4 = player.isCreative() ? itemStack.copy() : itemStack.copyAndClear();
-                onEquipItem(player, slot, paraphernalia.getItem(slot.ordinal()), itemStack4);
-                paraphernalia.setItem(slot.ordinal(), itemStack4);
+                onEquipItem(player, slot, modPlayer.beecraft$getParaphernalia(slot), itemStack4);
+                modPlayer.beecraft$setParaphernalia(slot, itemStack4);
                 return InteractionResult.SUCCESS.heldItemTransformedTo(itemStack3);
             } else {
                 ItemStack itemStack3 = itemStack2.copyAndClear();
                 ItemStack itemStack4 = itemStack.consumeAndReturn(1, player);
-                onEquipItem(player, slot, paraphernalia.getItem(slot.ordinal()), itemStack4);
-                paraphernalia.setItem(slot.ordinal(), itemStack4);
+                onEquipItem(player, slot, modPlayer.beecraft$getParaphernalia(slot), itemStack4);
+                modPlayer.beecraft$setParaphernalia(slot, itemStack4);
                 if (!player.getInventory().add(itemStack3)) player.drop(itemStack3, false);
                 return InteractionResult.SUCCESS.heldItemTransformedTo(itemStack);
             }

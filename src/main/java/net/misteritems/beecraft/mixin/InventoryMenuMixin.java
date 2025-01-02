@@ -13,8 +13,8 @@ import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.Paraphernalia;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.menu.ParaphernaliaMenuSlot;
+import net.misteritems.beecraft.mixingainsboro.ModInventory;
 import net.misteritems.beecraft.mixingainsboro.ModInventoryMenu;
-import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
@@ -38,10 +38,16 @@ public abstract class InventoryMenuMixin extends AbstractCraftingMenu implements
     @Unique
     private int paraphernaliaStart;
 
+//    @ModifyConstant(method = "<init>", constant = @Constant(intValue = 40, ordinal = 0))
+//    private int dog(int constant, @Local(ordinal = 0, argsOnly = true) Inventory grog) {
+//        return ((ModInventory) grog).beecraft$getParaphernaliaStart();
+//    }
+
     @Inject(method = "<init>", at = @At("TAIL"))
     private void init_paraphernalia(Inventory playerInventory, boolean active, Player owner, CallbackInfo ci) {
-        paraphernaliaStart = addSlot(new ParaphernaliaMenuSlot(((ModPlayer) owner).beecraft$getParaphernalia(), owner, ParaphernaliaSlot.BELT, 0, 77, 44, EMPTY_PARAPHERNALIA_SLOT_BELT, PARAPHERNALIA_SLOT)).index;
-        addSlot(new ParaphernaliaMenuSlot(((ModPlayer) owner).beecraft$getParaphernalia(), owner, ParaphernaliaSlot.GLOVES, 1, 77, 26, EMPTY_PARAPHERNALIA_SLOT_GLOVES, PARAPHERNALIA_SLOT));
+        int start = ((ModInventory) playerInventory).beecraft$getParaphernaliaStart();
+        paraphernaliaStart = addSlot(new ParaphernaliaMenuSlot(playerInventory, owner, ParaphernaliaSlot.BELT, start, 77, 44, EMPTY_PARAPHERNALIA_SLOT_BELT, PARAPHERNALIA_SLOT)).index;
+        addSlot(new ParaphernaliaMenuSlot(playerInventory, owner, ParaphernaliaSlot.GLOVES, start + 1, 77, 26, EMPTY_PARAPHERNALIA_SLOT_GLOVES, PARAPHERNALIA_SLOT));
     }
 
     @Inject(method = "quickMoveStack", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/player/Player;getEquipmentSlotForItem(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/entity/EquipmentSlot;", ordinal = 0), cancellable = true)

@@ -2,6 +2,7 @@ package net.misteritems.beecraft.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap;
+import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityModelLayerRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
@@ -20,6 +21,8 @@ import net.misteritems.beecraft.client.renderer.sprout.SproutRenderer;
 import net.misteritems.beecraft.client.screen.HoneyPackScreen;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.menu.ModMenuType;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
+import net.misteritems.beecraft.networking.ModPackets;
 import net.misteritems.beecraft.particle.ModParticles;
 
 public class BeecraftClient implements ClientModInitializer {
@@ -42,5 +45,12 @@ public class BeecraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.SPROUT, SproutRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TOKEN, TokenBlockEntityRenderer::new);
+        initNetworking();
+    }
+
+    public void initNetworking() {
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_PARAPHERNALIA, (payload, context) -> {
+            if (context.client().level.getEntity(payload.entity()) instanceof ModPlayer player) payload.slots().forEach(pair -> player.beecraft$setParaphernalia(pair.getFirst(), pair.getSecond()));
+        });
     }
 }

@@ -15,31 +15,23 @@
 //    }
 //
 //    public TradeMenu(
-//            int i,
+//            int id,
 //            Inventory inventory,
 //            Container container
 //    ) {
-//        super(ModMenuType.TRADE, i);
-//        checkContainerSize(container, 48);
-//        checkContainerDataCount(containerData, 1);
-//        this.container = container;
-//        this.data = containerData;
-//        this.level = inventory.player.level();
-//
+//        super(ModMenuType.TRADE, id);
+//        checkContainerSize(container, 46);
+//        int glug = 0;
 //        for (int l = 0; l < 6; l++)
 //            for (int m = 0; m < 4; m++)
-//                addSlot(new Slot(container, m + l * 4, 8 + m * 18, 18 + l * 18));
+//                if ((l != 5 || m != 0) && (l != 5 || m != 3))
+//                    addSlot(new Slot(container, glug++, 8 + m * 18, 18 + l * 18));
 //        for (int l = 0; l < 6; l++)
 //            for (int m = 0; m < 4; m++)
-//                addSlot(new SoulConverterResultSlot(inventory.player, container, m + (l + 6) * 4, 8 + (m + 5) * 18, 18 + l * 18));
+//                if ((l != 5 || m != 0) && (l != 5 || m != 3))
+//                    addSlot(new Slot(container, m + (l + 6) * 4, 8 + (m + 5) * 18, 18 + l * 18));
 //
-//        for (int l = 0; l < 3; l++)
-//            for (int m = 0; m < 9; m++)
-//                addSlot(new Slot(inventory, m + l * 9 + 9, 8 + m * 18, 140 + l * 18));
-//        for (int l = 0; l < 9; l++)
-//            addSlot(new Slot(inventory, l, 8 + l * 18, 198));
-//
-//        addDataSlots(containerData);
+//        addStandardInventorySlots(inventory);
 //    }
 //
 //    @NotNull
