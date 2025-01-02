@@ -99,10 +99,10 @@ public class PollenBlock extends Block {
         float fruitChance = 0.02F;
         if (height < HEIGHT.max) {
             float number = switch (blockState.getValue(COUNT)) {
-                case 2 -> level.getRandom().nextIntBetweenInclusive(1, 2);
-                case 3 -> 2;
-                case 4 -> level.getRandom().nextIntBetweenInclusive(2, 3);
-                default -> 1;
+                case 2 -> 3;
+                case 3 -> 4;
+                case 4 -> 5;
+                default -> 2;
             };
             float convert = level.getRandom().nextFloat();
             boolean instantConvert = false;
@@ -184,8 +184,8 @@ public class PollenBlock extends Block {
             if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && level.getRandom().nextFloat() < 0.85F)
                 number++;
             if (offhand.is(ModItems.PLATINUM_HONEY_CHARM)) {
-                number++;
-                if (level.getRandom().nextFloat() < 0.80F)
+                number += 2;
+                if (level.getRandom().nextFloat() < 0.50F)
                     number++;
             }
 
@@ -297,7 +297,7 @@ public class PollenBlock extends Block {
                         if (level.getRandom().nextFloat() <= 0.27F)
                             doubleUltimateAttribute = true;
                     } else if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
-                        fruitChance -= 999F;
+                        fruitChance -= 1F;
                     }
 
                     //TALISMAN ATTRIBUTES
@@ -376,7 +376,7 @@ public class PollenBlock extends Block {
             if (belt.is(ModItems.GOLDEN_HONEY_BELT) && level.getRandom().nextFloat() <= 0.55F)
                 number++;
             if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
-                number++;
+                number += 2;
                 if (level.getRandom().nextFloat() <= 0.10F)
                     number++;
             }
@@ -386,7 +386,7 @@ public class PollenBlock extends Block {
             if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.50F)
                 number++;
             if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
-                number++;
+                number += 2;
                 if (level.getRandom().nextFloat() <= 0.25F)
                     number++;
             }
@@ -436,22 +436,22 @@ public class PollenBlock extends Block {
                         number++;
                     livingEntity.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 0, false, false, true));
                 } else if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET)) {
-                    number++;
-                    if (level.getRandom().nextFloat() <= 0.40F)
+                    number += 2;
+                    if (level.getRandom().nextFloat() <= 0.50F)
                         number++;
                     if (level.getRandom().nextFloat() <= 0.70F && pollenType == PollenType.WHITE)
                         number++;
                     if (level.getRandom().nextFloat() <= 0.85F && pollenType == PollenType.YELLOW)
                         number++;
                 } else if (itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE)) {
-                    number++;
+                    number += 2;
                     if (level.getRandom().nextFloat() <= 0.65F)
                         number++;
                     if (level.getRandom().nextFloat() <= 0.85F && pollenType == PollenType.GREEN)
                         number++;
                     livingEntity.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 0, false, false, true));
                 } else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS)) {
-                    number++;
+                    number += 2;
                     if (level.getRandom().nextFloat() <= 0.10F)
                         number++;
                     if (level.getRandom().nextFloat() <= 0.90F && pollenType == PollenType.PINK)
@@ -459,7 +459,7 @@ public class PollenBlock extends Block {
                     if (level.getRandom().nextFloat() <= 0.1F)
                         instantConvert = true;
                 } else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS)) {
-                    number++;
+                    number += 2;
                     if (level.getRandom().nextFloat() <= 0.65F)
                         number++;
                     if (level.getRandom().nextFloat() <= 0.90F && pollenType == PollenType.PURPLE)

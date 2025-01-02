@@ -265,7 +265,7 @@ public class ModItems {
     public static final Item PLATINUM_HONEY_CHARM = registerItem("platinum_honey_charm", properties -> new DescriptionItem(properties,
             List.of("§7Grants boosts when held in your offhand slot.",
                     "",
-                    "§7Grants 180% more pollen.",
+                    "§7Grants 250% more pollen.",
                     "§7Also grants 100% more honey from slime."
             )));
 
@@ -617,7 +617,7 @@ public class ModItems {
     public static final Item PLATINUM_HONEY_HELMET = registerItem("platinum_honey_helmet", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET, properties,
             List.of("§7The shiniest, most glorious helmet ever made.", "",
-                    "§7Grants a 140% pollen bonus.",
+                    "§7Grants a 250% pollen bonus.",
                     "§7Also grants 70% more pollen from white flowers.",
                     "§7Wearing this also grants a 85% yellow pollen bonus.",
                     "§7This helmet was forged with football helmet technology,",
@@ -627,21 +627,21 @@ public class ModItems {
     public static final Item PLATINUM_HONEY_CHESTPLATE = registerItem("platinum_honey_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7The shiniest, most glorious chestplate ever made.", "",
-                    "§7Grants 165% extra pollen",
+                    "§7Grants 265% extra pollen",
                     "§7Also grants 85% more green pollen",
                     "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                     "§7to activate the effect).")));
     public static final Item PLATINUM_HONEY_LEGGINGS = registerItem("platinum_honey_leggings", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS, properties,
             List.of("§7The shiniest, most glorious pair of leggings ever made.", "",
-                    "§7Grants 110% extra pollen",
+                    "§7Grants 210% extra pollen",
                     "§7Grants a 17% for bee tokens to trigger twice.",
                     "§7Also grants 90% more pollen from pink flowers.",
                     "§7Also grants a 10% chance to instantly convert pollen to honey.")));
     public static final Item PLATINUM_HONEY_BOOTS = registerItem("platinum_honey_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS, properties,
             List.of("§7The shiniest, most glorious pair of boots ever made.", "",
-                    "§7Grants 165% more pollen overall.",
+                    "§7Grants 265% more pollen overall.",
                     "§7Also grants 55% more honey from slime.",
                     "§7Pollen from purple flowers are also boosted by 90%.",
                     "§7Also grants infinite speed I, (mine a pollen block to",
@@ -678,14 +678,14 @@ public class ModItems {
     public static final Item PLATINUM_HONEY_BELT = registerItem("platinum_honey_belt", properties -> new ParaphernaliaItem(
             ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PLATINUM_HONEY_BELT, properties,
             List.of("§7The shiniest, most glorious belt ever made.", "",
-                    "§7Grants 110% more pollen when in your belt slot.",
+                    "§7Grants 210% more pollen when in your belt slot.",
                     "§7Also grants 15% chance to instantly convert pollen to honey.",
                     "§7And finally, grants a 8% chance to double token pickups."
             )));
     public static final Item PLATINUM_HONEY_GLOVES = registerItem("platinum_honey_gloves", properties -> new ParaphernaliaItem(
             ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PLATINUM_HONEY_GLOVES, properties,
             List.of("§7The shiniest, most glorious pair of gloves ever made.", "",
-                    "§7Grants 125% more pollen when in your gloves slot.",
+                    "§7Grants 225% more pollen when in your gloves slot.",
                     "§7Also grants 15% chance to double the pollen.",
                     "§7Finally, grants 65% more honey from slime."
             )));

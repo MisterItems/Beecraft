@@ -95,7 +95,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 }
             }
         }
-        if (tickCount % 20 == 0) {
+        if (tickCount % 10 == 0) {
             boolean talisman = false;
             boolean compressor = false;
             boolean superCompressor = false;
