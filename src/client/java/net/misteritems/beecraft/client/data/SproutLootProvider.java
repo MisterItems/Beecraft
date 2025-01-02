@@ -15,8 +15,8 @@ import net.misteritems.beecraft.loot.ModLootTables;
 import java.util.concurrent.CompletableFuture;
 import java.util.function.BiConsumer;
 
-public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
-    public ModSproutLootProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
+public class SproutLootProvider extends SimpleFabricLootTableProvider {
+    public SproutLootProvider(FabricDataOutput output, CompletableFuture<HolderLookup.Provider> registryLookup) {
         super(output, registryLookup, LootContextParamSets.EMPTY);
     }
 
@@ -75,7 +75,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         output.accept(ModLootTables.SPROUT_BANANA_BASIC, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(50.0F))
-                        .add(LootItem.lootTableItem(ModItems.FIG))
+                        .add(LootItem.lootTableItem(ModItems.BANANA))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -85,7 +85,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         output.accept(ModLootTables.SPROUT_FIG_BASIC, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(50.0F))
-                        .add(LootItem.lootTableItem(ModItems.BANANA))
+                        .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1.0F))
@@ -730,7 +730,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         output.accept(ModLootTables.SPROUT_BANANA_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1200.0F))
-                        .add(LootItem.lootTableItem(ModItems.FIG))
+                        .add(LootItem.lootTableItem(ModItems.BANANA))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(10.0F))
@@ -740,7 +740,7 @@ public class ModSproutLootProvider extends SimpleFabricLootTableProvider {
         output.accept(ModLootTables.SPROUT_FIG_SUPREME, LootTable.lootTable()
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(1200.0F))
-                        .add(LootItem.lootTableItem(ModItems.BANANA))
+                        .add(LootItem.lootTableItem(ModItems.FIG))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(10.0F))

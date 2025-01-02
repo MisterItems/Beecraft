@@ -19,6 +19,6 @@ public abstract class ItemMixin {
     @Inject(method = "use", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;get(Lnet/minecraft/core/component/DataComponentType;)Ljava/lang/Object;", ordinal = 1), cancellable = true)
     private void equipParaphernalia(Level level, Player player, InteractionHand interactionHand, CallbackInfoReturnable<InteractionResult> cir, @Local(ordinal = 0) ItemStack itemStack) {
         Paraphernalia paraphernalia = itemStack.get(ModComponents.PARAPHERNALIA);
-        cir.setReturnValue((paraphernalia != null && paraphernalia.swappable() ? paraphernalia.swapWithEquipmentSlot(itemStack, player) : InteractionResult.PASS));
+        if (paraphernalia != null) cir.setReturnValue(paraphernalia.swappable() ? paraphernalia.swapWithEquipmentSlot(itemStack, player) : InteractionResult.PASS);
     }
 }
