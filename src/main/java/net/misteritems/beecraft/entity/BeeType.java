@@ -27,7 +27,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.HANK_BEE_ICON), false),
     SLIME("slime", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.SLIME),
             () -> new ItemStack(ModItems.SLIME_BEE_ICON), false),
-    BOOST("boost", UniformInt.of(250, 350), 0.4F, SimpleWeightedRandomList.single(TokenType.BOOST),
+    BOOST("boost", UniformInt.of(250, 350), 0.55F, SimpleWeightedRandomList.single(TokenType.BOOST),
             () -> new ItemStack(ModItems.BOOST_BEE_ICON), false),
     SPEED("speed", UniformInt.of(150, 250), 0.5F, SimpleWeightedRandomList.single(TokenType.SPEED),
             () -> new ItemStack(ModItems.SPEED_BEE_ICON), false),
@@ -43,7 +43,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.COAGULATED_BEE_ICON), false),
     KAMIKAZE("kamikaze", UniformInt.of(250, 350), 1.00F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB_BOOST, 50).add(TokenType.BOMB, 50).build(),
             () -> new ItemStack(ModItems.KAMIKAZE_BEE_ICON), false),
-    TURBO("turbo", UniformInt.of(150, 250), 0.8F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.SPEED, 50).build(),
+    TURBO("turbo", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 65).add(TokenType.SPEED, 35).build(),
             () -> new ItemStack(ModItems.TURBO_BEE_ICON), false),
     MANLY("manly", UniformInt.of(150, 250), 0.0F, SimpleWeightedRandomList.empty(),
             () -> new ItemStack(ModItems.MANLY_BEE_ICON), false),
@@ -65,7 +65,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON), true),
     CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.HASTE, 35).add(TokenType.SPEED, 65).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON), true),
-    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 65).add(TokenType.SPEED, 35).build(),
+    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 85).add(TokenType.SPEED, 15).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON), true),
     MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 1.0F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)

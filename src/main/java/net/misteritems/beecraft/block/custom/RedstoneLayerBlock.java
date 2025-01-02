@@ -31,16 +31,16 @@ public class RedstoneLayerBlock extends TransparentBlock {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         if (player.getMainHandItem().is(ModItems.REDSTONE_DOOHICKEY)) {
-            TokenType.redstoneLayerBreakPollen(level, player, pos);
+            TokenType.redstoneLayerBreakPollenDoohickey(level, player, pos);
             RedstoneType type = state.getValue(TYPE);
             if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                TokenType.redstoneLayerBreakPollen(level, player, pos);
+                TokenType.redstoneLayerBreakPollenDoohickey(level, player, pos);
         }
         if (player.getMainHandItem().is(ModItems.REDSTONE_THINGAMAJIG)) {
-            TokenType.redstoneLayerBreakPollen(level, player, pos);
+            TokenType.redstoneLayerBreakPollenThingamajig(level, player, pos);
             RedstoneType type = state.getValue(TYPE);
             if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                TokenType.redstoneLayerBreakPollen(level, player, pos);
+                TokenType.redstoneLayerBreakPollenThingamajig(level, player, pos);
         }
         return super.playerWillDestroy(level, pos, state, player);
     }

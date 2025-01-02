@@ -203,6 +203,8 @@ public class PollenBlock extends Block {
                 number++;
             if (livingEntity.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE))
                 number += level.getRandom().nextIntBetweenInclusive(1, 2);
+            if (livingEntity.hasEffect(ModMobEffects.ZENITH_MIX))
+                number += 5;
 
             BlockState layerState = level.getBlockState(blockPos.above(3));
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
@@ -218,10 +220,10 @@ public class PollenBlock extends Block {
             }
 
             if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST))
-                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.1)
+                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15)
                     number++;
             if (livingEntity.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS))
-                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.1)
+                if (level.getRandom().nextFloat() <= (livingEntity.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.15)
                     number++;
 
             boolean doubleAttribute = false;
@@ -468,6 +470,9 @@ public class PollenBlock extends Block {
                 }
             }
             ///////////////////////
+
+            if (livingEntity.hasEffect(ModMobEffects.ZENITH_MIX))
+                number *= 1.5F;
 
             if (gloves.is(ModItems.POLLEN_GLOVES) && level.getRandom().nextFloat() <= 0.04F)
                 number *= 2;

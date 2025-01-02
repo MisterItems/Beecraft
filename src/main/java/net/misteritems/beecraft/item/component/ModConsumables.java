@@ -47,6 +47,9 @@ public class ModConsumables {
     public static final Consumable MULTI_HYPHAE_JAM = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.REALLY_DRANK_IT, 600, 0), 1F))
             .build();
+    public static final Consumable ZENITH_MIX = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.ZENITH_MIX, 30000, 0), 1F))
+            .build();
 
     public static Consumable.Builder defaultFood() {
         return Consumable.builder().consumeSeconds(1.6F).animation(ItemUseAnimation.EAT).sound(SoundEvents.GENERIC_EAT).hasConsumeParticles(true);

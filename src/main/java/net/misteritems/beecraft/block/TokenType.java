@@ -432,7 +432,7 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static void redstoneLayerBreakPollen(Level level, Player player, BlockPos blockPos) {
+    public static void redstoneLayerBreakPollenDoohickey(Level level, Player player, BlockPos blockPos) {
         if (player instanceof ServerPlayer serverPlayer) {
             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1.5F, level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
@@ -456,6 +456,33 @@ public enum TokenType implements StringRepresentable {
                 player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, amplifier + 1, false, false, true));
             } else
                 player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, 0, false, false, true));
+        }
+    }
+
+    public static void redstoneLayerBreakPollenThingamajig(Level level, Player player, BlockPos blockPos) {
+        if (player instanceof ServerPlayer serverPlayer) {
+            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_CHIME, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1.5F, level.random.nextLong());
+            serverPlayer.connection.send(soundPacket);
+        }
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        if (level instanceof ServerLevel) {
+            CollectorItem.breakPollen(level, player, cursor.below(3));
+            if (player.hasEffect(ModMobEffects.POLLEN_BOOST)) {
+                int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
+                if (amplifier >= 9) {
+                    player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 500, 9, false, false, true));
+                    amplifier = 4;
+                    if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS)) {
+                        int plusAmplifier = player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier();
+                        if (plusAmplifier >= 9)
+                            plusAmplifier = 4;
+                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 500, plusAmplifier + 1, false, false, true));
+                    } else
+                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 500, 0, false, false, true));
+                }
+                player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 500, amplifier + 1, false, false, true));
+            } else
+                player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 500, 0, false, false, true));
         }
     }
 

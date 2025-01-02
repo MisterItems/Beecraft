@@ -186,6 +186,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.COCA_COLA);
                         output.accept(ModItems.PEPSI);
                         output.accept(ModItems.VIAL_OF_UNSTABLE_SLIME);
+                        output.accept(ModItems.ZENITH_MIX);
 
                         output.accept(ModItems.MAGIC_SPROUT);
 

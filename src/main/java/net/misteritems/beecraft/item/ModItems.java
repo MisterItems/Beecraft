@@ -115,7 +115,7 @@ public class ModItems {
                     "§7bomb boost II.",
                     "",
                     "§7§l[ABILITY] §7When holding this tool, bomb tokens have a",
-                    "§10% chance to spawn another bomb token above it. The second",
+                    "§710% chance to spawn another bomb token above it. The second",
                     "§7bomb token acts the same as a normal bomb token. Megabombs",
                     "§7can only explode again as a smaller bomb.",
                     "",
@@ -235,6 +235,8 @@ public class ModItems {
                     "§7§l[ABILITY] §7Redstone Layers are breakable, and when broken, it",
                     "§7breaks the pollen below the layer, and effects you",
                     "§7with an incrementing amount of the pollen boost effect.",
+                    "§7The pollen boost and pollen boost+ effects get refreshed to",
+                    "§7last for 25 seconds each time a layer is broken.",
                     "§7Electrical layers breaks extra blocks.",
                     "§7Breaking a redstone layer when having pollen boost X will",
                     "§7instead refresh the pollen boost timer, and start increasing a",
@@ -697,7 +699,7 @@ public class ModItems {
     public static final Item SLIME_BEE_ICON = registerItem("slime_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn slime tokens, which activate the slimedrop ability.", "", "§7Slimedrop ability makes it rain down ten slimedrops onto the field.", "§7Slime layers can stack up to eight layers.")));
     public static final Item BOOST_BEE_ICON = registerItem("boost_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 10% more pollen", "§7per token, up to 100%, (Effect lasts for 15 seconds).")));
+            List.of("§2GREAT", "§7Can spawn boost tokens, which grants 15% more pollen", "§7per token, up to 150%, (Effect lasts for 15 seconds).")));
     public static final Item SPEED_BEE_ICON = registerItem("speed_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Can spawn speed tokens, which gives you the", "§7speed effect, up to speed V at five tokens, (Effect lasts for 15 seconds).", "", "§7This bee also collects pollen at a faster rate than a normal bee.")));
     public static final Item REDSTONE_BEE_ICON = registerItem("redstone_bee_icon", properties -> new DescriptionItem(properties,
@@ -835,6 +837,9 @@ public class ModItems {
             List.of("§7A fizzy drink, quite literary tastes the same as coca-cola.", "§7Grants a 25% instant conversion chance.", "§7Also grants 30% more honey from slime.", "§7This effect lasts for 5 minutes.")));
     public static final Item VIAL_OF_UNSTABLE_SLIME = registerItem("vial_of_unstable_slime", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.UNSTABLE_SLIME),
             List.of("§7A very unstable substance, which tastes... Sweet?.", "§7Grants 100% more honey from slime.", "§7Also multiplies honey from slime by x1.25.", "§7This effect lasts for 10 minutes.")));
+    public static final Item ZENITH_MIX = registerItem("zenith_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX),
+            List.of("§7Pure chemistry...", "§7Grants a massive 500% more pollen.", "§7Also multiplied all of your pollen output by x1.5.", "§7This effect lasts for 25 minutes.", "§7This boost stacks with all other buffs.")));
+
 
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",

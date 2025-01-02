@@ -139,7 +139,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModItems.POLLEN_BELT, "Pollen Belt");
         builder.add(ModItems.POLLEN_GLOVES, "Pollen Gloves");
-        builder.add(ModItems.GOLDEN_HONEY_BELT, "Golden Honey Gloves");
+        builder.add(ModItems.GOLDEN_HONEY_BELT, "Golden Honey Belt");
         builder.add(ModItems.GOLDEN_HONEY_GLOVES, "Golden Honey Gloves");
         builder.add(ModItems.PLATINUM_HONEY_BELT, "Platinum Honey Gloves");
         builder.add(ModItems.PLATINUM_HONEY_GLOVES, "Platinum Honey Gloves");
@@ -240,6 +240,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.COCA_COLA, "Coca-cola");
         builder.add(ModItems.PEPSI, "Pepsi");
         builder.add(ModItems.VIAL_OF_UNSTABLE_SLIME, "Vial Of Unstable Slime");
+        builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
 
         builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");
 
@@ -269,6 +270,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.DASTARDLY_DAIQUIRI.value(), "Dastardly Daiquiri");
         builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
         builder.add(ModMobEffects.UNSTABLE_SLIME.value(), "Unstable Slime");
+        builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
 
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 

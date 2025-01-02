@@ -238,6 +238,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.COCA_COLA, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PEPSI, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.VIAL_OF_UNSTABLE_SLIME, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ZENITH_MIX, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MAGIC_SPROUT, ModelTemplates.FLAT_ITEM);
 
