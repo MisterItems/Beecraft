@@ -12,6 +12,7 @@ import net.misteritems.beecraft.item.ModCreativeModeTabs;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.menu.ModMenuType;
+import net.misteritems.beecraft.networking.ModPackets;
 import net.misteritems.beecraft.particle.ModParticles;
 
 public class Beecraft implements ModInitializer {
@@ -29,6 +30,7 @@ public class Beecraft implements ModInitializer {
         ModMenuType.init();
         ModEntities.init();
         ModParticles.init();
+        ModPackets.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
     }
 }

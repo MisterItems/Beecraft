@@ -1,7 +1,6 @@
 package net.misteritems.beecraft.mixingainsboro;
 
 import net.minecraft.network.syncher.EntityDataAccessor;
-import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
@@ -23,7 +22,7 @@ public interface ModPlayer {
 
     List<EntityDataAccessor<?>> beecraft$getPersistentEntityData();
 
-    Container beecraft$getParaphernalia();
-
     ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot);
+
+    void beecraft$setParaphernalia(ParaphernaliaSlot slot, ItemStack itemStack);
 }

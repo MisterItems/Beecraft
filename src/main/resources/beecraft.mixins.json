@@ -6,9 +6,11 @@
   "mixins": [
     "DamageSourcesMixin",
     "InventoryMenuMixin",
+    "InventoryMixin",
     "ItemMixin",
     "PlayerListMixin",
     "PlayerMixin",
+    "ServerEntityMixin",
     "ServerPlayerMixin"
   ],
   "injectors": {
