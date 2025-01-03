@@ -53,7 +53,7 @@ public class TalismanItem extends Item {
     public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> list, TooltipFlag tooltipFlag) {
         super.appendHoverText(stack, context, list, tooltipFlag);
         list.add(Component.literal("§7Each talisman is created with random stat-ups."));
-        list.add(Component.literal("§7Ony one star talisman in your inventory will work at a time."));
+        list.add(Component.literal("§cOny one star talisman in your inventory will work at a time."));
         list.add(Component.literal(""));
 
         List<BonusType> zooge = stack.get(ModComponents.BONUSES);

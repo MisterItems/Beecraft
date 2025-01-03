@@ -159,11 +159,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModItems.BEE_SLOT_13, "Event Bee Slot");
 
-        builder.add(ModItems.COPPER_TALISMAN, "Copper Talisman");
-        builder.add(ModItems.IRON_TALISMAN, "Iron Talisman");
-        builder.add(ModItems.GOLD_TALISMAN, "Gold Talisman");
-        builder.add(ModItems.DIAMOND_TALISMAN, "Diamond Talisman");
-        builder.add(ModItems.EMERALD_TALISMAN, "Emerald Talisman");
+        builder.add(ModItems.COPPER_TALISMAN, "Copper Star Talisman");
+        builder.add(ModItems.IRON_TALISMAN, "Iron Star Talisman");
+        builder.add(ModItems.GOLD_TALISMAN, "Gold Star Talisman");
+        builder.add(ModItems.DIAMOND_TALISMAN, "Diamond Star Talisman");
+        builder.add(ModItems.EMERALD_TALISMAN, "Emerald Star Talisman");
 
         builder.add(ModItems.BASIC_BEE_ICON, "Basic Bee");
         builder.add(ModItems.HANK_BEE_ICON, "Hank Bee");
