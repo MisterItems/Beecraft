@@ -18,6 +18,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(ModItemTags.UNDROPPABLE)
                 .add(Items.PAPER)
                 .add(Items.WRITTEN_BOOK)
+                .add(Items.STONE_PICKAXE)
         ;
     }
 }
