@@ -113,7 +113,6 @@ public class PollenBlock extends Block {
             ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
             float rand = level.getRandom().nextFloat();
 
-
             //POLLEN BONUSES
             if (mainhand.is(ModItems.GOLDEN_SAW) && rand < 0.2F)
                 number++;
@@ -520,25 +519,33 @@ public class PollenBlock extends Block {
 
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
-            if (belt.is(ModItems.GOLDEN_HONEY_BELT))
+            else if (belt.is(ModItems.GOLDEN_HONEY_BELT))
                 convert -= 0.10F;
-            if (belt.is(ModItems.PLATINUM_HONEY_GLOVES))
+            else if (belt.is(ModItems.PLATINUM_HONEY_GLOVES))
                 convert -= 0.15F;
-
+            boolean autoCompact = false;
             if (pollenType == PollenType.PINK)
                 convert -= 0.5F;
             if (mainhand.is(ModItems.HONEY_SCEPTRE))
                 convert -= 0.1F;
-            if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
+            else if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
                 convert -= 0.2F;
-            if (mainhand.is(ModItems.REDSTONE_DOOHICKEY))
+            else if (mainhand.is(ModItems.REDSTONE_DOOHICKEY)) {
                 convert -= 0.15F;
-            if (mainhand.is(ModItems.REDSTONE_THINGAMAJIG))
+                autoCompact = true;
+            } else if (mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) {
                 convert -= 0.25F;
-            if (mainhand.is(ModItems.EXPLOSCYTHE))
+                autoCompact = true;
+            } else if (mainhand.is(ModItems.EXPLOSCYTHE)) {
                 convert -= 0.15F;
-            if (mainhand.is(ModItems.EXPLOSCYTHE_EX))
+                autoCompact = true;
+            } else if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) {
                 convert -= 0.25F;
+                autoCompact = true;
+            } else if (mainhand.is(ModItems.COAGO_BALLER))
+                autoCompact = true;
+            else if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER))
+                autoCompact = true;
             if (player.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
                 convert -= 0.1F * (player.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
             if (player.hasEffect(ModMobEffects.FIZZY_DRINK))
@@ -555,12 +562,12 @@ public class PollenBlock extends Block {
             //THE BING
             Item item = instantConvert ? ModItems.HONEY : ModItems.POLLEN;
             int intNumber = Math.round(number);
-            if (intNumber > 99) {
-                int ninetyNines = Mth.floor(number / 99.0F);
-                for (int i = 0; i < ninetyNines; i++)
-                    popPollenResource(level, blockPos, new ItemStack(item, 99), player);
-                popPollenResource(level, blockPos, new ItemStack(item, intNumber % 99), player);
-            } else popPollenResource(level, blockPos, new ItemStack(item, intNumber), player);
+            if (intNumber > 64) {
+                int sixtyFours = Mth.floor(number / 64.0F);
+                for (int i = 0; i < sixtyFours; i++)
+                    popPlayerboundResource(level, blockPos, autoCompact ? (instantConvert ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.COMPRESSED_POLLEN, 4)) : new ItemStack(item, 64), player);
+                popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 64), player);
+            } else popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber), player);
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
 
@@ -619,16 +626,16 @@ public class PollenBlock extends Block {
                 fruit = new ItemStack(ModItems.PLUM, 1);
             if (tags.contains("16"))
                 fruit = new ItemStack(ModItems.BEANS, 1);
-            popPollenResource(level, blockPos, fruit, player);
+            popPlayerboundResource(level, blockPos, fruit, player);
         }
 
         if (level.getRandom().nextFloat() < (fruitChance / 2))
-            popPollenResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
+            popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
 
         return blockState;
     }
 
-    public static void popPollenResource(Level level, BlockPos pos, ItemStack stack, Player player) {
+    public static void popPlayerboundResource(Level level, BlockPos pos, ItemStack stack, Player player) {
         double d = (double) EntityType.ITEM.getHeight() / 2.0;
         double e = (double) pos.getX() + 0.5 + Mth.nextDouble(level.random, -0.25, 0.25);
         double f = (double) pos.getY() + 0.5 + Mth.nextDouble(level.random, -0.25, 0.25) - d;
