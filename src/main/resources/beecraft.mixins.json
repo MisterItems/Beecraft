@@ -11,6 +11,7 @@
     "PlayerListMixin",
     "PlayerMixin",
     "ServerEntityMixin",
+    "ServerGamePacketListenerImplMixin",
     "ServerPlayerMixin"
   ],
   "injectors": {
