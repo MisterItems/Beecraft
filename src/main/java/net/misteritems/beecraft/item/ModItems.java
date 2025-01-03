@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SeedlingBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
@@ -33,6 +34,7 @@ public class ModItems {
     public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName());
     public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SlimeLayerBlock.TYPE));
     public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, RedstoneLayerBlock.TYPE));
+    public static final Item SEEDLING = registerBlock(ModBlocks.SEEDLING, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SeedlingBlock.TYPE));
     public static final Item TOKEN = registerBlock(ModBlocks.TOKEN, (block, properties) -> new PropertyDescriptionItem<>(block, properties, TokenBlock.TYPE));
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
 
@@ -402,7 +404,8 @@ public class ModItems {
                     "§7Grants 30% more pollen from breaking layers.",
                     "§7Also grants a 4% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 15%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 15%."
             )));
     public static final Item WEST_TALISMAN_MK2 = registerItem("west_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
@@ -411,7 +414,8 @@ public class ModItems {
                     "§7Grants 60% more pollen from breaking layers.",
                     "§7Also grants a 8% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 30%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 30%."
             )));
     public static final Item WEST_TALISMAN_MK3 = registerItem("west_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
@@ -420,7 +424,8 @@ public class ModItems {
                     "§7Grants 100% more pollen from breaking layers.",
                     "§7Also grants a 15% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 50%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 50%."
             )));
 
     public static final Item ULTIMATE_TALISMAN_MKINF = registerItem("ultimate_talisman_mkinf", properties -> new DescriptionItem(properties,
@@ -567,7 +572,8 @@ public class ModItems {
             List.of("§7A basic pollen helmet, covered in honey for some reason.", "",
                     "§7Grants 20% more pollen.",
                     "§7Also grants 10% more pollen from white flowers.",
-                    "§7Somehow, you also find fruits 100% more commonly.")));
+                    "§7Somehow, you also find fruits, and spawn seedlings",
+                    "§7100% more commonly.")));
     public static final Item POLLEN_CHESTPLATE = registerItem("pollen_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE, properties,
             List.of("§7A basic pollen chestplate, covered in honey for some reason.", "",
@@ -591,8 +597,8 @@ public class ModItems {
                     "§7Grants a 75% pollen bonus.",
                     "§7Also grants 40% more pollen from white flowers.",
                     "§7Wearing this also grants a 30% yellow pollen bonus.",
-                    "§7On top of that, finding fruits is 150% easier while",
-                    "§7while wearing this.")));
+                    "§7On top of that, finding fruits, and spawning",
+                    "§7seedlings is 150% easier while while wearing this.")));
     public static final Item GOLDEN_HONEY_CHESTPLATE = registerItem("golden_honey_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7A crisp, golden honey chestplate, shining in glistening honey.", "",
@@ -624,8 +630,8 @@ public class ModItems {
                     "§7Wearing this also grants a 85% yellow pollen bonus.",
                     "§7This helmet was forged with football helmet technology,",
                     "§7Making it have extra high defence.",
-                    "§7On top of that, you find fruits 200% faster when using",
-                    "§7this helmet.")));
+                    "§7On top of that, you find fruits, and spawn seedlings",
+                    "§7200% faster when using this helmet.")));
     public static final Item PLATINUM_HONEY_CHESTPLATE = registerItem("platinum_honey_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7The shiniest, most glorious chestplate ever made.", "",

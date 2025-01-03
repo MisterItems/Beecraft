@@ -34,6 +34,7 @@ public class ModModelProvider extends FabricModelProvider {
         createSlimeLayer(generator);
         createRedstoneLayer(generator);
         createAtomicLayer(generator);
+        createSeedling(generator);
         createToken(generator);
 
         generator.createAirLikeBlock(ModBlocks.BEE_FORCE_FIELD, ModItems.BEE_FORCE_FIELD);
@@ -343,6 +344,13 @@ public class ModModelProvider extends FabricModelProvider {
         ResourceLocation resourceLocation = ModModelTemplates.ATOMIC_LAYER.create(ModBlocks.ATOMIC_LAYER, textureMapping, generator.modelOutput);
         generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.ATOMIC_LAYER, resourceLocation));
         generator.registerSimpleItemModel(ModBlocks.ATOMIC_LAYER, resourceLocation);
+    }
+
+    private void createSeedling(BlockModelGenerators generator) {
+        TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SEEDLING));
+        ResourceLocation resourceLocation = ModModelTemplates.SEEDLING.create(ModBlocks.SEEDLING, textureMapping, generator.modelOutput);
+        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.SEEDLING, resourceLocation));
+        generator.registerSimpleItemModel(ModBlocks.SEEDLING, resourceLocation);
     }
 
     private void createToken(BlockModelGenerators generator) {

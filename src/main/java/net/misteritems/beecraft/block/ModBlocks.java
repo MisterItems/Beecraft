@@ -70,7 +70,16 @@ public class ModBlocks {
                     .noTerrainParticles()
     );
 
-    ///////////////////////////////////////////////
+    public static final Block SEEDLING = register("seedling",
+            SeedlingBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(1.5F)
+                    .mapColor(MapColor.COLOR_LIGHT_GREEN)
+                    .sound(SoundType.MOSS)
+                    .noCollission()
+    );
+
+    /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));
         return Registry.register(BuiltInRegistries.BLOCK, resourceKey, block);

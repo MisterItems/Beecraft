@@ -15,6 +15,6 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.POLLEN);
+        getOrCreateTagBuilder(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.POLLEN).add(ModBlocks.SEEDLING);
     }
 }
