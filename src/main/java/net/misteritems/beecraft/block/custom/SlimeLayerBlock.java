@@ -8,7 +8,6 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
@@ -69,14 +68,14 @@ public class SlimeLayerBlock extends Block {
         builder.add(TYPE);
     }
 
-    public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, LivingEntity livingEntity) {
+    public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
             float number = (3 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
 
-            ItemStack mainhand = livingEntity.getMainHandItem();
-            ItemStack offhand = livingEntity.getOffhandItem();
-            ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-            ItemStack gloves = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
+            ItemStack mainhand = player.getMainHandItem();
+            ItemStack offhand = player.getOffhandItem();
+            ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+            ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
             /////////////////////////armor
             if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.25F)
@@ -84,7 +83,7 @@ public class SlimeLayerBlock extends Block {
             if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.65F)
                 number++;
 
-            for (ItemStack itemStack : livingEntity.getArmorAndBodyArmorSlots()) {
+            for (ItemStack itemStack : player.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.10F)
                     number = number + 1;
                 else if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.25F)
@@ -94,7 +93,7 @@ public class SlimeLayerBlock extends Block {
             }
             ///////////////////////
 
-            if (livingEntity instanceof ServerPlayer player) {
+            if (player instanceof ServerPlayer) {
                 boolean talisman = false;
                 for (ItemStack item : player.getInventory().items) {
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.30F)
@@ -146,14 +145,14 @@ public class SlimeLayerBlock extends Block {
             if (offhand.is(ModItems.PLATINUM_HONEY_CHARM))
                 number++;
 
-            if (livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
+            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
                 number++;
-            if (livingEntity.hasEffect(ModMobEffects.UNSTABLE_SLIME))
+            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
                 number++;
-            if (livingEntity.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
+            if (player.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
                 number++;
 
-            if (!livingEntity.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && livingEntity.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.25F)
+            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.25F)
                 number++;
 
             if (mainhand.is(ModItems.COAGO_BALLER))
@@ -166,10 +165,10 @@ public class SlimeLayerBlock extends Block {
                 number++;
 
             //mult
-            if (livingEntity.hasEffect(ModMobEffects.OOZED))
-                number *= (float) (1 + ((livingEntity.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.1));
+            if (player.hasEffect(ModMobEffects.OOZED))
+                number *= (float) (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.1));
 
-            if (livingEntity.hasEffect(ModMobEffects.UNSTABLE_SLIME))
+            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
                 number *= 1.25F;
 
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
@@ -183,7 +182,7 @@ public class SlimeLayerBlock extends Block {
                 number = (int) Math.round(number * 1.25);
 
 
-            if (livingEntity instanceof ServerPlayer serverPlayer) {
+            if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
                     number *= 1.5F;
@@ -216,12 +215,13 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
+            boolean autoCompact = mainhand.is(ModItems.COAGO_BALLER) || mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) || mainhand.is(ModItems.EXPLOSCYTHE) || mainhand.is(ModItems.EXPLOSCYTHE_EX) || mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG);
             int intNumber = Math.round(number);
-            if (intNumber > 99) {
-                int ninetyNines = Mth.floor(intNumber / 99.0F);
-                for (int i = 0; i < ninetyNines; i++) popResource(level, blockPos, new ItemStack(ModItems.HONEY, 99));
-                popResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 99));
-            } else popResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber));
+            if (intNumber > 64) {
+                int sixtyFour = Mth.floor(intNumber / 64.0F);
+                for (int i = 0; i < sixtyFour; i++) PollenBlock.popPlayerboundResource(level, blockPos, autoCompact ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.HONEY, 64), player);
+                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 64), player);
+            } else PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber), player);
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
         }
