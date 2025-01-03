@@ -13,7 +13,7 @@ public class BeecraftDatagen implements DataGeneratorEntrypoint {
         pack.addProvider(ModDynamicRegistryProvider::new);
         pack.addProvider(ModModelProvider::new);
         pack.addProvider(ModBlockLootProvider::new);
-        pack.addProvider(ModSproutLootProvider::new);
+        pack.addProvider(SproutLootProvider::new);
         ModBlockTagProvider blockTagProvider = pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider((output, lookup) -> new ModItemTagProvider(output, lookup, blockTagProvider));
         pack.addProvider(ModDamageTypeTagProvider::new);

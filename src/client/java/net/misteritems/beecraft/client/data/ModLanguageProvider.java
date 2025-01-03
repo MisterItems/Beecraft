@@ -141,7 +141,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.POLLEN_GLOVES, "Pollen Gloves");
         builder.add(ModItems.GOLDEN_HONEY_BELT, "Golden Honey Belt");
         builder.add(ModItems.GOLDEN_HONEY_GLOVES, "Golden Honey Gloves");
-        builder.add(ModItems.PLATINUM_HONEY_BELT, "Platinum Honey Gloves");
+        builder.add(ModItems.PLATINUM_HONEY_BELT, "Platinum Honey Belt");
         builder.add(ModItems.PLATINUM_HONEY_GLOVES, "Platinum Honey Gloves");
 
         builder.add(ModItems.BEE_SLOT_1, "Bee Slot One");
