@@ -230,13 +230,13 @@ public class CollectorItem extends DescriptionItem {
         if (livingEntity instanceof ServerPlayer player)
             for (ItemStack item : player.getInventory().items)
                 if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
-                    chance = 0F;
+                    chance = -5F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
                     chance += 0.0003F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
-                    chance += 0.0006F;
+                    chance += 0.00060F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
-                    chance += 0.001F;
+                    chance += 0.00100F;
                 }
         for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_HELMET))

@@ -552,16 +552,29 @@ public class PollenBlock extends Block {
 
             if (convert <= 0.0F || livingEntity.hasEffect(ModMobEffects.INSTANT_CONVERSION))
                 instantConvert = true;
-
+            int intNumber = Math.round(number);
             //THE BING
             Item item = instantConvert ? ModItems.HONEY : ModItems.POLLEN;
-            int intNumber = Math.round(number);
-            if (intNumber > 99) {
-                int ninetyNines = Mth.floor(number / 99.0F);
-                for (int i = 0; i < ninetyNines; i++)
-                    popResource(level, blockPos, new ItemStack(item, 99));
-                popResource(level, blockPos, new ItemStack(item, intNumber % 99));
-            } else popResource(level, blockPos, new ItemStack(item, intNumber));
+            if (mainhand.is(ModItems.EXPLOSCYTHE)
+                    || mainhand.is(ModItems.EXPLOSCYTHE_EX)
+                    || mainhand.is(ModItems.COAGO_BALLER)
+                    || mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)
+                    || mainhand.is(ModItems.REDSTONE_DOOHICKEY)
+                    || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) {
+                item = instantConvert ? ModItems.HONEY_JAR : ModItems.COMPRESSED_POLLEN;
+
+                //work here
+
+
+            } else {
+                if (intNumber > 99) {
+                    int ninetyNines = Mth.floor(number / 99.0F);
+                    for (int i = 0; i < ninetyNines; i++)
+                        popResource(level, blockPos, new ItemStack(item, 99));
+                    popResource(level, blockPos, new ItemStack(item, intNumber % 99));
+                } else popResource(level, blockPos, new ItemStack(item, intNumber));
+            }
+
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
 

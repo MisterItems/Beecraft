@@ -68,9 +68,9 @@ public class SeedlingBlock extends Block {
                         level.setBlock(newPos.above(), ModBlocks.SEEDLING.defaultBlockState().setValue(CHANCE, chance - 1).setValue(TYPE, state.getValue(TYPE)), Block.UPDATE_ALL);
                         return super.playerWillDestroy(level, pos, state, player);
                     }
-                    ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1F, level.random.nextLong());
-                    serverPlayer.connection.send(soundPacket);
                 }
+                ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1F, level.random.nextLong());
+                serverPlayer.connection.send(soundPacket);
             }
             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1F, level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
@@ -81,8 +81,8 @@ public class SeedlingBlock extends Block {
     private static void drops(Level level, BlockPos pos, Item item) {
         if (sproutMatterDrop(level))
             popResource(level, pos, new ItemStack(ModItems.SPROUT_MATTER, 1));
-        popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, 4));
-        popResource(level, pos, new ItemStack(item, 12));
+        popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, 3));
+        popResource(level, pos, new ItemStack(item, 8));
     }
 
     private static boolean sproutMatterDrop(Level level) {
