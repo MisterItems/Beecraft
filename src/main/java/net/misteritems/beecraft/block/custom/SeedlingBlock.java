@@ -10,17 +10,20 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelAccessor;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import org.jetbrains.annotations.NotNull;
 
 public class SeedlingBlock extends Block {
     public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 16);
-    public static final IntegerProperty CHANCE = IntegerProperty.create("chance", 0, 15);
+    public static final IntegerProperty CHANCE = IntegerProperty.create("chance", 1, 15);
 
     public SeedlingBlock(Properties properties) {
         super(properties);
@@ -36,9 +39,16 @@ public class SeedlingBlock extends Block {
     }
 
     @Override
+    public void destroy(LevelAccessor level, BlockPos pos, BlockState state) {
+        level.setBlock(pos, state, 3);
+    }
+
+    @Override
     @NotNull
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
         int bonus = 0;
+        if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
+            bonus += 6;
         for (ItemStack armorStack : player.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_LEGGINGS))
                 bonus += 4;
@@ -67,8 +77,9 @@ public class SeedlingBlock extends Block {
 
         int chance = state.getValue(CHANCE);
         if (player instanceof ServerPlayer serverPlayer) {
+            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             if (chance >= level.getRandom().nextIntBetweenInclusive(1, 10)) {
-                for (int i = 0; i <= 5; i++) {
+                for (int i = 0; i <= 10; i++) {
                     BlockPos newPos = pos.mutable().setX(pos.getX() + level.getRandom().nextIntBetweenInclusive(-2, 2)).setZ(pos.getZ() + level.getRandom().nextIntBetweenInclusive(-2, 2)).below();
                     BlockState newState = level.getBlockState(newPos);
                     if (newState.is(ModBlocks.POLLEN)) {
@@ -85,7 +96,7 @@ public class SeedlingBlock extends Block {
             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIREWORK_ROCKET_LARGE_BLAST), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1F, level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
         }
-        return super.playerWillDestroy(level, pos, state, player);
+        return level.getBlockState(pos);
     }
 
     private static void drops(Level level, BlockPos pos, Item item, int bonus) {

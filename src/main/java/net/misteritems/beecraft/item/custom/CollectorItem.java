@@ -227,6 +227,8 @@ public class CollectorItem extends DescriptionItem {
 
         //0.004
         float chance = 0.004F;
+        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
+            chance += 0.004F;
         if (livingEntity instanceof ServerPlayer player)
             for (ItemStack item : player.getInventory().items)
                 if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {

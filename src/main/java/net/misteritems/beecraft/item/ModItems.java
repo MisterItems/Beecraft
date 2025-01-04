@@ -874,7 +874,7 @@ public class ModItems {
     public static final Item SUPER_EVIL_MIX = registerItem("super_evil_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.SUPER_EVIL_MIX),
             List.of("§7An even more devilish mix, jam-packed with nutrients (apparently).", "§7Grants a temporary 20% chance to trigger tokens twice.", "§7Also grants a 15% chance to double pollen.", "§7And finally, grants 55% more honey from slime.", "§7All of these effects last for 15 minutes.", "§cEffect does not stack with the Evil Mix effect.")));
     public static final Item DASTARDLY_DAIQUIRI = registerItem("dastardly_daiquiri", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.DASTARDLY_DAIQUIRI),
-            List.of("§7A fruity daiquiri, even if its not made from fruits.", "§7Grants x1.5 more fruit chance.", "§7This effect lasts for 10 minutes.")));
+            List.of("§7A fruity daiquiri, even if its not made from fruits.", "§7Grants x1.5 more fruit chance.", "§7Also increases seedling spawn rates by double.", "§7And finally, grants +6 bonus drops from seedlings.", "§7This effect lasts for 10 minutes.")));
     public static final Item COCA_COLA = registerItem("coca_cola", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK),
             List.of("§7A fizzy drink, quite literary tastes the same as pepsi.", "§7Grants a 25% instant conversion chance.", "§7Also grants 30% more honey from slime.", "§7This effect lasts for 5 minutes.")));
     public static final Item PEPSI = registerItem("pepsi", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK),
