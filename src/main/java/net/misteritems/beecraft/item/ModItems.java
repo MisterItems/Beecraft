@@ -619,6 +619,7 @@ public class ModItems {
             List.of("§7A pair of basic pollen leggings, covered in honey for some reason.", "",
                     "§7Grants 20% more pollen.",
                     "§7Grants a 5% for bee tokens to trigger twice.",
+                    "§7Also grants a +4 bonus drops from seedlings.",
                     "§7Also grants a small, but noticeable 3% instant conversion chance.")));
     public static final Item POLLEN_BOOTS = registerItem("pollen_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.POLLEN, ArmorType.BOOTS, properties,
@@ -647,6 +648,7 @@ public class ModItems {
                     "§7Grants 55% extra pollen",
                     "§7Grants a 10% for bee tokens to trigger twice.",
                     "§7Also grants 45% more pollen from pink flowers.",
+                    "§7Also grants a +8 bonus drops from seedlings.",
                     "§7Also grants a 6% chance to instantly convert pollen to honey.")));
     public static final Item GOLDEN_HONEY_BOOTS = registerItem("golden_honey_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS, properties,
@@ -680,6 +682,7 @@ public class ModItems {
                     "§7Grants 210% extra pollen",
                     "§7Grants a 17% for bee tokens to trigger twice.",
                     "§7Also grants 90% more pollen from pink flowers.",
+                    "§7Also grants a +12 bonus drops from seedlings.",
                     "§7Also grants a 10% chance to instantly convert pollen to honey.")));
     public static final Item PLATINUM_HONEY_BOOTS = registerItem("platinum_honey_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS, properties,

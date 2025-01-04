@@ -38,22 +38,32 @@ public class SeedlingBlock extends Block {
     @Override
     @NotNull
     public BlockState playerWillDestroy(Level level, BlockPos pos, BlockState state, Player player) {
-        if (state.getValue(TYPE) == 1) drops(level, pos, ModItems.OAK_APPLE);
-        else if (state.getValue(TYPE) == 2) drops(level, pos, ModItems.APRICOT);
-        else if (state.getValue(TYPE) == 3) drops(level, pos, ModItems.ELDERBERRIES);
-        else if (state.getValue(TYPE) == 4) drops(level, pos, ModItems.GRAPES);
-        else if (state.getValue(TYPE) == 5) drops(level, pos, ModItems.OLIVE);
-        else if (state.getValue(TYPE) == 6) drops(level, pos, ModItems.FIG);
-        else if (state.getValue(TYPE) == 7) drops(level, pos, ModItems.BANANA);
-        else if (state.getValue(TYPE) == 8) drops(level, pos, ModItems.CHERRIES);
-        else if (state.getValue(TYPE) == 9) drops(level, pos, ModItems.AVOCADO);
-        else if (state.getValue(TYPE) == 10) drops(level, pos, ModItems.RAISINS);
-        else if (state.getValue(TYPE) == 11) drops(level, pos, ModItems.SQUASH);
-        else if (state.getValue(TYPE) == 12) drops(level, pos, ModItems.GUAVA);
-        else if (state.getValue(TYPE) == 13) drops(level, pos, ModItems.MULTI_HYPHAE);
-        else if (state.getValue(TYPE) == 14) drops(level, pos, ModItems.PEAR);
-        else if (state.getValue(TYPE) == 15) drops(level, pos, ModItems.PLUM);
-        else if (state.getValue(TYPE) == 16) drops(level, pos, ModItems.BEANS);
+        int bonus = 0;
+        for (ItemStack armorStack : player.getArmorAndBodyArmorSlots()) {
+            if (armorStack.is(ModItems.POLLEN_LEGGINGS))
+                bonus += 4;
+            if (armorStack.is(ModItems.GOLDEN_HONEY_LEGGINGS))
+                bonus += 8;
+            if (armorStack.is(ModItems.PLATINUM_HONEY_LEGGINGS))
+                bonus += 12;
+        }
+
+        if (state.getValue(TYPE) == 1) drops(level, pos, ModItems.OAK_APPLE, bonus);
+        else if (state.getValue(TYPE) == 2) drops(level, pos, ModItems.APRICOT, bonus);
+        else if (state.getValue(TYPE) == 3) drops(level, pos, ModItems.ELDERBERRIES, bonus);
+        else if (state.getValue(TYPE) == 4) drops(level, pos, ModItems.GRAPES, bonus);
+        else if (state.getValue(TYPE) == 5) drops(level, pos, ModItems.OLIVE, bonus);
+        else if (state.getValue(TYPE) == 6) drops(level, pos, ModItems.FIG, bonus);
+        else if (state.getValue(TYPE) == 7) drops(level, pos, ModItems.BANANA, bonus);
+        else if (state.getValue(TYPE) == 8) drops(level, pos, ModItems.CHERRIES, bonus);
+        else if (state.getValue(TYPE) == 9) drops(level, pos, ModItems.AVOCADO, bonus);
+        else if (state.getValue(TYPE) == 10) drops(level, pos, ModItems.RAISINS, bonus);
+        else if (state.getValue(TYPE) == 11) drops(level, pos, ModItems.SQUASH, bonus);
+        else if (state.getValue(TYPE) == 12) drops(level, pos, ModItems.GUAVA, bonus);
+        else if (state.getValue(TYPE) == 13) drops(level, pos, ModItems.MULTI_HYPHAE, bonus);
+        else if (state.getValue(TYPE) == 14) drops(level, pos, ModItems.PEAR, bonus);
+        else if (state.getValue(TYPE) == 15) drops(level, pos, ModItems.PLUM, bonus);
+        else if (state.getValue(TYPE) == 16) drops(level, pos, ModItems.BEANS, bonus);
 
         int chance = state.getValue(CHANCE);
         if (player instanceof ServerPlayer serverPlayer) {
@@ -78,11 +88,11 @@ public class SeedlingBlock extends Block {
         return super.playerWillDestroy(level, pos, state, player);
     }
 
-    private static void drops(Level level, BlockPos pos, Item item) {
+    private static void drops(Level level, BlockPos pos, Item item, int bonus) {
         if (sproutMatterDrop(level))
             popResource(level, pos, new ItemStack(ModItems.SPROUT_MATTER, 1));
-        popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, 3));
-        popResource(level, pos, new ItemStack(item, 8));
+        popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, (int) (3 + (bonus * 0.5))));
+        popResource(level, pos, new ItemStack(item, 8 + bonus));
     }
 
     private static boolean sproutMatterDrop(Level level) {
