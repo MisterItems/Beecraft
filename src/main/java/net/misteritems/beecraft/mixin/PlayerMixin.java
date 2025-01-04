@@ -3,8 +3,10 @@ package net.misteritems.beecraft.mixin;
 import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.util.Pair;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -28,6 +30,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.block.TokenType;
+import net.misteritems.beecraft.command.TradeCommand;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.BeeType;
 import net.misteritems.beecraft.entity.ModEntities;
@@ -42,6 +45,7 @@ import net.misteritems.beecraft.menu.TradeData;
 import net.misteritems.beecraft.mixingainsboro.ModInventory;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.networking.payload.SetParaphernaliaPayload;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
 import org.spongepowered.asm.mixin.Final;
@@ -65,6 +69,9 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Shadow
     public abstract Inventory getInventory();
+
+    @Shadow
+    public abstract void displayClientMessage(Component chatComponent, boolean actionBar);
 
     @Unique
     private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
@@ -110,6 +117,18 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     tickingTradeData = null;
                 }
             } else tickingTradeData.setTradeTime(tickingTradeData.getMaxTradeTime());
+        }
+        if (sentTrade != null) {
+            if (sentTrade.expireTime-- <= 0) {
+                ServerPlayer receiver = (ServerPlayer) level().getPlayerByUUID(sentTrade.receiver);
+                ServerPlayer sender = (ServerPlayer) level().getPlayerByUUID(sentTrade.sender);
+                if (sender != null && receiver != null) {
+                    displayClientMessage(Component.literal("Your trade with ").append((sentTrade.sender.equals(getUUID()) ? receiver : sender).getDisplayName()).append(" has expired!").withStyle(ChatFormatting.RED), false);
+                    ((ModPlayer) sender).beecraft$setSentTrade(null);
+                    ((ModPlayer) receiver).beecraft$setSentTrade(null);
+                }
+                sentTrade = null;
+            }
         }
         if (!bees.isEmpty()) {
             int i = 0;
@@ -343,5 +362,20 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Override
     public void beecraft$setTickingTradeData(TradeData tradeData) {
         tickingTradeData = tradeData;
+    }
+
+    @Unique
+    @Nullable
+    public TradeCommand.PendingTrade sentTrade = null;
+
+    @Nullable
+    @Override
+    public TradeCommand.PendingTrade beecraft$getSentTrade() {
+        return sentTrade;
+    }
+
+    @Override
+    public void beecraft$setSentTrade(TradeCommand.PendingTrade sentTrade) {
+        this.sentTrade = sentTrade;
     }
 }

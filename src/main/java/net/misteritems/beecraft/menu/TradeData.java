@@ -1,9 +1,12 @@
 package net.misteritems.beecraft.menu;
 
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.ContainerData;
+import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 
 public class TradeData {
@@ -78,10 +81,26 @@ public class TradeData {
             traded = true;
             ((ModPlayer) player).beecraft$setTickingTradeData(null);
             ((ModPlayer) tradeulous).beecraft$setTickingTradeData(null);
+            Component playerName = player.getDisplayName();
+            Component otherName = tradeulous.getDisplayName();
+            player.displayClientMessage(Component.literal("Trade completed with ").append(otherName).withStyle(ChatFormatting.GREEN), false);
+            tradeulous.displayClientMessage(Component.literal("Trade completed with ").append(playerName).withStyle(ChatFormatting.GREEN), false);
+            listTrade(other, player, tradeulous);
+            listTrade(self, tradeulous, player);
             TradeMenu.addOrDropBound(other, player);
             TradeMenu.addOrDropBound(self, tradeulous);
             ((ServerPlayer) player).closeContainer();
             ((ServerPlayer) tradeulous).closeContainer();
+        }
+    }
+
+    private void listTrade(Container self, Player tradeulous, Player player) {
+        for (int i = 0; i < self.getContainerSize(); i++) {
+            ItemStack itemStack = self.getItem(i);
+            if (itemStack.isEmpty()) continue;
+            Component stackComponent = Component.literal(itemStack.getCount() + "x ").append(itemStack.getDisplayName());
+            tradeulous.displayClientMessage(Component.literal("+ ").withStyle(ChatFormatting.GRAY).append(stackComponent), false);
+            player.displayClientMessage(Component.literal("- ").withStyle(ChatFormatting.RED).append(stackComponent), false);
         }
     }
 }
