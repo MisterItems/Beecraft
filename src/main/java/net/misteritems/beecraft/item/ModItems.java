@@ -79,6 +79,9 @@ public class ModItems {
                     "§7You also get 135% more pollen from white flowers.",
                     "§7Also grants 50% more honey from slime.",
                     "§7And finally, you also have a 25% chance to instantly convert pollen.",
+                    "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
                     " ",
                     "§7§l[RIGHT CLICK ABILITY]§7 Grants you an effect for 10 seconds,",
                     "§7which sets your instant conversion chance to 0%, but you get",
@@ -690,7 +693,7 @@ public class ModItems {
                     "§7Grants 265% more pollen overall.",
                     "§7Also grants 55% more honey from slime.",
                     "§7Pollen from purple flowers are also boosted by 90%.",
-                    "§7Also grants infinite speed I, (mine a pollen block to",
+                    "§7Also grants infinite speed II, (mine a pollen block to",
                     "§7activate the effect).")));
 
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
@@ -777,7 +780,7 @@ public class ModItems {
             List.of("§bOUTSTANDING", "§7Can spawn either - slimedrop tokens, or oozed tokens.", "§7Oozing tokens can stack to V, and gives you a", "§7small speed reduction, but grants you x1.1 slime per level.")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§2EVENT", "§7Doesn't spawn any tokens, but whenever this bee", "§7collects, it grows the flowers around the collection spot", "§7in a 3x3 area by quite a lot.", "§7This bee collects extremely fast!")));
+            List.of("§2EVENT", "§7Doesn't spawn any tokens, but whenever this bee", "§7collects, it grows the flowers around the collection spot", "§7in a 5x5 area by quite a lot.", "§7This bee collects extremely fast!")));
     public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Can spawn any token from a certain token pool.", "§7Has a 100% chance of spawning a token after", "§7collecting pollen. This bee collects extremely fast")));
     public static final Item CLOCKWORK_BEE_ICON = registerItem("clockwork_bee_icon", properties -> new DescriptionItem(properties,
