@@ -4,6 +4,7 @@ import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
+import net.misteritems.beecraft.menu.TradeData;
 
 import java.util.List;
 
@@ -25,4 +26,6 @@ public interface ModPlayer {
     ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot);
 
     void beecraft$setParaphernalia(ParaphernaliaSlot slot, ItemStack itemStack);
+
+    void beecraft$setTickingTradeData(TradeData tradeData);
 }

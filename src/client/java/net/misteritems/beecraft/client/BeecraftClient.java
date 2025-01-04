@@ -19,6 +19,7 @@ import net.misteritems.beecraft.client.renderer.blockentity.TokenBlockEntityRend
 import net.misteritems.beecraft.client.renderer.sprout.SproutModel;
 import net.misteritems.beecraft.client.renderer.sprout.SproutRenderer;
 import net.misteritems.beecraft.client.screen.HoneyPackScreen;
+import net.misteritems.beecraft.client.screen.TradeScreen;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.menu.ModMenuType;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
@@ -36,6 +37,7 @@ public class BeecraftClient implements ClientModInitializer {
         BlockRenderLayerMap.INSTANCE.putBlock(ModBlocks.REDSTONE_LAYER, RenderType.cutout());
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
+        MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);

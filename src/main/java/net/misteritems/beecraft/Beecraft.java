@@ -1,10 +1,12 @@
 package net.misteritems.beecraft;
 
 import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.world.entity.animal.Bee;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.entity.ModBlockEntities;
+import net.misteritems.beecraft.command.TradeCommand;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.entity.ModEntityDataSerializers;
@@ -32,5 +34,6 @@ public class Beecraft implements ModInitializer {
         ModParticles.init();
         ModPackets.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> TradeCommand.register(dispatcher));
     }
 }

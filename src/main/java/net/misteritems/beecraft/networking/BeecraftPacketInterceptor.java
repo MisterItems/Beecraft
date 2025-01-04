@@ -58,8 +58,7 @@ public final class BeecraftPacketInterceptor extends ChannelDuplexHandler {
             int entityID = addEntityPacket.getId();
             Entity entity = player.serverLevel().entityManager.getEntityGetter().get(entityID);
             if (entity instanceof ItemEntity itemEntity) {
-                Entity target = player.serverLevel().entityManager.getEntityGetter().get(itemEntity.target);
-                if (target == null || target.equals(player)) packets.add(packet);
+                if (itemEntity.target == null || itemEntity.target.equals(player.getUUID())) packets.add(packet);
             } else packets.add(packet);
         } else packets.add(packet);
     }

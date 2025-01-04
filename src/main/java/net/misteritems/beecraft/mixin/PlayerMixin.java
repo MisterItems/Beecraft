@@ -1,5 +1,7 @@
 package net.misteritems.beecraft.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
@@ -18,6 +20,7 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -35,6 +38,7 @@ import net.misteritems.beecraft.item.EffectBonus;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
+import net.misteritems.beecraft.menu.TradeData;
 import net.misteritems.beecraft.mixingainsboro.ModInventory;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.networking.payload.SetParaphernaliaPayload;
@@ -70,6 +74,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private final TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
     @Unique
     private final NonNullList<ItemStack> lastParaphernalia = NonNullList.withSize(ParaphernaliaSlot.values().length, ItemStack.EMPTY);
+    @Unique
+    private TradeData tickingTradeData = null;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -96,6 +102,15 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
     @Inject(method = "serverAiStep", at = @At("TAIL"))
     private void serverAiStep(CallbackInfo ci) {
+        if (tickingTradeData != null) {
+            if (tickingTradeData.getSelfConfirm() && tickingTradeData.getOtherConfirm()) {
+                tickingTradeData.setTradeTime(tickingTradeData.getTradeTime() - 1);
+                if (tickingTradeData.getTradeTime() <= 0) {
+                    tickingTradeData.trade();
+                    tickingTradeData = null;
+                }
+            } else tickingTradeData.setTradeTime(tickingTradeData.getMaxTradeTime());
+        }
         if (!bees.isEmpty()) {
             int i = 0;
             int count = 0;
@@ -221,6 +236,16 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         }
     }
 
+    @WrapMethod(method = "drop(Lnet/minecraft/world/item/ItemStack;Z)Lnet/minecraft/world/entity/item/ItemEntity;")
+    private ItemEntity attributeDrop(ItemStack itemStack, boolean includeThrowerName, Operation<ItemEntity> original) {
+        return original.call(itemStack, true);
+    }
+
+    @WrapMethod(method = "drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;")
+    private ItemEntity attributeDrop(ItemStack droppedItem, boolean dropAround, boolean includeThrowerName, Operation<ItemEntity> original) {
+        return original.call(droppedItem, dropAround, true);
+    }
+
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
         builder.define(DATA_BEES, new SimpleContainer(13));
@@ -313,5 +338,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Override
     public void beecraft$setParaphernalia(ParaphernaliaSlot slot, ItemStack itemStack) {
         ((ModInventory) inventory).beecraft$getParaphernalia().set(slot.ordinal(), itemStack);
+    }
+
+    @Override
+    public void beecraft$setTickingTradeData(TradeData tradeData) {
+        tickingTradeData = tradeData;
     }
 }

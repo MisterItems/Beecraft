@@ -1,5 +1,6 @@
 package net.misteritems.beecraft.mixin;
 
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -52,5 +53,10 @@ public abstract class ServerPlayerMixin extends PlayerMixin {
             return false;
         }
         return original.call(instance, entity);
+    }
+
+    @WrapMethod(method = "drop(Lnet/minecraft/world/item/ItemStack;ZZ)Lnet/minecraft/world/entity/item/ItemEntity;")
+    private ItemEntity attributeDrop(ItemStack droppedItem, boolean dropAround, boolean includeThrowerName, Operation<ItemEntity> original) {
+        return original.call(droppedItem, dropAround, true);
     }
 }
