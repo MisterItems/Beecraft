@@ -2,6 +2,7 @@ package net.misteritems.beecraft.block.custom;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
@@ -207,17 +208,18 @@ public class PollenBlock extends Block {
                 number += 5;
 
             BlockState layerState = level.getBlockState(blockPos.above(3));
-            if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
-                RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-                if (type == RedstoneType.REDSTONE)
-                    number += level.getRandom().nextIntBetweenInclusive(1, 2);
-                if (type == RedstoneType.ELECTRIC)
-                    number += 3;
-                if (type == RedstoneType.CRYSTAL_REDSTONE)
-                    number += level.getRandom().nextIntBetweenInclusive(4, 5);
-                if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                    number += 6;
-            }
+            if (player.hasEffect(ModMobEffects.OPTIMISATION))
+                if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
+                    RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
+                    if (type == RedstoneType.REDSTONE)
+                        number += level.getRandom().nextIntBetweenInclusive(1, 2);
+                    if (type == RedstoneType.ELECTRIC)
+                        number += 3;
+                    if (type == RedstoneType.CRYSTAL_REDSTONE)
+                        number += level.getRandom().nextIntBetweenInclusive(4, 5);
+                    if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
+                        number += 6;
+                }
 
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST))
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15)
@@ -225,6 +227,9 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS))
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.15)
                     number++;
+            if (player.hasEffect(ModMobEffects.POLLEN_HOUR))
+                number += 2;
+
 
             boolean doubleAttribute = false;
             boolean doubleWestAttribute = false;
@@ -674,6 +679,8 @@ public class PollenBlock extends Block {
     public static int getDelay(BlockState blockState, BlockPos blockPos, Level level) {
         int ticks = blockState.getValue(TYPE) == PollenType.GREEN ? 40 : 80;
         BlockState blocky = level.getBlockState(blockPos.above(3));
+        if (level.isRaining())
+            ticks /= 2;
         if (blocky.is(ModBlocks.REDSTONE_LAYER)) {
             ticks /= 2;
             BlockPos above = blockPos.above();
@@ -707,5 +714,20 @@ public class PollenBlock extends Block {
             case 2 -> random;
             default -> 1;
         };
+    }
+
+
+    @Override
+    public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
+        super.animateTick(state, level, pos, random);
+        if (level.isRaining() && random.nextFloat() <= 0.05F) {
+            float x = pos.getX() + 0.5F;
+            float z = pos.getZ() + 0.5F;
+            float y = pos.getY() + 1.2F;
+
+            double randX = x + (random.nextFloat() - 0.5);
+            double randZ = z + (random.nextFloat() - 0.5);
+            level.addParticle(ParticleTypes.CLOUD, randX, y, randZ, 0.0, 0.0, 0.0);
+        }
     }
 }

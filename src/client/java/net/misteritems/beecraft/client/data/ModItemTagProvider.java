@@ -23,6 +23,19 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         getOrCreateTagBuilder(ModItemTags.UNDROPPABLE)
                 .add(Items.PAPER)
                 .add(Items.WRITTEN_BOOK)
+                .add(Items.STONE_PICKAXE)
+                .add(ModItems.WARP_WAND)
+                .add(ModItems.MAD_SCIENTIST_TALISMAN_MK1)
+                .add(ModItems.MAD_SCIENTIST_TALISMAN_MK2)
+                .add(ModItems.MAD_SCIENTIST_TALISMAN_MK3)
+                .add(ModItems.COLLECTION_TALISMAN_MK1)
+                .add(ModItems.COLLECTION_TALISMAN_MK2)
+                .add(ModItems.COLLECTION_TALISMAN_MK3)
+                .add(ModItems.WEST_TALISMAN_MK1)
+                .add(ModItems.WEST_TALISMAN_MK2)
+                .add(ModItems.WEST_TALISMAN_MK3)
+                .add(ModItems.STRENGTH_TALISMAN)
+                .add(ModItems.ULTIMATE_TALISMAN_MKINF)
         ;
         FabricTagProvider<Item>.FabricTagBuilder soulbound = getOrCreateTagBuilder(ModItemTags.SOULBOUND);
         soulbound

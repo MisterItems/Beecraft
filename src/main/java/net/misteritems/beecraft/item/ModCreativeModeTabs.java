@@ -34,6 +34,7 @@ public class ModCreativeModeTabs {
                         for (TokenType type : TokenBlock.TYPE.getPossibleValues())
                             output.accept(TokenBlock.itemStack(new ItemStack(ModItems.TOKEN), type));
 
+                        output.accept(ModItems.SEEDLING);
                         output.accept(ModItems.BEE_FORCE_FIELD);
 
                         output.accept(ModItems.SCOOPER);

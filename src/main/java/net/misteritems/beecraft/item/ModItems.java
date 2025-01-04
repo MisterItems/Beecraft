@@ -15,6 +15,7 @@ import net.minecraft.world.level.block.Block;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SeedlingBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
@@ -33,6 +34,7 @@ public class ModItems {
     public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName());
     public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SlimeLayerBlock.TYPE));
     public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, RedstoneLayerBlock.TYPE));
+    public static final Item SEEDLING = registerBlock(ModBlocks.SEEDLING, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SeedlingBlock.TYPE));
     public static final Item TOKEN = registerBlock(ModBlocks.TOKEN, (block, properties) -> new PropertyDescriptionItem<>(block, properties, TokenBlock.TYPE));
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
 
@@ -93,6 +95,9 @@ public class ModItems {
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
                     "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
+                    "",
                     "§7§l[ABILITY] §7Redstone Layers are breakable, and when you break it,",
                     "§7it will break the pollen below the layer, and effects you",
                     "§7with an incrementing amount of the pollen boost effect.",
@@ -110,6 +115,9 @@ public class ModItems {
                     "§7For some reason - green flowers are boosted by a further 150%.",
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
+                    "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
                     "",
                     "§7§l[ABILITY] §7Breaking any pollen with this tool grants you",
                     "§7bomb boost II.",
@@ -134,6 +142,9 @@ public class ModItems {
                     "§7Due to the coago-baller's dense slime, slime engulfed",
                     "§7by it has a 200% boost, and gets multiplied by x1.5",
                     "§7at the end.",
+                    "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
                     "",
                     "§7§l[ABILITY] §7When coagulated slime layers are broken,",
                     "§7they have a chance to trigger the slimedrops token.",
@@ -163,6 +174,9 @@ public class ModItems {
                     "§7Slime that has been mined by these three ferocious",
                     "§7balls also boost the slime picked up by a",
                     "§7whopping 500%, and get multiplied by x2 afterwards.",
+                    "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
                     "",
                     "§7§l[ABILITY] §7Breaking a layer effects you with",
                     "§7level II Oozed.",
@@ -201,6 +215,9 @@ public class ModItems {
                     "§7collector makes a 10% chance to trigger the token",
                     "§7two times.",
                     "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
+                    "",
                     "§7§l[ABILITY] §7Breaking any pollen with this tool grants you",
                     "§7bomb boost II.",
                     "",
@@ -231,6 +248,9 @@ public class ModItems {
                     "§7When collecting a token while using this",
                     "§7collector makes a 10% chance to trigger the token",
                     "§7two times.",
+                    "",
+                    "§7§l[ABILITY] §7Automatically converts drops into honey jars",
+                    "§7and compressed pollen.",
                     "",
                     "§7§l[ABILITY] §7Redstone Layers are breakable, and when broken, it",
                     "§7breaks the pollen below the layer, and effects you",
@@ -346,6 +366,7 @@ public class ModItems {
     public static final Item STRENGTH_TALISMAN = registerItem("strength_talisman", properties -> new DescriptionItem(properties,
             List.of("§7A magical talisman, rewarded by the Coal Miner.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Artificially gives 40% more overall pollen.",
                     "§7Gives you strength I permanently."
@@ -354,6 +375,7 @@ public class ModItems {
     public static final Item WELL_FED_TALISMAN_MK1 = registerItem("well_fed_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7The king of all minor buffs.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a measly 1% extra pollen.",
                     "§7Also gives a small 1% chance to double token pickups."
@@ -361,6 +383,7 @@ public class ModItems {
     public static final Item WELL_FED_TALISMAN_MK2 = registerItem("well_fed_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7The king of all minor buffs.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a measly 2% extra pollen.",
                     "§7Also gives a small 2% chance to double token pickups."
@@ -368,6 +391,7 @@ public class ModItems {
     public static final Item WELL_FED_TALISMAN_MK3 = registerItem("well_fed_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7The king of all minor buffs.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a measly 3% extra pollen.",
                     "§7Also gives a small 3% chance to double token pickups."
@@ -375,6 +399,7 @@ public class ModItems {
     public static final Item WELL_FED_TALISMAN_MK4 = registerItem("well_fed_talisman_mk4", properties -> new DescriptionItem(properties,
             List.of("§7The king of all minor buffs.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a measly 4% extra pollen.",
                     "§7Also gives a small 4% chance to double token pickups."
@@ -382,6 +407,7 @@ public class ModItems {
     public static final Item WELL_FED_TALISMAN_MK5 = registerItem("well_fed_talisman_mk5", properties -> new DescriptionItem(properties,
             List.of("§7The king of all minor buffs.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a measly 5% extra pollen.",
                     "§7Also gives a small 5% chance to double token pickups."
@@ -390,6 +416,7 @@ public class ModItems {
     public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new DescriptionItem(properties,
             List.of("§7I can feel the hunger growing...",
                     "§7Grants an effect when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7You can no longer get fruits from pollen.",
                     "§cDo not leave this in your inventory accidentaly."
@@ -398,34 +425,41 @@ public class ModItems {
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 30% more pollen from breaking layers.",
                     "§7Also grants a 4% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 15%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 15%."
             )));
     public static final Item WEST_TALISMAN_MK2 = registerItem("west_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 60% more pollen from breaking layers.",
                     "§7Also grants a 8% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 30%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 30%."
             )));
     public static final Item WEST_TALISMAN_MK3 = registerItem("west_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7Best talisman in the western hemisphere.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 100% more pollen from breaking layers.",
                     "§7Also grants a 15% chance to double the pollen",
                     "§7that you just collected.",
-                    "§7Also increases fruit chances by 50%."
+                    "§7Also increases fruit chances, and chances to",
+                    "§7spawn seedlings by 50%."
             )));
 
     public static final Item ULTIMATE_TALISMAN_MKINF = registerItem("ultimate_talisman_mkinf", properties -> new DescriptionItem(properties,
             List.of("§7Holy &$?%.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants a massive 335% pollen boost.",
                     "§7Also grants a 27% chance to double pollen.",
@@ -440,6 +474,7 @@ public class ModItems {
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7Powered by the determination to collect.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 25% more pollen.",
                     "§7Also grants 35% more blue pollen.",
@@ -448,6 +483,7 @@ public class ModItems {
     public static final Item COLLECTION_TALISMAN_MK2 = registerItem("collection_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7Powered by the determination to collect.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 50% more pollen.",
                     "§7Also grants 55% more blue pollen.",
@@ -456,6 +492,7 @@ public class ModItems {
     public static final Item COLLECTION_TALISMAN_MK3 = registerItem("collection_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7Powered by the determination to collect.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Grants 75% more pollen.",
                     "§7Also grants 75% more blue pollen.",
@@ -465,6 +502,7 @@ public class ModItems {
     public static final Item MAD_SCIENTIST_TALISMAN_MK1 = registerItem("mad_scientist_talisman_mk1", properties -> new DescriptionItem(properties,
             List.of("§7Dr. Atomic's first version of his talisman.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Artificially gives 35% more overall pollen.",
                     "§7Also modifies slime to give 30% more honey.",
@@ -474,6 +512,7 @@ public class ModItems {
     public static final Item MAD_SCIENTIST_TALISMAN_MK2 = registerItem("mad_scientist_talisman_mk2", properties -> new DescriptionItem(properties,
             List.of("§7Dr. Atomic's second version of his talisman.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Artificially gives 70% more overall pollen.",
                     "§7Also modifies slime to give 60% more honey.",
@@ -485,6 +524,7 @@ public class ModItems {
     public static final Item MAD_SCIENTIST_TALISMAN_MK3 = registerItem("mad_scientist_talisman_mk3", properties -> new DescriptionItem(properties,
             List.of("§7Dr. Atomic's third, and last version of his talisman.",
                     "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
                     "",
                     "§7Artificially gives 120% more overall pollen.",
                     "§7Also modifies slime to give 100% more honey.",
@@ -567,7 +607,8 @@ public class ModItems {
             List.of("§7A basic pollen helmet, covered in honey for some reason.", "",
                     "§7Grants 20% more pollen.",
                     "§7Also grants 10% more pollen from white flowers.",
-                    "§7Somehow, you also find fruits 100% more commonly.")));
+                    "§7Somehow, you also find fruits, and spawn seedlings",
+                    "§7100% more commonly.")));
     public static final Item POLLEN_CHESTPLATE = registerItem("pollen_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE, properties,
             List.of("§7A basic pollen chestplate, covered in honey for some reason.", "",
@@ -578,6 +619,7 @@ public class ModItems {
             List.of("§7A pair of basic pollen leggings, covered in honey for some reason.", "",
                     "§7Grants 20% more pollen.",
                     "§7Grants a 5% for bee tokens to trigger twice.",
+                    "§7Also grants a +4 bonus drops from seedlings.",
                     "§7Also grants a small, but noticeable 3% instant conversion chance.")));
     public static final Item POLLEN_BOOTS = registerItem("pollen_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.POLLEN, ArmorType.BOOTS, properties,
@@ -591,8 +633,8 @@ public class ModItems {
                     "§7Grants a 75% pollen bonus.",
                     "§7Also grants 40% more pollen from white flowers.",
                     "§7Wearing this also grants a 30% yellow pollen bonus.",
-                    "§7On top of that, finding fruits is 150% easier while",
-                    "§7while wearing this.")));
+                    "§7On top of that, finding fruits, and spawning",
+                    "§7seedlings is 150% easier while while wearing this.")));
     public static final Item GOLDEN_HONEY_CHESTPLATE = registerItem("golden_honey_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7A crisp, golden honey chestplate, shining in glistening honey.", "",
@@ -606,6 +648,7 @@ public class ModItems {
                     "§7Grants 55% extra pollen",
                     "§7Grants a 10% for bee tokens to trigger twice.",
                     "§7Also grants 45% more pollen from pink flowers.",
+                    "§7Also grants a +8 bonus drops from seedlings.",
                     "§7Also grants a 6% chance to instantly convert pollen to honey.")));
     public static final Item GOLDEN_HONEY_BOOTS = registerItem("golden_honey_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS, properties,
@@ -624,8 +667,8 @@ public class ModItems {
                     "§7Wearing this also grants a 85% yellow pollen bonus.",
                     "§7This helmet was forged with football helmet technology,",
                     "§7Making it have extra high defence.",
-                    "§7On top of that, you find fruits 200% faster when using",
-                    "§7this helmet.")));
+                    "§7On top of that, you find fruits, and spawn seedlings",
+                    "§7200% faster when using this helmet.")));
     public static final Item PLATINUM_HONEY_CHESTPLATE = registerItem("platinum_honey_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7The shiniest, most glorious chestplate ever made.", "",
@@ -639,6 +682,7 @@ public class ModItems {
                     "§7Grants 210% extra pollen",
                     "§7Grants a 17% for bee tokens to trigger twice.",
                     "§7Also grants 90% more pollen from pink flowers.",
+                    "§7Also grants a +12 bonus drops from seedlings.",
                     "§7Also grants a 10% chance to instantly convert pollen to honey.")));
     public static final Item PLATINUM_HONEY_BOOTS = registerItem("platinum_honey_boots", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS, properties,

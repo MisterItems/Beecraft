@@ -53,10 +53,12 @@ public class ModModelTemplates {
     };
 
     public static final ModelTemplate LARGE_HANDHELD_ITEM = createItem("large_handheld", TextureSlot.LAYER0);
-    
+
     public static final ModelTemplate REDSTONE_LAYER = create("template_redstone_layer", TextureSlot.ALL);
 
     public static final ModelTemplate ATOMIC_LAYER = create("template_atomic_layer", TextureSlot.ALL);
+
+    public static final ModelTemplate SEEDLING = create("template_seedling", TextureSlot.ALL);
 
     public static final ModelTemplate TOKEN = create("template_token", TextureSlot.ALL);
 

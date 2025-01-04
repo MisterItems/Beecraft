@@ -34,6 +34,7 @@ import net.misteritems.beecraft.block.RedstoneType;
 import net.misteritems.beecraft.block.TokenType;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
+import net.misteritems.beecraft.block.custom.SeedlingBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
@@ -42,6 +43,7 @@ import net.misteritems.beecraft.util.PollenModification;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
+import java.util.Set;
 
 public class CollectorItem extends DescriptionItem {
 
@@ -214,9 +216,59 @@ public class CollectorItem extends DescriptionItem {
             "3|3|3"
     );
 
+    private static void whatSeedlingTag(Level level, BlockPos blockPos, Set<String> tags, String tag) {
+        if (tags.contains(tag))
+            level.setBlock(blockPos.above(), ModBlocks.SEEDLING.defaultBlockState().setValue(SeedlingBlock.CHANCE, 15).setValue(SeedlingBlock.TYPE, Integer.parseInt(tag)), Block.UPDATE_ALL);
+    }
+
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
+
+        //0.004
+        float chance = 0.004F;
+        if (livingEntity instanceof ServerPlayer player)
+            for (ItemStack item : player.getInventory().items)
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
+                    chance = -5F;
+                } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
+                    chance += 0.0006F;
+                } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
+                    chance += 0.0012F;
+                } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
+                    chance += 0.0020F;
+                }
+        for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {
+            if (armorStack.is(ModItems.POLLEN_HELMET))
+                chance += 0.0040F;
+            if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
+                chance += 0.0060F;
+            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                chance += 0.0080F;
+        }
+
+        if (blockState.is(ModBlocks.POLLEN))
+            if (level.getRandom().nextFloat() <= chance) {
+                Set<String> tags = livingEntity.getTags();
+                whatSeedlingTag(level, blockPos, tags, "1");
+                whatSeedlingTag(level, blockPos, tags, "2");
+                whatSeedlingTag(level, blockPos, tags, "3");
+                whatSeedlingTag(level, blockPos, tags, "4");
+                whatSeedlingTag(level, blockPos, tags, "5");
+                whatSeedlingTag(level, blockPos, tags, "6");
+                whatSeedlingTag(level, blockPos, tags, "7");
+                whatSeedlingTag(level, blockPos, tags, "8");
+                whatSeedlingTag(level, blockPos, tags, "9");
+                whatSeedlingTag(level, blockPos, tags, "10");
+                whatSeedlingTag(level, blockPos, tags, "11");
+                whatSeedlingTag(level, blockPos, tags, "12");
+                whatSeedlingTag(level, blockPos, tags, "13");
+                whatSeedlingTag(level, blockPos, tags, "14");
+                whatSeedlingTag(level, blockPos, tags, "15");
+                whatSeedlingTag(level, blockPos, tags, "16");
+            }
+
+
         if (livingEntity instanceof Player player) {
             Direction up = livingEntity.getDirection();
             Direction right = up.getClockWise();
