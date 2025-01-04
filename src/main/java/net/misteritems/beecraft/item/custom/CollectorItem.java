@@ -225,26 +225,26 @@ public class CollectorItem extends DescriptionItem {
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
 
-        //0.002
-        float chance = 0.003F;
+        //0.004
+        float chance = 0.004F;
         if (livingEntity instanceof ServerPlayer player)
             for (ItemStack item : player.getInventory().items)
                 if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
                     chance = -5F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
-                    chance += 0.00045F;
+                    chance += 0.0006F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
-                    chance += 0.00090F;
+                    chance += 0.0012F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
-                    chance += 0.00150F;
+                    chance += 0.0020F;
                 }
         for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_HELMET))
-                chance += 0.0030F;
+                chance += 0.0040F;
             if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                chance += 0.0045F;
-            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
                 chance += 0.0060F;
+            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                chance += 0.0080F;
         }
 
         if (blockState.is(ModBlocks.POLLEN))
