@@ -108,6 +108,7 @@ public class PollenBlock extends Block {
             };
             float convert = level.getRandom().nextFloat();
             boolean instantConvert = false;
+            boolean autoCompact = false;
             ItemStack mainhand = player.getMainHandItem();
             ItemStack offhand = player.getOffhandItem();
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
@@ -167,6 +168,7 @@ public class PollenBlock extends Block {
             }
 
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
+                autoCompact = true;
                 number += 2;
                 convert -= 0.25F;
                 if (rand < 0.25F)
@@ -528,7 +530,6 @@ public class PollenBlock extends Block {
                 convert -= 0.10F;
             else if (belt.is(ModItems.PLATINUM_HONEY_GLOVES))
                 convert -= 0.15F;
-            boolean autoCompact = false;
             if (pollenType == PollenType.PINK)
                 convert -= 0.5F;
             if (mainhand.is(ModItems.HONEY_SCEPTRE))
