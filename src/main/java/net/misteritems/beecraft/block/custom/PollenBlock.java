@@ -208,17 +208,18 @@ public class PollenBlock extends Block {
                 number += 5;
 
             BlockState layerState = level.getBlockState(blockPos.above(3));
-            if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
-                RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-                if (type == RedstoneType.REDSTONE)
-                    number += level.getRandom().nextIntBetweenInclusive(1, 2);
-                if (type == RedstoneType.ELECTRIC)
-                    number += 3;
-                if (type == RedstoneType.CRYSTAL_REDSTONE)
-                    number += level.getRandom().nextIntBetweenInclusive(4, 5);
-                if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                    number += 6;
-            }
+            if (player.hasEffect(ModMobEffects.OPTIMISATION))
+                if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
+                    RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
+                    if (type == RedstoneType.REDSTONE)
+                        number += level.getRandom().nextIntBetweenInclusive(1, 2);
+                    if (type == RedstoneType.ELECTRIC)
+                        number += 3;
+                    if (type == RedstoneType.CRYSTAL_REDSTONE)
+                        number += level.getRandom().nextIntBetweenInclusive(4, 5);
+                    if (type == RedstoneType.CRYSTALLIZED_ELECTRIC)
+                        number += 6;
+                }
 
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST))
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15)
@@ -226,6 +227,9 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS))
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.15)
                     number++;
+            if (player.hasEffect(ModMobEffects.POLLEN_HOUR))
+                number += 2;
+
 
             boolean doubleAttribute = false;
             boolean doubleWestAttribute = false;

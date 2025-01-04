@@ -30,6 +30,7 @@ public class ModMobEffects {
                     Attributes.MOVEMENT_SPEED, ResourceLocation.withDefaultNamespace("effect.slowness"), -0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL
             )
     );
+    public static final Holder<MobEffect> POLLEN_HOUR = register("pollen_hour", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> YELLOW_POWDER = register("yellow_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
