@@ -469,7 +469,7 @@ public class PollenBlock extends Block {
                         number++;
                     if (level.getRandom().nextFloat() <= 0.90F && pollenType == PollenType.PURPLE)
                         number++;
-                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 0, false, false, true));
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 1, false, false, true));
                 }
             }
             ///////////////////////

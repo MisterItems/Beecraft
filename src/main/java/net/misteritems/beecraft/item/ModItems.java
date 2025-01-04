@@ -690,7 +690,7 @@ public class ModItems {
                     "§7Grants 265% more pollen overall.",
                     "§7Also grants 55% more honey from slime.",
                     "§7Pollen from purple flowers are also boosted by 90%.",
-                    "§7Also grants infinite speed I, (mine a pollen block to",
+                    "§7Also grants infinite speed II, (mine a pollen block to",
                     "§7activate the effect).")));
 
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
