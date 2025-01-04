@@ -165,7 +165,7 @@ public class TradeMenu extends AbstractContainerMenu {
         Player tradeulous = getTradeulous();
         Player player = getPlayer();
         if (tradeulous == null) return true;
-        if (player.distanceToSqr(tradeulous) <= 25 && tradeulous.containerMenu instanceof TradeMenu tradeMenu) {
+        if (tradeulous.containerMenu instanceof TradeMenu tradeMenu) {
             Player otherTradeulous = tradeMenu.getTradeulous();
             if (otherTradeulous != null) return otherTradeulous.equals(player);
         }
