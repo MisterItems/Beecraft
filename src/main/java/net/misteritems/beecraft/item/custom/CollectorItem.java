@@ -226,27 +226,27 @@ public class CollectorItem extends DescriptionItem {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
 
         //0.004
-        float chance = 0.004F;
+        float chance = 0.008F;
         if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
-            chance += 0.004F;
+            chance += 0.008F;
         if (livingEntity instanceof ServerPlayer player)
             for (ItemStack item : player.getInventory().items)
                 if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
                     chance = -5F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
-                    chance += 0.0006F;
-                } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
                     chance += 0.0012F;
+                } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
+                    chance += 0.0024F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
-                    chance += 0.0020F;
+                    chance += 0.0040F;
                 }
         for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_HELMET))
-                chance += 0.0040F;
-            if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                chance += 0.0060F;
-            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
                 chance += 0.0080F;
+            if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
+                chance += 0.0120F;
+            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                chance += 0.0160F;
         }
 
         if (blockState.is(ModBlocks.POLLEN))
