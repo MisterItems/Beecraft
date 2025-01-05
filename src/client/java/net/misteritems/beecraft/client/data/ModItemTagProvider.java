@@ -33,6 +33,23 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.SUPER_DUPER_COMPRESSED_POLLEN)
                 .add(ModItems.HONEY)
                 .add(ModItems.HONEY_JAR)
+                .add(ModItems.SLIME_WAD)
+                .add(ModItems.OAK_APPLE)
+                .add(ModItems.APRICOT)
+                .add(ModItems.ELDERBERRIES)
+                .add(ModItems.GRAPES)
+                .add(ModItems.OLIVE)
+                .add(ModItems.FIG)
+                .add(ModItems.BANANA)
+                .add(ModItems.CHERRIES)
+                .add(ModItems.AVOCADO)
+                .add(ModItems.RAISINS)
+                .add(ModItems.SQUASH)
+                .add(ModItems.GUAVA)
+                .add(ModItems.MULTI_HYPHAE)
+                .add(ModItems.PEAR)
+                .add(ModItems.PLUM)
+                .add(ModItems.BEANS)
         ;
         FabricTagProvider<Item>.FabricTagBuilder soulbound = getOrCreateTagBuilder(ModItemTags.SOULBOUND);
         soulbound
