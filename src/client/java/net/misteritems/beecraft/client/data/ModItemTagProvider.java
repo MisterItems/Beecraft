@@ -26,6 +26,14 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.STONE_PICKAXE)
                 .add(ModItems.WARP_WAND)
         ;
+        getOrCreateTagBuilder(ModItemTags.TELEKINETIC)
+                .add(ModItems.POLLEN)
+                .add(ModItems.COMPRESSED_POLLEN)
+                .add(ModItems.SUPER_COMPRESSED_POLLEN)
+                .add(ModItems.SUPER_DUPER_COMPRESSED_POLLEN)
+                .add(ModItems.HONEY)
+                .add(ModItems.HONEY_JAR)
+        ;
         FabricTagProvider<Item>.FabricTagBuilder soulbound = getOrCreateTagBuilder(ModItemTags.SOULBOUND);
         soulbound
                 .addTag(ModItemTags.UNDROPPABLE)

@@ -9,6 +9,7 @@ import net.misteritems.beecraft.Beecraft;
 public class ModItemTags {
     public static final TagKey<Item> UNDROPPABLE = create("undroppable");
     public static final TagKey<Item> SOULBOUND = create("soulbound");
+    public static final TagKey<Item> TELEKINETIC = create("telekinetic");
 
     private static TagKey<Item> create(String name) {
         return TagKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, name));
