@@ -56,7 +56,7 @@ public class ModItems {
     public static final Item LARGE_MALLET = registerItem("large_mallet", properties -> new CollectorItem(properties, 6.0F, -3.2F, 1.5F,
             List.of("§7A tough mallet.", " ", "§7Collects one layer from nine blocks in a square pattern.")));
     public static final Item HONEY_SCEPTRE = registerItem("honey_sceptre", properties -> new CollectorItem(properties, 3.5F, -3.0F, 1.5F,
-            List.of("§7A spectacular honey dipper that has instant conversion properties.", " ", "§7Collects one later from thirteen blocks in a circle pattern.", "§7It also has a 10% chance to instantly convert pollen to honey.")));
+            List.of("§7A spectacular honey dipper that has instant conversion properties.", " ", "§7Collects one layer from thirteen blocks in a circle pattern.", "§7It also has a 10% chance to instantly convert pollen to honey.")));
     public static final Item GOLDEN_SAW = registerItem("golden_saw", properties -> new CollectorItem(properties.component(ModComponents.BLOCKS_BROKEN, 0), 5.5F, -1.6F, 4F,
             List.of("§7I guess gold means honey.", " ", "§7Collects one layers from five blocks in a line.", "§7Grants 20% extra pollen when breaking blocks.", "§7Also grants another 100% yellow pollen.", " ", "§7§l[ABILITY]§7 Every fifteenth swing causes a massive swing that breaks", "§7two layers in a three by five area")));
     public static final Item FRYING_PAN = registerItem("frying_pan", properties -> new CollectorItem(properties.component(ModComponents.BLOCKS_BROKEN, 0), 7.5F, -2.0F, 2F,
