@@ -106,6 +106,11 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.GOLDEN_HONEY_GLOVES)
                 .add(ModItems.PLATINUM_HONEY_GLOVES)
                 .add(ModItems.MARIO_TOKEN)
+                .add(ModItems.CONDENSED_FIFTY)
+                .add(ModItems.CONDENSED_ONE_THOUSAND)
+                .add(ModItems.CONDENSED_FIFTY_THOUSAND)
+                .add(ModItems.CONDENSED_ONE_MILLION)
+                .add(ModItems.CONDENSED_FIFTY_MILLION)
         ;
         for (Item item : BuiltInRegistries.ITEM) if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
     }
