@@ -51,11 +51,11 @@ public class SeedlingBlock extends Block {
             bonus += 6;
         for (ItemStack armorStack : player.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_LEGGINGS))
-                bonus += 4;
+                bonus += 3;
             if (armorStack.is(ModItems.GOLDEN_HONEY_LEGGINGS))
-                bonus += 8;
+                bonus += 6;
             if (armorStack.is(ModItems.PLATINUM_HONEY_LEGGINGS))
-                bonus += 12;
+                bonus += 9;
         }
 
         if (state.getValue(TYPE) == 1) drops(level, pos, ModItems.OAK_APPLE, bonus);
@@ -103,7 +103,7 @@ public class SeedlingBlock extends Block {
         if (sproutMatterDrop(level))
             popResource(level, pos, new ItemStack(ModItems.SPROUT_MATTER, 1));
         popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, (int) (3 + (bonus * 0.5))));
-        popResource(level, pos, new ItemStack(item, 8 + bonus));
+        popResource(level, pos, new ItemStack(item, 6 + bonus));
     }
 
     private static boolean sproutMatterDrop(Level level) {

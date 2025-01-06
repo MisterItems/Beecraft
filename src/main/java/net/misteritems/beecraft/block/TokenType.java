@@ -475,9 +475,11 @@ public enum TokenType implements StringRepresentable {
                 cursor.move(left, 3);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
@@ -485,11 +487,6 @@ public enum TokenType implements StringRepresentable {
                 cursor.move(up);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor);
-                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
@@ -506,6 +503,13 @@ public enum TokenType implements StringRepresentable {
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
@@ -513,24 +517,29 @@ public enum TokenType implements StringRepresentable {
                 cursor.move(up);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
@@ -538,24 +547,29 @@ public enum TokenType implements StringRepresentable {
                 cursor.move(down, 3);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(right);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(right);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(right);
+                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
@@ -563,24 +577,29 @@ public enum TokenType implements StringRepresentable {
                 cursor.move(down);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
 
                 cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                CollectorItem.breakPollen(level, player, cursor);
+                spawnBombParticle(serverLevel, cursor.above());
+
+                cursor.move(left);
+                CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 CollectorItem.breakPollen(level, player, cursor);
                 spawnBombParticle(serverLevel, cursor.above());
