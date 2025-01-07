@@ -118,9 +118,11 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 if (optionalType.isPresent()) {
                                     BlockState tokenState = ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, optionalType.get());
                                     BlockPos tokenPos = blow.above();
-                                    level().setBlock(tokenPos, tokenState, 3);
-                                    if (level().getBlockEntity(tokenPos) instanceof TokenBlockEntity blockEntity)
-                                        blockEntity.ownerUUID = getOwnerUUID();
+                                    if (!level().getBlockState(tokenPos).is(ModBlocks.SEEDLING)) {
+                                        level().setBlock(tokenPos, tokenState, 3);
+                                        if (level().getBlockEntity(tokenPos) instanceof TokenBlockEntity blockEntity)
+                                            blockEntity.ownerUUID = getOwnerUUID();
+                                    }
                                 }
                             }
                         }
@@ -128,7 +130,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                 } else if (collectionTimer <= avgCollectionTime / 2.5F) {
                     float factor = (collectionTimer - 2 * forty) / forty;
                     setPos(Mth.lerp(factor, to, from));
-                    BlockPos blow = BlockPos.containing(to).below();
                 } else {
                     from = null;
                     to = null;

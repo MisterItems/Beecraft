@@ -27,6 +27,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.WARP_WAND)
         ;
         getOrCreateTagBuilder(ModItemTags.TELEKINETIC)
+                .addTag(ModItemTags.UNDROPPABLE)
                 .add(ModItems.POLLEN)
                 .add(ModItems.COMPRESSED_POLLEN)
                 .add(ModItems.SUPER_COMPRESSED_POLLEN)

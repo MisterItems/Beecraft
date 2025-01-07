@@ -1,5 +1,6 @@
 package net.misteritems.beecraft.block.custom;
 
+import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -11,17 +12,25 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
+import net.minecraft.world.level.block.BaseEntityBlock;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.entity.ModBlockEntities;
+import net.misteritems.beecraft.block.entity.custom.SeedlingBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
-public class SeedlingBlock extends Block {
+public class SeedlingBlock extends BaseEntityBlock {
+    public static final MapCodec<SeedlingBlock> CODEC = simpleCodec(SeedlingBlock::new);
     public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 16);
     public static final IntegerProperty CHANCE = IntegerProperty.create("chance", 1, 15);
 
@@ -29,6 +38,12 @@ public class SeedlingBlock extends Block {
         super(properties);
         registerDefaultState(stateDefinition.any().setValue(TYPE, 1));
         registerDefaultState(stateDefinition.any().setValue(CHANCE, 15));
+    }
+
+    @NotNull
+    @Override
+    protected MapCodec<? extends BaseEntityBlock> codec() {
+        return CODEC;
     }
 
     @Override
@@ -82,7 +97,8 @@ public class SeedlingBlock extends Block {
                 for (int i = 0; i <= 10; i++) {
                     BlockPos newPos = pos.mutable().setX(pos.getX() + level.getRandom().nextIntBetweenInclusive(-2, 2)).setZ(pos.getZ() + level.getRandom().nextIntBetweenInclusive(-2, 2)).below();
                     BlockState newState = level.getBlockState(newPos);
-                    if (newState.is(ModBlocks.POLLEN)) {
+                    BlockState aboveState = level.getBlockState(newPos.above());
+                    if (newState.is(ModBlocks.POLLEN) && aboveState.isAir()) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SHEEP_SHEAR), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.7F, (1F + (chance * 0.05F)), level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
 
@@ -108,6 +124,18 @@ public class SeedlingBlock extends Block {
 
     private static boolean sproutMatterDrop(Level level) {
         return level.getRandom().nextFloat() <= 0.15F;
+    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new SeedlingBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, ModBlockEntities.SEEDLING, SeedlingBlockEntity::tick);
     }
 
 }

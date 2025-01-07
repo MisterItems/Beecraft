@@ -11,6 +11,7 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.ModBlocks;
+import net.misteritems.beecraft.block.entity.custom.SeedlingBlockEntity;
 import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import org.slf4j.Logger;
 
@@ -20,6 +21,7 @@ public class ModBlockEntities {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public static final BlockEntityType<TokenBlockEntity> TOKEN = register("token", TokenBlockEntity::new, ModBlocks.TOKEN);
+    public static final BlockEntityType<SeedlingBlockEntity> SEEDLING = register("seedling", SeedlingBlockEntity::new, ModBlocks.SEEDLING);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, BlockEntityType.BlockEntitySupplier<? extends T> blockEntitySupplier, Block... blocks
