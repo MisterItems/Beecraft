@@ -66,6 +66,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.WEST_TALISMAN_MK2)
                 .add(ModItems.WEST_TALISMAN_MK3)
                 .add(ModItems.ULTIMATE_TALISMAN_MKINF)
+                .add(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)
                 .add(ModItems.COLLECTION_TALISMAN_MK1)
                 .add(ModItems.COLLECTION_TALISMAN_MK2)
                 .add(ModItems.COLLECTION_TALISMAN_MK3)
@@ -113,6 +114,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.CONDENSED_ONE_MILLION)
                 .add(ModItems.CONDENSED_FIFTY_MILLION)
         ;
-        for (Item item : BuiltInRegistries.ITEM) if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
+        for (Item item : BuiltInRegistries.ITEM)
+            if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
     }
 }

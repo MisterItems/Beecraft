@@ -52,7 +52,7 @@ public enum BeeType implements StringRepresentable {
 
     ATOMIC("atomic", UniformInt.of(250, 350), 0.8F, SimpleWeightedRandomList.single(TokenType.ATOMIC),
             () -> new ItemStack(ModItems.ATOMIC_BEE_ICON), false),
-    NOTE_BLOCK("note_block", UniformInt.of(250, 350), 0.4F, SimpleWeightedRandomList.single(TokenType.CRIT_CHANCE),
+    NOTE_BLOCK("note_block", UniformInt.of(250, 350), 0.6F, SimpleWeightedRandomList.single(TokenType.CRIT_CHANCE),
             () -> new ItemStack(ModItems.NOTE_BLOCK_BEE_ICON), false),
     FORMIDI_BOMB("formidi_bomb", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOMB, 50).add(TokenType.BOMB_CHAIN, 50).build(),
             () -> new ItemStack(ModItems.FORMIDI_BOMB_BEE_ICON), false),
