@@ -792,7 +792,7 @@ public class ModItems {
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching", "§7level X, or making the effect run out, causes", "§7an explosion proportionate to the level of the effect.")));
     public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
+            List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
     public static final Item OOZED_BEE_ICON = registerItem("oozed_bee_icon", properties -> new DescriptionItem(properties,

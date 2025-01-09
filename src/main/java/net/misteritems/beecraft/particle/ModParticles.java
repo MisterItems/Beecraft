@@ -15,6 +15,7 @@ public class ModParticles {
     public static final SimpleParticleType BOMB = register("bomb", FabricParticleTypes.simple());
     public static final SimpleParticleType RADIOACTIVE = register("radioactive", FabricParticleTypes.simple());
     public static final SimpleParticleType SLIME = register("slime", FabricParticleTypes.simple());
+    public static final SimpleParticleType EXCLAMATION = register("exclamation", FabricParticleTypes.simple());
 
     public static <T extends ParticleOptions> ParticleType<T> register(String name, ParticleType<T> particleType) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, name), particleType);

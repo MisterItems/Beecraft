@@ -43,6 +43,7 @@ public class BeecraftClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.RADIOACTIVE, RadioactiveParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME, SlimeParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.EXCLAMATION, ExclamationParticle.Provider::new);
         EntityRendererRegistry.register(ModEntities.BEE, BeecraftBeeRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityRendererRegistry.register(ModEntities.SPROUT, SproutRenderer::new);
@@ -52,7 +53,8 @@ public class BeecraftClient implements ClientModInitializer {
 
     public void initNetworking() {
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_PARAPHERNALIA, (payload, context) -> {
-            if (context.client().level.getEntity(payload.entity()) instanceof ModPlayer player) payload.slots().forEach(pair -> player.beecraft$setParaphernalia(pair.getFirst(), pair.getSecond()));
+            if (context.client().level.getEntity(payload.entity()) instanceof ModPlayer player)
+                payload.slots().forEach(pair -> player.beecraft$setParaphernalia(pair.getFirst(), pair.getSecond()));
         });
     }
 }
