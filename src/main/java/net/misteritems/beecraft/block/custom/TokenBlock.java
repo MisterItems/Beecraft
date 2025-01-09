@@ -129,6 +129,8 @@ public class TokenBlock extends BaseEntityBlock {
 
                     if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF) && level.getRandom().nextFloat() <= 0.10F)
                         tokenDoMultiplier++;
+                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED) && level.getRandom().nextFloat() <= 0.20F)
+                        tokenDoMultiplier++;
 
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {

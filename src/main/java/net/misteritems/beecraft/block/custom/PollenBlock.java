@@ -3,12 +3,8 @@ package net.misteritems.beecraft.block.custom;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
-import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
-import net.minecraft.sounds.SoundEvents;
-import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -31,6 +27,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import net.misteritems.beecraft.block.BreakSource;
 import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.PollenType;
 import net.misteritems.beecraft.block.RedstoneType;
@@ -96,9 +93,16 @@ public class PollenBlock extends Block {
 
     @NotNull
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player) {
+        return dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+    }
+
+    @NotNull
+    public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player, BreakSource source) {
         PollenType pollenType = blockState.getValue(TYPE);
         int height = blockState.getValue(HEIGHT);
         float fruitChance = 0.02F;
+        boolean irishFamine = false;
+
         if (height < HEIGHT.max) {
             float number = switch (blockState.getValue(COUNT)) {
                 case 2 -> 3;
@@ -114,6 +118,7 @@ public class PollenBlock extends Block {
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
             ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
             float rand = level.getRandom().nextFloat();
+
 
             //POLLEN BONUSES
             if (mainhand.is(ModItems.GOLDEN_SAW) && rand < 0.2F)
@@ -232,6 +237,11 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.POLLEN_HOUR))
                 number += 2;
 
+            if (source == BreakSource.REPEATER && mainhand.is(ModItems.REDSTONE_DOOHICKEY))
+                number += 4;
+            if (source == BreakSource.REPEATER && mainhand.is(ModItems.REDSTONE_THINGAMAJIG))
+                number += 9;
+
 
             boolean doubleAttribute = false;
             boolean doubleWestAttribute = false;
@@ -305,8 +315,15 @@ public class PollenBlock extends Block {
                             number++;
                         if (level.getRandom().nextFloat() <= 0.27F)
                             doubleUltimateAttribute = true;
+                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
+                        number += 4;
+                        fruitChance += 0.0085F;
+                        if (pollenType == PollenType.BLUE)
+                            number++;
+                        if (level.getRandom().nextFloat() <= 0.35F)
+                            doubleUltimateAttribute = true;
                     } else if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
-                        fruitChance -= 100F;
+                        irishFamine = true;
                     }
 
                     //TALISMAN ATTRIBUTES
@@ -476,6 +493,12 @@ public class PollenBlock extends Block {
             }
             ///////////////////////
 
+            if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE))
+                number *= 1.75F;
+            if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE_EX))
+                number *= 3F;
+
+
             if (player.hasEffect(ModMobEffects.ZENITH_MIX))
                 number *= 1.5F;
 
@@ -501,15 +524,13 @@ public class PollenBlock extends Block {
                 number *= 1.5F;
             if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.07F)
                 number *= 2;
-            if (player.hasEffect(ModMobEffects.CRIT_CHANCE))
+            if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
+                level.addParticle(ModParticles.EXCLAMATION, blockPos.getX() + 0.5F, blockPos.getY() + 1.5F, blockPos.getZ() + 0.5F, 0.0, 0.0, 0.0);
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
                     number *= 2F;
                     instantConvert = true;
-                    if (player instanceof ServerPlayer serverPlayer) {
-                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.IRON_GOLEM_REPAIR), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.7F, 1.5F, level.random.nextLong());
-                        serverPlayer.connection.send(soundPacket);
-                    }
                 }
+            }
 
             if (pollenType == PollenType.YELLOW)
                 number *= 2;
@@ -612,6 +633,9 @@ public class PollenBlock extends Block {
 
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
             fruitChance *= 1.5F;
+
+        if (irishFamine)
+            fruitChance = 0;
 
         if (level.getRandom().nextFloat() < fruitChance) {
             Set<String> tags = player.getTags();

@@ -115,6 +115,11 @@ public class SlimeLayerBlock extends Block {
                         if (level.getRandom().nextFloat() <= 0.60F)
                             number++;
                     }
+                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
+                        number += 2;
+                        if (level.getRandom().nextFloat() <= 0.50F)
+                            number++;
+                    }
 
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
@@ -156,10 +161,10 @@ public class SlimeLayerBlock extends Block {
                 number++;
 
             if (mainhand.is(ModItems.COAGO_BALLER))
-                number += 2;
+                number += 3;
 
             if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER))
-                number += 5;
+                number += 7;
 
             if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
                 number++;
@@ -219,9 +224,11 @@ public class SlimeLayerBlock extends Block {
             int intNumber = Math.round(number);
             if (intNumber > 64) {
                 int sixtyFour = Mth.floor(intNumber / 64.0F);
-                for (int i = 0; i < sixtyFour; i++) PollenBlock.popPlayerboundResource(level, blockPos, autoCompact ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.HONEY, 64), player);
+                for (int i = 0; i < sixtyFour; i++)
+                    PollenBlock.popPlayerboundResource(level, blockPos, autoCompact ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.HONEY, 64), player);
                 PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 64), player);
-            } else PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber), player);
+            } else
+                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber), player);
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
         }

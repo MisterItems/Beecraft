@@ -96,6 +96,7 @@ public class ModItems {
                     "§7Grants a massive boost of 350% more pollen.",
                     "§7This doohickey also mechanically boosts yellow flowers by 150%.",
                     "§7All pollen collected has a 15% chance to instantly convert.",
+                    "§7Repeater ability collects 400% more pollen.",
                     "§7the pollen collected.",
                     "",
                     "§7§l[ABILITY] §7Automatically converts drops into honey jars",
@@ -115,6 +116,7 @@ public class ModItems {
                     "",
                     "§7Collects one layer in a scythe shape pattern very fast.",
                     "§7Grants a massive pollen boost of 400%.",
+                    "§7Any kind of bomb ability is multiplied by x1.75.",
                     "§7For some reason - green flowers are boosted by a further 150%.",
                     "§7All pollen collected has a 15% chance to instantly convert.",
                     "§7the pollen collected.",
@@ -143,7 +145,7 @@ public class ModItems {
                     "§7purple flowers also get a boost of 150%.",
                     "",
                     "§7Due to the coago-baller's dense slime, slime engulfed",
-                    "§7by it has a 200% boost, and gets multiplied by x1.5",
+                    "§7by it has a 300% boost, and gets multiplied by x1.5",
                     "§7at the end.",
                     "",
                     "§7§l[ABILITY] §7Automatically converts drops into honey jars",
@@ -176,7 +178,7 @@ public class ModItems {
                     "",
                     "§7Slime that has been mined by these three ferocious",
                     "§7balls also boost the slime picked up by a",
-                    "§7whopping 500%, and get multiplied by x2 afterwards.",
+                    "§7whopping 700%, and get multiplied by x2 afterwards.",
                     "",
                     "§7§l[ABILITY] §7Automatically converts drops into honey jars",
                     "§7and compressed pollen.",
@@ -211,6 +213,7 @@ public class ModItems {
                     "§7Every swing of this scythe collects multiple layers",
                     "§7of pollen in an extremely cool sprout pattern.",
                     "§7Grants a insane pollen boost of 700%.",
+                    "§7Any kind of bomb ability is multiplied by x3.",
                     "§7For some reason - green flowers are boosted by a further 400%.",
                     "§7All pollen collected also has a 25% chance to instantly convert.",
                     "§7the pollen which has just been collected.",
@@ -247,6 +250,7 @@ public class ModItems {
                     "§7Grants a massive pollen boost of 750%.",
                     "§7Somehow, this thingamabob also boosts yellow flowers by 350%.",
                     "§7The pollen collected also has a 25% chance to instantly",
+                    "§7Repeater ability collects 900% more pollen.",
                     "§7convert the pollen collected.",
                     "§7When collecting a token while using this",
                     "§7collector makes a 10% chance to trigger the token",
@@ -472,6 +476,21 @@ public class ModItems {
                     "§7Chances of getting fruit from pollen is also",
                     "§7increased by 50%.",
                     "§7And finally, grants 160% more slime."
+            )));
+
+    public static final Item ULTIMATE_TALISMAN_MKINFSQUARED = registerItem("ultimate_talisman_mkinfsquared", properties -> new DescriptionItem(properties,
+            List.of("§7How does it keep getting better!?!?!.",
+                    "§7Grants boosts when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
+                    "",
+                    "§7Grants a massive 400% pollen boost.",
+                    "§7Also grants a 35% chance to double pollen.",
+                    "§7Also grants 100% more blue pollen.",
+                    "§7Also makes it so theres a 20% chance to",
+                    "§7double token activation",
+                    "§7Chances of getting fruit from pollen is also",
+                    "§7increased by 85%.",
+                    "§7And finally, grants 250% more slime."
             )));
 
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -773,7 +792,7 @@ public class ModItems {
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching", "§7level X, or making the effect run out, causes", "§7an explosion proportionate to the level of the effect.")));
     public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7 chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
+            List.of("§bOUTSTANDING", "§7Can spawn crit chance tokens, which boost your", "§7crit chance. Up to level five, making a 25%", "§7chance to crit a pollen collection.", "§7A crit doubles pollen and instantly converts it to honey.")));
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
     public static final Item OOZED_BEE_ICON = registerItem("oozed_bee_icon", properties -> new DescriptionItem(properties,
