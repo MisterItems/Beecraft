@@ -4,6 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
@@ -11,6 +12,7 @@ import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -73,6 +75,9 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Shadow
     public abstract void displayClientMessage(Component chatComponent, boolean actionBar);
 
+    @Shadow
+    public abstract boolean hasPermissions(int i);
+
     @Unique
     private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
     @Unique
@@ -83,6 +88,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private final NonNullList<ItemStack> lastParaphernalia = NonNullList.withSize(ParaphernaliaSlot.values().length, ItemStack.EMPTY);
     @Unique
     private TradeData tickingTradeData = null;
+    @Unique
+    private long lastMove = Long.MAX_VALUE;
+    @Unique
+    private BlockPos oBlockPos = null;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -91,6 +100,17 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Inject(method = "tick", at = @At("TAIL"))
     private void tick(CallbackInfo ci) {
         if (!level().isClientSide) {
+            long gameTime = level().getGameTime();
+            if (!blockPosition().equals(oBlockPos)) {
+                oBlockPos = blockPosition();
+                lastMove = gameTime;
+            } else if (gameTime - lastMove >= 18000) {
+                ServerPlayer serverPlayer = (ServerPlayer) (Object) this;
+                MinecraftServer server = ((ServerLevel) level()).getServer();
+                if (!server.isSingleplayerOwner(serverPlayer.getGameProfile()) && !server.getPlayerList().isOp(serverPlayer.getGameProfile()))
+                    serverPlayer.connection.disconnect(Component.literal("afk for too many a duration"));
+            }
+
             ArrayList<Pair<ParaphernaliaSlot, ItemStack>> changes = null;
             NonNullList<ItemStack> paraphernalia = ((ModInventory) inventory).beecraft$getParaphernalia();
             for (int i = 0; i < ParaphernaliaSlot.values().length; i++) {

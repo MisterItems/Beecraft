@@ -543,7 +543,8 @@ public class PollenBlock extends Block {
             if (pollenType == PollenType.BLUE)
                 number *= 1.5F;
 
-            if (layerState.is(ModBlocks.ATOMIC_LAYER)) {
+            BlockState atomicState = level.getBlockState(blockPos.above(2));
+            if (atomicState.is(ModBlocks.ATOMIC_LAYER)) {
                 if (pollenType == PollenType.WHITE)
                     number *= 2;
                 else number *= 4;
