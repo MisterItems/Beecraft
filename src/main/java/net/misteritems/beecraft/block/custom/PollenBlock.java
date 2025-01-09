@@ -525,8 +525,9 @@ public class PollenBlock extends Block {
             if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.07F)
                 number *= 2;
             if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
-                level.addParticle(ModParticles.EXCLAMATION, blockPos.getX() + 0.5F, blockPos.getY() + 1.5F, blockPos.getZ() + 0.5F, 0.0, 0.0, 0.0);
                 if (level.getRandom().nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
+                    if (level instanceof ServerLevel serverLevel)
+                        serverLevel.sendParticles(ModParticles.EXCLAMATION, true, true, blockPos.getX() + 0.5F, blockPos.getY() + 1.5F, blockPos.getZ() + 0.5F, 1, 0.0, 0.0, 0.0, 0.0);
                     number *= 2F;
                     instantConvert = true;
                 }
