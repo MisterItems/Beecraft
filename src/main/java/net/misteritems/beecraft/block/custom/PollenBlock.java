@@ -306,7 +306,7 @@ public class PollenBlock extends Block {
                         if (level.getRandom().nextFloat() <= 0.27F)
                             doubleUltimateAttribute = true;
                     } else if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
-                        fruitChance -= 1F;
+                        fruitChance -= 100F;
                     }
 
                     //TALISMAN ATTRIBUTES
@@ -569,12 +569,27 @@ public class PollenBlock extends Block {
             //THE BING
             Item item = instantConvert ? ModItems.HONEY : ModItems.POLLEN;
             int intNumber = Math.round(number);
-            if (intNumber > 64) {
-                int sixtyFours = Mth.floor(number / 64.0F);
+            int sixtyFours = Mth.floorDiv(intNumber, 64);
+            if (autoCompact) {
+                Item compressedItem = instantConvert ? ModItems.HONEY_JAR : ModItems.COMPRESSED_POLLEN;
+                if (instantConvert) {
+                    int hintNumber = Mth.floorDiv(intNumber, 64);
+                    if (hintNumber > 0) {
+                        spliterate(level, blockPos, player, compressedItem, hintNumber);
+                        popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 64), player);
+                    } else popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber), player);
+                } else {
+                    int hintNumber = Mth.floorDiv(intNumber, 16);
+                    if (hintNumber > 0) {
+                        spliterate(level, blockPos, player, compressedItem, hintNumber);
+                        popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 16), player);
+                    } else popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber), player);
+                }
+            } else {
                 for (int i = 0; i < sixtyFours; i++)
-                    popPlayerboundResource(level, blockPos, autoCompact ? (instantConvert ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.COMPRESSED_POLLEN, 4)) : new ItemStack(item, 64), player);
+                    popPlayerboundResource(level, blockPos, new ItemStack(item, 64), player);
                 popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 64), player);
-            } else popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber), player);
+            }
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
 
@@ -640,6 +655,15 @@ public class PollenBlock extends Block {
             popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
 
         return blockState;
+    }
+
+    private static void spliterate(Level level, BlockPos blockPos, Player player, Item compressedItem, int hintNumber) {
+        if (hintNumber >= 64) {
+            int hsixtyFours = Mth.floorDiv(hintNumber, 64);
+            for (int i = 0; i < hsixtyFours; i++)
+                popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, 64), player);
+            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber % 64), player);
+        } else popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber), player);
     }
 
     public static void popPlayerboundResource(Level level, BlockPos pos, ItemStack stack, Player player) {
