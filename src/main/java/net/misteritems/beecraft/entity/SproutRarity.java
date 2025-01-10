@@ -28,6 +28,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_BASIC)
             .put("15", ModLootTables.SPROUT_PLUM_BASIC)
             .put("16", ModLootTables.SPROUT_BEANS_BASIC)
+            .put("17", ModLootTables.SPROUT_PICKLE_BASIC)
+            .put("18", ModLootTables.SPROUT_AUBERGINE_BASIC)
             .build(), 1.0F),
 
     RARE("rare", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -47,6 +49,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_RARE)
             .put("15", ModLootTables.SPROUT_PLUM_RARE)
             .put("16", ModLootTables.SPROUT_BEANS_RARE)
+            .put("17", ModLootTables.SPROUT_PICKLE_RARE)
+            .put("18", ModLootTables.SPROUT_AUBERGINE_RARE)
             .build(), 2.0F),
 
     EPIC("epic", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -66,6 +70,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_EPIC)
             .put("15", ModLootTables.SPROUT_PLUM_EPIC)
             .put("16", ModLootTables.SPROUT_BEANS_EPIC)
+            .put("17", ModLootTables.SPROUT_PICKLE_EPIC)
+            .put("18", ModLootTables.SPROUT_AUBERGINE_EPIC)
             .build(), 5.0F),
 
     LEGENDARY("legendary", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -85,6 +91,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_LEGENDARY)
             .put("15", ModLootTables.SPROUT_PLUM_LEGENDARY)
             .put("16", ModLootTables.SPROUT_BEANS_LEGENDARY)
+            .put("17", ModLootTables.SPROUT_PICKLE_LEGENDARY)
+            .put("18", ModLootTables.SPROUT_AUBERGINE_LEGENDARY)
             .build(), 10.0F),
 
     SUPREME("supreme", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -104,6 +112,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("14", ModLootTables.SPROUT_PEAR_SUPREME)
             .put("15", ModLootTables.SPROUT_PLUM_SUPREME)
             .put("16", ModLootTables.SPROUT_BEANS_SUPREME)
+            .put("17", ModLootTables.SPROUT_PICKLE_SUPREME)
+            .put("18", ModLootTables.SPROUT_AUBERGINE_SUPREME)
             .build(), 20.0F);
 
     public static final StreamCodec<ByteBuf, SproutRarity> STREAM_CODEC = new StreamCodec<>() {

@@ -123,6 +123,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.CONDENSED_FIFTY_MILLION);
 
                         output.accept(ModItems.WARP_WAND);
+                        output.accept(ModItems.SMALL_DIAMOND_KEY);
+                        output.accept(ModItems.LARGE_DIAMOND_KEY);
 
                         output.accept(ModItems.BEE_SLOT_1);
                         output.accept(ModItems.BEE_SLOT_2);
@@ -155,6 +157,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PEAR);
                         output.accept(ModItems.PLUM);
                         output.accept(ModItems.BEANS);
+                        output.accept(ModItems.PICKLE);
+                        output.accept(ModItems.AUBERGINE);
                         output.accept(ModItems.SLIME_WAD);
 
                         output.accept(ModItems.OAK_APPLE_JAM);
@@ -173,6 +177,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PEAR_JAM);
                         output.accept(ModItems.PLUM_JAM);
                         output.accept(ModItems.BEANS_JAM);
+                        output.accept(ModItems.PICKLE_JAM);
+                        output.accept(ModItems.AUBERGINE_JAM);
                         output.accept(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
 
                         output.accept(ModItems.WHITE_POWDER);

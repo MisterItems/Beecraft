@@ -25,6 +25,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(Items.WRITTEN_BOOK)
                 .add(Items.STONE_PICKAXE)
                 .add(ModItems.WARP_WAND)
+                .add(ModItems.SMALL_DIAMOND_KEY)
+                .add(ModItems.LARGE_DIAMOND_KEY)
         ;
         getOrCreateTagBuilder(ModItemTags.TELEKINETIC)
                 .addTag(ModItemTags.UNDROPPABLE)
@@ -51,6 +53,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.PEAR)
                 .add(ModItems.PLUM)
                 .add(ModItems.BEANS)
+                .add(ModItems.PICKLE)
+                .add(ModItems.AUBERGINE)
         ;
         FabricTagProvider<Item>.FabricTagBuilder soulbound = getOrCreateTagBuilder(ModItemTags.SOULBOUND);
         soulbound

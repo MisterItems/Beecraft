@@ -23,6 +23,8 @@ public class ModLootTables {
     public static final ResourceKey<LootTable> SPROUT_PEAR_BASIC = register("sprout/pear_basic");
     public static final ResourceKey<LootTable> SPROUT_PLUM_BASIC = register("sprout/plum_basic");
     public static final ResourceKey<LootTable> SPROUT_BEANS_BASIC = register("sprout/beans_basic");
+    public static final ResourceKey<LootTable> SPROUT_PICKLE_BASIC = register("sprout/pickle_basic");
+    public static final ResourceKey<LootTable> SPROUT_AUBERGINE_BASIC = register("sprout/aubergine_basic");
 
     public static final ResourceKey<LootTable> SPROUT_APPLE_RARE = register("sprout/apple_rare");
     public static final ResourceKey<LootTable> SPROUT_APRICOT_RARE = register("sprout/apricot_rare");
@@ -40,6 +42,8 @@ public class ModLootTables {
     public static final ResourceKey<LootTable> SPROUT_PEAR_RARE = register("sprout/pear_rare");
     public static final ResourceKey<LootTable> SPROUT_PLUM_RARE = register("sprout/plum_rare");
     public static final ResourceKey<LootTable> SPROUT_BEANS_RARE = register("sprout/beans_rare");
+    public static final ResourceKey<LootTable> SPROUT_PICKLE_RARE = register("sprout/pickle_rare");
+    public static final ResourceKey<LootTable> SPROUT_AUBERGINE_RARE = register("sprout/aubergine_rare");
 
     public static final ResourceKey<LootTable> SPROUT_APPLE_EPIC = register("sprout/apple_epic");
     public static final ResourceKey<LootTable> SPROUT_APRICOT_EPIC = register("sprout/apricot_epic");
@@ -57,6 +61,8 @@ public class ModLootTables {
     public static final ResourceKey<LootTable> SPROUT_PEAR_EPIC = register("sprout/pear_epic");
     public static final ResourceKey<LootTable> SPROUT_PLUM_EPIC = register("sprout/plum_epic");
     public static final ResourceKey<LootTable> SPROUT_BEANS_EPIC = register("sprout/beans_epic");
+    public static final ResourceKey<LootTable> SPROUT_PICKLE_EPIC = register("sprout/pickle_epic");
+    public static final ResourceKey<LootTable> SPROUT_AUBERGINE_EPIC = register("sprout/aubergine_epic");
 
     public static final ResourceKey<LootTable> SPROUT_APPLE_LEGENDARY = register("sprout/apple_legendary");
     public static final ResourceKey<LootTable> SPROUT_APRICOT_LEGENDARY = register("sprout/apricot_legendary");
@@ -74,6 +80,8 @@ public class ModLootTables {
     public static final ResourceKey<LootTable> SPROUT_PEAR_LEGENDARY = register("sprout/pear_legendary");
     public static final ResourceKey<LootTable> SPROUT_PLUM_LEGENDARY = register("sprout/plum_legendary");
     public static final ResourceKey<LootTable> SPROUT_BEANS_LEGENDARY = register("sprout/beans_legendary");
+    public static final ResourceKey<LootTable> SPROUT_PICKLE_LEGENDARY = register("sprout/pickle_legendary");
+    public static final ResourceKey<LootTable> SPROUT_AUBERGINE_LEGENDARY = register("sprout/aubergine_legendary");
 
     public static final ResourceKey<LootTable> SPROUT_APPLE_SUPREME = register("sprout/apple_supreme");
     public static final ResourceKey<LootTable> SPROUT_APRICOT_SUPREME = register("sprout/apricot_supreme");
@@ -91,6 +99,8 @@ public class ModLootTables {
     public static final ResourceKey<LootTable> SPROUT_PEAR_SUPREME = register("sprout/pear_supreme");
     public static final ResourceKey<LootTable> SPROUT_PLUM_SUPREME = register("sprout/plum_supreme");
     public static final ResourceKey<LootTable> SPROUT_BEANS_SUPREME = register("sprout/beans_supreme");
+    public static final ResourceKey<LootTable> SPROUT_PICKLE_SUPREME = register("sprout/pickle_supreme");
+    public static final ResourceKey<LootTable> SPROUT_AUBERGINE_SUPREME = register("sprout/aubergine_supreme");
 
 
     private static ResourceKey<LootTable> register(String name) {

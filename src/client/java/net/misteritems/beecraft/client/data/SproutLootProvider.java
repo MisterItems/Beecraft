@@ -182,6 +182,26 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
+        output.accept(ModLootTables.SPROUT_PICKLE_BASIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(50.0F))
+                        .add(LootItem.lootTableItem(ModItems.PICKLE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_AUBERGINE_BASIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(50.0F))
+                        .add(LootItem.lootTableItem(ModItems.AUBERGINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
         /// //////////////////////////////////
         /// //////////////////////////////////
         /// //////////////////////////////////
@@ -340,6 +360,26 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.BEANS))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(2.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_PICKLE_RARE, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(200.0F))
+                        .add(LootItem.lootTableItem(ModItems.PICKLE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(2.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_AUBERGINE_RARE, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(200.0F))
+                        .add(LootItem.lootTableItem(ModItems.AUBERGINE))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(2.0F))
@@ -510,6 +550,26 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
+        output.accept(ModLootTables.SPROUT_PICKLE_EPIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(500.0F))
+                        .add(LootItem.lootTableItem(ModItems.PICKLE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(3.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_AUBERGINE_EPIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(500.0F))
+                        .add(LootItem.lootTableItem(ModItems.AUBERGINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(3.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
         /// ///////////////////////////////////
         /// ///////////////////////////////////
         /// ///////////////////////////////////
@@ -668,6 +728,26 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(650.0F))
                         .add(LootItem.lootTableItem(ModItems.BEANS))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(5.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_PICKLE_LEGENDARY, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(650.0F))
+                        .add(LootItem.lootTableItem(ModItems.PICKLE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(5.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_AUBERGINE_LEGENDARY, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(650.0F))
+                        .add(LootItem.lootTableItem(ModItems.AUBERGINE))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(5.0F))
@@ -837,7 +917,26 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
-
+        output.accept(ModLootTables.SPROUT_PICKLE_SUPREME, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1200.0F))
+                        .add(LootItem.lootTableItem(ModItems.PICKLE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(10.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_AUBERGINE_SUPREME, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1200.0F))
+                        .add(LootItem.lootTableItem(ModItems.AUBERGINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(10.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
 
     }
 }

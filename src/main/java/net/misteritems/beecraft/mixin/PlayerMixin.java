@@ -219,6 +219,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
                     turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
                     turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
+                    turnToJam(itemStack, ModItems.PICKLE, ModItems.PICKLE_JAM);
+                    turnToJam(itemStack, ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
 
                     turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
                 }

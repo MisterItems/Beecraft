@@ -664,6 +664,10 @@ public class PollenBlock extends Block {
                 fruit = new ItemStack(ModItems.PLUM, 1);
             if (tags.contains("16"))
                 fruit = new ItemStack(ModItems.BEANS, 1);
+            if (tags.contains("17"))
+                fruit = new ItemStack(ModItems.PICKLE, 1);
+            if (tags.contains("18"))
+                fruit = new ItemStack(ModItems.AUBERGINE, 1);
             popPlayerboundResource(level, blockPos, fruit, player);
         }
 

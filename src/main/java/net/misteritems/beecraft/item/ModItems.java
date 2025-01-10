@@ -568,6 +568,10 @@ public class ModItems {
 
     public static final Item WARP_WAND = registerItem("warp_wand", properties -> new WarpWandItem(properties.stacksTo(1),
             List.of("§7Use to teleport to the field inscribed by the name.")));
+    public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new WarpWandItem(properties.stacksTo(1),
+            List.of("§7Used to magically pass to the Desert Field.")));
+    public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new WarpWandItem(properties.stacksTo(1),
+            List.of("§7Used to magically pass to the Red Desert Field.")));
 
     public static final Item BEE_SLOT_1 = registerItem("bee_slot_1", properties -> new BeeSlotItem(properties, 0,
             List.of("§7Consume to unlock the first hive slot inside of the Honey Pack.")));
@@ -838,6 +842,10 @@ public class ModItems {
             List.of("§7A plum, gotten in the Tundra Field.")));
     public static final Item BEANS = registerItem("beans", properties -> new DescriptionItem(properties,
             List.of("§7Some beans, gotten in the Ice Spikes Field.")));
+    public static final Item PICKLE = registerItem("pickle", properties -> new DescriptionItem(properties,
+            List.of("§7A pickle, gotten in the Desert Field.")));
+    public static final Item AUBERGINE = registerItem("aubergine", properties -> new DescriptionItem(properties,
+            List.of("§7A aubergine, gotten in the Red Desert Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
 
@@ -872,7 +880,11 @@ public class ModItems {
     public static final Item PLUM_JAM = registerItem("plum_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some plum jam, made from 64 plums.")));
     public static final Item BEANS_JAM = registerItem("beans_jam", properties -> new DescriptionItem(properties,
-            List.of("§7Some pear jam, made from 64 pears.")));
+            List.of("§7Some beans jam, made from 64 beans.")));
+    public static final Item PICKLE_JAM = registerItem("pickle_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some pickle jam, made from 64 pickles.", "§7Mmm, pickle juices.")));
+    public static final Item AUBERGINE_JAM = registerItem("aubergine_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some aubergine jam, made from 64 aubergine.", "§7Sounds like a springy trap.")));
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.", "§7do whatever it takes to complete quests I guess.")));
 
