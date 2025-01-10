@@ -89,6 +89,8 @@ public class SeedlingBlock extends BaseEntityBlock {
         else if (state.getValue(TYPE) == 14) drops(level, pos, ModItems.PEAR, bonus);
         else if (state.getValue(TYPE) == 15) drops(level, pos, ModItems.PLUM, bonus);
         else if (state.getValue(TYPE) == 16) drops(level, pos, ModItems.BEANS, bonus);
+        else if (state.getValue(TYPE) == 17) drops(level, pos, ModItems.PICKLE, bonus);
+        else if (state.getValue(TYPE) == 18) drops(level, pos, ModItems.AUBERGINE, bonus);
 
         int chance = state.getValue(CHANCE);
         if (player instanceof ServerPlayer serverPlayer) {
@@ -123,7 +125,7 @@ public class SeedlingBlock extends BaseEntityBlock {
     }
 
     private static boolean sproutMatterDrop(Level level) {
-        return level.getRandom().nextFloat() <= 0.15F;
+        return level.getRandom().nextFloat() <= 0.07F;
     }
 
     @Nullable

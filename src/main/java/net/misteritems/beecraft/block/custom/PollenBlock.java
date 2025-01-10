@@ -547,7 +547,6 @@ public class PollenBlock extends Block {
             }
 
             //INSTA CONVERT CHANCES
-
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
             else if (belt.is(ModItems.GOLDEN_HONEY_BELT))
@@ -665,6 +664,10 @@ public class PollenBlock extends Block {
                 fruit = new ItemStack(ModItems.PLUM, 1);
             if (tags.contains("16"))
                 fruit = new ItemStack(ModItems.BEANS, 1);
+            if (tags.contains("17"))
+                fruit = new ItemStack(ModItems.PICKLE, 1);
+            if (tags.contains("18"))
+                fruit = new ItemStack(ModItems.AUBERGINE, 1);
             popPlayerboundResource(level, blockPos, fruit, player);
         }
 

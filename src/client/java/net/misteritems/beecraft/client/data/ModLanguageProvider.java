@@ -124,6 +124,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CONDENSED_FIFTY_MILLION, "Condensed Fifty Million Honey");
 
         builder.add(ModItems.WARP_WAND, "Warp Wand");
+        builder.add(ModItems.SMALL_DIAMOND_KEY, "Small Diamond Key");
+        builder.add(ModItems.LARGE_DIAMOND_KEY, "Large Diamond Key");
 
         builder.add(ModItems.POLLEN_HELMET, "Pollen Helmet");
         builder.add(ModItems.POLLEN_CHESTPLATE, "Pollen Chestplate");
@@ -208,6 +210,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PEAR, "Pear");
         builder.add(ModItems.PLUM, "Plum");
         builder.add(ModItems.BEANS, "Beans");
+        builder.add(ModItems.PICKLE, "Pickle");
+        builder.add(ModItems.AUBERGINE, "Aubergine");
         builder.add(ModItems.SLIME_WAD, "Slime Wad");
 
         builder.add(ModItems.OAK_APPLE_JAM, "Oak Apple Jam");
@@ -226,6 +230,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PEAR_JAM, "Pear Jam");
         builder.add(ModItems.PLUM_JAM, "Plum Jam");
         builder.add(ModItems.BEANS_JAM, "Beans Jam");
+        builder.add(ModItems.PICKLE_JAM, "Pickle Jam");
+        builder.add(ModItems.AUBERGINE_JAM, "Aubergine Jam");
         builder.add(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, "Unusually Large Slime Chunk");
 
         builder.add(ModItems.WHITE_POWDER, "White Powder");

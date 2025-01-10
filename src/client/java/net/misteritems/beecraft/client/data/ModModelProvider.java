@@ -143,6 +143,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY_MILLION, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WARP_WAND, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SMALL_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.LARGE_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.BEE_SLOT_1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BEE_SLOT_2, ModelTemplates.FLAT_ITEM);
@@ -207,6 +209,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PEAR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLUM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BEANS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PICKLE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.AUBERGINE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLIME_WAD, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE_JAM, ModelTemplates.FLAT_ITEM);
@@ -225,6 +229,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PEAR_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLUM_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BEANS_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PICKLE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.AUBERGINE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WHITE_POWDER, ModelTemplates.FLAT_ITEM);

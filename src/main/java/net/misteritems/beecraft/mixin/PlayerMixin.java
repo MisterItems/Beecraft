@@ -105,7 +105,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 ServerPlayer serverPlayer = (ServerPlayer) (Object) this;
                 MinecraftServer server = ((ServerLevel) level()).getServer();
                 if (!server.isSingleplayerOwner(serverPlayer.getGameProfile()) && !server.getPlayerList().isOp(serverPlayer.getGameProfile()))
-                    serverPlayer.connection.disconnect(Component.literal("afk for too many a duration"));
+                    serverPlayer.connection.disconnect(Component.literal("Kicked to reserve server bandwidth and reduce lag."));
             }
 
             ArrayList<Pair<ParaphernaliaSlot, ItemStack>> changes = null;
@@ -219,6 +219,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
                     turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
                     turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
+                    turnToJam(itemStack, ModItems.PICKLE, ModItems.PICKLE_JAM);
+                    turnToJam(itemStack, ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
 
                     turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
                 }
