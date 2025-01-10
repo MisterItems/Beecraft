@@ -116,5 +116,14 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
         ;
         for (Item item : BuiltInRegistries.ITEM)
             if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
+        getOrCreateTagBuilder(ModItemTags.AUTO_COMPACTING)
+                .add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)
+                .add(ModItems.EXPLOSCYTHE)
+                .add(ModItems.COAGO_BALLER)
+                .add(ModItems.REDSTONE_DOOHICKEY)
+                .add(ModItems.EXPLOSCYTHE_EX)
+                .add(ModItems.OOZED_OUT_COAGO_BALLER)
+                .add(ModItems.REDSTONE_THINGAMAJIG)
+        ;
     }
 }

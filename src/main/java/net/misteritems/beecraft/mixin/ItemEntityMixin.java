@@ -1,5 +1,8 @@
 package net.misteritems.beecraft.mixin;
 
+import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -32,6 +35,9 @@ public abstract class ItemEntityMixin extends Entity {
     @Shadow
     public abstract ItemStack getItem();
 
+    @Shadow
+    public abstract void setItem(ItemStack stack);
+
     @Inject(method = "setThrower", at = @At("TAIL"))
     private void alwaysSetTarget(Entity thrower, CallbackInfo ci) {
         if (thrower instanceof Player) setTarget(thrower.getUUID());
@@ -43,5 +49,25 @@ public abstract class ItemEntityMixin extends Entity {
             Player player = level().getPlayerByUUID(target);
             if (player != null) moveTo(player.position());
         }
+    }
+
+    @WrapMethod(method = "merge(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;I)Lnet/minecraft/world/item/ItemStack;")
+    private static ItemStack amountGlorg(ItemStack destinationStack, ItemStack originStack, int amount, Operation<ItemStack> original) {
+        return original.call(destinationStack, originStack, Integer.MAX_VALUE);
+    }
+
+    @ModifyExpressionValue(method = "isMergable", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I"))
+    private int maxStackSize_1(int original) {
+        return Integer.MAX_VALUE;
+    }
+
+    @ModifyExpressionValue(method = "areMergable", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I"))
+    private static int maxStackSize_2(int original) {
+        return Integer.MAX_VALUE;
+    }
+
+    @ModifyExpressionValue(method = "merge(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;I)Lnet/minecraft/world/item/ItemStack;", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I"))
+    private static int maxStackSize_3(int original) {
+        return Integer.MAX_VALUE;
     }
 }
