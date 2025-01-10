@@ -546,7 +546,6 @@ public class PollenBlock extends Block {
             }
 
             //INSTA CONVERT CHANCES
-
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
             else if (belt.is(ModItems.GOLDEN_HONEY_BELT))

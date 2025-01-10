@@ -108,7 +108,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 ServerPlayer serverPlayer = (ServerPlayer) (Object) this;
                 MinecraftServer server = ((ServerLevel) level()).getServer();
                 if (!server.isSingleplayerOwner(serverPlayer.getGameProfile()) && !server.getPlayerList().isOp(serverPlayer.getGameProfile()))
-                    serverPlayer.connection.disconnect(Component.literal("afk for too many a duration"));
+                    serverPlayer.connection.disconnect(Component.literal("Kicked to reserve server bandwidth and reduce lag."));
             }
 
             ArrayList<Pair<ParaphernaliaSlot, ItemStack>> changes = null;

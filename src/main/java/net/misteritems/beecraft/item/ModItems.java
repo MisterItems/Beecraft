@@ -7,7 +7,6 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -607,20 +606,20 @@ public class ModItems {
     public static final Item DIAMOND_TALISMAN = registerItem("diamond_talisman", properties -> new TalismanItem(properties,
             List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER),
             List.of(List.of(
-                    new EffectBonus(MobEffects.MOVEMENT_SPEED, 0),
                     new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
                     new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.BOMB_BOOST, 0),
-                    new EffectBonus(ModMobEffects.COMPARING, 0))),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             3));
     public static final Item EMERALD_TALISMAN = registerItem("emerald_talisman", properties -> new TalismanItem(properties,
             List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
             List.of(List.of(
-                    new EffectBonus(MobEffects.MOVEMENT_SPEED, 0),
                     new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
                     new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.BOMB_BOOST, 0),
-                    new EffectBonus(ModMobEffects.COMPARING, 0))),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             4));
 
 
