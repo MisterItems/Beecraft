@@ -1,0 +1,20 @@
+{
+  "item.exploscythe.use": {
+    "subtitle": "subtitle.beecraft.item.exploscythe.use",
+    "sounds": [
+      "beecraft:item/exploscythe/use"
+    ]
+  },
+  "item.exploscythe_ex.use": {
+    "subtitle": "subtitle.beecraft.item.exploscythe_ex.use",
+    "sounds": [
+      "beecraft:item/exploscythe_ex/use"
+    ]
+  },
+  "item.redstone_doohickey.use": {
+    "subtitle": "subtitle.beecraft.item.redstone_doohickey.use",
+    "sounds": [
+      "beecraft:item/redstone_doohickey/use"
+    ]
+  }
+}

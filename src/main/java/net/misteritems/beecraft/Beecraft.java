@@ -16,6 +16,7 @@ import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.menu.ModMenuType;
 import net.misteritems.beecraft.networking.ModPackets;
 import net.misteritems.beecraft.particle.ModParticles;
+import net.misteritems.beecraft.sound.ModSounds;
 
 public class Beecraft implements ModInitializer {
     public static final String MOD_ID = "beecraft";
@@ -33,6 +34,7 @@ public class Beecraft implements ModInitializer {
         ModEntities.init();
         ModParticles.init();
         ModPackets.init();
+        ModSounds.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> TradeCommand.register(dispatcher));
     }
