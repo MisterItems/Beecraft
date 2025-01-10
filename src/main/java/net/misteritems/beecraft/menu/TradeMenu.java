@@ -182,6 +182,7 @@ public class TradeMenu extends AbstractContainerMenu {
 
     @Override
     public void removed(Player player) {
+        super.removed(player);
         if (tradeData != null && !tradeData.traded && player instanceof ServerPlayer) addOrDropBound(isSelf ? tradeData.self : tradeData.other, player);
     }
 

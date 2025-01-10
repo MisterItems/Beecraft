@@ -40,6 +40,7 @@ import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.particle.ModParticles;
+import net.misteritems.beecraft.tag.ModItemTags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -542,7 +543,7 @@ public class PollenBlock extends Block {
             if (atomicState.is(ModBlocks.ATOMIC_LAYER)) {
                 if (pollenType == PollenType.WHITE)
                     number *= 2;
-                else number *= 4;
+                else number *= 3;
             }
 
             //INSTA CONVERT CHANCES
@@ -560,20 +561,14 @@ public class PollenBlock extends Block {
                 convert -= 0.2F;
             else if (mainhand.is(ModItems.REDSTONE_DOOHICKEY)) {
                 convert -= 0.15F;
-                autoCompact = true;
             } else if (mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) {
                 convert -= 0.25F;
-                autoCompact = true;
             } else if (mainhand.is(ModItems.EXPLOSCYTHE)) {
                 convert -= 0.15F;
-                autoCompact = true;
             } else if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) {
                 convert -= 0.25F;
-                autoCompact = true;
-            } else if (mainhand.is(ModItems.COAGO_BALLER))
-                autoCompact = true;
-            else if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER))
-                autoCompact = true;
+            }
+            if (mainhand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
             if (player.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION))
                 convert -= 0.1F * (player.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
             if (player.hasEffect(ModMobEffects.FIZZY_DRINK))
@@ -634,10 +629,7 @@ public class PollenBlock extends Block {
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
             fruitChance *= 1.5F;
 
-        if (irishFamine)
-            fruitChance = 0;
-
-        if (level.getRandom().nextFloat() < fruitChance) {
+        if (!irishFamine && level.getRandom().nextFloat() < fruitChance) {
             Set<String> tags = player.getTags();
             ItemStack fruit = ItemStack.EMPTY;
             if (tags.contains("1"))
