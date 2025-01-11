@@ -305,10 +305,14 @@ public class ModItems {
             List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")));
     public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
             List.of("§7Exchange super duper compressed pollen at the hive in stacks of 4 or 64.")));
+    public static final Item GOD_POLLEN = registerItem("god_pollen", properties -> new DescriptionItem(properties,
+            List.of("§7Exchange god pollen at the hive in stacks of 4 or 64.")));
     public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
             List.of("§7Yummy honey, if you have this, the command is still processing.")));
     public static final Item HONEY_JAR = registerItem("honey_jar", properties -> new DescriptionItem(properties,
             List.of("§7Condensed honey, if you have this, the command is still processing.")));
+    public static final Item HONEY_CANISTER = registerItem("honey_canister", properties -> new DescriptionItem(properties,
+            List.of("§7Very condensed honey, if you have this, the command is still processing.")));
     public static final Item SLIME_DROPS = registerItem("slime_drops", properties -> new SlimeDropItem(properties,
             List.of("§7Right click to place slime drops on your field at random.", "§7Works better when standing in the middle of a field.")));
     public static final Item ROYAL_JELLY = registerItem("royal_jelly", properties -> new DescriptionItem(properties,
@@ -339,6 +343,10 @@ public class ModItems {
             List.of("§7This feels very familiar... Dropped by the iron fist.")));
     public static final Item FROZEN_FEMUR = registerItem("frozen_femur", properties -> new DescriptionItem(properties,
             List.of("§7Brr, his femur froze. Dropped by stray guards.")));
+    public static final Item DRIED_CLOTH = registerItem("dried_cloth", properties -> new DescriptionItem(properties,
+            List.of("§7Very, very dusty.")));
+    public static final Item ZOGLIN_CAGE = registerItem("zoglin_cage", properties -> new DescriptionItem(properties,
+            List.of("§7It was never meant to be.")));
 
     public static final Item SPROUT_MATTER = registerItem("sprout_matter", properties -> new DescriptionItem(properties,
             List.of("§7A little bit of a sprout, left over after it explodes.")));
@@ -366,6 +374,23 @@ public class ModItems {
                     "§7Turns 64 of any fruit into its jam type.",
                     "§7Condenses 64 honey into a honey jar"
             )));
+    public static final Item ALL_PURPOSE_COMPRESSOR = registerItem("all_purpose_compressor", properties -> new DescriptionItem(properties.stacksTo(1),
+            List.of("§7I didnt think it would go this far...",
+                    "",
+                    "§7Combines all of the compressors used to make this item.",
+                    "§7Turns sixteen pollen to one compressed pollen.",
+                    "§7Turns sixteen compressed pollen to one super compressed",
+                    "§7pollen.",
+                    "§7Turns sixteen super compressed pollen to one super duper",
+                    "§7compressed pollen.",
+                    "§7Turns sixteen super duper compressed pollen to one",
+                    "§7god pollen.",
+                    "",
+                    "§7Turns 64 of any fruit into its jam type.",
+                    "§7Condenses 64 honey into a honey jar",
+                    "§7Condenses 64 honey jars into a honey canister"
+            )));
+
     public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
             List.of("§7Compresses fruits inside your inventory into jam.")));
     public static final Item HONEY_CONDENSER = registerItem("honey_condenser", properties -> new DescriptionItem(properties,

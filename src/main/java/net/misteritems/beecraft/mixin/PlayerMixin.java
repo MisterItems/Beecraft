@@ -167,65 +167,74 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 }
             }
         }
-        boolean talisman = false;
-        boolean compressor = false;
-        boolean superCompressor = false;
-        boolean multiPurposeCompressor = false;
-        boolean fruitJammer = false;
-        boolean honeyCondenser = false;
-        for (ItemStack item : inventory.items) {
-            if (item.is(ModItems.STRENGTH_TALISMAN))
-                addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true));
-            else if (!talisman && item.getItem() instanceof TalismanItem) {
-                talisman = true;
-                List<EffectBonus> eve = item.get(ModComponents.EFFECT_BONUSES);
-                for (EffectBonus bonus : eve)
-                    addEffect(new MobEffectInstance(bonus.effect(), 60, bonus.level(), false, false, true));
-            } else if (!compressor && item.is(ModItems.POLLEN_COMPRESSOR))
-                compressor = true;
-            else if (!superCompressor && item.is(ModItems.SUPER_POLLEN_COMPRESSOR))
-                superCompressor = true;
-            else if (!multiPurposeCompressor && item.is(ModItems.MULTI_PURPOSE_COMPRESSOR))
-                multiPurposeCompressor = true;
-            else if (!fruitJammer && item.is(ModItems.FRUIT_JAMMER))
-                fruitJammer = true;
-            else if (!honeyCondenser && item.is(ModItems.HONEY_CONDENSER))
-                honeyCondenser = true;
-        }
-        if (compressor || superCompressor || multiPurposeCompressor || fruitJammer || honeyCondenser) {
-            for (int i = 0; i < inventory.items.size(); i++) {
-                ItemStack itemStack = inventory.items.get(i);
-                if ((compressor || multiPurposeCompressor) && itemStack.is(ModItems.POLLEN))
-                    convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
-                else if ((superCompressor || multiPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
-                    convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
-                else if (multiPurposeCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
-                    convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
+        if (tickCount % 3 == 0) {
+            boolean talisman = false;
+            boolean compressor = false;
+            boolean superCompressor = false;
+            boolean multiPurposeCompressor = false;
+            boolean allPurposeCompressor = false;
+            boolean fruitJammer = false;
+            boolean honeyCondenser = false;
+            for (ItemStack item : inventory.items) {
+                if (item.is(ModItems.STRENGTH_TALISMAN))
+                    addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true));
+                else if (!talisman && item.getItem() instanceof TalismanItem) {
+                    talisman = true;
+                    List<EffectBonus> eve = item.get(ModComponents.EFFECT_BONUSES);
+                    for (EffectBonus bonus : eve)
+                        addEffect(new MobEffectInstance(bonus.effect(), 60, bonus.level(), false, false, true));
+                } else if (!compressor && item.is(ModItems.POLLEN_COMPRESSOR))
+                    compressor = true;
+                else if (!superCompressor && item.is(ModItems.SUPER_POLLEN_COMPRESSOR))
+                    superCompressor = true;
+                else if (!multiPurposeCompressor && item.is(ModItems.MULTI_PURPOSE_COMPRESSOR))
+                    multiPurposeCompressor = true;
+                else if (!allPurposeCompressor && item.is(ModItems.ALL_PURPOSE_COMPRESSOR))
+                    allPurposeCompressor = true;
+                else if (!fruitJammer && item.is(ModItems.FRUIT_JAMMER))
+                    fruitJammer = true;
+                else if (!honeyCondenser && item.is(ModItems.HONEY_CONDENSER))
+                    honeyCondenser = true;
+            }
+            if (compressor || superCompressor || multiPurposeCompressor || allPurposeCompressor || fruitJammer || honeyCondenser) {
+                for (int i = 0; i < inventory.items.size(); i++) {
+                    ItemStack itemStack = inventory.items.get(i);
+                    if ((compressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.POLLEN))
+                        convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
+                    else if ((superCompressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
+                    else if (multiPurposeCompressor || allPurposeCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
+                    else if (allPurposeCompressor && itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN))
+                        convert(itemStack, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModItems.GOD_POLLEN, 16, 1);
 
-                if (fruitJammer || multiPurposeCompressor) {
-                    turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
-                    turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
-                    turnToJam(itemStack, ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);
-                    turnToJam(itemStack, ModItems.GRAPES, ModItems.GRAPE_JAM);
-                    turnToJam(itemStack, ModItems.OLIVE, ModItems.OLIVE_JAM);
-                    turnToJam(itemStack, ModItems.BANANA, ModItems.BANANA_JAM);
-                    turnToJam(itemStack, ModItems.FIG, ModItems.FIG_JAM);
-                    turnToJam(itemStack, ModItems.CHERRIES, ModItems.CHERRIES_JAM);
-                    turnToJam(itemStack, ModItems.AVOCADO, ModItems.AVOCADO_JAM);
-                    turnToJam(itemStack, ModItems.RAISINS, ModItems.RAISIN_JAM);
-                    turnToJam(itemStack, ModItems.SQUASH, ModItems.SQUASH_JAM);
-                    turnToJam(itemStack, ModItems.GUAVA, ModItems.GUAVA_JAM);
-                    turnToJam(itemStack, ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM);
-                    turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
-                    turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
-                    turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
-                    turnToJam(itemStack, ModItems.PICKLE, ModItems.PICKLE_JAM);
-                    turnToJam(itemStack, ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
+                    if (fruitJammer || multiPurposeCompressor || allPurposeCompressor) {
+                        turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
+                        turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
+                        turnToJam(itemStack, ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);
+                        turnToJam(itemStack, ModItems.GRAPES, ModItems.GRAPE_JAM);
+                        turnToJam(itemStack, ModItems.OLIVE, ModItems.OLIVE_JAM);
+                        turnToJam(itemStack, ModItems.BANANA, ModItems.BANANA_JAM);
+                        turnToJam(itemStack, ModItems.FIG, ModItems.FIG_JAM);
+                        turnToJam(itemStack, ModItems.CHERRIES, ModItems.CHERRIES_JAM);
+                        turnToJam(itemStack, ModItems.AVOCADO, ModItems.AVOCADO_JAM);
+                        turnToJam(itemStack, ModItems.RAISINS, ModItems.RAISIN_JAM);
+                        turnToJam(itemStack, ModItems.SQUASH, ModItems.SQUASH_JAM);
+                        turnToJam(itemStack, ModItems.GUAVA, ModItems.GUAVA_JAM);
+                        turnToJam(itemStack, ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM);
+                        turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
+                        turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
+                        turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
+                        turnToJam(itemStack, ModItems.PICKLE, ModItems.PICKLE_JAM);
+                        turnToJam(itemStack, ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
 
-                    turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
+                        turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
+                    }
+                    if (honeyCondenser || multiPurposeCompressor || allPurposeCompressor)
+                        convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 64, 1);
+                    if (allPurposeCompressor)
+                        convert(itemStack, ModItems.HONEY_JAR, ModItems.HONEY_CANISTER, 64, 1);
                 }
-                if (honeyCondenser || multiPurposeCompressor)
-                    convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 64, 1);
             }
         }
 

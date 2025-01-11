@@ -62,9 +62,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.COMPRESSED_POLLEN, "Compressed Pollen");
         builder.add(ModItems.SUPER_COMPRESSED_POLLEN, "Super Compressed Pollen");
         builder.add(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, "Super Duper Compressed Pollen");
+        builder.add(ModItems.GOD_POLLEN, "God Pollen");
         builder.add(ModBlocks.SLIME_LAYER, "Slime Layer");
         builder.add(ModItems.HONEY, "Honey");
         builder.add(ModItems.HONEY_JAR, "Honey Jar");
+        builder.add(ModItems.HONEY_CANISTER, "Honey Canister");
         builder.add(ModItems.SLIME_DROPS, "Slime Drops");
         builder.add(ModItems.ROYAL_JELLY, "Royal Jelly");
         builder.add(ModItems.MAJESTIC_JELLY, "Majestic Jelly");
@@ -81,6 +83,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PLAGUED_SPIDER_EYE, "Plagued Spider Eye");
         builder.add(ModItems.PLATINUM_INGOT, "Platinum Ingot");
         builder.add(ModItems.FROZEN_FEMUR, "Frozen Femur");
+        builder.add(ModItems.DRIED_CLOTH, "Dried Cloth");
+        builder.add(ModItems.ZOGLIN_CAGE, "Zoglin Cage");
 
         builder.add(ModItems.SPROUT_MATTER, "Sprout Matter");
         builder.add(ModItems.STUPID_MATTER, "Stupid Matter");
@@ -90,6 +94,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.POLLEN_COMPRESSOR, "Pollen Compressor");
         builder.add(ModItems.SUPER_POLLEN_COMPRESSOR, "Super Pollen Compressor");
         builder.add(ModItems.MULTI_PURPOSE_COMPRESSOR, "Multi-Purpose Compressor");
+        builder.add(ModItems.ALL_PURPOSE_COMPRESSOR, "All-Purpose Compressor");
         builder.add(ModItems.FRUIT_JAMMER, "Fruit Jammer");
         builder.add(ModItems.HONEY_CONDENSER, "Honey Condenser");
 
