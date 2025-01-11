@@ -145,6 +145,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PLATINUM_HONEY_CHESTPLATE, "Platinum Honey Chestplate");
         builder.add(ModItems.PLATINUM_HONEY_LEGGINGS, "Platinum Honey Leggings");
         builder.add(ModItems.PLATINUM_HONEY_BOOTS, "Platinum Honey Boots");
+        builder.add(ModItems.PRISMATIC_WAX_HELMET, "Prismatic Wax Helmet");
+        builder.add(ModItems.PRISMATIC_WAX_CHESTPLATE, "Prismatic Wax Chestplate");
+        builder.add(ModItems.PRISMATIC_WAX_LEGGINGS, "Prismatic Wax Leggings");
+        builder.add(ModItems.PRISMATIC_WAX_BOOTS, "Prismatic Wax Boots");
 
         builder.add(ModItems.POLLEN_BELT, "Pollen Belt");
         builder.add(ModItems.POLLEN_GLOVES, "Pollen Gloves");

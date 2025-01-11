@@ -216,6 +216,10 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PLATINUM_HONEY_CHESTPLATE);
                         output.accept(ModItems.PLATINUM_HONEY_LEGGINGS);
                         output.accept(ModItems.PLATINUM_HONEY_BOOTS);
+                        output.accept(ModItems.PRISMATIC_WAX_HELMET);
+                        output.accept(ModItems.PRISMATIC_WAX_CHESTPLATE);
+                        output.accept(ModItems.PRISMATIC_WAX_LEGGINGS);
+                        output.accept(ModItems.PRISMATIC_WAX_BOOTS);
 
                         output.accept(ModItems.POLLEN_BELT);
                         output.accept(ModItems.POLLEN_GLOVES);
