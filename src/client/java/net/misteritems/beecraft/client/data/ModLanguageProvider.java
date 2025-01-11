@@ -289,5 +289,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
+
+        builder.add("subtitle.beecraft.item.exploscythe.use", "Exploscythe ability used");
+        builder.add("subtitle.beecraft.item.exploscythe_ex.use", "Exploscythe Ex ability used");
+        builder.add("subtitle.beecraft.item.redstone_doohickey.use", "Doohickey ability used");
     }
 }
