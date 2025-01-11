@@ -1,5 +1,6 @@
 package net.misteritems.beecraft.item.custom;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
@@ -62,6 +63,6 @@ public class TalismanItem extends Item {
 
         List<EffectBonus> azazel = stack.get(ModComponents.EFFECT_BONUSES);
         for (EffectBonus bonus : azazel)
-            list.add(Component.literal("§7Infuses you with infinite ").append(bonus.effect().value().getDisplayName().copy().withColor(0xAAAAAA)).append(CommonComponents.SPACE).append(Component.translatable("enchantment.level." + (bonus.level() + 1)).withColor(0xAAAAAA).append(".")));
+            list.add(Component.literal("§7Infuses you with infinite ").append(bonus.effect().value().getDisplayName().copy().withStyle(ChatFormatting.GRAY)).append(CommonComponents.SPACE).append(Component.translatable("enchantment.level." + (bonus.level() + 1)).withStyle(ChatFormatting.GRAY).append(".")));
     }
 }
