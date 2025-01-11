@@ -106,7 +106,7 @@ public class ModItems {
                     "§7with an incrementing amount of the pollen boost effect.",
                     "§7Electrical layers breaks extra blocks.",
                     "",
-                    "§7§l[RIGHT CLICK ABILITY] §7Gives an effect which lasts for 10 seconds,",
+                    "§7§l[RIGHT CLICK ABILITY] §7Gives an effect which lasts for 15 seconds,",
                     "§7redstone tokens collected while the effect is active are activated",
                     "§7twice. The ability can be activated every 60 seconds."
             )));
@@ -271,7 +271,7 @@ public class ModItems {
                     "",
                     "§7§l[RIGHT CLICK ABILITY] §7Gives an effect which lasts for 15 seconds,",
                     "§7redstone tokens collected while the effect is active are activated",
-                    "§7twice. The ability can be activated every 60 seconds.",
+                    "§7twice. The ability can be activated every 30 seconds.",
                     "",
                     "§7§l[RIGHT CLICK ABILITY] §7Right clicking will also crystalise",
                     "§7redstone layers around you in a 7x7 area.",

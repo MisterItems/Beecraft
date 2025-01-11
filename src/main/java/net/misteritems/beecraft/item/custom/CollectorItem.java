@@ -5,6 +5,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -35,6 +36,7 @@ import net.misteritems.beecraft.block.custom.SeedlingBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.sound.ModSounds;
 import net.misteritems.beecraft.util.PatternUtils;
 import net.misteritems.beecraft.util.PollenModification;
 import org.jetbrains.annotations.NotNull;
@@ -100,17 +102,20 @@ public class CollectorItem extends DescriptionItem {
             if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
                     player.getCooldowns().addCooldown(itemStack, 1200);
-                    player.addEffect(new MobEffectInstance(ModMobEffects.OVERCLOCKED, 200, 0, false, false, true));
+                    player.addEffect(new MobEffectInstance(ModMobEffects.OVERCLOCKED, 300, 0, false, false, true));
 
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
+
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.REDSTONE_DOOHICKEY_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
                     }
                 }
             }
             if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
-                    player.getCooldowns().addCooldown(itemStack, 1200);
+                    player.getCooldowns().addCooldown(itemStack, 600);
                     player.addEffect(new MobEffectInstance(ModMobEffects.OVERCLOCKED, 300, 0, false, false, true));
 
                     BlockPos pos = p.blockPosition().above(3);
@@ -130,6 +135,9 @@ public class CollectorItem extends DescriptionItem {
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
+
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.REDSTONE_DOOHICKEY_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
                     }
                 }
             }
@@ -141,6 +149,9 @@ public class CollectorItem extends DescriptionItem {
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
+
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.EXPLOSCYTHE_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
                     }
                 }
             }
@@ -153,6 +164,9 @@ public class CollectorItem extends DescriptionItem {
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
+
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.EXPLOSCYTHE_EX_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
                     }
                 }
             }

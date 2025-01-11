@@ -241,7 +241,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 int i2 = 1;
                 while (i2 <= (1 + bombMultiplier)) {
                     if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
-                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.4F, level().random.nextLong());
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.2F, 1.4F, level().random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                         TokenType.basicBombBreakPollen(level(), serverPlayer, blockPosition());
                     }
