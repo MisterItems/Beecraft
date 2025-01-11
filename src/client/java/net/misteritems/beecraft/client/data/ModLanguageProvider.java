@@ -83,6 +83,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.FROZEN_FEMUR, "Frozen Femur");
 
         builder.add(ModItems.SPROUT_MATTER, "Sprout Matter");
+        builder.add(ModItems.STUPID_MATTER, "Stupid Matter");
 
         builder.add(ModItems.HONEY_PACK, "Honey Pack");
         builder.add(ModItems.HONEY_WORMHOLE, "Honey Wormhole");

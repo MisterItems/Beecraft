@@ -342,6 +342,8 @@ public class ModItems {
 
     public static final Item SPROUT_MATTER = registerItem("sprout_matter", properties -> new DescriptionItem(properties,
             List.of("§7A little bit of a sprout, left over after it explodes.")));
+    public static final Item STUPID_MATTER = registerItem("stupid_matter", properties -> new DescriptionItem(properties,
+            List.of("§7Absolutely useless... Probably.")));
 
     public static final Item HONEY_PACK = registerItem("honey_pack", properties -> new HoneyPackItem(properties,
             List.of("§7Stores all of your bees, place royal jellies into the Honey", "§7pack to roll a random bee. Unlock new slots by getting higher tiers", "§7of royal jellies.", "§7You can also evict bees with the button next to the item input to", "§7get rid of any item or bee that you don't want in there.")));

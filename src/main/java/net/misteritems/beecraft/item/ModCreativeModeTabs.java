@@ -82,6 +82,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.FROZEN_FEMUR);
 
                         output.accept(ModItems.SPROUT_MATTER);
+                        output.accept(ModItems.STUPID_MATTER);
 
                         output.accept(ModItems.HONEY_PACK);
                         output.accept(ModItems.HONEY_WORMHOLE);

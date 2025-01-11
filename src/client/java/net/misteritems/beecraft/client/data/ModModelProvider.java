@@ -82,6 +82,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.FROZEN_FEMUR, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.SPROUT_MATTER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.STUPID_MATTER, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.HONEY_PACK, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HONEY_WORMHOLE, ModelTemplates.FLAT_ITEM);
