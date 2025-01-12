@@ -13,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.item.component.ModComponents;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
 
@@ -21,11 +22,12 @@ public class WarpWandItem extends DescriptionItem {
         super(properties.component(ModComponents.TELEPORT_POS, new BlockPos(0, 0, 0)), description);
     }
 
+    @NotNull
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack itemStack = player.getItemInHand(interactionHand);
         if (!player.getCooldowns().isOnCooldown(itemStack)) {
-            player.getCooldowns().addCooldown(itemStack, 100);
+            player.getCooldowns().addCooldown(itemStack, 20);
             player.setPos(Vec3.atBottomCenterOf(player.getItemInHand(interactionHand).get(ModComponents.TELEPORT_POS)));
 
             if (player instanceof ServerPlayer serverPlayer) {

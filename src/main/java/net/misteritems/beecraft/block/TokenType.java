@@ -29,6 +29,7 @@ import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.custom.CollectorItem;
 import net.misteritems.beecraft.particle.ModParticles;
 import net.misteritems.beecraft.util.PatternUtils;
+import net.misteritems.beecraft.util.PollenModification;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -385,13 +386,28 @@ public enum TokenType implements StringRepresentable {
                 5, 0.25, 0, 0.25, 1);
     }
 
+    public static final PollenModification[] BOMB_PATTERN = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
+            " |2| ",
+            "2|2|2",
+            " |2| "
+    );
+    public static final PollenModification[] MEGABOMB_PATTERN = PatternUtils.readModificationPattern(new BlockPos(2, 0, 2),
+            " | |1| | ",
+            " |1|2|1| ",
+            "1|2|2|2|1",
+            " |1|2|1| ",
+            " | |1| | "
+    );
+    public static final PollenModification[] ULTIMATE_BOMB_PATTERN = PatternUtils.readModificationPattern(new BlockPos(2, 0, 2),
+            "2|2|3|2|2",
+            "2|3|3|3|2",
+            "3|3|3|3|3",
+            "2|3|3|3|2",
+            "2|2|3|2|2"
+    );
+
     public static void basicBombBreakPollen(Level level, Player player, BlockPos blockPos) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
-        Direction up = player.getDirection();
-        Direction right = up.getClockWise();
-        Direction left = up.getCounterClockWise();
-        Direction down = right.getClockWise();
-
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -402,33 +418,14 @@ public enum TokenType implements StringRepresentable {
             }
             int i = 1;
             while (i <= (1 + bombMultiplier)) {
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left, 2);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(down, 2);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
+                for (PollenModification destroyPos : BOMB_PATTERN) {
+                    BlockPos offset = destroyPos.pos();
+                    int layers = destroyPos.layers();
+                    cursor.setWithOffset(blockPos, offset);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    spawnBombParticle(serverLevel, cursor.above());
+                }
+                cursor.set(blockPos);
                 i++;
             }
         }
@@ -456,11 +453,6 @@ public enum TokenType implements StringRepresentable {
 
     public static void advancedBombBreakPollen(Level level, Player player, BlockPos blockPos) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
-        Direction up = player.getDirection();
-        Direction right = up.getClockWise();
-        Direction left = up.getCounterClockWise();
-        Direction down = right.getClockWise();
-
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -471,71 +463,14 @@ public enum TokenType implements StringRepresentable {
             }
             int i = 1;
             while (i <= (1 + bombMultiplier)) {
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left, 2);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(down, 2);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right, 4);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up, 2);
-                cursor.move(left, 2);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(down, 4);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
+                for (PollenModification destroyPos : MEGABOMB_PATTERN) {
+                    BlockPos offset = destroyPos.pos();
+                    int layers = destroyPos.layers();
+                    cursor.setWithOffset(blockPos, offset);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    spawnBombParticle(serverLevel, cursor.above());
+                }
+                cursor.set(blockPos);
                 i++;
             }
         }
@@ -543,11 +478,6 @@ public enum TokenType implements StringRepresentable {
 
     public static void ultimateBombBreakPollen(Level level, Player player, BlockPos blockPos) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
-        Direction up = player.getDirection();
-        Direction right = up.getClockWise();
-        Direction left = up.getCounterClockWise();
-        Direction down = right.getClockWise();
-
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -558,155 +488,14 @@ public enum TokenType implements StringRepresentable {
             }
             int i = 1;
             while (i <= (1 + bombMultiplier)) {
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left, 3);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(up);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(down, 3);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(right);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(down);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
-                cursor.move(left);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
-
+                for (PollenModification destroyPos : ULTIMATE_BOMB_PATTERN) {
+                    BlockPos offset = destroyPos.pos();
+                    int layers = destroyPos.layers();
+                    cursor.setWithOffset(blockPos, offset);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    spawnBombParticle(serverLevel, cursor.above());
+                }
+                cursor.set(blockPos);
                 i++;
             }
         }

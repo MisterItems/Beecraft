@@ -222,9 +222,9 @@ public class PollenBlock extends Block {
                 float redstoneMult =
                         switch (type) {
                             case REDSTONE -> 1.5F;
-                            case ELECTRIC -> 4.5F;
-                            case CRYSTAL_REDSTONE -> 7.5F;
-                            case CRYSTALLIZED_ELECTRIC -> 10.5F;
+                            case ELECTRIC -> 3.0F;
+                            case CRYSTAL_REDSTONE -> 4.5F;
+                            case CRYSTALLIZED_ELECTRIC -> 6.0F;
                         };
                 if (mainhand.is(ModItems.REDSTONE_DOOHICKEY))
                     redstoneMult *= 2.0F;
@@ -500,10 +500,9 @@ public class PollenBlock extends Block {
             ///////////////////////
 
             if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE))
-                number *= 1.75F;
+                number *= 1.5F;
             if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE_EX))
-                number *= 3F;
-
+                number *= 2.5F;
 
             if (player.hasEffect(ModMobEffects.ZENITH_MIX))
                 number *= 1.5F;
@@ -549,6 +548,16 @@ public class PollenBlock extends Block {
                 if (pollenType == PollenType.WHITE)
                     number *= 2;
                 else number *= 3;
+            }
+
+            if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
+                RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
+                number *= (switch (type) {
+                    case REDSTONE -> 1.3F;
+                    case ELECTRIC -> 1.6F;
+                    case CRYSTAL_REDSTONE -> 1.9F;
+                    case CRYSTALLIZED_ELECTRIC -> 2.2F;
+                } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
             //INSTA CONVERT CHANCES

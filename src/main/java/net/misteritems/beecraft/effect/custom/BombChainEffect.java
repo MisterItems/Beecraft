@@ -25,7 +25,7 @@ public class BombChainEffect extends MobEffect {
             "3|3|3",
             "2|3|2"
     );
-    public static final PollenModification[] III_V = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] III_V = PatternUtils.readModificationPattern(new BlockPos(2, 0, 2),
             " | |2| | ",
             " |3|4|3| ",
             "2|4|4|4|2",
