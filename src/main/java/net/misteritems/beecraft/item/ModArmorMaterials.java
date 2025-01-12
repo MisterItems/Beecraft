@@ -33,4 +33,12 @@ public interface ModArmorMaterials {
         enumMap.put(ArmorType.BODY, 3);
     }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.STAIRS, ModEquipmentAssets.PLATINUM_HONEY);
 
+    ArmorMaterial PRISMATIC_WAX = new ArmorMaterial(5, Util.make(new EnumMap<>(ArmorType.class), enumMap -> {
+        enumMap.put(ArmorType.BOOTS, 4);
+        enumMap.put(ArmorType.LEGGINGS, 5);
+        enumMap.put(ArmorType.CHESTPLATE, 6);
+        enumMap.put(ArmorType.HELMET, 12);
+        enumMap.put(ArmorType.BODY, 4);
+    }), 10, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F, ItemTags.STAIRS, ModEquipmentAssets.PRISMATIC_WAX);
+
 }

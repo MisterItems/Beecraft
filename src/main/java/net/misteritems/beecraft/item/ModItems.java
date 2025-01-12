@@ -745,6 +745,40 @@ public class ModItems {
                     "§7Also grants infinite speed II, (mine a pollen block to",
                     "§7activate the effect).")));
 
+    public static final Item PRISMATIC_WAX_HELMET = registerItem("prismatic_wax_helmet", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET, properties,
+            List.of("§7The shiniest, most glorious helmet ever made.", "",
+                    "§7Grants a 250% pollen bonus.",
+                    "§7Also grants 70% more pollen from white flowers.",
+                    "§7Wearing this also grants a 85% yellow pollen bonus.",
+                    "§7This helmet was forged with football helmet technology,",
+                    "§7Making it have extra high defence.",
+                    "§7On top of that, you find fruits, and spawn seedlings",
+                    "§7200% faster when using this helmet.")));
+    public static final Item PRISMATIC_WAX_CHESTPLATE = registerItem("prismatic_wax_chestplate", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE, properties,
+            List.of("§7The shiniest, most glorious chestplate ever made.", "",
+                    "§7Grants 265% extra pollen",
+                    "§7Also grants 85% more green pollen",
+                    "§7As a bonus, grants infinite resistance I, (mine a pollen block",
+                    "§7to activate the effect).")));
+    public static final Item PRISMATIC_WAX_LEGGINGS = registerItem("prismatic_wax_leggings", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS, properties,
+            List.of("§7The shiniest, most glorious pair of leggings ever made.", "",
+                    "§7Grants 210% extra pollen",
+                    "§7Grants a 17% for bee tokens to trigger twice.",
+                    "§7Also grants 90% more pollen from pink flowers.",
+                    "§7Also grants a +9 bonus drops from seedlings.",
+                    "§7Also grants a 10% chance to instantly convert pollen to honey.")));
+    public static final Item PRISMATIC_WAX_BOOTS = registerItem("prismatic_wax_boots", properties -> new ArmorDescriptionItem(
+            ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS, properties,
+            List.of("§7The shiniest, most glorious pair of boots ever made.", "",
+                    "§7Grants 265% more pollen overall.",
+                    "§7Also grants 55% more honey from slime.",
+                    "§7Pollen from purple flowers are also boosted by 90%.",
+                    "§7Also grants infinite speed II, (mine a pollen block to",
+                    "§7activate the effect).")));
+
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
             ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.POLLEN_BELT, properties,
             List.of("§7A basic pollen belt, covered in honey for some reason.", "",

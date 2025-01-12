@@ -82,6 +82,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PLAGUED_SPIDER_EYE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_INGOT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.FROZEN_FEMUR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DRIED_CLOTH, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ZOGLIN_CAGE, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.SPROUT_MATTER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.STUPID_MATTER, ModelTemplates.FLAT_ITEM);
@@ -132,6 +134,10 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_LEGGINGS, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_BOOTS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_HELMET, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHESTPLATE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_LEGGINGS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_BOOTS, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POLLEN_BELT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_GLOVES, ModelTemplates.FLAT_ITEM);
