@@ -19,7 +19,7 @@ public class PatternUtils {
      * <p>
      * | -> separator
      */
-    public static PollenModification[] readPattern(BlockPos center, String... pattern) {
+    public static PollenModification[] readModificationPattern(BlockPos center, String... pattern) {
         ArrayList<PollenModification> positions = new ArrayList<>();
         for (int z = pattern.length - 1; z >= 0; z--) {
             String zSlice = pattern[z];
@@ -34,6 +34,27 @@ public class PatternUtils {
             }
         }
         return positions.toArray(new PollenModification[0]);
+    }
+
+    /**
+     * "  #  "
+     * " ### "
+     * "#####"
+     * " ### "
+     * "  #  "
+     */
+    public static BlockPos[] readPositionPattern(BlockPos center, String... pattern) {
+        ArrayList<BlockPos> positions = new ArrayList<>();
+        for (int z = pattern.length - 1; z >= 0; z--) {
+            String zSlice = pattern[z];
+            for (int x = 0; x < zSlice.length(); x++) {
+                if (zSlice.charAt(x) != ' ') {
+                    BlockPos pos = new BlockPos(new BlockPos(x - center.getX(), 0, z - center.getZ()));
+                    positions.add(pos);
+                }
+            }
+        }
+        return positions.toArray(new BlockPos[0]);
     }
 
     public static BlockPos rotate(BlockPos pos, int times, BlockPos center) {

@@ -20,33 +20,33 @@ public class BombChainEffect extends MobEffect {
         super(category, color);
     }
 
-    public static final PollenModification[] I_II = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] I_II = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
             "2|3|2",
             "3|3|3",
             "2|3|2"
     );
-    public static final PollenModification[] III_V = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] III_V = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
             " | |2| | ",
             " |3|4|3| ",
             "2|4|4|4|2",
             " |3|4|3| ",
             " | |2| | "
     );
-    public static final PollenModification[] VI_VII = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+    public static final PollenModification[] VI_VII = PatternUtils.readModificationPattern(new BlockPos(2, 0, 2),
             " |3|4|3| ",
             "3|4|4|4|3",
             "4|4|4|4|4",
             "3|4|4|4|3",
             " |3|4|3| "
     );
-    public static final PollenModification[] VIII_IX = PatternUtils.readPattern(new BlockPos(2, 0, 2),
+    public static final PollenModification[] VIII_IX = PatternUtils.readModificationPattern(new BlockPos(2, 0, 2),
             "5|5|5|5|5",
             "5|5|5|5|5",
             "5|5|5|5|5",
             "5|5|5|5|5",
             "5|5|5|5|5"
     );
-    public static final PollenModification[] X = PatternUtils.readPattern(new BlockPos(3, 0, 3),
+    public static final PollenModification[] X = PatternUtils.readModificationPattern(new BlockPos(3, 0, 3),
             "5|5|5|5|5|5|5",
             "5|5|5|5|5|5|5",
             "5|5|5|5|5|5|5",

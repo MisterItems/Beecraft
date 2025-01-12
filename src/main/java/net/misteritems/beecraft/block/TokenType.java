@@ -28,6 +28,7 @@ import net.misteritems.beecraft.effect.ModMobEffects;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.custom.CollectorItem;
 import net.misteritems.beecraft.particle.ModParticles;
+import net.misteritems.beecraft.util.PatternUtils;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -41,7 +42,7 @@ public enum TokenType implements StringRepresentable {
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
                             ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
-                            12
+                            false
                     )),
     SPEED("speed", SoundEvents.NOTE_BLOCK_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, MobEffects.MOVEMENT_SPEED, 300, 4)),
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
@@ -52,7 +53,7 @@ public enum TokenType implements StringRepresentable {
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
                     ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
-                    7
+                    true
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
     GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60)),
@@ -184,12 +185,130 @@ public enum TokenType implements StringRepresentable {
             player.addEffect(new MobEffectInstance(effect, initialDuration, 0, false, false, true));
     }
 
-    public static void layerSpawn(ServerLevel level, BlockPos pos, BlockState layerState, int count) {
+    public static final BlockPos[][] REDSTONE_LAYERS = new BlockPos[][]{
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "  #  ",
+                    "# # #",
+                    "#####",
+                    "# # #",
+                    "  #  "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " # # ",
+                    "# # #",
+                    " ### ",
+                    "# # #",
+                    " # # "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " # # ",
+                    "## ##",
+                    "  #  ",
+                    "## ##",
+                    " # # "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " ### ",
+                    "#   #",
+                    "# # #",
+                    "#   #",
+                    " ### "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "#   #",
+                    " ### ",
+                    " ### ",
+                    " ### ",
+                    "#   #"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "## ##",
+                    "#   #",
+                    " # # ",
+                    "#   #",
+                    "## ##"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " ##  ",
+                    "  ## ",
+                    "## ##",
+                    " ##  ",
+                    "  ## "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "## ##",
+                    " # # ",
+                    "  #  ",
+                    " # # ",
+                    "## ##"
+            )
+    };
+    public static final BlockPos[][] ELECTRIC_LAYERS = new BlockPos[][]{
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "#   #",
+                    "#   #",
+                    "#####",
+                    "#   #",
+                    "#   #"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "#   #",
+                    " ### ",
+                    "#   #",
+                    " ### ",
+                    "#   #"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " # # ",
+                    "#   #",
+                    "#####",
+                    "#   #",
+                    " # # "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "# # #",
+                    " # # ",
+                    "#   #",
+                    " # # ",
+                    "# # #"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " # # ",
+                    "# # #",
+                    "# # #",
+                    "# # #",
+                    " # # "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " # # ",
+                    " ### ",
+                    "## ##",
+                    " ### ",
+                    " # # "
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    "##  #",
+                    "## # ",
+                    "  #  ",
+                    " # ##",
+                    "#  ##"
+            ),
+            PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+                    " ##  ",
+                    "## # ",
+                    "# # #",
+                    " # ##",
+                    "  ## "
+            )
+    };
+
+    public static void layerSpawn(ServerLevel level, BlockPos pos, BlockState layerState, boolean electric) {
         RandomSource random = level.getRandom();
+        BlockPos[] positions = (electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS)[random.nextInt((electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS).length)];
         BlockPos.MutableBlockPos cursor = pos.mutable();
-        for (int i = 0; i < count; i++) {
-            cursor.setX(pos.getX() + random.nextIntBetweenInclusive(-1, 1));
-            cursor.setZ(pos.getZ() + random.nextIntBetweenInclusive(-1, 1));
+        Direction direction = Direction.Plane.HORIZONTAL.getRandomDirection(random);
+        for (BlockPos offset : positions) {
+            cursor.setWithOffset(pos, PatternUtils.rotate(offset, direction));
             BlockState glockstate = level.getBlockState(cursor);
             if (glockstate.isAir()) {
                 level.setBlock(cursor, layerState, Block.UPDATE_ALL);
@@ -198,21 +317,13 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static final BlockPos[] ATOMIC_LAYER_OFFSETS = new BlockPos[]{
-            BlockPos.ZERO,
-            new BlockPos(1, 0, 0),
-            new BlockPos(-1, 0, 0),
-            new BlockPos(2, 0, 0),
-            new BlockPos(-2, 0, 0),
-            new BlockPos(0, 0, 1),
-            new BlockPos(0, 0, -1),
-            new BlockPos(0, 0, 2),
-            new BlockPos(0, 0, -2),
-            new BlockPos(1, 0, 1),
-            new BlockPos(-1, 0, -1),
-            new BlockPos(-1, 0, 1),
-            new BlockPos(1, 0, -1)
-    };
+    public static final BlockPos[] ATOMIC_LAYER_OFFSETS = PatternUtils.readPositionPattern(new BlockPos(2, 0, 2),
+            "  #  ",
+            " ### ",
+            "#####",
+            " ### ",
+            "  #  "
+    );
 
     public static void atomicLayers(ServerLevel level, BlockPos pos, BlockState layerState) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
@@ -226,52 +337,45 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static final BlockPos[] REPEATER_SCAN_OFFSETS = new BlockPos[]{BlockPos.ZERO, new BlockPos(1, 0, 0), new BlockPos(-1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(0, 0, -1)};
-    public static final BlockPos[] REPEATER_FILL_OFFSETS = new BlockPos[]{BlockPos.ZERO, new BlockPos(1, 0, 0), new BlockPos(0, 0, 1), new BlockPos(1, 0, 1), new BlockPos(-1, 0, 0), new BlockPos(0, 0, -1), new BlockPos(-1, 0, -1), new BlockPos(-1, 0, 1), new BlockPos(1, 0, -1)};
-
-    public static void repeaterTokenFill(Level level, Player player, BlockPos.MutableBlockPos cursor, BlockState blockState, HashSet<BlockPos> hashy, BlockPos blockPos, ThreadLocal<Integer> recursion) {
-        for (BlockPos offset : REPEATER_FILL_OFFSETS) {
-            cursor.set(blockPos.offset(offset));
+    public static void repeaterTokenFill(Level level, Player player, BlockState blockState, HashSet<BlockPos> hashy, BlockPos blockPos, ThreadLocal<Integer> recursion) {
+        var type = blockState.getValue(RedstoneLayerBlock.TYPE);
+        var zerg = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC
+                ? BlockPos.betweenClosed(blockPos.offset(-2, 0, -2), blockPos.offset(2, 0, 2))
+                : BlockPos.betweenClosed(blockPos.offset(-1, 0, -1), blockPos.offset(1, 0, 1));
+        for (BlockPos cursor : zerg) {
             if (!hashy.contains(cursor) && level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER)) {
                 hashy.add(cursor.immutable());
                 BlockPos.MutableBlockPos scanCursor = cursor.mutable();
                 for (int i = 0; i < 8; i++) {
                     scanCursor.move(Direction.DOWN);
-                    blockState = level.getBlockState(scanCursor);
-                    if (blockState.is(ModBlocks.POLLEN)) {
+                    if (level.getBlockState(scanCursor).is(ModBlocks.POLLEN)) {
                         if (level instanceof ServerLevel serverLevel)
                             spawnRedstoneParticle(serverLevel, blockPos.below(2));
-                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
-                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
-                        CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
+                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
                         break;
                     }
                 }
                 if (recursion.get() > 0) {
                     recursion.set(recursion.get() - 1);
-                    repeaterTokenFill(level, player, cursor, blockState, hashy, cursor.immutable(), recursion);
+                    repeaterTokenFill(level, player, blockState, hashy, cursor.immutable(), recursion);
                 }
             }
         }
     }
 
     public static void repeaterTokenBreak(ServerLevel level, BlockPos blockPos, BlockState blockState, ServerPlayer player) {
-        BlockPos.MutableBlockPos cursor = blockPos.mutable();
-        l1:
-        for (BlockPos offset : REPEATER_SCAN_OFFSETS) {
-            cursor.set(blockPos.offset(offset));
-            for (int i = 0; i < 8; i++) {
-                cursor.move(Direction.UP);
-                blockState = level.getBlockState(cursor);
-                if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
-                    break l1;
-                }
+        BlockPos pos = null;
+        for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-1, 0, -1), blockPos.offset(1, 8, 1))) {
+            blockState = level.getBlockState(cursor);
+            if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
+                pos = cursor.immutable();
+                break;
             }
         }
-        if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
+        if (pos != null && blockState.is(ModBlocks.REDSTONE_LAYER)) {
             HashSet<BlockPos> hashy = new HashSet<>();
-            ThreadLocal<Integer> recursion = ThreadLocal.withInitial(() -> 16);
-            repeaterTokenFill(level, player, cursor, blockState, hashy, cursor.immutable(), recursion);
+            ThreadLocal<Integer> recursion = ThreadLocal.withInitial(() -> 24);
+            repeaterTokenFill(level, player, blockState, hashy, pos, recursion);
         }
     }
 
@@ -603,7 +707,6 @@ public enum TokenType implements StringRepresentable {
                 CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
                 spawnBombParticle(serverLevel, cursor.above());
 
-
                 i++;
             }
         }
@@ -621,14 +724,7 @@ public enum TokenType implements StringRepresentable {
                 int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
                 if (amplifier >= 9) {
                     player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, 9, false, false, true));
-                    amplifier = 4;
-                    if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS)) {
-                        int plusAmplifier = player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier();
-                        if (plusAmplifier >= 9)
-                            plusAmplifier = 4;
-                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 300, plusAmplifier + 1, false, false, true));
-                    } else
-                        player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 300, 0, false, false, true));
+                    amplifier = 8;
                 }
                 player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 300, amplifier + 1, false, false, true));
             } else
@@ -648,11 +744,11 @@ public enum TokenType implements StringRepresentable {
                 int amplifier = player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier();
                 if (amplifier >= 9) {
                     player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST, 500, 9, false, false, true));
-                    amplifier = 4;
+                    amplifier = 8;
                     if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS)) {
                         int plusAmplifier = player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier();
                         if (plusAmplifier >= 9)
-                            plusAmplifier = 4;
+                            plusAmplifier = 8;
                         player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 500, plusAmplifier + 1, false, false, true));
                     } else
                         player.addEffect(new MobEffectInstance(ModMobEffects.POLLEN_BOOST_PLUS, 500, 0, false, false, true));

@@ -200,7 +200,7 @@ public class CollectorItem extends DescriptionItem {
         return super.use(l, p, interactionHand);
     }
 
-    public static final PollenModification[] TRAJECTORIAL_NEWTONS_SCOOPER = PatternUtils.readPattern(new BlockPos(2, 0, 4),
+    public static final PollenModification[] TRAJECTORIAL_NEWTONS_SCOOPER = PatternUtils.readModificationPattern(new BlockPos(2, 0, 4),
             " | |1| | ",
             " |1|1|1| ",
             " |1|1|1| ",
@@ -208,20 +208,20 @@ public class CollectorItem extends DescriptionItem {
             " |1| |1| "
     );
 
-    public static final PollenModification[] OOZED_OUT_COAGO_BALLER = PatternUtils.readPattern(new BlockPos(4, 0, 2),
+    public static final PollenModification[] OOZED_OUT_COAGO_BALLER = PatternUtils.readModificationPattern(new BlockPos(4, 0, 2),
             " | | | |2| | | | ",
             " |2| |2|2|2| |2| ",
             "2|2|2| |2| |2|2|2",
             " |2| | | | | |2| "
     );
 
-    public static final PollenModification[] EXPLOSCYTHE_EX = PatternUtils.readPattern(new BlockPos(4, 0, 1),
+    public static final PollenModification[] EXPLOSCYTHE_EX = PatternUtils.readModificationPattern(new BlockPos(4, 0, 1),
             " | | | |1|2| | ",
             " |1|1|2|1|2|2|2",
             "1|1|1| | |2|2| "
     );
 
-    public static final PollenModification[] REDSTONE_THINGAMAJIG = PatternUtils.readPattern(new BlockPos(1, 0, 1),
+    public static final PollenModification[] REDSTONE_THINGAMAJIG = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
             "3|3|3",
             "3|2|3",
             "3|3|3"
@@ -428,28 +428,28 @@ public class CollectorItem extends DescriptionItem {
                     breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
             } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 cursor.move(up);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(right);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(down);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(down);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(left);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(left);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(up);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
 
                 cursor.move(up);
-                breakPollen(level, player, cursor);
+                dog(level, player, cursor);
             } else if (itemStack.is(ModItems.EXPLOSCYTHE)) {
                 cursor.move(right);
                 breakPollen(level, player, cursor);
@@ -523,7 +523,7 @@ public class CollectorItem extends DescriptionItem {
             } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                 for (PollenModification modification : REDSTONE_THINGAMAJIG)
                     for (int i = 0; i < modification.layers(); i++)
-                        breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                        dog(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
             }
         }
         return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
@@ -636,6 +636,12 @@ public class CollectorItem extends DescriptionItem {
         BlockState glockstate = level.getBlockState(pos);
         if (glockstate.getBlock() instanceof PollenBlock && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
             level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, source), Block.UPDATE_ALL);
+    }
+
+    public static void dog(Level level, Player player, BlockPos pos) {
+        BlockState glockstate = level.getBlockState(pos);
+        if (glockstate.getBlock() instanceof PollenBlock)
+            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.DEFAULT), Block.UPDATE_ALL);
     }
 
     public static void redstoneAbilityBreakPollen(Level level, Player player, BlockPos pos) {

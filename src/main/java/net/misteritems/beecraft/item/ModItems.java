@@ -98,6 +98,10 @@ public class ModItems {
                     "§7Repeater ability collects 400% more pollen.",
                     "§7the pollen collected.",
                     "",
+                    "§7§l[ABILITY] §7Can mine yellow petaled flowers indirectly.",
+                    "",
+                    "§7§l[ABILITY] §7Improves the effectiveness of redstone layers by x2.",
+                    "",
                     "§7§l[ABILITY] §7Automatically converts drops into honey jars",
                     "§7and compressed pollen.",
                     "",
@@ -254,6 +258,10 @@ public class ModItems {
                     "§7When collecting a token while using this",
                     "§7collector makes a 10% chance to trigger the token",
                     "§7two times.",
+                    "",
+                    "§7§l[ABILITY] §7Can mine yellow petaled flowers indirectly.",
+                    "",
+                    "§7§l[ABILITY] §7Improves the effectiveness of redstone layers by x3.5.",
                     "",
                     "§7§l[ABILITY] §7Automatically converts drops into honey jars",
                     "§7and compressed pollen.",
@@ -852,7 +860,7 @@ public class ModItems {
     public static final Item DEMO_BEE_ICON = registerItem("demo_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn two different tokens, being", "§7a normal bomb, and a gunpowdery token, which", "§7makes you explode for a short time.", "§7The effect's time left is additive with each token pickup.", "§7Picking up bomb tokens with the effect heavily", "§7boosts the bomb token into a super bomb.")));
     public static final Item REPEATER_BEE_ICON = registerItem("repeater_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§6AMAZING", "§7Can spawn a repeater token, which breaks the", "§7pollen below connected redstone layers.", "", "§7Repeater token must be near a redstone layer to connect to it.")));
+            List.of("§6AMAZING", "§7Can spawn a repeater token, which breaks the", "§7pollen below adjacent redstone layers.")));
     public static final Item FLOWER_BEE_ICON = registerItem("flower_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§6AMAZING", "§7Can spawn lesser instant conversion tokens which", "§7grant the player a chance to instant convert pollen, up to the", "§7max lesser instant conversion V")));
     public static final Item COAGULATED_BEE_ICON = registerItem("coagulated_bee_icon", properties -> new DescriptionItem(properties,
@@ -864,7 +872,7 @@ public class ModItems {
     public static final Item MANLY_BEE_ICON = registerItem("manly_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§dINCREDIBLE", "§7Doesn't spawn any tokens, but when collecting", "§7pollen, it breaks extra pollen, this bee also", "§7breaks faster than most bees.")));
     public static final Item COMPARATOR_BEE_ICON = registerItem("comparator_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
+            List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. They can also", "§7help repeater pulses arc over one block gaps. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
 
     public static final Item ATOMIC_BEE_ICON = registerItem("atomic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white,", "§7and by four times if the flower isn't white.")));
