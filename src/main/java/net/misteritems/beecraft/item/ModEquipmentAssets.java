@@ -21,6 +21,9 @@ public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> PLATINUM_HONEY_BELT = createId("platinum_honey_belt");
     ResourceKey<EquipmentAsset> PLATINUM_HONEY_GLOVES = createId("platinum_honey_gloves");
 
+    ResourceKey<EquipmentAsset> PRISMATIC_WAX_BELT = createId("prismatic_wax_belt");
+    ResourceKey<EquipmentAsset> PRISMATIC_WAX_GLOVES = createId("prismatic_wax_gloves");
+
     static ResourceKey<EquipmentAsset> createId(String string) {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string));
     }

@@ -145,6 +145,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GOLDEN_HONEY_GLOVES, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_BELT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_GLOVES, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_BELT, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_GLOVES, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_ONE_THOUSAND, ModelTemplates.FLAT_ITEM);

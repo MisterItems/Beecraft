@@ -120,6 +120,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.POLLEN_GLOVES)
                 .add(ModItems.GOLDEN_HONEY_GLOVES)
                 .add(ModItems.PLATINUM_HONEY_GLOVES)
+                .add(ModItems.PRISMATIC_WAX_BELT)
+                .add(ModItems.PRISMATIC_WAX_GLOVES)
                 .add(ModItems.MARIO_TOKEN)
                 .add(ModItems.CONDENSED_FIFTY)
                 .add(ModItems.CONDENSED_ONE_THOUSAND)
@@ -127,8 +129,6 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.CONDENSED_ONE_MILLION)
                 .add(ModItems.CONDENSED_FIFTY_MILLION)
         ;
-        for (Item item : BuiltInRegistries.ITEM)
-            if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
         getOrCreateTagBuilder(ModItemTags.AUTO_COMPACTING)
                 .add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)
                 .add(ModItems.EXPLOSCYTHE)
@@ -138,5 +138,13 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.OOZED_OUT_COAGO_BALLER)
                 .add(ModItems.REDSTONE_THINGAMAJIG)
         ;
+        getOrCreateTagBuilder(ModItemTags.TRANSLUCENT_ARMOR)
+                .add(ModItems.PRISMATIC_WAX_HELMET)
+                .add(ModItems.PRISMATIC_WAX_CHESTPLATE)
+                .add(ModItems.PRISMATIC_WAX_LEGGINGS)
+                .add(ModItems.PRISMATIC_WAX_BOOTS)
+        ;
+        for (Item item : BuiltInRegistries.ITEM)
+            if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
     }
 }

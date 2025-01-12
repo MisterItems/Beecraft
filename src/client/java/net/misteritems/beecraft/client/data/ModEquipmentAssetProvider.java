@@ -39,6 +39,9 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
 
         biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY_BELT, paraphernalia("platinum_honey_belt"));
         biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY_GLOVES, paraphernalia("platinum_honey_gloves"));
+
+        biConsumer.accept(ModEquipmentAssets.PRISMATIC_WAX_BELT, paraphernalia("prismatic_wax_belt"));
+        biConsumer.accept(ModEquipmentAssets.PRISMATIC_WAX_GLOVES, paraphernalia("prismatic_wax_gloves"));
     }
 
     private static EquipmentClientInfo paraphernalia(String string) {
