@@ -54,10 +54,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EXPLOSCYTHE);
                         output.accept(ModItems.COAGO_BALLER);
 
-                        output.accept(ModItems.POLLEN_CHARM);
-                        output.accept(ModItems.GOLDEN_HONEY_CHARM);
-                        output.accept(ModItems.PLATINUM_HONEY_CHARM);
-
                         output.accept(ModItems.POLLEN);
                         output.accept(ModItems.COMPRESSED_POLLEN);
                         output.accept(ModItems.SUPER_COMPRESSED_POLLEN);
@@ -208,25 +204,31 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.POLLEN_CHESTPLATE);
                         output.accept(ModItems.POLLEN_LEGGINGS);
                         output.accept(ModItems.POLLEN_BOOTS);
+                        output.accept(ModItems.POLLEN_CHARM);
+                        output.accept(ModItems.POLLEN_BELT);
+                        output.accept(ModItems.POLLEN_GLOVES);
+
                         output.accept(ModItems.GOLDEN_HONEY_HELMET);
                         output.accept(ModItems.GOLDEN_HONEY_CHESTPLATE);
                         output.accept(ModItems.GOLDEN_HONEY_LEGGINGS);
                         output.accept(ModItems.GOLDEN_HONEY_BOOTS);
+                        output.accept(ModItems.GOLDEN_HONEY_CHARM);
+                        output.accept(ModItems.GOLDEN_HONEY_BELT);
+                        output.accept(ModItems.GOLDEN_HONEY_GLOVES);
+
                         output.accept(ModItems.PLATINUM_HONEY_HELMET);
                         output.accept(ModItems.PLATINUM_HONEY_CHESTPLATE);
                         output.accept(ModItems.PLATINUM_HONEY_LEGGINGS);
                         output.accept(ModItems.PLATINUM_HONEY_BOOTS);
+                        output.accept(ModItems.PLATINUM_HONEY_CHARM);
+                        output.accept(ModItems.PLATINUM_HONEY_BELT);
+                        output.accept(ModItems.PLATINUM_HONEY_GLOVES);
+
                         output.accept(ModItems.PRISMATIC_WAX_HELMET);
                         output.accept(ModItems.PRISMATIC_WAX_CHESTPLATE);
                         output.accept(ModItems.PRISMATIC_WAX_LEGGINGS);
                         output.accept(ModItems.PRISMATIC_WAX_BOOTS);
-
-                        output.accept(ModItems.POLLEN_BELT);
-                        output.accept(ModItems.POLLEN_GLOVES);
-                        output.accept(ModItems.GOLDEN_HONEY_BELT);
-                        output.accept(ModItems.GOLDEN_HONEY_GLOVES);
-                        output.accept(ModItems.PLATINUM_HONEY_BELT);
-                        output.accept(ModItems.PLATINUM_HONEY_GLOVES);
+                        output.accept(ModItems.PRISMATIC_WAX_CHARM);
                         output.accept(ModItems.PRISMATIC_WAX_BELT);
                         output.accept(ModItems.PRISMATIC_WAX_GLOVES);
                     })

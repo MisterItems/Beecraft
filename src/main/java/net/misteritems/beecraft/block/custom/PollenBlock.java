@@ -191,11 +191,15 @@ public class PollenBlock extends Block {
 
             if (offhand.is(ModItems.POLLEN_CHARM) && random.nextFloat() < 0.3F)
                 number++;
-            if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && random.nextFloat() < 0.85F)
+            else if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && random.nextFloat() < 0.85F)
                 number++;
-            if (offhand.is(ModItems.PLATINUM_HONEY_CHARM)) {
+            else if (offhand.is(ModItems.PLATINUM_HONEY_CHARM)) {
                 number += 2;
-                if (random.nextFloat() < 0.50F)
+                if (random.nextFloat() < 0.5F)
+                    number++;
+            } else if (offhand.is(ModItems.PRISMATIC_WAX_CHARM)) {
+                number += 6;
+                if (random.nextFloat() < 0.5F)
                     number++;
             }
 

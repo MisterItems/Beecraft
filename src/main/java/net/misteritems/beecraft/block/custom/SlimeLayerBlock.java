@@ -8,6 +8,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
@@ -70,7 +71,7 @@ public class SlimeLayerBlock extends Block {
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
-            float number = (3 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
+            float number = (4 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
 
             ItemStack mainhand = player.getMainHandItem();
             ItemStack offhand = player.getOffhandItem();
@@ -78,46 +79,57 @@ public class SlimeLayerBlock extends Block {
             ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
             /////////////////////////armor
-            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.25F)
+            RandomSource random = level.getRandom();
+            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && random.nextFloat() <= 0.25F)
                 number++;
-            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && level.getRandom().nextFloat() <= 0.65F)
+            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && random.nextFloat() <= 0.65F)
                 number++;
 
             for (ItemStack itemStack : player.getArmorAndBodyArmorSlots()) {
-                if (itemStack.is(ModItems.POLLEN_BOOTS) && level.getRandom().nextFloat() <= 0.10F)
-                    number = number + 1;
-                else if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.25F)
-                    number = number + 1;
-                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS) && level.getRandom().nextFloat() <= 0.55F)
-                    number = number + 1;
+                if (itemStack.is(ModItems.POLLEN_BOOTS) && random.nextFloat() <= 0.10F)
+                    number += 1;
+                else if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && random.nextFloat() <= 0.25F)
+                    number += 1;
+                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS))
+                    number += 2;
+                else if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET)) {
+                    number++;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE)) {
+                    number++;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS)) {
+                    number++;
+                    if (random.nextFloat() < 0.5F) number++;
+                }
             }
             ///////////////////////
 
             if (player instanceof ServerPlayer) {
                 boolean talisman = false;
                 for (ItemStack item : player.getInventory().items) {
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.30F)
+                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && random.nextFloat() <= 0.30F)
                         number++;
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.60F)
+                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && random.nextFloat() <= 0.60F)
                         number++;
                     if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3))
                         number++;
 
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.20F)
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK1) && random.nextFloat() <= 0.20F)
                         number++;
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.40F)
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK2) && random.nextFloat() <= 0.40F)
                         number++;
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.60F)
+                    if (item.is(ModItems.COLLECTION_TALISMAN_MK3) && random.nextFloat() <= 0.60F)
                         number++;
 
                     if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
                         number++;
-                        if (level.getRandom().nextFloat() <= 0.60F)
+                        if (random.nextFloat() <= 0.60F)
                             number++;
                     }
                     if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
                         number += 2;
-                        if (level.getRandom().nextFloat() <= 0.50F)
+                        if (random.nextFloat() <= 0.50F)
                             number++;
                     }
 
@@ -126,7 +138,7 @@ public class SlimeLayerBlock extends Block {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);
                         int tier = talismanItem.tier;
                         for (BonusType type : zooge) {
-                            float jerry = level.getRandom().nextFloat();
+                            float jerry = random.nextFloat();
 
                             float chance = type.chances[tier];
                             int floor = Mth.floor(chance);
@@ -143,21 +155,26 @@ public class SlimeLayerBlock extends Block {
                 }
             }
 
-            if (offhand.is(ModItems.POLLEN_CHARM) && level.getRandom().nextFloat() < 0.25F)
+            if (offhand.is(ModItems.POLLEN_CHARM) && random.nextFloat() < 0.25F)
                 number++;
-            if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && level.getRandom().nextFloat() < 0.65F)
+            else if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && random.nextFloat() < 0.65F)
                 number++;
-            if (offhand.is(ModItems.PLATINUM_HONEY_CHARM))
-                number++;
+            else if (offhand.is(ModItems.PLATINUM_HONEY_CHARM)) {
+                number += 2;
+                if (random.nextFloat() < 0.5F) number++;
+            } else if (offhand.is(ModItems.PRISMATIC_WAX_CHARM)) {
+                number += 5;
+                if (random.nextFloat() < 0.5F) number++;
+            }
 
-            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.55F)
+            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && random.nextFloat() <= 0.55F)
                 number++;
             if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
                 number++;
-            if (player.hasEffect(ModMobEffects.FIZZY_DRINK) && level.getRandom().nextFloat() <= 0.30F)
+            if (player.hasEffect(ModMobEffects.FIZZY_DRINK) && random.nextFloat() <= 0.30F)
                 number++;
 
-            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.25F)
+            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && random.nextFloat() <= 0.25F)
                 number++;
 
             if (mainhand.is(ModItems.COAGO_BALLER))
@@ -171,7 +188,7 @@ public class SlimeLayerBlock extends Block {
 
             //mult
             if (player.hasEffect(ModMobEffects.OOZED))
-                number *= (float) (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.1));
+                number *= (float) (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35));
 
             if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
                 number *= 1.25F;
@@ -181,11 +198,10 @@ public class SlimeLayerBlock extends Block {
 
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED)
-                number *= 3;
+                number *= 4.75F;
 
             if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
                 number = (int) Math.round(number * 1.25);
-
 
             if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
@@ -212,7 +228,7 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
                 if (trySlime) {
-                    if (level.getRandom().nextFloat() <= 0.005F && type == SlimeType.COAGULATED) {
+                    if (random.nextFloat() <= 0.005F && type == SlimeType.COAGULATED) {
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
@@ -221,7 +237,7 @@ public class SlimeLayerBlock extends Block {
                 }
             }
             boolean autoCompact = mainhand.is(ModItems.COAGO_BALLER) || mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) || mainhand.is(ModItems.EXPLOSCYTHE) || mainhand.is(ModItems.EXPLOSCYTHE_EX) || mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG);
-            int intNumber = Math.round(number);
+            int intNumber = random.nextBoolean() ? Mth.floor(number) : Mth.ceil(number);
             if (intNumber > 64) {
                 int sixtyFour = Mth.floor(intNumber / 64.0F);
                 for (int i = 0; i < sixtyFour; i++)

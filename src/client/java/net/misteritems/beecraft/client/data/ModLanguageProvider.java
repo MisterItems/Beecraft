@@ -57,6 +57,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.POLLEN_CHARM, "Pollen Charm");
         builder.add(ModItems.GOLDEN_HONEY_CHARM, "Golden Honey Charm");
         builder.add(ModItems.PLATINUM_HONEY_CHARM, "Platinum Honey Charm");
+        builder.add(ModItems.PRISMATIC_WAX_CHARM, "Prismatic Wax Charm");
 
         builder.add(ModItems.POLLEN, "Pollen");
         builder.add(ModItems.COMPRESSED_POLLEN, "Compressed Pollen");

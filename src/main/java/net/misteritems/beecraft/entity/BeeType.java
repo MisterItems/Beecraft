@@ -58,7 +58,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.FORMIDI_BOMB_BEE_ICON), false),
     CRYSTAL("crystal", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.CRYSTAL, 50).add(TokenType.ELECTRIC, 50).build(),
             () -> new ItemStack(ModItems.CRYSTAL_BEE_ICON), false),
-    OOZED("oozed", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.SLIME, 50).add(TokenType.OOZED, 50).build(),
+    OOZED("oozed", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.SLIME, 35).add(TokenType.OOZED, 65).build(),
             () -> new ItemStack(ModItems.OOZED_BEE_ICON), false),
 
     MONSOON("monsoon", UniformInt.of(100, 150), 0F, SimpleWeightedRandomList.empty(),
@@ -67,7 +67,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON), true),
     MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 85).add(TokenType.SPEED, 15).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON), true),
-    MISSING_TEXTURE("missing_Texture", UniformInt.of(100, 150), 1.0F, SimpleWeightedRandomList.<TokenType>builder()
+    MISSING_TEXTURE("missing_texture", UniformInt.of(100, 150), 1.0F, SimpleWeightedRandomList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
             .add(TokenType.BOOST, 10)
             .add(TokenType.SLIME, 10)
@@ -157,5 +157,4 @@ public enum BeeType implements StringRepresentable {
     public String getSerializedName() {
         return name;
     }
-
 }

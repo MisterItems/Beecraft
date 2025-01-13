@@ -273,6 +273,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.POLLEN_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
+        generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
     }
 
     private void createPollen(BlockModelGenerators generator) {

@@ -307,7 +307,13 @@ public class ModItems {
             List.of("§7Grants boosts when held in your offhand slot.",
                     "",
                     "§7Grants 250% more pollen.",
-                    "§7Also grants 100% more honey from slime."
+                    "§7Also grants 250% more honey from slime."
+            )));
+    public static final Item PRISMATIC_WAX_CHARM = registerItem("prismatic_wax_charm", properties -> new DescriptionItem(properties,
+            List.of("§7Grants boosts when held in your offhand slot.",
+                    "",
+                    "§7Grants 650% more pollen.",
+                    "§7Also grants 550% more honey from slime."
             )));
 
     public static final Item POLLEN = registerItem("pollen", properties -> new DescriptionItem(properties,
@@ -728,6 +734,7 @@ public class ModItems {
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET, properties,
             List.of("§7The shiniest, most glorious helmet ever made.", "",
                     "§7Grants a 250% pollen bonus.",
+                    "§7Also grants 150% more honey from slime.",
                     "§7Also grants 70% more pollen from white flowers.",
                     "§7Wearing this also grants a 85% yellow pollen bonus.",
                     "§7This helmet was forged with football helmet technology,",
@@ -738,6 +745,7 @@ public class ModItems {
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE, properties,
             List.of("§7The shiniest, most glorious chestplate ever made.", "",
                     "§7Grants 265% extra pollen",
+                    "§7Also grants 150% more honey from slime.",
                     "§7Also grants 85% more green pollen",
                     "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                     "§7to activate the effect).")));
@@ -745,6 +753,7 @@ public class ModItems {
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS, properties,
             List.of("§7The shiniest, most glorious pair of leggings ever made.", "",
                     "§7Grants 210% extra pollen",
+                    "§7Also grants 150% more honey from slime.",
                     "§7Grants a 17% for bee tokens to trigger twice.",
                     "§7Also grants 90% more pollen from pink flowers.",
                     "§7Also grants a +9 bonus drops from seedlings.",
@@ -753,7 +762,7 @@ public class ModItems {
             ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS, properties,
             List.of("§7The shiniest, most glorious pair of boots ever made.", "",
                     "§7Grants 265% more pollen overall.",
-                    "§7Also grants 55% more honey from slime.",
+                    "§7Also grants 200% more honey from slime.",
                     "§7Pollen from purple flowers are also boosted by 90%.",
                     "§7Also grants infinite speed II, (mine a pollen block to",
                     "§7activate the effect).")));
@@ -762,16 +771,18 @@ public class ModItems {
             ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET, properties,
             List.of("§7Words cant describe the material which this is made from.", "",
                     "§7Grants a 650% pollen bonus.",
+                    "§7Also grants 350% more honey from slime.",
                     "§7Also grants 200% more pollen from white flowers.",
                     "§7Wearing this also grants a 200% yellow pollen bonus.",
                     "§7This helmet was forged with football helmet technology,",
                     "§7Making it have extra high defence.",
                     "§7On top of that, you find fruits, and spawn seedlings",
-                    "§350% faster when using this helmet.")));
+                    "§7350% faster when using this helmet.")));
     public static final Item PRISMATIC_WAX_CHESTPLATE = registerItem("prismatic_wax_chestplate", properties -> new ArmorDescriptionItem(
             ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE, properties,
             List.of("§7Words cant describe the material which this is made from.", "",
                     "§7Grants 625% extra pollen",
+                    "§7Also grants 350% more honey from slime.",
                     "§7Also grants 200% more green pollen",
                     "§7As a bonus, grants infinite resistance II, (mine a pollen block",
                     "§7to activate the effect).")));
@@ -779,6 +790,7 @@ public class ModItems {
             ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS, properties,
             List.of("§7Words cant describe the material which this is made from.", "",
                     "§7Grants 535% extra pollen",
+                    "§7Also grants 350% more honey from slime.",
                     "§7Grants a 35% for bee tokens to trigger twice.",
                     "§7Also grants 200% more pollen from pink flowers.",
                     "§7Also grants a +20 bonus drops from seedlings.",
@@ -787,7 +799,7 @@ public class ModItems {
             ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS, properties,
             List.of("§7Words cant describe the material which this is made from.", "",
                     "§7Grants 565% more pollen overall.",
-                    "§7Also grants 200% more honey from slime.",
+                    "§7Also grants 550% more honey from slime.",
                     "§7Pollen from purple flowers are also boosted by 200%.",
                     "§7Also grants infinite speed III, (mine a pollen block to",
                     "§7activate the effect).")));
@@ -888,7 +900,7 @@ public class ModItems {
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Spawns crystal tokens, which convert the redstone", "§7and electric layers above the token in a 3x3 area", "§7into crystal layers, which give an increased pollen drops.")));
     public static final Item OOZED_BEE_ICON = registerItem("oozed_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn either - slimedrop tokens, or oozed tokens.", "§7Oozing tokens can stack to V, and gives you a", "§7small speed reduction, but grants you x1.1 slime per level.")));
+            List.of("§bOUTSTANDING", "§7Can spawn either - slimedrop tokens, or oozed tokens.", "§7Oozing tokens can stack to V, and gives you a", "§7small speed reduction, but grants you x1.35 slime per level,", "up to x2.75 at level V")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Doesn't spawn any tokens, but whenever this bee", "§7collects, it grows the flowers around the collection spot", "§7in a 5x5 area by quite a lot.", "§7This bee collects extremely fast!")));

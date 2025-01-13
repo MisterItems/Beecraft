@@ -114,6 +114,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.POLLEN_CHARM)
                 .add(ModItems.GOLDEN_HONEY_CHARM)
                 .add(ModItems.PLATINUM_HONEY_CHARM)
+                .add(ModItems.PRISMATIC_WAX_CHARM)
                 .add(ModItems.POLLEN_BELT)
                 .add(ModItems.GOLDEN_HONEY_BELT)
                 .add(ModItems.PLATINUM_HONEY_BELT)
