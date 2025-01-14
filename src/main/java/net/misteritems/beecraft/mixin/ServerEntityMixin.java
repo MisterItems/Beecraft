@@ -1,6 +1,8 @@
 package net.misteritems.beecraft.mixin;
 
 import com.google.common.collect.Lists;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.network.protocol.Packet;
@@ -9,6 +11,7 @@ import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.server.level.ServerEntity;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
@@ -21,6 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.List;
+import java.util.function.Consumer;
 
 @Mixin(ServerEntity.class)
 public abstract class ServerEntityMixin {
@@ -38,5 +42,12 @@ public abstract class ServerEntityMixin {
             }
             if (!list.isEmpty()) packets.add(new ClientboundCustomPayloadPacket(new SetParaphernaliaPayload(entity.getId(), list)));
         }
+    }
+
+    @WrapMethod(method = "sendPairingData")
+    private void hideItemEntities(ServerPlayer player, Consumer<Packet<ClientGamePacketListener>> consumer, Operation<Void> original) {
+        if (entity instanceof ItemEntity itemEntity) {
+            if (itemEntity.target == null || itemEntity.target.equals(player.getUUID())) original.call(player, consumer);
+        } else original.call(player, consumer);
     }
 }
