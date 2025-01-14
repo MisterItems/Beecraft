@@ -253,11 +253,13 @@ public class CollectorItem extends DescriptionItem {
                 }
         for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_HELMET))
-                chance += 0.0080F;
-            if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                chance += 0.0120F;
-            if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
-                chance += 0.0160F;
+                chance += 0.008F;
+            else if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
+                chance += 0.012F;
+            else if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                chance += 0.016F;
+            else if (armorStack.is(ModItems.PRISMATIC_WAX_HELMET))
+                chance += 0.028F;
         }
 
         if (blockState.is(ModBlocks.POLLEN))

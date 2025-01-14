@@ -67,10 +67,12 @@ public class SeedlingBlock extends BaseEntityBlock {
         for (ItemStack armorStack : player.getArmorAndBodyArmorSlots()) {
             if (armorStack.is(ModItems.POLLEN_LEGGINGS))
                 bonus += 3;
-            if (armorStack.is(ModItems.GOLDEN_HONEY_LEGGINGS))
+            else if (armorStack.is(ModItems.GOLDEN_HONEY_LEGGINGS))
                 bonus += 6;
-            if (armorStack.is(ModItems.PLATINUM_HONEY_LEGGINGS))
+            else if (armorStack.is(ModItems.PLATINUM_HONEY_LEGGINGS))
                 bonus += 9;
+            else if (armorStack.is(ModItems.PRISMATIC_WAX_LEGGINGS))
+                bonus += 20;
         }
 
         if (state.getValue(TYPE) == 1) drops(level, pos, ModItems.OAK_APPLE, bonus);

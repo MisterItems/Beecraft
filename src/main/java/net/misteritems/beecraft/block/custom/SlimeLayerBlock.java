@@ -80,10 +80,13 @@ public class SlimeLayerBlock extends Block {
 
             /////////////////////////armor
             RandomSource random = level.getRandom();
-            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && random.nextFloat() <= 0.25F)
-                number++;
-            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && random.nextFloat() <= 0.65F)
-                number++;
+            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES)) {
+                if (random.nextFloat() <= 0.25F)
+                    number++;
+            } else if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
+                if (random.nextFloat() <= 0.65F)
+                    number++;
+            } else if (gloves.is(ModItems.PRISMATIC_WAX_GLOVES)) number += 2;
 
             for (ItemStack itemStack : player.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_BOOTS) && random.nextFloat() <= 0.10F)
@@ -100,6 +103,18 @@ public class SlimeLayerBlock extends Block {
                     if (random.nextFloat() < 0.5F) number++;
                 } else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS)) {
                     number++;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS)) {
+                    number += 5;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_HELMET)) {
+                    number += 3;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE)) {
+                    number += 3;
+                    if (random.nextFloat() < 0.5F) number++;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_LEGGINGS)) {
+                    number += 3;
                     if (random.nextFloat() < 0.5F) number++;
                 }
             }

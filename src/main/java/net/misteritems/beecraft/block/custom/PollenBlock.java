@@ -405,23 +405,35 @@ public class PollenBlock extends Block {
 
             /////////////////////////armor
 
-            if (belt.is(ModItems.POLLEN_BELT) && random.nextFloat() <= 0.15F)
-                number++;
-            if (belt.is(ModItems.GOLDEN_HONEY_BELT) && random.nextFloat() <= 0.55F)
-                number++;
-            if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
+            if (belt.is(ModItems.POLLEN_BELT)) {
+                if (random.nextFloat() <= 0.15F)
+                    number++;
+            } else if (belt.is(ModItems.GOLDEN_HONEY_BELT)) {
+                if (random.nextFloat() <= 0.55F)
+                    number++;
+            } else if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
                 number += 2;
-                if (random.nextFloat() <= 0.10F)
+                if (random.nextFloat() <= 0.1F)
+                    number++;
+            } else if (belt.is(ModItems.PRISMATIC_WAX_BELT)) {
+                number += 6;
+                if (random.nextFloat() <= 0.25F)
                     number++;
             }
 
-            if (gloves.is(ModItems.POLLEN_GLOVES) && random.nextFloat() <= 0.15F)
-                number++;
-            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && random.nextFloat() <= 0.50F)
-                number++;
-            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
+            if (gloves.is(ModItems.POLLEN_GLOVES)) {
+                if (random.nextFloat() <= 0.15F)
+                    number++;
+            } else if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES)) {
+                if (random.nextFloat() <= 0.5F)
+                    number++;
+            } else if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
                 number += 2;
                 if (random.nextFloat() <= 0.25F)
+                    number++;
+            } else if (gloves.is(ModItems.PRISMATIC_WAX_GLOVES)) {
+                number += 6;
+                if (random.nextFloat() <= 0.45F)
                     number++;
             }
 
@@ -499,24 +511,61 @@ public class PollenBlock extends Block {
                     if (random.nextFloat() <= 0.90F && pollenType == PollenType.PURPLE)
                         number++;
                     player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 1, false, false, true));
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_HELMET)) {
+                    number += 6;
+                    if (random.nextFloat() <= 0.50F)
+                        number++;
+                    if (pollenType == PollenType.WHITE)
+                        number += 2;
+                    if (pollenType == PollenType.YELLOW)
+                        number += 2;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE)) {
+                    number += 6;
+                    if (random.nextFloat() <= 0.25F)
+                        number++;
+                    if (pollenType == PollenType.GREEN)
+                        number += 2;
+                    player.addEffect(new MobEffectInstance(MobEffects.DAMAGE_RESISTANCE, 72000, 1, false, false, true));
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_LEGGINGS)) {
+                    number += 5;
+                    if (random.nextFloat() <= 0.35F)
+                        number++;
+                    if (pollenType == PollenType.PINK)
+                        number += 2;
+                    if (random.nextFloat() <= 0.15F)
+                        instantConvert = true;
+                } else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS)) {
+                    number += 5;
+                    if (random.nextFloat() <= 0.65F)
+                        number++;
+                    if (pollenType == PollenType.PURPLE)
+                        number += 2;
+                    player.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SPEED, 72000, 2, false, false, true));
                 }
             }
             ///////////////////////
 
             if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE))
                 number *= 1.5F;
-            if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE_EX))
+            else if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE_EX))
                 number *= 2.5F;
 
             if (player.hasEffect(ModMobEffects.ZENITH_MIX))
                 number *= 1.5F;
 
-            if (gloves.is(ModItems.POLLEN_GLOVES) && random.nextFloat() <= 0.04F)
-                number *= 2;
-            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES) && random.nextFloat() <= 0.08F)
-                number *= 2;
-            if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES) && random.nextFloat() <= 0.15F)
-                number *= 2;
+            if (gloves.is(ModItems.POLLEN_GLOVES)) {
+                if (random.nextFloat() <= 0.04F)
+                    number *= 2;
+            } else if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES)) {
+                if (random.nextFloat() <= 0.08F)
+                    number *= 2;
+            } else if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
+                if (random.nextFloat() <= 0.15F)
+                    number *= 2;
+            } else if (gloves.is(ModItems.PRISMATIC_WAX_GLOVES)) {
+                if (random.nextFloat() <= 0.35F)
+                    number *= 2;
+            }
 
             if (doubleAttribute)
                 number *= 2;
@@ -568,9 +617,11 @@ public class PollenBlock extends Block {
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
             else if (belt.is(ModItems.GOLDEN_HONEY_BELT))
-                convert -= 0.10F;
-            else if (belt.is(ModItems.PLATINUM_HONEY_GLOVES))
+                convert -= 0.1F;
+            else if (belt.is(ModItems.PLATINUM_HONEY_BELT))
                 convert -= 0.15F;
+            else if (belt.is(ModItems.PRISMATIC_WAX_BELT))
+                convert -= 0.2F;
             if (pollenType == PollenType.PINK)
                 convert -= 0.5F;
             if (mainhand.is(ModItems.HONEY_SCEPTRE))
@@ -638,10 +689,12 @@ public class PollenBlock extends Block {
         for (ItemStack itemStack : player.getArmorAndBodyArmorSlots()) {
             if (itemStack.is(ModItems.POLLEN_HELMET))
                 fruitChance += 0.02F;
-            if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                fruitChance += 0.025F;
-            if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
+            else if (itemStack.is(ModItems.GOLDEN_HONEY_HELMET))
                 fruitChance += 0.03F;
+            else if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET))
+                fruitChance += 0.04F;
+            else if (itemStack.is(ModItems.PRISMATIC_WAX_HELMET))
+                fruitChance += 0.07F;
         }
 
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))

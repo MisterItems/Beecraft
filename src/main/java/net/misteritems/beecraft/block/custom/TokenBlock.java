@@ -85,10 +85,16 @@ public class TokenBlock extends BaseEntityBlock {
             ItemStack mainhand = serverPlayer.getMainHandItem();
             ItemStack belt = ((ModPlayer) entity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
 
-            if (belt.is(ModItems.GOLDEN_HONEY_BELT) && level.getRandom().nextFloat() <= 0.04F)
-                tokenDoMultiplier++;
-            if (belt.is(ModItems.PLATINUM_HONEY_BELT) && level.getRandom().nextFloat() <= 0.08F)
-                tokenDoMultiplier++;
+            if (belt.is(ModItems.GOLDEN_HONEY_BELT)) {
+                if (level.getRandom().nextFloat() <= 0.04F)
+                    tokenDoMultiplier++;
+            } else if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
+                if (level.getRandom().nextFloat() <= 0.08F)
+                    tokenDoMultiplier++;
+            } else if (belt.is(ModItems.PRISMATIC_WAX_BELT)) {
+                if (level.getRandom().nextFloat() <= 0.2F)
+                    tokenDoMultiplier++;
+            }
 
             if (level.getRandom().nextFloat() <= 0.1F &&
                     (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ||
@@ -101,9 +107,11 @@ public class TokenBlock extends BaseEntityBlock {
             for (ItemStack itemStack : serverPlayer.getArmorAndBodyArmorSlots()) {
                 if (itemStack.is(ModItems.POLLEN_LEGGINGS) && level.getRandom().nextFloat() <= 0.05F)
                     tokenDoMultiplier++;
-                if (itemStack.is(ModItems.GOLDEN_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.10F)
+                else if (itemStack.is(ModItems.GOLDEN_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.10F)
                     tokenDoMultiplier++;
-                if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.17F)
+                else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.17F)
+                    tokenDoMultiplier++;
+                else if (itemStack.is(ModItems.PRISMATIC_WAX_LEGGINGS) && level.getRandom().nextFloat() <= 0.35F)
                     tokenDoMultiplier++;
             }
             ///////////////////////
