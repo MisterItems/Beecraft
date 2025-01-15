@@ -25,3 +25,8 @@ mutable field net/minecraft/network/protocol/BundlePacket packets Ljava/lang/Ite
 accessible field net/minecraft/network/Connection channel Lio/netty/channel/Channel;
 accessible field net/minecraft/server/level/ServerLevel entityManager Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;
 accessible field net/minecraft/world/entity/item/ItemEntity target Ljava/util/UUID;
+accessible class net/minecraft/world/item/ItemCooldowns$CooldownInstance
+accessible field net/minecraft/world/item/ItemCooldowns cooldowns Ljava/util/Map;
+accessible method net/minecraft/world/item/ItemCooldowns onCooldownStarted (Lnet/minecraft/resources/ResourceLocation;I)V
+accessible field net/minecraft/world/item/ItemCooldowns tickCount I
+accessible method net/minecraft/world/item/ItemCooldowns$CooldownInstance <init> (II)V

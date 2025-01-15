@@ -7,11 +7,14 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
 import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.ListTag;
+import net.minecraft.nbt.Tag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -28,6 +31,7 @@ import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
@@ -75,6 +79,9 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Shadow
     public abstract void displayClientMessage(Component chatComponent, boolean actionBar);
 
+    @Shadow
+    @Final
+    private ItemCooldowns cooldowns;
     @Unique
     private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
     @Unique
@@ -300,6 +307,15 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
     private void addAdditional(CompoundTag tag, CallbackInfo ci) {
         tag.put("honey_pack", ContainerHelper.saveAllItems(new CompoundTag(), beecraft$getBees().items, registryAccess()));
+        ListTag gooldowns = new ListTag();
+        for (Map.Entry<ResourceLocation, ItemCooldowns.CooldownInstance> entry : cooldowns.cooldowns.entrySet()) {
+            CompoundTag entryTag = new CompoundTag();
+            ItemCooldowns.CooldownInstance instance = entry.getValue();
+            entryTag.putString("key", entry.getKey().toString());
+            entryTag.putInt("time", instance.endTime() - instance.startTime());
+            gooldowns.add(entryTag);
+        }
+        tag.put("cooldowns", gooldowns);
         boolean[] slots = beecraft$getSlots();
         byte[] gatorade = new byte[slots.length];
         for (int i = 0; i < slots.length; i++)
@@ -312,6 +328,12 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         SimpleContainer beesContainer = beecraft$getBees();
         ContainerHelper.loadAllItems(tag.getCompound("honey_pack"), beesContainer.items, registryAccess());
         beecraft$setBees(beesContainer);
+        ListTag gooldowns = tag.getList("cooldowns", Tag.TAG_COMPOUND);
+        for (int i = 0; i < gooldowns.size(); i++) {
+            CompoundTag entryTag = gooldowns.getCompound(i);
+            int time = entryTag.getInt("time");
+            cooldowns.cooldowns.put(ResourceLocation.parse(entryTag.getString("key")), new ItemCooldowns.CooldownInstance(cooldowns.tickCount, cooldowns.tickCount + time));
+        }
         byte[] gatorade = tag.getByteArray("slots");
         boolean[] slots = new boolean[13];
         for (int i = 0; i < gatorade.length; i++)
