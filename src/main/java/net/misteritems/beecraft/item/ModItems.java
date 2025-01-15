@@ -60,18 +60,19 @@ public class ModItems {
             List.of("§7I guess gold means honey.", " ", "§7Collects one layers from five blocks in a line.", "§7Grants 20% extra pollen when breaking blocks.", "§7Also grants another 100% yellow pollen.", " ", "§7§l[ABILITY]§7 Every fifteenth swing causes a massive swing that breaks", "§7two layers in a three by five area")));
     public static final Item FRYING_PAN = registerItem("frying_pan", properties -> new CollectorItem(properties.component(ModComponents.BLOCKS_BROKEN, 0), 7.5F, -2.0F, 2F,
             List.of("§7A bonkulous frying pan.", " ", "§7Collects one layer from nine blocks in a square pattern.", "§7Grants 40% extra pollen when breaking blocks.", "§7Also grants another 200% green pollen.", " ", "§7§l[ABILITY] §7Every fifteenth swing gives you much higher mining speed for a short time.")));
-    public static final Item PLATINUM_SCEPTRE = registerItem("platinum_sceptre", properties -> new CollectorItem(properties, 5.5F, -2.0F, 2F,
-            List.of("§7A close cousin to the Honey Sceptre.", " ",
-                    "§7Collects one layer from thirteen blocks in a circle pattern.",
-                    "§7Grants an extra 100% pollen when harvesting layers.",
-                    "§7On top of that you also get 150% extra pink pollen.",
-                    "§7You also have a 20% chance to instantly convert pollen.",
-                    "§7Using this tool to break slime gives you 25% more of it.",
-                    " ",
-                    "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five",
-                    "§7seconds, cooldown of 25 seconds."
-            )));
-    public static final Item TRAJECTORIAL_NEWTONS_SCOOPER = registerItem("trajectorial_newtons_scooper", properties -> new CollectorItem(properties, 7.5F, -2.3F, 2F,
+    public static final Item PLATINUM_SCEPTRE = registerItem("platinum_sceptre",
+            properties -> new CollectorItem(properties.useCooldown(25.0F), 5.5F, -2.0F, 2F,
+                    List.of("§7A close cousin to the Honey Sceptre.", " ",
+                            "§7Collects one layer from thirteen blocks in a circle pattern.",
+                            "§7Grants an extra 100% pollen when harvesting layers.",
+                            "§7On top of that you also get 150% extra pink pollen.",
+                            "§7You also have a 20% chance to instantly convert pollen.",
+                            "§7Using this tool to break slime gives you 25% more of it.",
+                            " ",
+                            "§7§l[RIGHT CLICK ABILITY]§7 Get 100% instant conversion for five",
+                            "§7seconds, cooldown of 25 seconds."
+                    )));
+    public static final Item TRAJECTORIAL_NEWTONS_SCOOPER = registerItem("trajectorial_newtons_scooper", properties -> new CollectorItem(properties.useCooldown(35.0F), 7.5F, -2.3F, 2F,
             List.of("§7A tool with great mathematical collecting.", " ",
                     "§7Collects pollen in an arrow pattern facing towards you.",
                     "§7Grants 225% more pollen when breaking layers.",
@@ -88,7 +89,7 @@ public class ModItems {
                     "§7cooldown of 35 seconds."
             )));
 
-    public static final Item REDSTONE_DOOHICKEY = registerItem("redstone_doohickey", properties -> new CollectorItem(properties, 6.5F, -2.5F, 2.75F,
+    public static final Item REDSTONE_DOOHICKEY = registerItem("redstone_doohickey", properties -> new CollectorItem(properties.useCooldown(60.0F), 6.5F, -2.5F, 2.75F,
             List.of("§7The ultimate electrical collector - dedicated to pairing with redstone.",
                     "",
                     "§7Collects one layer from a three by three area very fast.",
@@ -116,7 +117,7 @@ public class ModItems {
                     "§7redstone tokens collected while the effect is active are activated",
                     "§7twice. The ability can be activated every 60 seconds."
             )));
-    public static final Item EXPLOSCYTHE = registerItem("exploscythe", properties -> new CollectorItem(properties, 12.5F, -1.5F, 2.75F,
+    public static final Item EXPLOSCYTHE = registerItem("exploscythe", properties -> new CollectorItem(properties.useCooldown(80.0F), 12.5F, -1.5F, 2.75F,
             List.of("§7An insanely cool scythe - made to provide explosive benefits to bombs.",
                     "",
                     "§7Collects one layer in a scythe shape pattern very fast.",
@@ -141,7 +142,7 @@ public class ModItems {
                     "§7you explodes for four seconds straight. Afterwards, ability goes",
                     "§7on cooldown for 80 seconds"
             )));
-    public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties, 4.5F, -2.75F, 2.75F,
+    public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties.useCooldown(60.0F), 4.5F, -2.75F, 2.75F,
             List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
                     "",
                     "§7Collects one layer of pollen in a target shape.",
@@ -170,7 +171,7 @@ public class ModItems {
                     "§7on cooldown for 60 seconds."
             )));
 
-    public static final Item OOZED_OUT_COAGO_BALLER = registerItem("oozed_out_coago_baller", properties -> new CollectorItem(properties, 2F, -3F, 2.75F,
+    public static final Item OOZED_OUT_COAGO_BALLER = registerItem("oozed_out_coago_baller", properties -> new CollectorItem(properties.useCooldown(60.0F), 2F, -3F, 2.75F,
             List.of("§7Show your true power, by making the world slime.",
                     "",
                     "§7Collects two layers from pollen in a triple-ball shape.",
@@ -212,7 +213,7 @@ public class ModItems {
                     "§7right click ability."
             )));
 
-    public static final Item EXPLOSCYTHE_EX = registerItem("exploscythe_ex", properties -> new CollectorItem(properties, 15F, -1.25F, 2.75F,
+    public static final Item EXPLOSCYTHE_EX = registerItem("exploscythe_ex", properties -> new CollectorItem(properties.useCooldown(40.0F), 15F, -1.25F, 2.75F,
             List.of("§7Use this tool and see the world explode.",
                     "",
                     "§7Every swing of this scythe collects multiple layers",
@@ -248,7 +249,7 @@ public class ModItems {
                     "§7Shares the same cooldown as the first right click ability."
             )));
 
-    public static final Item REDSTONE_THINGAMAJIG = registerItem("redstone_thingamajig", properties -> new CollectorItem(properties, 9F, -3F, 2.75F,
+    public static final Item REDSTONE_THINGAMAJIG = registerItem("redstone_thingamajig", properties -> new CollectorItem(properties.useCooldown(30.0F), 9F, -3F, 2.75F,
             List.of("§7I dont think you can even understand what you just made.",
                     "",
                     "§7When collecting pollen, break three layers in a square pattern.",
@@ -614,9 +615,9 @@ public class ModItems {
 
     public static final Item WARP_WAND = registerItem("warp_wand", properties -> new WarpWandItem(properties.stacksTo(1),
             List.of("§7Use to teleport to the field inscribed by the name.")));
-    public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new WarpWandItem(properties.stacksTo(1),
+    public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Used to magically pass to the Desert Field.")));
-    public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new WarpWandItem(properties.stacksTo(1),
+    public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new DescriptionItem(properties.stacksTo(1),
             List.of("§7Used to magically pass to the Red Desert Field.")));
 
     public static final Item BEE_SLOT_1 = registerItem("bee_slot_1", properties -> new BeeSlotItem(properties, 0,
