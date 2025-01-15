@@ -183,7 +183,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             boolean fruitJammer = false;
             boolean honeyCondenser = false;
             for (ItemStack item : inventory.items) {
-                if (item.is(ModItems.STRENGTH_TALISMAN))
+                if (item.is(ModItems.STRENGTH_TALISMAN) || item.is(ModItems.ULTIMATE_TALISMAN_MKINF) || item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED))
                     addEffect(new MobEffectInstance(MobEffects.DAMAGE_BOOST, 60, 0, false, false, true));
                 else if (!talisman && item.getItem() instanceof TalismanItem) {
                     talisman = true;
@@ -318,8 +318,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         tag.put("cooldowns", gooldowns);
         boolean[] slots = beecraft$getSlots();
         byte[] gatorade = new byte[slots.length];
-        for (int i = 0; i < slots.length; i++)
-            gatorade[i] = slots[i] ? (byte) 1 : (byte) 0;
+        for (int i = 0; i < slots.length; i++) gatorade[i] = slots[i] ? (byte) 1 : (byte) 0;
         tag.putByteArray("slots", gatorade);
     }
 
@@ -336,8 +335,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         }
         byte[] gatorade = tag.getByteArray("slots");
         boolean[] slots = new boolean[13];
-        for (int i = 0; i < gatorade.length; i++)
-            slots[i] = gatorade[i] != 0;
+        for (int i = 0; i < gatorade.length; i++) slots[i] = gatorade[i] != 0;
         beecraft$setSlots(slots);
         beecraft$respawnBees();
     }

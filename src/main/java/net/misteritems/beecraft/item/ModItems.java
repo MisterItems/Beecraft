@@ -518,9 +518,9 @@ public class ModItems {
                     "§7Also grants a 27% chance to double pollen.",
                     "§7Also grants 75% more blue pollen.",
                     "§7Also makes it so theres a 10% chance to",
-                    "§7double token activation",
-                    "§7Chances of getting fruit from pollen is also",
-                    "§7increased by 50%.",
+                    "§7double token activation.",
+                    "§7Chances of getting fruit and spawning seedlings",
+                    "§7from pollen is also increased by 50%",
                     "§7And finally, grants 160% more slime."
             )));
 
