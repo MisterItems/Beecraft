@@ -28,7 +28,8 @@ public class ModCreativeModeTabs {
                             for (int i = PollenBlock.COUNT.min; i <= PollenBlock.COUNT.max; i++)
                                 output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK), type, i));
                         for (SlimeType type : SlimeLayerBlock.TYPE.getPossibleValues())
-                            output.accept(SlimeLayerBlock.itemStack(new ItemStack(ModItems.SLIME_LAYER), type));
+                            for (boolean sculk : SlimeLayerBlock.SCULK.getPossibleValues())
+                                output.accept(SlimeLayerBlock.itemStack(new ItemStack(ModItems.SLIME_LAYER), type, !sculk));
                         for (RedstoneType type : RedstoneLayerBlock.TYPE.getPossibleValues())
                             output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type));
                         for (TokenType type : TokenBlock.TYPE.getPossibleValues())
