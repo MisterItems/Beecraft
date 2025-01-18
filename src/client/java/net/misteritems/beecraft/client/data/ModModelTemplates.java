@@ -41,6 +41,15 @@ public class ModModelTemplates {
     public static final ModelTemplate SLIME_LAYER_7 = create("template_slime_layer_7", TextureSlot.ALL);
     public static final ModelTemplate SLIME_LAYER_8 = create("template_slime_layer_8", TextureSlot.ALL);
 
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_1 = create("template_overlay_slime_layer_1", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_2 = create("template_overlay_slime_layer_2", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_3 = create("template_overlay_slime_layer_3", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_4 = create("template_overlay_slime_layer_4", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_5 = create("template_overlay_slime_layer_5", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_6 = create("template_overlay_slime_layer_6", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_7 = create("template_overlay_slime_layer_7", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+    public static final ModelTemplate OVERLAY_SLIME_LAYER_8 = create("template_overlay_slime_layer_8", TextureSlot.ALL, ModTextureMapping.OVERLAY);
+
     public static final ModelTemplate[] SLIME_LAYERS = new ModelTemplate[]{
             SLIME_LAYER_1,
             SLIME_LAYER_2,
@@ -50,6 +59,16 @@ public class ModModelTemplates {
             SLIME_LAYER_6,
             SLIME_LAYER_7,
             SLIME_LAYER_8
+    };
+    public static final ModelTemplate[] OVERLAY_SLIME_LAYERS = new ModelTemplate[]{
+            OVERLAY_SLIME_LAYER_1,
+            OVERLAY_SLIME_LAYER_2,
+            OVERLAY_SLIME_LAYER_3,
+            OVERLAY_SLIME_LAYER_4,
+            OVERLAY_SLIME_LAYER_5,
+            OVERLAY_SLIME_LAYER_6,
+            OVERLAY_SLIME_LAYER_7,
+            OVERLAY_SLIME_LAYER_8
     };
 
     public static final ModelTemplate LARGE_HANDHELD_ITEM = createItem("large_handheld", TextureSlot.LAYER0);

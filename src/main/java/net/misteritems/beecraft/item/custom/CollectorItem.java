@@ -178,7 +178,7 @@ public class CollectorItem extends DescriptionItem {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                         for (int i = 0; i < 15; i++)
-                            TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                            TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
                     }
                 }
             }
@@ -192,7 +192,7 @@ public class CollectorItem extends DescriptionItem {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                         for (int i = 0; i < 25; i++)
-                            TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                            TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
                     }
                 }
             }
@@ -248,7 +248,7 @@ public class CollectorItem extends DescriptionItem {
                     chance += 0.0012F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
                     chance += 0.0024F;
-                } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
+                } else if (item.is(ModItems.WEST_TALISMAN_MK3) || item.is(ModItems.ULTIMATE_TALISMAN_MKINF) || item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
                     chance += 0.0040F;
                 }
         for (ItemStack armorStack : livingEntity.getArmorAndBodyArmorSlots()) {

@@ -23,15 +23,13 @@ public class SlimeDropItem extends DescriptionItem {
     @Override
     public InteractionResult use(Level level, Player player, InteractionHand interactionHand) {
         ItemStack itemStack = player.getItemInHand(interactionHand);
-        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F)
-        );
+        level.playSound(null, player.getX(), player.getY(), player.getZ(), SoundEvents.SLIME_BLOCK_PLACE, SoundSource.NEUTRAL, 0.5F, 0.4F / (level.getRandom().nextFloat() * 0.4F + 0.8F));
         if (level instanceof ServerLevel serverLevel) {
             if (!player.getCooldowns().isOnCooldown(itemStack)) {
                 player.getCooldowns().addCooldown(itemStack, 100);
-                TokenType.slimeLayersSpawn(serverLevel, player.blockPosition(), 40, true, false);
+                TokenType.slimeLayersSpawn(serverLevel, player.blockPosition(), 40, true, false, false);
             }
         }
-
 
         player.awardStat(Stats.ITEM_USED.get(this));
         itemStack.consume(1, player);

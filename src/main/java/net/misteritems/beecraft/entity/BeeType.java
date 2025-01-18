@@ -80,7 +80,9 @@ public enum BeeType implements StringRepresentable {
             .add(TokenType.ELECTRIC, 10)
             .build(),
             () -> new ItemStack(ModItems.MISSING_TEXTURE_BEE_ICON), true),
-    ;
+
+    SCULK("sculk", UniformInt.of(250, 350), 1.0F, SimpleWeightedRandomList.single(TokenType.SCULK),
+            () -> new ItemStack(ModItems.SCULK_BEE_ICON), false);
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {
         @NotNull

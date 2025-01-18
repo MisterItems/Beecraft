@@ -17,6 +17,7 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
@@ -42,10 +43,11 @@ import java.util.List;
 public class SlimeLayerBlock extends Block {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 8);
     public static final EnumProperty<SlimeType> TYPE = EnumProperty.create("type", SlimeType.class);
+    public static final BooleanProperty SCULK = BooleanProperty.create("sculk");
 
     public SlimeLayerBlock(Properties properties) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(HEIGHT, 1).setValue(TYPE, SlimeType.SLIME));
+        registerDefaultState(stateDefinition.any().setValue(HEIGHT, 1).setValue(TYPE, SlimeType.SLIME).setValue(SCULK, false));
     }
 
     @NotNull
@@ -67,6 +69,7 @@ public class SlimeLayerBlock extends Block {
         super.createBlockStateDefinition(builder);
         builder.add(HEIGHT);
         builder.add(TYPE);
+        builder.add(SCULK);
     }
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
@@ -215,8 +218,11 @@ public class SlimeLayerBlock extends Block {
             if (type == SlimeType.COAGULATED)
                 number *= 4.75F;
 
+            if (blockState.getValue(SCULK))
+                number *= 2.0F;
+
             if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
-                number = (int) Math.round(number * 1.25);
+                number *= 1.25F;
 
             if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
@@ -225,7 +231,7 @@ public class SlimeLayerBlock extends Block {
                     trySlime = true;
                     if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
                         number = (int) Math.round(number * 1.25);
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -236,7 +242,7 @@ public class SlimeLayerBlock extends Block {
                     trySlime = true;
                     if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
                         number = (int) Math.round(number * 1.5);
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -244,7 +250,7 @@ public class SlimeLayerBlock extends Block {
                 }
                 if (trySlime) {
                     if (random.nextFloat() <= 0.005F && type == SlimeType.COAGULATED) {
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -265,9 +271,9 @@ public class SlimeLayerBlock extends Block {
         }
     }
 
-    public static ItemStack itemStack(ItemStack itemStack, SlimeType type) {
-        if (type == SlimeType.SLIME) return itemStack;
-        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
+    public static ItemStack itemStack(ItemStack itemStack, SlimeType type, boolean sculk) {
+        if (type == SlimeType.SLIME && !sculk) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type).with(SCULK, sculk));
         return itemStack;
     }
 }

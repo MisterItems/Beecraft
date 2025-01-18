@@ -13,6 +13,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.ResourceLocation;
+import net.misteritems.beecraft.Beecraft;
 import net.misteritems.beecraft.block.*;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
@@ -205,6 +206,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.CLOCKWORK_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MICROWAVED_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.SCULK_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.OAK_APPLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.APRICOT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ELDERBERRIES, ModelTemplates.FLAT_ITEM);
@@ -313,11 +316,17 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void createSlimeLayer(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
-                MultiVariantGenerator.multiVariant(ModBlocks.SLIME_LAYER).with(PropertyDispatch.properties(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE)
-                        .generate((height, type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName()));
-                            ResourceLocation resourceLocation = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
-                            return Variant.variant().with(VariantProperties.MODEL, resourceLocation);
+                MultiVariantGenerator.multiVariant(ModBlocks.SLIME_LAYER).with(PropertyDispatch.properties(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE, SlimeLayerBlock.SCULK)
+                        .generate((height, type, sculk) -> {
+                            if (sculk) {
+                                TextureMapping textureMapping = ModTextureMapping.sculkSlime(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName()), ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "block/slime_sculk"));
+                                ResourceLocation model = ModModelTemplates.OVERLAY_SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_" + height + "_sculk", textureMapping, generator.modelOutput);
+                                return Variant.variant().with(VariantProperties.MODEL, model);
+                            } else {
+                                TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName()));
+                                ResourceLocation model = ModModelTemplates.SLIME_LAYERS[height - 1].createWithSuffix(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
+                                return Variant.variant().with(VariantProperties.MODEL, model);
+                            }
                         })
                 ));
         createSlimeLayerItem(generator);
@@ -325,14 +334,23 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void createSlimeLayerItem(BlockModelGenerators generator) {
         ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.SLIME_LAYER, "_" + SlimeType.SLIME.getSerializedName() + "_1"));
-        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
         for (SlimeType type : SlimeLayerBlock.TYPE.getPossibleValues()) {
-            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
-                    ModelLocationUtils.getModelLocation(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_1")
+            List<SelectItemModel.SwitchCase<String>> sculkSwitch = new ArrayList<>();
+            for (boolean sculk : SlimeLayerBlock.SCULK.getPossibleValues()) {
+                ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                        ModelLocationUtils.getModelLocation(ModBlocks.SLIME_LAYER, "_" + type.getSerializedName() + "_1" + (sculk ? "_sculk" : ""))
+                );
+                sculkSwitch.add(new SelectItemModel.SwitchCase<>(List.of(SlimeLayerBlock.SCULK.getName(sculk)), unbaked));
+            }
+            list.add(
+                    new SelectItemModel.SwitchCase<>(
+                            List.of(SlimeLayerBlock.TYPE.getName(type)),
+                            ItemModelUtils.select(new ItemBlockState(SlimeLayerBlock.SCULK.getName()), defaultModel, sculkSwitch)
+                    )
             );
-            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(SlimeLayerBlock.TYPE.getName(type)), unbaked));
         }
-        generator.itemModelOutput.accept(ModItems.SLIME_LAYER, ItemModelUtils.select(new ItemBlockState(SlimeLayerBlock.TYPE.getName()), defaultModel, typeSwitch));
+        generator.itemModelOutput.accept(ModItems.SLIME_LAYER, ItemModelUtils.select(new ItemBlockState(SlimeLayerBlock.TYPE.getName()), defaultModel, list));
     }
 
     private void createRedstoneLayer(BlockModelGenerators generator) {
