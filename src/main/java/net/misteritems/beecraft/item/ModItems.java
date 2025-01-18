@@ -337,6 +337,8 @@ public class ModItems {
             List.of("§7Right click to place slime drops on your field at random.", "§7Works better when standing in the middle of a field.")));
     public static final Item ROYAL_JELLY = registerItem("royal_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Use in any of the first three hive slots to roll a random bee.")));
+    public static final Item EVOLVED_JELLY = registerItem("evolved_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Use in any of the first three hive slots to roll a random bee.")));
     public static final Item MAJESTIC_JELLY = registerItem("majestic_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Use in any of the first six hive slots to roll a random bee of a higher quality.")));
     public static final Item SACRILEGIOUS_JELLY = registerItem("sacrilegious_jelly", properties -> new DescriptionItem(properties,
