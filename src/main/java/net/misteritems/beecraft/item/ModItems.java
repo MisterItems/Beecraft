@@ -1021,8 +1021,7 @@ public class ModItems {
             List.of("§7A very unstable substance, which tastes... Sweet?.", "§7Grants 100% more honey from slime.", "§7Also multiplies honey from slime by x1.25.", "§7This effect lasts for 10 minutes.")));
     public static final Item ZENITH_MIX = registerItem("zenith_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX),
             List.of("§7Pure chemistry...", "§7Grants a massive 500% more pollen.", "§7Also multiplied all of your pollen output by x1.5.", "§7This effect lasts for 25 minutes.", "§7This boost stacks with all other buffs.")));
-
-
+    
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",
                     "§7sprout of a random rarity."
@@ -1050,18 +1049,12 @@ public class ModItems {
     }
 
     public static Item registerBlock(Block block, UnaryOperator<Item.Properties> unaryOperator) {
-        return registerBlock(
-                block, (BiFunction<Block, Item.Properties, Item>) ((blockx, properties) -> new BlockItem(blockx, (Item.Properties) unaryOperator.apply(properties)))
-        );
+        return registerBlock(block, (blockx, properties) -> new BlockItem(blockx, unaryOperator.apply(properties)));
     }
 
     public static Item registerBlock(Block block, Block... blocks) {
         Item item = registerBlock(block);
-
-        for (Block block2 : blocks) {
-            Item.BY_BLOCK.put(block2, item);
-        }
-
+        for (Block block2 : blocks) Item.BY_BLOCK.put(block2, item);
         return item;
     }
 
@@ -1070,9 +1063,7 @@ public class ModItems {
     }
 
     public static Item registerBlock(Block block, BiFunction<Block, Item.Properties, Item> biFunction, Item.Properties properties) {
-        return registerItem(
-                blockIdToItemId(block.builtInRegistryHolder().key()), propertiesx -> (Item) biFunction.apply(block, propertiesx), properties.useBlockDescriptionPrefix()
-        );
+        return registerItem(blockIdToItemId(block.builtInRegistryHolder().key()), propertiesx -> biFunction.apply(block, propertiesx), properties.useBlockDescriptionPrefix());
     }
 
     public static Item registerItem(String string, Function<Item.Properties, Item> function) {
@@ -1097,10 +1088,7 @@ public class ModItems {
 
     public static Item registerItem(ResourceKey<Item> resourceKey, Function<Item.Properties, Item> function, Item.Properties properties) {
         Item item = function.apply(properties.setId(resourceKey));
-        if (item instanceof BlockItem blockItem) {
-            blockItem.registerBlocks(Item.BY_BLOCK, item);
-        }
-
+        if (item instanceof BlockItem blockItem) blockItem.registerBlocks(Item.BY_BLOCK, item);
         return Registry.register(BuiltInRegistries.ITEM, resourceKey, item);
     }
 
