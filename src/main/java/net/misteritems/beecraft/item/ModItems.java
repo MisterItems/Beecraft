@@ -345,6 +345,9 @@ public class ModItems {
             List.of("§7Use in any of the first twelve hive slots to roll a random bee of an extremely very high quality.")));
     public static final Item EVENTS_JELLY = registerItem("events_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Use in the event bee slot, which contains a variety of special bees.")));
+    public static final Item EVOLVED_JELLY = registerItem("evolved_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Can only be used in the first three bee slots!",
+                    "§7Hatches into very proficient bees, who take heavy pride in their work.")));
 
     public static final Item MARIO_TOKEN = registerItem("mario_token", properties -> new DescriptionItem(properties,
             List.of("§7Use at the vending machine next to mario to exchange", "§7this token for some goodies.")));

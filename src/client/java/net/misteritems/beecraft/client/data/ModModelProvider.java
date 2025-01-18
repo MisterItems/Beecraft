@@ -73,6 +73,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SACRILEGIOUS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BLASPHEMOUS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVENTS_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EVOLVED_JELLY, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MARIO_TOKEN, ModelTemplates.FLAT_ITEM);
 
