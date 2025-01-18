@@ -143,6 +143,10 @@ public enum BeeType implements StringRepresentable {
             .add(MICROWAVED, 25)
             .build();
 
+    public static final SimpleWeightedRandomList<BeeType> evolvedJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
+            .add(SCULK, 25)
+            .build();
+
     public final boolean ignoreCount;
 
     BeeType(String name, IntProvider collectionInterval, float tokenChance, SimpleWeightedRandomList<TokenType> whatever, Supplier<ItemStack> icon, boolean ignoreCount) {

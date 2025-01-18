@@ -80,6 +80,12 @@ public class HoneyPackMenuSlot extends Slot {
                     stack = type.get().icon.get();
                     bees.setItem(beeSlot, stack);
                 }
+            } else if (stack.is(ModItems.EVOLVED_JELLY)) {
+                type = BeeType.evolvedJellyRNG.getRandomValue(menu.player.level().random);
+                if (type.isPresent()) {
+                    stack = type.get().icon.get();
+                    bees.setItem(beeSlot, stack);
+                }
             }
             ((ModPlayer) menu.player).beecraft$setBees(bees);
             ((ModPlayer) menu.player).beecraft$respawnBees();

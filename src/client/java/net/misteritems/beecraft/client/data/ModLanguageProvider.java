@@ -74,6 +74,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SACRILEGIOUS_JELLY, "Sacrilegious Jelly");
         builder.add(ModItems.BLASPHEMOUS_JELLY, "Blasphemous Jelly");
         builder.add(ModItems.EVENTS_JELLY, "Events Jelly");
+        builder.add(ModItems.EVOLVED_JELLY, "Evolved Jelly");
 
         builder.add(ModItems.MARIO_TOKEN, "Mario Token");
 
