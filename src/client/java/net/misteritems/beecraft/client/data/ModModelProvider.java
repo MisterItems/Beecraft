@@ -208,6 +208,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.MICROWAVED_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.SCULK_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BOTE_BLOOST_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.APRICOT, ModelTemplates.FLAT_ITEM);

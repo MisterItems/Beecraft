@@ -916,7 +916,9 @@ public class ModItems {
             List.of("§2EVENT", "§7Spawns boost and speed tokens, at higher rates", "§7than any other bee. Collects relatively fast.")));
 
     public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§9E§2V§9O§2L§9V§2E§9D", "§7SCUUUUUUUUUUUULK")));
+            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7Spawn sculk tokens, which covers nearby slime", "§7with sculk. When slime with sculk is collected, the", "§7honey dropped is doubled.")));
+    public static final Item BOTE_BLOOST_BEE_ICON = registerItem("bote_bloost_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7Can spawn two different tokens, boost", "§7and crit-chance. This bee also collects much", "§7quicker than other bees.")));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
             List.of("§7An oak apple, gotten in the Plains Field.")));
