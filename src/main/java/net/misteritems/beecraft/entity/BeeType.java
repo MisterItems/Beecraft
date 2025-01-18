@@ -82,7 +82,9 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.MISSING_TEXTURE_BEE_ICON), true),
 
     SCULK("sculk", UniformInt.of(250, 350), 1.0F, SimpleWeightedRandomList.single(TokenType.SCULK),
-            () -> new ItemStack(ModItems.SCULK_BEE_ICON), false);
+            () -> new ItemStack(ModItems.SCULK_BEE_ICON), false),
+    BOTE_BLOOST("bote_bloost", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.CRIT_CHANCE, 50).build(),
+            () -> new ItemStack(ModItems.BOTE_BLOOST_BEE_ICON), true);
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {
         @NotNull
@@ -145,6 +147,7 @@ public enum BeeType implements StringRepresentable {
 
     public static final SimpleWeightedRandomList<BeeType> evolvedJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
             .add(SCULK, 25)
+            .add(BOTE_BLOOST, 25)
             .build();
 
     public final boolean ignoreCount;
