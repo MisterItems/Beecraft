@@ -912,6 +912,9 @@ public class ModItems {
     public static final Item MICROWAVED_BEE_ICON = registerItem("microwaved_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT", "§7Spawns boost and speed tokens, at higher rates", "§7than any other bee. Collects relatively fast.")));
 
+    public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§9E§2V§9O§2L§9V§2E§9D", "§7SCUUUUUUUUUUUULK")));
+
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
             List.of("§7An oak apple, gotten in the Plains Field.")));
     public static final Item APRICOT = registerItem("apricot", properties -> new DescriptionItem(properties,
@@ -1093,7 +1096,7 @@ public class ModItems {
     }
 
     public static Item registerItem(ResourceKey<Item> resourceKey, Function<Item.Properties, Item> function, Item.Properties properties) {
-        Item item = (Item) function.apply(properties.setId(resourceKey));
+        Item item = function.apply(properties.setId(resourceKey));
         if (item instanceof BlockItem blockItem) {
             blockItem.registerBlocks(Item.BY_BLOCK, item);
         }

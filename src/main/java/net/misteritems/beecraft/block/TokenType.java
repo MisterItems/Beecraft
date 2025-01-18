@@ -38,7 +38,7 @@ import java.util.HashSet;
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
     BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 9)),
-    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, false)),
+    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, false, false)),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
@@ -49,7 +49,7 @@ public enum TokenType implements StringRepresentable {
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
     REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
-    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, true)),
+    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, true, false)),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 2F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
@@ -67,7 +67,7 @@ public enum TokenType implements StringRepresentable {
             )),
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
     OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.OOZED, 300, 4)),
-
+    SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 15, false, true, true)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -554,7 +554,7 @@ public enum TokenType implements StringRepresentable {
                 5, 0.25, 0, 0.25, 1);
     }
 
-    public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated) {
+    public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated, boolean sculk) {
         if (!level.isClientSide) {
             BlockPos.MutableBlockPos cursor = pos.mutable();
             RandomSource random = level.getRandom();
@@ -598,7 +598,7 @@ public enum TokenType implements StringRepresentable {
                                     above.getX() + 0.5, above.getY() - 0.25, above.getZ() + 0.5,
                                     10, 0.25, 0, 0.25, 1);
                     } else if (glurgstate.is(ModBlocks.SLIME_LAYER)) {
-                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, coagulated ? glurgstate.getValue(SlimeLayerBlock.HEIGHT) : Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)).setValue(SlimeLayerBlock.TYPE, coagulated ? SlimeType.COAGULATED : glurgstate.getValue(SlimeLayerBlock.TYPE)), Block.UPDATE_ALL);
+                        level.setBlock(cursor, slimestate.setValue(SlimeLayerBlock.HEIGHT, coagulated ? glurgstate.getValue(SlimeLayerBlock.HEIGHT) : Math.min(glurgstate.getValue(SlimeLayerBlock.HEIGHT) + 1, SlimeLayerBlock.HEIGHT.max)).setValue(SlimeLayerBlock.TYPE, coagulated && !sculk ? SlimeType.COAGULATED : glurgstate.getValue(SlimeLayerBlock.TYPE)).setValue(SlimeLayerBlock.SCULK, sculk || glurgstate.getValue(SlimeLayerBlock.SCULK)), Block.UPDATE_ALL);
                         if (particles)
                             level.sendParticles(ModParticles.SLIME,
                                     above.getX() + 0.5, above.getY(), above.getZ() + 0.5,

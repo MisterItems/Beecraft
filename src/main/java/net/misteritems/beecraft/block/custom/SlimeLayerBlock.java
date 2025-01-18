@@ -218,8 +218,11 @@ public class SlimeLayerBlock extends Block {
             if (type == SlimeType.COAGULATED)
                 number *= 4.75F;
 
+            if (blockState.getValue(SCULK))
+                number *= 2.0F;
+
             if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
-                number = (int) Math.round(number * 1.25);
+                number *= 1.25F;
 
             if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
@@ -228,7 +231,7 @@ public class SlimeLayerBlock extends Block {
                     trySlime = true;
                     if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
                         number = (int) Math.round(number * 1.25);
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -239,7 +242,7 @@ public class SlimeLayerBlock extends Block {
                     trySlime = true;
                     if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
                         number = (int) Math.round(number * 1.5);
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
@@ -247,7 +250,7 @@ public class SlimeLayerBlock extends Block {
                 }
                 if (trySlime) {
                     if (random.nextFloat() <= 0.005F && type == SlimeType.COAGULATED) {
-                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false);
+                        TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 1F, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);

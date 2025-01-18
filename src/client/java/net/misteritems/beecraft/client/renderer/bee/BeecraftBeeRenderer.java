@@ -38,6 +38,8 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
     private static final ResourceLocation CLOCKWORK = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/clockwork_bee.png");
     private static final ResourceLocation MICROWAVED = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/microwaved_bee.png");
 
+    private static final ResourceLocation SCULK = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/sculk_bee.png");
+
     public BeecraftBeeRenderer(EntityRendererProvider.Context context) {
         super(context, new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE)), new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE_BABY)), 0.4F);
     }
@@ -70,6 +72,8 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
             case MISSING_TEXTURE -> MISSING_TEXTURE;
             case CLOCKWORK -> CLOCKWORK;
             case MICROWAVED -> MICROWAVED;
+
+            case SCULK -> SCULK;
         };
     }
 
