@@ -266,7 +266,7 @@ public class SlimeLayerBlock extends Block {
                 PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 64), player);
             } else
                 PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber), player);
-            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
+            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
         }
     }

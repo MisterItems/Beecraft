@@ -75,7 +75,7 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
 
         BufferBuilder builder = Tesselator.getInstance().begin(VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
 
-        AABB bog = new AABB(new BlockPos(Mth.floor(renderState.x), Mth.floor(renderState.y), Mth.floor(renderState.z))).inflate(14);
+        AABB bog = new AABB(new BlockPos(Mth.floor(renderState.x), Mth.floor(renderState.y), Mth.floor(renderState.z))).inflate(8);
         PoseStack.Pose pose = poseStack.last();
         float minX = (float) (bog.minX - renderState.x);
         float minY = 0.0F;

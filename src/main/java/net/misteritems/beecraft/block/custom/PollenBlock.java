@@ -675,7 +675,7 @@ public class PollenBlock extends Block {
                     popPlayerboundResource(level, blockPos, new ItemStack(item, 64), player);
                 popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 64), player);
             }
-            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(14)))
+            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
 
             level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
