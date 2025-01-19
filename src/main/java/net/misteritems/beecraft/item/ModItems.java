@@ -896,7 +896,7 @@ public class ModItems {
             List.of("§dINCREDIBLE", "§7This bee can spawn two different tokens, electric tokens", "§7and comparator tokens.", "§7Electric tokens spawn electric layers which function as", "§7an upgraded version of a redstone layer. They can also", "§7help repeater pulses arc over one block gaps. Comparator", "§7tokens give you a chance to trigger redstone tokens twice", "§7at a max of level V.")));
 
     public static final Item ATOMIC_BEE_ICON = registerItem("atomic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white,", "§7and by four times if the flower isn't white.")));
+            List.of("§bOUTSTANDING", "§7Can spawn atomic tokens, which spawns atomic", "§7layers when picked up. Atomic Layers boost", "§7the pollen beneath it by two times if its white,", "§7and by three times if the flower isn't white.")));
     public static final Item FORMIDI_BOMB_BEE_ICON = registerItem("formidi_bomb_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING", "§7Can spawn a bomb chaning token, which gives you", "§7the bomb chaining effect. Picking up bombs while", "§7under the effect levels up the effect. Reaching", "§7level X, or making the effect run out, causes", "§7an explosion proportionate to the level of the effect.")));
     public static final Item NOTE_BLOCK_BEE_ICON = registerItem("note_block_bee_icon", properties -> new DescriptionItem(properties,
@@ -1026,7 +1026,7 @@ public class ModItems {
             List.of("§7A very unstable substance, which tastes... Sweet?.", "§7Grants 100% more honey from slime.", "§7Also multiplies honey from slime by x1.25.", "§7This effect lasts for 10 minutes.")));
     public static final Item ZENITH_MIX = registerItem("zenith_mix", properties -> new DescriptionItem(properties.food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX),
             List.of("§7Pure chemistry...", "§7Grants a massive 500% more pollen.", "§7Also multiplied all of your pollen output by x1.5.", "§7This effect lasts for 25 minutes.", "§7This boost stacks with all other buffs.")));
-    
+
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",
                     "§7sprout of a random rarity."

@@ -606,10 +606,10 @@ public class PollenBlock extends Block {
             if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 number *= (switch (type) {
-                    case REDSTONE -> 1.325F;
-                    case ELECTRIC -> 1.65F;
-                    case CRYSTAL_REDSTONE -> 1.975F;
-                    case CRYSTALLIZED_ELECTRIC -> 2.3F;
+                    case REDSTONE -> 1.3F;
+                    case ELECTRIC -> 1.6F;
+                    case CRYSTAL_REDSTONE -> 1.9F;
+                    case CRYSTALLIZED_ELECTRIC -> 2.2F;
                 } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
