@@ -40,6 +40,8 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
 
     private static final ResourceLocation SCULK = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/sculk_bee.png");
     private static final ResourceLocation BOTE_BLOOST = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/bote_bloost_bee.png");
+    private static final ResourceLocation POWER_ROD = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/power_rod_bee.png");
+    private static final ResourceLocation QUASAR = ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, "textures/entity/bee/quasar_bee.png");
 
     public BeecraftBeeRenderer(EntityRendererProvider.Context context) {
         super(context, new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE)), new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE_BABY)), 0.4F);
@@ -76,6 +78,8 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
 
             case SCULK -> SCULK;
             case BOTE_BLOOST -> BOTE_BLOOST;
+            case POWER_ROD -> POWER_ROD;
+            case QUASAR -> QUASAR;
         };
     }
 
