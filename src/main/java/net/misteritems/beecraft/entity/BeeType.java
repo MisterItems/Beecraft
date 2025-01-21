@@ -78,6 +78,7 @@ public enum BeeType implements StringRepresentable {
             .add(TokenType.COAGULATED_SLIME, 10)
             .add(TokenType.MEGA_BOMB, 10)
             .add(TokenType.ELECTRIC, 10)
+            .add(TokenType.REPEATER, 10)
             .build(),
             () -> new ItemStack(ModItems.MISSING_TEXTURE_BEE_ICON), true),
 
