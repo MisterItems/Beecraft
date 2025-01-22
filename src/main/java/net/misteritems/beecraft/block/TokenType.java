@@ -33,7 +33,9 @@ import net.misteritems.beecraft.util.PollenModification;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.TreeMap;
 
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
@@ -68,6 +70,7 @@ public enum TokenType implements StringRepresentable {
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
     OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.OOZED, 300, 4)),
     SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 15, false, true, true)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LIGHTNING_BOLT_THUNDER), 0.25F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 6, 12)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -143,6 +146,28 @@ public enum TokenType implements StringRepresentable {
             level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
             if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
                 aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+        }
+    }
+
+    public static void quasar(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations, int gunpowderfulIterations) {
+        BlockPos the = findFirstPollenBelow(level, pos, 8);
+        if (the != null) {
+            BlockPos.MutableBlockPos cursor = the.mutable();
+            for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
+                BlockState curState = level.getBlockState(cursor);
+                if (!curState.is(ModBlocks.POLLEN)) return;
+                for (int glorp = 0; glorp < PollenBlock.HEIGHT.max; glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
+                TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
+                for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
+                    BlockState scanState = level.getBlockState(scan);
+                    if (!scanState.is(ModBlocks.POLLEN) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
+                    int height = PollenBlock.HEIGHT.max - scanState.getValue(PollenBlock.HEIGHT);
+                    if (!zeep.containsKey(height)) zeep.put(height, new ArrayList<>(9));
+                    zeep.get(height).add(scan.immutable());
+                }
+                ArrayList<BlockPos> highest = zeep.lastEntry().getValue();
+                cursor.set(highest.get(level.random.nextInt(highest.size())));
+            }
         }
     }
 
