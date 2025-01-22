@@ -866,6 +866,32 @@ public class ModItems {
                     "§7Finally, grants 200% more honey from slime."
             )));
 
+    public static final Item INCENDIARY_BOMBSHELL_BELT = registerItem("incendiary_bombshell_belt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.GENERIC_EXPLODE, ModEquipmentAssets.INCENDIARY_BOMBSHELL_BELT, properties,
+            List.of("§7Bro one spark and you dead.", "",
+                    "§7Grants 1450% more pollen when in your belt slot.",
+                    "§7Also grants 30% chance to instantly convert pollen to honey.",
+                    "§7Additionally, grants a 30% chance to double token pickups.",
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+            )));
+    public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
+            List.of("§7Are your pants wet? No... they are slimy.", "",
+                    "§7Grants 765% more pollen when in your belt slot.",
+                    "§7Collecting honey from slime is boosted by a further 400%.",
+                    "§7Also grants 5% chance to instantly convert pollen to honey.",
+                    "§7Additionally, grants a 35% chance to double token pickups.",
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+            )));
+    public static final Item VOLTAIC_ELECTRIBELT = registerItem("voltaic_electribelt", properties -> new ParaphernaliaItem(
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_TURTLE, ModEquipmentAssets.VOLTAIC_ELECTRIBELT, properties,
+            List.of("§7Your hips are charged with static electricity.", "",
+                    "§7Grants 1390% more pollen when in your belt slot.",
+                    "§7Also grants 25% chance to instantly convert pollen to honey.",
+                    "§7Additionally, grants a 25% chance to double token pickups.",
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+            )));
+
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON", "§7Spawns no tokens. But still collects pollen.")));
     public static final Item HANK_BEE_ICON = registerItem("hank_bee_icon", properties -> new DescriptionItem(properties,

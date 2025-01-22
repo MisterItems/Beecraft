@@ -233,6 +233,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PRISMATIC_WAX_CHARM);
                         output.accept(ModItems.PRISMATIC_WAX_BELT);
                         output.accept(ModItems.PRISMATIC_WAX_GLOVES);
+                        output.accept(ModItems.INCENDIARY_BOMBSHELL_BELT);
+                        output.accept(ModItems.SLIMEGROWTH_SLUDGEBELT);
+                        output.accept(ModItems.VOLTAIC_ELECTRIBELT);
                     })
                     .title(Component.translatable("itemGroup.beecraft.beecraft"))
                     .build()

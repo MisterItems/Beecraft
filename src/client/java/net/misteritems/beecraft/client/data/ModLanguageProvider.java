@@ -160,6 +160,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PLATINUM_HONEY_GLOVES, "Platinum Honey Gloves");
         builder.add(ModItems.PRISMATIC_WAX_BELT, "Prismatic Wax Belt");
         builder.add(ModItems.PRISMATIC_WAX_GLOVES, "Prismatic Wax Gloves");
+        builder.add(ModItems.INCENDIARY_BOMBSHELL_BELT, "Incendiary Bombshell Belt");
+        builder.add(ModItems.SLIMEGROWTH_SLUDGEBELT, "Slimegrowth Sludgebelt");
+        builder.add(ModItems.VOLTAIC_ELECTRIBELT, "Voltaic Electribelt");
 
         builder.add(ModItems.BEE_SLOT_1, "Bee Slot One");
         builder.add(ModItems.BEE_SLOT_2, "Bee Slot Two");

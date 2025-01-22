@@ -24,6 +24,10 @@ public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> PRISMATIC_WAX_BELT = createId("prismatic_wax_belt");
     ResourceKey<EquipmentAsset> PRISMATIC_WAX_GLOVES = createId("prismatic_wax_gloves");
 
+    ResourceKey<EquipmentAsset> INCENDIARY_BOMBSHELL_BELT = createId("incendiary_bombshell_belt");
+    ResourceKey<EquipmentAsset> SLIMEGROWTH_SLUDGEBELT = createId("slimegrowth_sludgebelt");
+    ResourceKey<EquipmentAsset> VOLTAIC_ELECTRIBELT = createId("voltaic_electribelt");
+    
     static ResourceKey<EquipmentAsset> createId(String string) {
         return ResourceKey.create(EquipmentAssets.ROOT_ID, ResourceLocation.fromNamespaceAndPath(Beecraft.MOD_ID, string));
     }

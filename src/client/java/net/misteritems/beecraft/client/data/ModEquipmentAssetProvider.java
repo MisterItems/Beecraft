@@ -42,6 +42,10 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
 
         biConsumer.accept(ModEquipmentAssets.PRISMATIC_WAX_BELT, paraphernalia("prismatic_wax_belt"));
         biConsumer.accept(ModEquipmentAssets.PRISMATIC_WAX_GLOVES, paraphernalia("prismatic_wax_gloves"));
+
+        biConsumer.accept(ModEquipmentAssets.INCENDIARY_BOMBSHELL_BELT, paraphernalia("incendiary_bombshell_belt"));
+        biConsumer.accept(ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, paraphernalia("slimegrowth_sludgebelt"));
+        biConsumer.accept(ModEquipmentAssets.VOLTAIC_ELECTRIBELT, paraphernalia("voltaic_electribelt"));
     }
 
     private static EquipmentClientInfo paraphernalia(String string) {
