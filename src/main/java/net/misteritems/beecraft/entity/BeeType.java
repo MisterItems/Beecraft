@@ -88,7 +88,7 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.BOTE_BLOOST_BEE_ICON), false),
     POWER_ROD("power_rod", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 50).add(TokenType.ATOMIC, 50).build(),
             () -> new ItemStack(ModItems.POWER_ROD_BEE_ICON), false),
-    QUASAR("quasar", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.MEGA_BOMB),
+    QUASAR("quasar", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.QUASAR),
             () -> new ItemStack(ModItems.QUASAR_BEE_ICON), false);
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {
@@ -110,7 +110,6 @@ public enum BeeType implements StringRepresentable {
     public final Supplier<ItemStack> icon;
     public static final Map<Item, BeeType> BY_ICON = Arrays.stream(values())
             .collect(Collectors.toMap(visibility -> visibility.icon.get().getItem(), visibility -> visibility));
-
 
     public static final SimpleWeightedRandomList<BeeType> royalJellyRNG = SimpleWeightedRandomList.<BeeType>builder()
             .add(BASIC, 40)
