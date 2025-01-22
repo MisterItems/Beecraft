@@ -86,9 +86,9 @@ public enum BeeType implements StringRepresentable {
             () -> new ItemStack(ModItems.SCULK_BEE_ICON), false),
     BOTE_BLOOST("bote_bloost", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.CRIT_CHANCE, 50).build(),
             () -> new ItemStack(ModItems.BOTE_BLOOST_BEE_ICON), false),
-    POWER_ROD("power_rod", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 50).add(TokenType.ATOMIC, 50).build(),
+    POWER_ROD("power_rod", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.<TokenType>builder().add(TokenType.ELECTRIC, 85).add(TokenType.ATOMIC, 15).build(),
             () -> new ItemStack(ModItems.POWER_ROD_BEE_ICON), false),
-    QUASAR("quasar", UniformInt.of(250, 350), 1F, SimpleWeightedRandomList.single(TokenType.QUASAR),
+    QUASAR("quasar", UniformInt.of(150, 250), 1F, SimpleWeightedRandomList.single(TokenType.QUASAR),
             () -> new ItemStack(ModItems.QUASAR_BEE_ICON), false);
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {

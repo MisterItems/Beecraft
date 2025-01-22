@@ -920,9 +920,9 @@ public class ModItems {
     public static final Item BOTE_BLOOST_BEE_ICON = registerItem("bote_bloost_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD", "§7Can spawn two different tokens, boost", "§7and crit-chance. This bee also collects much", "§7quicker than other bees.")));
     public static final Item POWER_ROD_BEE_ICON = registerItem("power_rod_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7", "§7", "§7")));
+            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7Can spawn two different tokens, electric", "§7and atomic. This bee can also collect faster", "§7than other bees.")));
     public static final Item QUASAR_BEE_ICON = registerItem("quasar_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7", "§7", "§7")));
+            List.of("§aE§bV§aO§bL§aV§bE§aD", "§7Can only spawn quasar tokens.", "§7Quasar tokens search for the pollen blocks", "§7with the msot pollen on them, and break all", "§7of their layers. Having gunpowderful", "§7causes the quasar effeect to happen to", "§7more blocks.")));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
             List.of("§7An oak apple, gotten in the Plains Field.")));
