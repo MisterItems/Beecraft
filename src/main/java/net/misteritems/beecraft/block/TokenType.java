@@ -19,6 +19,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.Vec3;
 import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
@@ -70,7 +71,7 @@ public enum TokenType implements StringRepresentable {
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
     OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.OOZED, 300, 4)),
     SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 15, false, true, true)),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LIGHTNING_BOLT_THUNDER), 0.25F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 6, 12)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.25F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 7, 14)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -156,6 +157,8 @@ public enum TokenType implements StringRepresentable {
             for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
                 BlockState curState = level.getBlockState(cursor);
                 if (!curState.is(ModBlocks.POLLEN)) return;
+                Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
+                level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
                 for (int glorp = 0; glorp < PollenBlock.HEIGHT.max; glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
                 TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
                 for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
