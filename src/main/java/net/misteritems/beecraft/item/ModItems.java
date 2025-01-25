@@ -872,7 +872,13 @@ public class ModItems {
                     "§7Grants 1450% more pollen when in your belt slot.",
                     "§7Also grants 30% chance to instantly convert pollen to honey.",
                     "§7Additionally, grants a 30% chance to double token pickups.",
-                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
+                    "",
+                    "§7§l[ABILITY] §7Each collected bomb token grants you one stack of",
+                    "§7bomb stack, which stacks to level 100 in total.",
+                    "§7Every level of the effect grants you + x1.03 pollen, up to a",
+                    "§7whopping x3.00 pollen. The stack effect lasts for a minute",
+                    "§7when refreshed."
             )));
     public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
             ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
@@ -881,7 +887,13 @@ public class ModItems {
                     "§7Collecting honey from slime is boosted by a further 400%.",
                     "§7Also grants 5% chance to instantly convert pollen to honey.",
                     "§7Additionally, grants a 35% chance to double token pickups.",
-                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
+                    "",
+                    "§7§l[ABILITY] §7Collecting twenty slime-type tokens will transform",
+                    "§7the slime around you into coagulated slime in a 5x5 area.",
+                    "§7The slime around you in a 5x5 area also gets sculkified",
+                    "§7And finally, the slime around you in a 5x5 area also",
+                    "§7grows by three layers each."
             )));
     public static final Item VOLTAIC_ELECTRIBELT = registerItem("voltaic_electribelt", properties -> new ParaphernaliaItem(
             ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_TURTLE, ModEquipmentAssets.VOLTAIC_ELECTRIBELT, properties,
@@ -889,7 +901,15 @@ public class ModItems {
                     "§7Grants 1390% more pollen when in your belt slot.",
                     "§7Also grants 25% chance to instantly convert pollen to honey.",
                     "§7Additionally, grants a 25% chance to double token pickups.",
-                    "§7And finally, grants a 3% chance to dupe a seedling once snipped."
+                    "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
+                    "",
+                    "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
+                    "§7Redstolocation! Mine a pollen block to generate a redstone",
+                    "§7layer above you, mining another block with a redstone layer",
+                    "§7already above it will cause the layer to go up a tier.",
+                    "§7For example: redstone to electric, electric to crystal redstone.",
+                    "§7Having the overclocked effect will cause you to place/level up",
+                    "§7redstone layers in a plus shape instead."
             )));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
