@@ -881,7 +881,7 @@ public class ModItems {
                     "§7when refreshed."
             )));
     public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
-            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
+            ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties.component(ModComponents.SLIME_TOKENS, 0),
             List.of("§7Are your pants wet? No... they are slimy.", "",
                     "§7Grants 765% more pollen when in your belt slot.",
                     "§7Collecting honey from slime is boosted by a further 400%.",
@@ -905,7 +905,7 @@ public class ModItems {
                     "",
                     "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
                     "§7Redstolocation! Mine a pollen block to generate a redstone",
-                    "§7layer above you, mining another block with a redstone layer",
+                    "§7layer above it, mining another block with a redstone layer",
                     "§7already above it will cause the layer to go up a tier.",
                     "§7For example: redstone to electric, electric to crystal redstone.",
                     "§7Having the overclocked effect will cause you to place/level up",

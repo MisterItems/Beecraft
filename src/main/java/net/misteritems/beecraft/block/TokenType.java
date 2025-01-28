@@ -16,6 +16,7 @@ import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockState;
@@ -26,8 +27,11 @@ import net.misteritems.beecraft.block.custom.SlimeLayerBlock;
 import net.misteritems.beecraft.block.custom.TokenBlock;
 import net.misteritems.beecraft.block.entity.custom.TokenBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.CollectorItem;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.particle.ModParticles;
 import net.misteritems.beecraft.util.PatternUtils;
 import net.misteritems.beecraft.util.PollenModification;
@@ -41,7 +45,10 @@ import java.util.TreeMap;
 public enum TokenType implements StringRepresentable {
     BOMB("bomb", SoundEvents.NOTE_BLOCK_BASS, 0.5F, 1.0F, TokenType::bomb),
     BOOST("boost", SoundEvents.NOTE_BLOCK_CHIME, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.POLLEN_BOOST, 300, 9)),
-    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, false, false)),
+    SLIME("slime", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> {
+        slimeLayersSpawn(level, pos, 25, false, false, false);
+        incrementSlimeTokens(level, pos, player);
+    }),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
                     layerSpawn(level, pos.above(2),
@@ -52,7 +59,10 @@ public enum TokenType implements StringRepresentable {
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
     REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
-    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 25, false, true, false)),
+    COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> {
+        slimeLayersSpawn(level, pos, 25, false, true, false);
+        incrementSlimeTokens(level, pos, player);
+    }),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 2F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
             layerSpawn(level, pos.above(2),
@@ -69,8 +79,14 @@ public enum TokenType implements StringRepresentable {
                     ModBlocks.ATOMIC_LAYER.defaultBlockState()
             )),
     BOMB_CHAIN("bomb_chain", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CHAIN_PLACE), 0.5F, 1.0F, (level, pos, state, player) -> scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9)),
-    OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.OOZED, 300, 4)),
-    SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> slimeLayersSpawn(level, pos, 15, false, true, true)),
+    OOZED("oozed", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SLIME_HURT), 0.65F, 1.5F, (level, pos, state, player) -> {
+        scalingEffect(player, ModMobEffects.OOZED, 300, 4);
+        incrementSlimeTokens(level, pos, player);
+    }),
+    SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> {
+        slimeLayersSpawn(level, pos, 15, false, true, true);
+        incrementSlimeTokens(level, pos, player);
+    }),
     QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.25F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 7, 14)),
     ;
     public final String name;
@@ -102,7 +118,28 @@ public enum TokenType implements StringRepresentable {
         void pickup(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player);
     }
 
+    public static void incrementSlimeTokens(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+        if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {
+            int newNum = belt.get(ModComponents.SLIME_TOKENS) + 1;
+            if (newNum >= 20) {
+                BlockPos found = findFirstPollenBelow(level, pos, 8);
+                if (found != null) {
+                    newNum = 0;
+                    for (BlockPos cursor : BlockPos.betweenClosed(found.offset(-2, 1, -2), found.offset(2, 1, 2))) {
+                        BlockState curState = level.getBlockState(cursor);
+                        if (curState.is(ModBlocks.SLIME_LAYER))
+                            level.setBlock(cursor, curState.setValue(SlimeLayerBlock.TYPE, SlimeType.COAGULATED).setValue(SlimeLayerBlock.SCULK, true).setValue(SlimeLayerBlock.HEIGHT, Math.min(curState.getValue(SlimeLayerBlock.HEIGHT) + 3, SlimeLayerBlock.HEIGHT.max)), 3);
+                    }
+                }
+            }
+            belt.set(ModComponents.SLIME_TOKENS, newNum);
+        }
+    }
+
     public static void bomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+        if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) scalingEffect(player, ModMobEffects.BOMB_STACK, 1200, 99);
         if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
             scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
@@ -118,8 +155,7 @@ public enum TokenType implements StringRepresentable {
                 if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
                     aboveBlockEntity.ownerUUID = player.getUUID();
             }
-        }
-        if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
+        } else if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
             level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
             if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
@@ -128,6 +164,8 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void megaBomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
+        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+        if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) scalingEffect(player, ModMobEffects.BOMB_STACK, 1200, 99);
         if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
             scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
@@ -176,15 +214,20 @@ public enum TokenType implements StringRepresentable {
 
     @Nullable
     public static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
+        return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlocks.POLLEN);
+    }
+
+    @Nullable
+    public static BlockPos findFirst(ServerLevel level, BlockPos pos, int searchDepth, Direction direction, Block block) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         BlockPos found = null;
         for (int i = 0; i < searchDepth; i++) {
             BlockState current = level.getBlockState(cursor);
-            if (current.is(ModBlocks.POLLEN)) {
+            if (current.is(block)) {
                 found = cursor.immutable();
                 break;
             }
-            cursor.move(Direction.DOWN);
+            cursor.move(direction);
         }
         return found;
     }

@@ -94,6 +94,15 @@ public class TokenBlock extends BaseEntityBlock {
             } else if (belt.is(ModItems.PRISMATIC_WAX_BELT)) {
                 if (level.getRandom().nextFloat() <= 0.2F)
                     tokenDoMultiplier++;
+            } else if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) {
+                if (level.getRandom().nextFloat() <= 0.3F)
+                    tokenDoMultiplier++;
+            } else if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {
+                if (level.getRandom().nextFloat() <= 0.35F)
+                    tokenDoMultiplier++;
+            } else if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
+                if (level.getRandom().nextFloat() <= 0.25F)
+                    tokenDoMultiplier++;
             }
 
             if (level.getRandom().nextFloat() <= 0.1F &&

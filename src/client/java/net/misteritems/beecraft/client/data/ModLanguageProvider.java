@@ -9,6 +9,7 @@ import net.misteritems.beecraft.entity.ModEntities;
 import net.misteritems.beecraft.item.ModCreativeModeTabs;
 import net.misteritems.beecraft.item.ModItems;
 
+import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 
 public class ModLanguageProvider extends FabricLanguageProvider {
@@ -287,6 +288,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.OPTIMISATION.value(), "Optimisation");
         builder.add(ModMobEffects.OOZED.value(), "Oozed");
         builder.add(ModMobEffects.POLLEN_HOUR.value(), "Pollen Hour");
+        builder.add(ModMobEffects.BOMB_STACK.value(), "Bomb Stack");
 
         builder.add(ModMobEffects.WHITE_POWDER.value(), "White Powder");
         builder.add(ModMobEffects.YELLOW_POWDER.value(), "Yellow Powder");
@@ -309,5 +311,38 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("subtitle.beecraft.item.exploscythe.use", "Exploscythe ability used");
         builder.add("subtitle.beecraft.item.exploscythe_ex.use", "Exploscythe Ex ability used");
         builder.add("subtitle.beecraft.item.redstone_doohickey.use", "Doohickey ability used");
+
+        for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
+    }
+
+
+    public static class RomanNumber {
+        private final static TreeMap<Integer, String> NUMERALS = new TreeMap<>();
+
+        static {
+            NUMERALS.put(1000, "M");
+            NUMERALS.put(900, "CM");
+            NUMERALS.put(500, "D");
+            NUMERALS.put(400, "CD");
+            NUMERALS.put(100, "C");
+            NUMERALS.put(90, "XC");
+            NUMERALS.put(50, "L");
+            NUMERALS.put(40, "XL");
+            NUMERALS.put(10, "X");
+            NUMERALS.put(9, "IX");
+            NUMERALS.put(5, "V");
+            NUMERALS.put(4, "IV");
+            NUMERALS.put(1, "I");
+
+        }
+
+        public static String toRoman(int number) {
+            int l = NUMERALS.floorKey(number);
+            if (number == l) {
+                return NUMERALS.get(number);
+            }
+            return NUMERALS.get(l) + toRoman(number - l);
+        }
+
     }
 }

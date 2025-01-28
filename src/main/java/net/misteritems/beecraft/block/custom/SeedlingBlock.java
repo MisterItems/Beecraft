@@ -25,7 +25,9 @@ import net.misteritems.beecraft.block.ModBlocks;
 import net.misteritems.beecraft.block.entity.ModBlockEntities;
 import net.misteritems.beecraft.block.entity.custom.SeedlingBlockEntity;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.ModItems;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 
@@ -96,7 +98,9 @@ public class SeedlingBlock extends BaseEntityBlock {
 
         int chance = state.getValue(CHANCE);
         if (player instanceof ServerPlayer serverPlayer) {
-            level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+            if (!(belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT) || belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT) || belt.is(ModItems.VOLTAIC_ELECTRIBELT)) || !(level.getRandom().nextFloat() < 0.03F))
+                level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
             if (chance >= level.getRandom().nextIntBetweenInclusive(1, 10)) {
                 for (int i = 0; i <= 10; i++) {
                     BlockPos newPos = pos.mutable().setX(pos.getX() + level.getRandom().nextIntBetweenInclusive(-2, 2)).setZ(pos.getZ() + level.getRandom().nextIntBetweenInclusive(-2, 2)).below();

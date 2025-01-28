@@ -21,6 +21,10 @@ public class ModComponents {
             "blocks_broken", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
     );
 
+    public static final DataComponentType<Integer> SLIME_TOKENS = register(
+            "slime_tokens", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
+    );
+
     public static final DataComponentType<SimpleContainer> CONTAINER = register(
             "container", builder -> builder.persistent(ModCodecs.CONTAINER_CODEC).networkSynchronized(ModCodecs.CONTAINER_STREAM_CODEC).cacheEncoding()
     );

@@ -34,8 +34,10 @@ import net.misteritems.beecraft.block.custom.PollenBlock;
 import net.misteritems.beecraft.block.custom.RedstoneLayerBlock;
 import net.misteritems.beecraft.block.custom.SeedlingBlock;
 import net.misteritems.beecraft.effect.ModMobEffects;
+import net.misteritems.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
+import net.misteritems.beecraft.mixingainsboro.ModPlayer;
 import net.misteritems.beecraft.sound.ModSounds;
 import net.misteritems.beecraft.util.PatternUtils;
 import net.misteritems.beecraft.util.PollenModification;
@@ -45,12 +47,12 @@ import java.util.List;
 import java.util.Set;
 
 public class CollectorItem extends DescriptionItem {
-
     public CollectorItem(Properties properties, float damage, float attackSpeed, float miningSpeed, List<String> description) {
         super(applyProperties(properties, damage, attackSpeed, miningSpeed), description);
     }
 
-    private static @NotNull Properties applyProperties(Properties properties, float damage, float attackSpeed, float miningSpeed) {
+    @NotNull
+    private static Properties applyProperties(Properties properties, float damage, float attackSpeed, float miningSpeed) {
         HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
         return properties.component(
                 DataComponents.TOOL,
@@ -232,6 +234,17 @@ public class CollectorItem extends DescriptionItem {
             level.setBlock(blockPos.above(), ModBlocks.SEEDLING.defaultBlockState().setValue(SeedlingBlock.CHANCE, 15).setValue(SeedlingBlock.TYPE, Integer.parseInt(tag)), Block.UPDATE_ALL);
     }
 
+    public static final BlockPos[] PLUS = PatternUtils.readPositionPattern(new BlockPos(1, 0, 1),
+            " # ",
+            "###",
+            " # "
+    );
+    public static final BlockPos[] _3X3 = PatternUtils.readPositionPattern(new BlockPos(1, 0, 1),
+            "###",
+            "###",
+            "###"
+    );
+
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
@@ -283,8 +296,20 @@ public class CollectorItem extends DescriptionItem {
                 whatSeedlingTag(level, blockPos, tags, "16");
             }
 
-
         if (livingEntity instanceof Player player) {
+            if (level instanceof ServerLevel serverLevel) {
+                ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+                if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
+                    for (BlockPos offset : (player.hasEffect(ModMobEffects.OVERCLOCKED) ? _3X3 : PLUS)) {
+                        BlockPos found = TokenType.findFirst(serverLevel, blockPos.offset(offset), 4, Direction.UP, ModBlocks.REDSTONE_LAYER);
+                        if (found != null) {
+                            BlockState foundState = serverLevel.getBlockState(found);
+                            serverLevel.setBlock(found, foundState.setValue(RedstoneLayerBlock.TYPE, RedstoneType.values()[Math.min(foundState.getValue(RedstoneLayerBlock.TYPE).ordinal() + 1, RedstoneType.values().length - 1)]), 3);
+                        }
+                    }
+                }
+            }
+
             Direction up = livingEntity.getDirection();
             Direction right = up.getClockWise();
             Direction left = up.getCounterClockWise();
@@ -525,7 +550,7 @@ public class CollectorItem extends DescriptionItem {
             } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                 for (PollenModification modification : REDSTONE_THINGAMAJIG)
                     for (int i = 0; i < modification.layers(); i++)
-                        dog(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                        dog(level, player, cursor.setWithOffset(blockPos, modification.pos()));
             }
         }
         return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);

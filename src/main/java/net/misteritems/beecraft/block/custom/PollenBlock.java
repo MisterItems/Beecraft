@@ -419,6 +419,18 @@ public class PollenBlock extends Block {
                 number += 6;
                 if (random.nextFloat() <= 0.25F)
                     number++;
+            } else if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) {
+                number += 14;
+                if (random.nextFloat() <= 0.5F)
+                    number++;
+            } else if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {
+                number += 7;
+                if (random.nextFloat() <= 0.65F)
+                    number++;
+            } else if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
+                number += 13;
+                if (random.nextFloat() <= 0.9F)
+                    number++;
             }
 
             if (gloves.is(ModItems.POLLEN_GLOVES)) {
@@ -613,6 +625,9 @@ public class PollenBlock extends Block {
                 } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
+            if (player.hasEffect(ModMobEffects.BOMB_STACK))
+                number *= 1.0F + 0.03F * player.getEffect(ModMobEffects.BOMB_STACK).getAmplifier();
+
             //INSTA CONVERT CHANCES
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
@@ -622,6 +637,12 @@ public class PollenBlock extends Block {
                 convert -= 0.15F;
             else if (belt.is(ModItems.PRISMATIC_WAX_BELT))
                 convert -= 0.2F;
+            else if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT))
+                convert -= 0.3F;
+            else if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
+                convert -= 0.05F;
+            else if (belt.is(ModItems.VOLTAIC_ELECTRIBELT))
+                convert -= 0.25F;
             if (pollenType == PollenType.PINK)
                 convert -= 0.5F;
             if (mainhand.is(ModItems.HONEY_SCEPTRE))
