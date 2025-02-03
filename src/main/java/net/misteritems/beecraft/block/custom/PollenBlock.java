@@ -615,6 +615,9 @@ public class PollenBlock extends Block {
                 else number *= 3;
             }
 
+            if (player.hasEffect(ModMobEffects.HONEY_DAY))
+                number *= 1.5F;
+
             if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 number *= (switch (type) {
@@ -674,7 +677,9 @@ public class PollenBlock extends Block {
 
             //THE BING
             Item item = instantConvert ? ModItems.HONEY : ModItems.POLLEN;
-            int intNumber = random.nextBoolean() ? Mth.floor(number) : Mth.ceil(number);
+            int intNumber = Mth.floor(number);
+            float chance = number - intNumber;
+            if (random.nextFloat() < chance) intNumber++;
             int sixtyFours = Mth.floorDiv(intNumber, 64);
             if (autoCompact) {
                 Item compressedItem = instantConvert ? ModItems.HONEY_JAR : ModItems.COMPRESSED_POLLEN;

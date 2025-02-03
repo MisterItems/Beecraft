@@ -32,6 +32,7 @@ public class ModMobEffects {
     );
     public static final Holder<MobEffect> POLLEN_HOUR = register("pollen_hour", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> BOMB_STACK = register("bomb_stack", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> HONEY_DAY = register("honey_day", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
     public static final Holder<MobEffect> YELLOW_POWDER = register("yellow_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));

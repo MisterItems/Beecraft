@@ -289,6 +289,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.OOZED.value(), "Oozed");
         builder.add(ModMobEffects.POLLEN_HOUR.value(), "Pollen Hour");
         builder.add(ModMobEffects.BOMB_STACK.value(), "Bomb Stack");
+        builder.add(ModMobEffects.HONEY_DAY.value(), "Honey Day");
 
         builder.add(ModMobEffects.WHITE_POWDER.value(), "White Powder");
         builder.add(ModMobEffects.YELLOW_POWDER.value(), "Yellow Powder");

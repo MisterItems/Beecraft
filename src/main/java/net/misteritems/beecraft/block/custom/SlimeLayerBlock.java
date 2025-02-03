@@ -224,6 +224,9 @@ public class SlimeLayerBlock extends Block {
             if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
                 number *= 1.25F;
 
+            if (player.hasEffect(ModMobEffects.HONEY_DAY))
+                number *= 1.5F;
+
             if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
@@ -258,7 +261,9 @@ public class SlimeLayerBlock extends Block {
                 }
             }
             boolean autoCompact = mainhand.is(ModItems.COAGO_BALLER) || mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) || mainhand.is(ModItems.EXPLOSCYTHE) || mainhand.is(ModItems.EXPLOSCYTHE_EX) || mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG);
-            int intNumber = random.nextBoolean() ? Mth.floor(number) : Mth.ceil(number);
+            int intNumber = Mth.floor(number);
+            float chance = number - intNumber;
+            if (random.nextFloat() < chance) intNumber++;
             if (intNumber > 64) {
                 int sixtyFour = Mth.floor(intNumber / 64.0F);
                 for (int i = 0; i < sixtyFour; i++)
