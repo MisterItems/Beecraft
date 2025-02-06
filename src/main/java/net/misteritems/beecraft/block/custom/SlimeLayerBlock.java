@@ -36,6 +36,7 @@ import net.misteritems.beecraft.item.ModItems;
 import net.misteritems.beecraft.item.component.ModComponents;
 import net.misteritems.beecraft.item.custom.TalismanItem;
 import net.misteritems.beecraft.mixingainsboro.ModPlayer;
+import net.misteritems.beecraft.tag.ModItemTags;
 import org.jetbrains.annotations.NotNull;
 
 import java.util.List;
@@ -260,7 +261,7 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
-            boolean autoCompact = mainhand.is(ModItems.COAGO_BALLER) || mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) || mainhand.is(ModItems.EXPLOSCYTHE) || mainhand.is(ModItems.EXPLOSCYTHE_EX) || mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG);
+            boolean autoCompact = mainhand.is(ModItemTags.AUTO_COMPACTING);
             int intNumber = Mth.floor(number);
             float chance = number - intNumber;
             if (random.nextFloat() < chance) intNumber++;
