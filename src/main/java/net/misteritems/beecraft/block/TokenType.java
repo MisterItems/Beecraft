@@ -40,6 +40,7 @@ import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.HashSet;
+import java.util.Map;
 import java.util.TreeMap;
 
 public enum TokenType implements StringRepresentable {
@@ -206,8 +207,11 @@ public enum TokenType implements StringRepresentable {
                     if (!zeep.containsKey(height)) zeep.put(height, new ArrayList<>(9));
                     zeep.get(height).add(scan.immutable());
                 }
-                ArrayList<BlockPos> highest = zeep.lastEntry().getValue();
-                cursor.set(highest.get(level.random.nextInt(highest.size())));
+                Map.Entry<Integer, ArrayList<BlockPos>> lastEntry = zeep.lastEntry();
+                if (lastEntry != null) {
+                    ArrayList<BlockPos> highest = lastEntry.getValue();
+                    cursor.set(highest.get(level.random.nextInt(highest.size())));
+                }
             }
         }
     }
