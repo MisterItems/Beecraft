@@ -30,7 +30,7 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class ModItems {
-    public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName());
+    public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName(ModBlocks.POLLEN));
     public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SlimeLayerBlock.TYPE));
     public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, RedstoneLayerBlock.TYPE));
     public static final Item SEEDLING = registerBlock(ModBlocks.SEEDLING, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SeedlingBlock.TYPE));
@@ -1083,8 +1083,8 @@ public class ModItems {
             )));
 
     /// ///////////////////////////////////////////////
-    private static Function<Item.Properties, Item> createBlockItemWithCustomItemName() {
-        return properties -> new BlockItem(ModBlocks.POLLEN, properties.useItemDescriptionPrefix());
+    private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(Block block) {
+        return properties -> new BlockItem(block, properties.useItemDescriptionPrefix());
     }
 
     private static ResourceKey<Item> itemID(String string) {

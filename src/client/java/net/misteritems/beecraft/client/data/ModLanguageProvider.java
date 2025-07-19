@@ -315,8 +315,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }
-
-
+    
     public static class RomanNumber {
         private final static TreeMap<Integer, String> NUMERALS = new TreeMap<>();
 
@@ -334,16 +333,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
             NUMERALS.put(5, "V");
             NUMERALS.put(4, "IV");
             NUMERALS.put(1, "I");
-
         }
 
         public static String toRoman(int number) {
             int l = NUMERALS.floorKey(number);
-            if (number == l) {
-                return NUMERALS.get(number);
-            }
+            if (number == l) return NUMERALS.get(number);
             return NUMERALS.get(l) + toRoman(number - l);
         }
-
     }
 }
