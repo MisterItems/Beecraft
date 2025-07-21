@@ -108,7 +108,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             if (!blockPosition().equals(oBlockPos)) {
                 oBlockPos = blockPosition();
                 lastMove = gameTime;
-            } else if (gameTime - lastMove >= 18000) {
+            } else if (gameTime - lastMove >= 12000) {
                 ServerPlayer serverPlayer = (ServerPlayer) (Object) this;
                 MinecraftServer server = ((ServerLevel) level()).getServer();
                 if (!server.isSingleplayerOwner(serverPlayer.getGameProfile()) && !server.getPlayerList().isOp(serverPlayer.getGameProfile()))

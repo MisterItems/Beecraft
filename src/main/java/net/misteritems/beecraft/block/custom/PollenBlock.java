@@ -104,23 +104,173 @@ public class PollenBlock extends Block {
         float fruitChance = 0.02F;
         boolean irishFamine = false;
 
+        boolean instantConvert = false;
         RandomSource random = level.getRandom();
+        boolean doubleAttribute = false;
+        boolean doubleWestAttribute = false;
+        boolean doubleMadScientist = false;
+        boolean doubleUltimateAttribute = false;
+        boolean talisman = false;
+        float number = switch (blockState.getValue(COUNT)) {
+            case 2 -> 3;
+            case 3 -> 4;
+            case 4 -> 5;
+            default -> 2;
+        };
+        if (player instanceof ServerPlayer) {
+            for (ItemStack item : player.getInventory().items) {
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN))
+                    irishFamine = true;
+                if (height < HEIGHT.max) {
+                    if ((item.is(ModItems.STRENGTH_TALISMAN) && random.nextFloat() <= 0.40F))
+                        number++;
+                    if ((item.is(ModItems.WELL_FED_TALISMAN_MK1) && random.nextFloat() <= 0.01F)
+                            || (item.is(ModItems.WELL_FED_TALISMAN_MK2) && random.nextFloat() <= 0.02F)
+                            || (item.is(ModItems.WELL_FED_TALISMAN_MK3) && random.nextFloat() <= 0.03F)
+                            || (item.is(ModItems.WELL_FED_TALISMAN_MK4) && random.nextFloat() <= 0.04F)
+                            || (item.is(ModItems.WELL_FED_TALISMAN_MK5) && random.nextFloat() <= 0.05F))
+                        number++;
+                    else if (item.is(ModItems.COLLECTION_TALISMAN_MK1)) {
+                        if (random.nextFloat() <= 0.25F)
+                            number++;
+                        if (random.nextFloat() <= 0.35F && pollenType == PollenType.BLUE)
+                            number++;
+                    } else if (item.is(ModItems.COLLECTION_TALISMAN_MK2)) {
+                        if (random.nextFloat() <= 0.5F)
+                            number++;
+                        if (random.nextFloat() <= 0.55F && pollenType == PollenType.BLUE)
+                            number++;
+                    } else if (item.is(ModItems.COLLECTION_TALISMAN_MK3)) {
+                        if (random.nextFloat() <= 0.75F)
+                            number++;
+                        if (random.nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
+                            number++;
+                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1)) {
+                        if (random.nextFloat() <= 0.35F)
+                            number++;
+                        if (random.nextFloat() <= 0.05F)
+                            doubleMadScientist = true;
+                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2)) {
+                        if (random.nextFloat() <= 0.70F)
+                            number++;
+                        if (random.nextFloat() <= 0.10F)
+                            doubleMadScientist = true;
+                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3)) {
+                        number++;
+                        if (random.nextFloat() <= 0.20F)
+                            number++;
+                        if (random.nextFloat() <= 0.15F)
+                            doubleMadScientist = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
+                        fruitChance += 0.0015F;
+                        if (random.nextFloat() <= 0.60F)
+                            number++;
+                        if (random.nextFloat() <= 0.04F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
+                        fruitChance += 0.0030F;
+                        if (random.nextFloat() <= 0.30F)
+                            number++;
+                        if (random.nextFloat() <= 0.08F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
+                        fruitChance += 0.0050F;
+                        number++;
+                        if (random.nextFloat() <= 0.15F)
+                            doubleWestAttribute = true;
+                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
+                        number += 3;
+                        fruitChance += 0.0050F;
+                        if (random.nextFloat() <= 0.35F)
+                            number++;
+                        if (random.nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
+                            number++;
+                        if (random.nextFloat() <= 0.27F)
+                            doubleUltimateAttribute = true;
+                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
+                        number += 4;
+                        fruitChance += 0.0085F;
+                        if (pollenType == PollenType.BLUE)
+                            number++;
+                        if (random.nextFloat() <= 0.35F)
+                            doubleUltimateAttribute = true;
+                    }
+
+                    //TALISMAN ATTRIBUTES
+                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
+                        List<BonusType> zooge = item.get(ModComponents.BONUSES);
+                        int tier = talismanItem.tier;
+
+                        for (BonusType type : zooge) {
+                            float jerry = random.nextFloat();
+
+                            float chance = type.chances[tier];
+                            int floor = Mth.floor(chance);
+                            switch (type) {
+                                case OVERALL -> {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        number++;
+                                }
+                                case WHITE -> {
+                                    if (pollenType == PollenType.WHITE) {
+                                        number += floor;
+                                        if (jerry < chance - floor)
+                                            number++;
+                                    }
+                                }
+                                case YELLOW -> {
+                                    if (pollenType == PollenType.YELLOW) {
+                                        number += floor;
+                                        if (jerry < chance - floor)
+                                            number++;
+                                    }
+                                }
+                                case GREEN -> {
+                                    if (pollenType == PollenType.GREEN) {
+                                        number += floor;
+                                        if (jerry < chance - floor)
+                                            number++;
+                                    }
+                                }
+                                case PINK -> {
+                                    if (pollenType == PollenType.PINK) {
+                                        number += floor;
+                                        if (jerry < chance - floor)
+                                            number++;
+                                    }
+                                }
+                                case PURPLE -> {
+                                    if (pollenType == PollenType.PURPLE) {
+                                        number += floor;
+                                        if (jerry < chance - floor)
+                                            number++;
+                                    }
+                                }
+                                case INSTANT_CONVERT -> {
+                                    if (jerry < chance)
+                                        instantConvert = true;
+                                }
+                                case DOUBLE_POLLEN -> {
+                                    number += floor;
+                                    if (jerry < chance - floor)
+                                        doubleAttribute = true;
+                                }
+                            }
+                        }
+                        talisman = true;
+                    }
+                }
+            }
+        }
         if (height < HEIGHT.max) {
-            float number = switch (blockState.getValue(COUNT)) {
-                case 2 -> 3;
-                case 3 -> 4;
-                case 4 -> 5;
-                default -> 2;
-            };
             float convert = random.nextFloat();
-            boolean instantConvert = false;
             boolean autoCompact = false;
             ItemStack mainhand = player.getMainHandItem();
             ItemStack offhand = player.getOffhandItem();
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
             ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
             float rand = random.nextFloat();
-
 
             //POLLEN BONUSES
             if (mainhand.is(ModItems.GOLDEN_SAW) && rand < 0.2F)
@@ -252,156 +402,6 @@ public class PollenBlock extends Block {
                 number += 4;
             if (source == BreakSource.REPEATER && mainhand.is(ModItems.REDSTONE_THINGAMAJIG))
                 number += 9;
-
-            boolean doubleAttribute = false;
-            boolean doubleWestAttribute = false;
-            boolean doubleMadScientist = false;
-            boolean doubleUltimateAttribute = false;
-            boolean talisman = false;
-            if (player instanceof ServerPlayer) {
-                for (ItemStack item : player.getInventory().items) {
-                    if ((item.is(ModItems.STRENGTH_TALISMAN) && random.nextFloat() <= 0.40F))
-                        number++;
-                    if ((item.is(ModItems.WELL_FED_TALISMAN_MK1) && random.nextFloat() <= 0.01F)
-                            || (item.is(ModItems.WELL_FED_TALISMAN_MK2) && random.nextFloat() <= 0.02F)
-                            || (item.is(ModItems.WELL_FED_TALISMAN_MK3) && random.nextFloat() <= 0.03F)
-                            || (item.is(ModItems.WELL_FED_TALISMAN_MK4) && random.nextFloat() <= 0.04F)
-                            || (item.is(ModItems.WELL_FED_TALISMAN_MK5) && random.nextFloat() <= 0.05F))
-                        number++;
-                    else if (item.is(ModItems.COLLECTION_TALISMAN_MK1)) {
-                        if (random.nextFloat() <= 0.25F)
-                            number++;
-                        if (random.nextFloat() <= 0.35F && pollenType == PollenType.BLUE)
-                            number++;
-                    } else if (item.is(ModItems.COLLECTION_TALISMAN_MK2)) {
-                        if (random.nextFloat() <= 0.5F)
-                            number++;
-                        if (random.nextFloat() <= 0.55F && pollenType == PollenType.BLUE)
-                            number++;
-                    } else if (item.is(ModItems.COLLECTION_TALISMAN_MK3)) {
-                        if (random.nextFloat() <= 0.75F)
-                            number++;
-                        if (random.nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
-                            number++;
-                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1)) {
-                        if (random.nextFloat() <= 0.35F)
-                            number++;
-                        if (random.nextFloat() <= 0.05F)
-                            doubleMadScientist = true;
-                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2)) {
-                        if (random.nextFloat() <= 0.70F)
-                            number++;
-                        if (random.nextFloat() <= 0.10F)
-                            doubleMadScientist = true;
-                    } else if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3)) {
-                        number++;
-                        if (random.nextFloat() <= 0.20F)
-                            number++;
-                        if (random.nextFloat() <= 0.15F)
-                            doubleMadScientist = true;
-                    } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
-                        fruitChance += 0.0015F;
-                        if (random.nextFloat() <= 0.60F)
-                            number++;
-                        if (random.nextFloat() <= 0.04F)
-                            doubleWestAttribute = true;
-                    } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
-                        fruitChance += 0.0030F;
-                        if (random.nextFloat() <= 0.30F)
-                            number++;
-                        if (random.nextFloat() <= 0.08F)
-                            doubleWestAttribute = true;
-                    } else if (item.is(ModItems.WEST_TALISMAN_MK3)) {
-                        fruitChance += 0.0050F;
-                        number++;
-                        if (random.nextFloat() <= 0.15F)
-                            doubleWestAttribute = true;
-                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
-                        number += 3;
-                        fruitChance += 0.0050F;
-                        if (random.nextFloat() <= 0.35F)
-                            number++;
-                        if (random.nextFloat() <= 0.75F && pollenType == PollenType.BLUE)
-                            number++;
-                        if (random.nextFloat() <= 0.27F)
-                            doubleUltimateAttribute = true;
-                    } else if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
-                        number += 4;
-                        fruitChance += 0.0085F;
-                        if (pollenType == PollenType.BLUE)
-                            number++;
-                        if (random.nextFloat() <= 0.35F)
-                            doubleUltimateAttribute = true;
-                    } else if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
-                        irishFamine = true;
-                    }
-
-                    //TALISMAN ATTRIBUTES
-                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-                        List<BonusType> zooge = item.get(ModComponents.BONUSES);
-                        int tier = talismanItem.tier;
-
-                        for (BonusType type : zooge) {
-                            float jerry = random.nextFloat();
-
-                            float chance = type.chances[tier];
-                            int floor = Mth.floor(chance);
-                            switch (type) {
-                                case OVERALL -> {
-                                    number += floor;
-                                    if (jerry < chance - floor)
-                                        number++;
-                                }
-                                case WHITE -> {
-                                    if (pollenType == PollenType.WHITE) {
-                                        number += floor;
-                                        if (jerry < chance - floor)
-                                            number++;
-                                    }
-                                }
-                                case YELLOW -> {
-                                    if (pollenType == PollenType.YELLOW) {
-                                        number += floor;
-                                        if (jerry < chance - floor)
-                                            number++;
-                                    }
-                                }
-                                case GREEN -> {
-                                    if (pollenType == PollenType.GREEN) {
-                                        number += floor;
-                                        if (jerry < chance - floor)
-                                            number++;
-                                    }
-                                }
-                                case PINK -> {
-                                    if (pollenType == PollenType.PINK) {
-                                        number += floor;
-                                        if (jerry < chance - floor)
-                                            number++;
-                                    }
-                                }
-                                case PURPLE -> {
-                                    if (pollenType == PollenType.PURPLE) {
-                                        number += floor;
-                                        if (jerry < chance - floor)
-                                            number++;
-                                    }
-                                }
-                                case INSTANT_CONVERT -> {
-                                    if (jerry < chance)
-                                        instantConvert = true;
-                                }
-                                case DOUBLE_POLLEN -> {
-                                    number += floor;
-                                    if (jerry < chance - floor)
-                                        doubleAttribute = true;
-                                }
-                            }
-                        }
-                        talisman = true;
-                    }
-                }
-            }
 
             /////////////////////////armor
 
