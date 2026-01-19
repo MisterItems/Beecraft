@@ -605,6 +605,12 @@ public class ModItems {
                     "§7token twice."
             )));
 
+    public static final Item MUSEUM_TALISMAN = registerItem("museum_talisman", properties -> new MuseumTalismanItem(properties,
+            List.of(
+                    ""
+            )));
+
+
     public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
             List.of("§7Worth 50 honey when used for crafting.")));
     public static final Item CONDENSED_ONE_THOUSAND = registerItem("condensed_one_thousand_honey", properties -> new DescriptionItem(properties,

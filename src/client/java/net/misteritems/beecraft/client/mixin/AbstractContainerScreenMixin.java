@@ -1,6 +1,5 @@
 package net.misteritems.beecraft.client.mixin;
 
-import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -8,7 +7,6 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.Slot;
-import net.minecraft.world.item.ItemStack;
 import net.misteritems.beecraft.client.screen.HoneyPackScreen;
 import net.misteritems.beecraft.menu.DisplacedSlot;
 import org.spongepowered.asm.mixin.Mixin;
@@ -29,7 +27,7 @@ public abstract class AbstractContainerScreenMixin extends Screen {
     }
 
     @Inject(method = "renderSlot", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/PoseStack;pushPose()V", ordinal = 0))
-    private void renderDisplacedSlot(GuiGraphics guiGraphics, Slot slot, CallbackInfo ci, @Local(ordinal = 0) ItemStack itemStack) {
+    private void renderDisplacedSlot(GuiGraphics guiGraphics, Slot slot, CallbackInfo ci) {
         guiGraphics.pose().pushPose();
         guiGraphics.pose().translate(0.0F, 0.0F, 90.0F);
         if (slot.isActive() && slot instanceof DisplacedSlot displacedSlot) {
