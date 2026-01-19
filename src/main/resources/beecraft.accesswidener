@@ -1,32 +1,31 @@
 accessWidener v1 named
 
-accessible field net/minecraft/world/level/block/state/properties/IntegerProperty min I
-accessible field net/minecraft/world/level/block/state/properties/IntegerProperty max I
-accessible method net/minecraft/world/effect/MobEffect <init> (Lnet/minecraft/world/effect/MobEffectCategory;I)V
-accessible method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
-extendable method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
-accessible method net/minecraft/client/gui/components/AbstractWidget isValidClickButton (I)Z
-accessible field net/minecraft/world/entity/animal/Bee beePollinateGoal Lnet/minecraft/world/entity/animal/Bee$BeePollinateGoal;
-accessible field net/minecraft/world/entity/animal/Bee goToHiveGoal Lnet/minecraft/world/entity/animal/Bee$BeeGoToHiveGoal;
-accessible field net/minecraft/world/entity/animal/Bee goToKnownFlowerGoal Lnet/minecraft/world/entity/animal/Bee$BeeGoToKnownFlowerGoal;
-accessible method net/minecraft/world/entity/animal/Bee$BeePollinateGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
-accessible method net/minecraft/world/entity/animal/Bee$BeeGoToHiveGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
-accessible method net/minecraft/world/entity/animal/Bee$BeeGoToKnownFlowerGoal <init> (Lnet/minecraft/world/entity/animal/Bee;)V
 accessible field net/minecraft/client/data/models/EquipmentAssetProvider pathProvider Lnet/minecraft/data/PackOutput$PathProvider;
-accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
-accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
-accessible field net/minecraft/client/renderer/CoreShaders PROGRAMS Ljava/util/List;
-accessible field net/minecraft/world/entity/Entity firstTick Z
-accessible class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper
-accessible method net/minecraft/world/level/block/Block popResource (Lnet/minecraft/world/level/Level;Ljava/util/function/Supplier;Lnet/minecraft/world/item/ItemStack;)V
-accessible field net/minecraft/server/network/ServerCommonPacketListenerImpl connection Lnet/minecraft/network/Connection;
-accessible field net/minecraft/network/protocol/BundlePacket packets Ljava/lang/Iterable;
-mutable field net/minecraft/network/protocol/BundlePacket packets Ljava/lang/Iterable;
-accessible field net/minecraft/network/Connection channel Lio/netty/channel/Channel;
-accessible field net/minecraft/server/level/ServerLevel entityManager Lnet/minecraft/world/level/entity/PersistentEntitySectionManager;
 accessible field net/minecraft/world/entity/item/ItemEntity target Ljava/util/UUID;
 accessible class net/minecraft/world/item/ItemCooldowns$CooldownInstance
 accessible field net/minecraft/world/item/ItemCooldowns cooldowns Ljava/util/Map;
-accessible method net/minecraft/world/item/ItemCooldowns onCooldownStarted (Lnet/minecraft/resources/ResourceLocation;I)V
+accessible method net/minecraft/world/item/ItemCooldowns onCooldownStarted (Lnet/minecraft/resources/Identifier;I)V
+accessible field net/minecraft/world/entity/Entity firstTick Z
+accessible field net/minecraft/world/entity/animal/bee/Bee beePollinateGoal Lnet/minecraft/world/entity/animal/bee/Bee$BeePollinateGoal;
+accessible field net/minecraft/world/entity/animal/bee/Bee goToHiveGoal Lnet/minecraft/world/entity/animal/bee/Bee$BeeGoToHiveGoal;
+accessible field net/minecraft/world/entity/animal/bee/Bee goToKnownFlowerGoal Lnet/minecraft/world/entity/animal/bee/Bee$BeeGoToKnownFlowerGoal;
+accessible class net/minecraft/world/entity/animal/bee/Bee$BeePollinateGoal
+accessible class net/minecraft/world/entity/animal/bee/Bee$BeeGoToHiveGoal
+accessible class net/minecraft/world/entity/animal/bee/Bee$BeeGoToKnownFlowerGoal
+accessible class net/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier
+accessible method net/minecraft/world/level/block/entity/BlockEntityType <init> (Lnet/minecraft/world/level/block/entity/BlockEntityType$BlockEntitySupplier;Ljava/util/Set;)V
+accessible field net/minecraft/world/level/block/state/properties/IntegerProperty min I
+accessible field net/minecraft/world/level/block/state/properties/IntegerProperty max I
+accessible method net/minecraft/world/level/block/Block popResource (Lnet/minecraft/world/level/Level;Ljava/util/function/Supplier;Lnet/minecraft/world/item/ItemStack;)V
+accessible method net/minecraft/world/entity/animal/bee/Bee$BeePollinateGoal <init> (Lnet/minecraft/world/entity/animal/bee/Bee;)V
+accessible method net/minecraft/world/entity/animal/bee/Bee$BeeGoToHiveGoal <init> (Lnet/minecraft/world/entity/animal/bee/Bee;)V
+accessible method net/minecraft/world/entity/animal/bee/Bee$BeeGoToKnownFlowerGoal <init> (Lnet/minecraft/world/entity/animal/bee/Bee;)V
+accessible method net/minecraft/world/level/storage/TagValueOutput <init> (Lnet/minecraft/util/ProblemReporter;Lcom/mojang/serialization/DynamicOps;Lnet/minecraft/nbt/CompoundTag;)V
+accessible method net/minecraft/world/effect/MobEffect <init> (Lnet/minecraft/world/effect/MobEffectCategory;I)V
+accessible method net/minecraft/world/effect/MobEffect <init> (Lnet/minecraft/world/effect/MobEffectCategory;ILnet/minecraft/core/particles/ParticleOptions;)V
+accessible method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
+extendable method net/minecraft/world/inventory/ChestMenu addChestGrid (Lnet/minecraft/world/Container;II)V
+accessible class net/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen$SlotWrapper
+accessible method net/minecraft/client/gui/components/AbstractWidget isValidClickButton (Lnet/minecraft/client/input/MouseButtonInfo;)Z
+accessible method net/minecraft/client/model/HumanoidModel createBaseArmorMesh (Lnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/MeshDefinition;
 accessible field net/minecraft/world/item/ItemCooldowns tickCount I
-accessible method net/minecraft/world/item/ItemCooldowns$CooldownInstance <init> (II)V

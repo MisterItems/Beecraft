@@ -1,0 +1,39 @@
+package net.beecraft.client.renderer;
+
+import com.mojang.blaze3d.pipeline.BlendFunction;
+import com.mojang.blaze3d.pipeline.RenderPipeline;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.beecraft.Beecraft;
+import net.minecraft.client.renderer.RenderPipelines;
+
+public class ModRenderPipelines {
+    public static final RenderPipeline QUASAR = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+                    .withLocation(Beecraft.id("pipeline/sprout_border"))
+                    .withVertexShader(Beecraft.id("sprout_border"))
+                    .withFragmentShader(Beecraft.id("sprout_border"))
+                    .withSampler("Sampler0")
+                    .withBlend(BlendFunction.OVERLAY)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
+                    .withDepthBias(-3.0F, -3.0F)
+                    .build()
+    );
+    
+    public static final RenderPipeline SPROUT_BORDER = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+                    .withLocation(Beecraft.id("pipeline/sprout_border"))
+                    .withVertexShader(Beecraft.id("sprout_border"))
+                    .withFragmentShader(Beecraft.id("sprout_border"))
+                    .withSampler("Sampler0")
+                    .withBlend(BlendFunction.TRANSLUCENT)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
+                    .withDepthBias(-3.0F, -3.0F)
+                    .build()
+    );
+
+    public static void init() {
+    }
+}

@@ -1,0 +1,49 @@
+package net.beecraft.client.mixin;
+
+import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.HoneyUtils;
+import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.Font;
+import net.minecraft.client.gui.Gui;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.network.chat.Component;
+import net.minecraft.util.profiling.Profiler;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+@Mixin(Gui.class)
+public abstract class GuiMixin {
+    @Shadow
+    public abstract Font getFont();
+
+    @Shadow
+    @Final
+    private Minecraft minecraft;
+
+    @Inject(method = "render", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/Gui;renderBossOverlay(Lnet/minecraft/client/gui/GuiGraphics;Lnet/minecraft/client/DeltaTracker;)V", ordinal = 0))
+    private void peridotGuiRender(GuiGraphics guiGraphics, DeltaTracker deltaTracker, CallbackInfo ci) {
+        renderHoneyOverlay(guiGraphics);
+    }
+
+    @Unique
+    private void renderHoneyOverlay(GuiGraphics guiGraphics) {
+        if (minecraft.player instanceof ModPlayer player) {
+            Font font = getFont();
+            String honeyString = HoneyUtils.HONEY_FORMAT.format(player.beecraft$getHoney());
+            Profiler.get().push("honeyOverlay");
+            guiGraphics.pose().pushMatrix();
+            guiGraphics.pose().translate((float) (guiGraphics.guiWidth() / 2), 16);
+            int k = font.width(honeyString);
+            guiGraphics.drawStringWithBackdrop(font, Component.literal("Honey: ").append(Component.literal(honeyString).withStyle(ChatFormatting.YELLOW)), -k / 2, -4, k, -1);
+            guiGraphics.pose().popMatrix();
+            Profiler.get().pop();
+        }
+    }
+}

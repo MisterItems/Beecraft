@@ -1,0 +1,485 @@
+package net.beecraft.mixin;
+
+import com.google.common.collect.Lists;
+import com.google.common.collect.Maps;
+import com.mojang.datafixers.util.Pair;
+import net.beecraft.block.TokenType;
+import net.beecraft.command.TradeCommand;
+import net.beecraft.effect.ModMobEffects;
+import net.beecraft.entity.BeeType;
+import net.beecraft.entity.EntityParaphernalia;
+import net.beecraft.entity.ModEntities;
+import net.beecraft.entity.ModEntityDataSerializers;
+import net.beecraft.entity.custom.BeecraftBee;
+import net.beecraft.entity.equipment.ParaphernaliaSlot;
+import net.beecraft.item.EffectBonus;
+import net.beecraft.item.ModItems;
+import net.beecraft.item.component.ModComponents;
+import net.beecraft.item.custom.TalismanItem;
+import net.beecraft.menu.TradeData;
+import net.beecraft.mixingainsboro.ModItemStack;
+import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.networking.payload.SetParaphernaliaPayload;
+import net.beecraft.util.ModCodecs;
+import net.minecraft.ChatFormatting;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.NonNullList;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.network.syncher.EntityDataAccessor;
+import net.minecraft.network.syncher.EntityDataSerializers;
+import net.minecraft.network.syncher.SynchedEntityData;
+import net.minecraft.resources.Identifier;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.util.Util;
+import net.minecraft.world.ContainerHelper;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemCooldowns;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
+import org.spongepowered.asm.mixin.Final;
+import org.spongepowered.asm.mixin.Mixin;
+import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
+import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+
+import java.util.*;
+
+@Mixin(Player.class)
+public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
+    @Shadow
+    @Final
+    Inventory inventory;
+
+    @Shadow
+    public abstract void tick();
+
+    @Shadow
+    public abstract Inventory getInventory();
+
+    @Shadow
+    public abstract void displayClientMessage(Component chatComponent, boolean actionBar);
+
+    @Shadow
+    @Final
+    private ItemCooldowns cooldowns;
+    @Unique
+    private static final EntityDataAccessor<SimpleContainer> DATA_BEES = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.SIMPLE_CONTAINER);
+    @Unique
+    private static final EntityDataAccessor<boolean[]> DATA_SLOTS = SynchedEntityData.defineId(Player.class, ModEntityDataSerializers.BOOLEAN_ARRAY);
+    @Unique
+    private static final EntityDataAccessor<Long> DATA_HONEY = SynchedEntityData.defineId(Player.class, EntityDataSerializers.LONG);
+    @Unique
+    private final TreeMap<BeeType, Set<BeecraftBee>> bees = new TreeMap<>();
+    @Unique
+    private final EntityParaphernalia paraphernalia = new EntityParaphernalia();
+    @Unique
+    private final Map<ParaphernaliaSlot, ItemStack> lastParaphernaliaItems = Util.makeEnumMap(ParaphernaliaSlot.class, slot -> ItemStack.EMPTY);
+    @Unique
+    @Nullable
+    private TradeData tickingTradeData = null;
+    @Unique
+    private long lastMove = Long.MAX_VALUE;
+    @Unique
+    @Nullable
+    private BlockPos oBlockPos = null;
+
+    protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
+        super(entityType, level);
+    }
+
+    @Inject(method = "tick", at = @At("TAIL"))
+    private void tick(CallbackInfo ci) {
+        Level level = level();
+        if (!level.isClientSide()) {
+            long gameTime = level.getGameTime();
+            if (!blockPosition().equals(oBlockPos)) {
+                oBlockPos = blockPosition();
+                lastMove = gameTime;
+            } else if (gameTime - lastMove >= 6000) {
+                ServerPlayer serverPlayer = (ServerPlayer) (Object) this;
+                MinecraftServer server = ((ServerLevel) level).getServer();
+                if (!server.isSingleplayerOwner(serverPlayer.nameAndId()) && !server.getPlayerList().isOp(serverPlayer.nameAndId()))
+                    serverPlayer.connection.disconnect(Component.literal("Kicked to reserve server bandwidth and reduce lag."));
+            }
+
+            Map<ParaphernaliaSlot, ItemStack> map = null;
+
+            for (ParaphernaliaSlot slot : ParaphernaliaSlot.values()) {
+                ItemStack itemStack = lastParaphernaliaItems.get(slot);
+                ItemStack itemStack2 = paraphernalia.get(slot);
+                if (equipmentHasChanged(itemStack, itemStack2)) {
+                    if (map == null) map = Maps.newEnumMap(ParaphernaliaSlot.class);
+
+                    map.put(slot, itemStack2);
+                    AttributeMap attributeMap = this.getAttributes();
+                    if (!itemStack.isEmpty()) {
+//                        stopLocationBasedEffects(itemStack, slot, attributeMap);
+                        ((ModItemStack) (Object) itemStack).beecraft$forEachParaphernaliaModifier(slot, (holder, attributeModifier) -> {
+                            AttributeInstance attributeInstance = attributeMap.getInstance(holder);
+                            if (attributeInstance != null) {
+                                attributeInstance.removeModifier(attributeModifier);
+                            }
+                        });
+//                        EnchantmentHelper.stopLocationBasedEffects(itemStack, this, slot);
+                    }
+                }
+            }
+
+            if (map != null) {
+                List<Pair<ParaphernaliaSlot, ItemStack>> list = Lists.newArrayListWithCapacity(map.size());
+                for (Map.Entry<ParaphernaliaSlot, ItemStack> entry : map.entrySet()) {
+                    ParaphernaliaSlot slot = entry.getKey();
+                    ItemStack itemStack = entry.getValue().copy();
+                    list.add(Pair.of(slot, itemStack));
+                    lastParaphernaliaItems.put(slot, itemStack);
+                }
+                ((ServerLevel) level).getChunkSource().sendToTrackingPlayers(this, new ClientboundCustomPayloadPacket(new SetParaphernaliaPayload(getId(), list)));
+            }
+
+            if (map != null) {
+                for (Map.Entry<ParaphernaliaSlot, ItemStack> entry : map.entrySet()) {
+                    ParaphernaliaSlot slot = entry.getKey();
+                    ItemStack itemStack2 = entry.getValue();
+                    if (!itemStack2.isEmpty() && !itemStack2.isBroken()) {
+                        ((ModItemStack) (Object) itemStack2).beecraft$forEachParaphernaliaModifier(slot, (holder, attributeModifier) -> {
+                            AttributeInstance attributeInstance = getAttributes().getInstance(holder);
+                            if (attributeInstance != null) {
+                                attributeInstance.removeModifier(attributeModifier.id());
+                                attributeInstance.addTransientModifier(attributeModifier);
+                            }
+                        });
+//                        if (this.level() instanceof ServerLevel serverLevel) {
+//                            EnchantmentHelper.runLocationChangedEffects(serverLevel, itemStack2, this, slot);
+//                        }
+                    }
+                }
+            }
+        }
+    }
+
+    @Inject(method = "aiStep", at = @At("TAIL"))
+    private void serverAiStep(CallbackInfo ci) {
+        Level level = level();
+        if (!level.isClientSide()) {
+            if (tickingTradeData != null) {
+                if (tickingTradeData.getSelfConfirm() && tickingTradeData.getOtherConfirm()) {
+                    tickingTradeData.setTradeTime(tickingTradeData.getTradeTime() - 1);
+                    if (tickingTradeData.getTradeTime() <= 0) {
+                        tickingTradeData.trade();
+                        tickingTradeData = null;
+                    }
+                } else tickingTradeData.setTradeTime(tickingTradeData.getMaxTradeTime());
+            }
+            if (sentTrade != null) {
+                if (sentTrade.expireTime-- <= 0) {
+                    ServerPlayer receiver = (ServerPlayer) level().getPlayerByUUID(sentTrade.receiver);
+                    ServerPlayer sender = (ServerPlayer) level().getPlayerByUUID(sentTrade.sender);
+                    if (sender != null && receiver != null) {
+                        displayClientMessage(Component.literal("Your trade with ").append((sentTrade.sender.equals(getUUID()) ? receiver : sender).getDisplayName()).append(" has expired!").withStyle(ChatFormatting.RED), false);
+                        ((ModPlayer) sender).beecraft$setSentTrade(null);
+                        ((ModPlayer) receiver).beecraft$setSentTrade(null);
+                    }
+                    sentTrade = null;
+                }
+            }
+            if (!bees.isEmpty()) {
+                int i = 0;
+                int count = 0;
+                for (Set<BeecraftBee> beeb : bees.values())
+                    count += beeb.size();
+                for (Set<BeecraftBee> beeb : bees.values()) {
+                    for (BeecraftBee bee : beeb) {
+                        Matrix4f matt = new Matrix4f().rotate(tickCount * 0.1F + i * (Mth.PI * 2.0F / count), 0, -1, 0);
+                        Vector3f vector = new Vector3f(0, 1, 1);
+                        vector.mulPosition(matt);
+                        Vec3 pos = getEyePosition();
+                        bee.from = new Vec3(pos.x + vector.x, pos.y + vector.y, pos.z + vector.z);
+                        if (bee.to == null) {
+                            bee.setPos(bee.from);
+                            bee.setYRot(getYRot());
+                            i++;
+                        }
+                    }
+                }
+            }
+            if (tickCount % 3 == 0) {
+                boolean talisman = false;
+                boolean compressor = false;
+                boolean superCompressor = false;
+                boolean multiPurposeCompressor = false;
+                boolean allPurposeCompressor = false;
+                boolean fruitJammer = false;
+                boolean honeyCondenser = false;
+                NonNullList<ItemStack> inventoryItems = inventory.getNonEquipmentItems();
+                for (ItemStack item : inventoryItems) {
+                    if (item.is(ModItems.STRENGTH_TALISMAN) || item.is(ModItems.ULTIMATE_TALISMAN_MKINF) || item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED))
+                        addEffect(new MobEffectInstance(MobEffects.STRENGTH, 60, 0, false, false, true));
+                    else if (!talisman && item.getItem() instanceof TalismanItem) {
+                        talisman = true;
+                        List<EffectBonus> eve = item.get(ModComponents.EFFECT_BONUSES);
+                        for (EffectBonus bonus : eve)
+                            addEffect(new MobEffectInstance(bonus.effect(), 60, bonus.level(), false, false, true));
+                    } else if (!compressor && item.is(ModItems.POLLEN_COMPRESSOR))
+                        compressor = true;
+                    else if (!superCompressor && item.is(ModItems.SUPER_POLLEN_COMPRESSOR))
+                        superCompressor = true;
+                    else if (!multiPurposeCompressor && item.is(ModItems.MULTI_PURPOSE_COMPRESSOR))
+                        multiPurposeCompressor = true;
+                    else if (!allPurposeCompressor && item.is(ModItems.ALL_PURPOSE_COMPRESSOR))
+                        allPurposeCompressor = true;
+                    else if (!fruitJammer && item.is(ModItems.FRUIT_JAMMER))
+                        fruitJammer = true;
+                    else if (!honeyCondenser && item.is(ModItems.HONEY_CONDENSER))
+                        honeyCondenser = true;
+                }
+                if (compressor || superCompressor || multiPurposeCompressor || allPurposeCompressor || fruitJammer || honeyCondenser) {
+                    for (ItemStack itemStack : inventoryItems) {
+                        if ((compressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.POLLEN))
+                            convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
+                        else if ((superCompressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
+                            convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
+                        else if (multiPurposeCompressor || allPurposeCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
+                            convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
+                        else if (allPurposeCompressor && itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN))
+                            convert(itemStack, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModItems.GOD_POLLEN, 16, 1);
+
+                        if (fruitJammer || multiPurposeCompressor || allPurposeCompressor) {
+                            turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
+                            turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
+                            turnToJam(itemStack, ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);
+                            turnToJam(itemStack, ModItems.GRAPES, ModItems.GRAPE_JAM);
+                            turnToJam(itemStack, ModItems.OLIVE, ModItems.OLIVE_JAM);
+                            turnToJam(itemStack, ModItems.BANANA, ModItems.BANANA_JAM);
+                            turnToJam(itemStack, ModItems.FIG, ModItems.FIG_JAM);
+                            turnToJam(itemStack, ModItems.CHERRIES, ModItems.CHERRIES_JAM);
+                            turnToJam(itemStack, ModItems.AVOCADO, ModItems.AVOCADO_JAM);
+                            turnToJam(itemStack, ModItems.RAISINS, ModItems.RAISIN_JAM);
+                            turnToJam(itemStack, ModItems.SQUASH, ModItems.SQUASH_JAM);
+                            turnToJam(itemStack, ModItems.GUAVA, ModItems.GUAVA_JAM);
+                            turnToJam(itemStack, ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM);
+                            turnToJam(itemStack, ModItems.PEAR, ModItems.PEAR_JAM);
+                            turnToJam(itemStack, ModItems.PLUM, ModItems.PLUM_JAM);
+                            turnToJam(itemStack, ModItems.BEANS, ModItems.BEANS_JAM);
+                            turnToJam(itemStack, ModItems.PICKLE, ModItems.PICKLE_JAM);
+                            turnToJam(itemStack, ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
+
+                            turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
+                        }
+//                        if (honeyCondenser || multiPurposeCompressor || allPurposeCompressor)
+//                            convert(itemStack, ModItems.HONEY, ModItems.HONEY_JAR, 64, 1);
+//                        if (allPurposeCompressor)
+//                            convert(itemStack, ModItems.HONEY_JAR, ModItems.HONEY_CANISTER, 64, 1);
+                    }
+                }
+            }
+
+            if (tickCount % 5 == 0) {
+                if ((Object) this instanceof ServerPlayer serverPlayer) {
+                    int bombMultiplier = 0;
+                    if (serverPlayer.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                        if (level().getRandom().nextFloat() <= (0.1F * (serverPlayer.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                            bombMultiplier = 0;
+                        else
+                            bombMultiplier = 1;
+                    }
+                    int i2 = 1;
+                    while (i2 <= (1 + bombMultiplier)) {
+                        if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
+                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.2F, 1.4F, level().random.nextLong());
+                            serverPlayer.connection.send(soundPacket);
+                            TokenType.basicBombBreakPollen(level(), serverPlayer, blockPosition());
+                        }
+                        if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
+                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
+                            serverPlayer.connection.send(soundPacket);
+                            TokenType.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                            TokenType.oneBlockBreakPollen(level(), serverPlayer, blockPosition());
+                        }
+                        i2++;
+                    }
+                }
+            }
+        }
+    }
+
+    @Unique
+    private void turnToJam(ItemStack item, Item fruit, Item jam) {
+        convert(item, fruit, jam, 64, 1);
+    }
+
+    @Unique
+    private void convert(ItemStack item, Item fruit, Item jam, int fruitmount, int jammount) {
+        int count = item.getCount();
+        int jams = Mth.floorDiv(count, fruitmount);
+        if (item.is(fruit) && jams > 0) {
+            item.setCount(count - fruitmount * jams);
+            inventory.add(new ItemStack(jam, jammount * jams));
+        }
+    }
+
+    @Inject(method = "defineSynchedData", at = @At("TAIL"))
+    private void defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
+        builder.define(DATA_BEES, new SimpleContainer(13));
+        builder.define(DATA_SLOTS, new boolean[13]);
+        builder.define(DATA_HONEY, 0L);
+    }
+
+    @Inject(method = "addAdditionalSaveData", at = @At("TAIL"))
+    private void addAdditional(ValueOutput valueOutput, CallbackInfo ci) {
+        ContainerHelper.saveAllItems(valueOutput.child("honey_pack"), beecraft$getBees().items);
+        valueOutput.store("paraphernalia", EntityParaphernalia.CODEC, paraphernalia);
+        valueOutput.store("cooldowns", ModCodecs.COOLDOWN_ENTRY_CODEC.listOf(), List.copyOf(cooldowns.cooldowns.entrySet()));
+        valueOutput.putLong("honey", beecraft$getHoney());
+        boolean[] slots = beecraft$getSlots();
+        byte[] byteSlots = new byte[slots.length];
+        for (int i = 0; i < slots.length; i++) byteSlots[i] = slots[i] ? (byte) 1 : (byte) 0;
+        valueOutput.putByteArray("slots", byteSlots);
+    }
+
+    @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
+    private void readAdditional(ValueInput valueInput, CallbackInfo ci) {
+        SimpleContainer beesContainer = beecraft$getBees();
+        ContainerHelper.loadAllItems(valueInput.childOrEmpty("honey_pack"), beesContainer.items);
+        beecraft$setBees(beesContainer);
+        valueInput.read("paraphernalia", EntityParaphernalia.CODEC).ifPresent(paraphernalia::setAll);
+        valueInput.read("cooldowns", ModCodecs.COOLDOWN_ENTRY_CODEC.listOf()).ifPresent(entries -> {
+            for (Map.Entry<Identifier, ItemCooldowns.CooldownInstance> entry : entries) {
+                ItemCooldowns.CooldownInstance instance = entry.getValue();
+                int duration = instance.endTime() - instance.startTime();
+                cooldowns.cooldowns.put(entry.getKey(), new ItemCooldowns.CooldownInstance(cooldowns.tickCount, cooldowns.tickCount + duration));
+            }
+        });
+        valueInput.getLong("honey").ifPresent(this::beecraft$setHoney);
+        valueInput.getOptionalByteArray("slots").ifPresent(byteSlots -> {
+            boolean[] slots = new boolean[13];
+            for (int i = 0; i < byteSlots.length; i++) slots[i] = byteSlots[i] != 0;
+            beecraft$setSlots(slots);
+            beecraft$respawnBees();
+        });
+    }
+
+    @Override
+    public SimpleContainer beecraft$getBees() {
+        return entityData.get(DATA_BEES);
+    }
+
+    @Override
+    public void beecraft$setBees(SimpleContainer bees) {
+        entityData.set(DATA_BEES, bees, true);
+    }
+
+    @Override
+    public boolean[] beecraft$getSlots() {
+        return entityData.get(DATA_SLOTS);
+    }
+
+    @Override
+    public void beecraft$setSlots(boolean[] slots) {
+        entityData.set(DATA_SLOTS, slots, true);
+    }
+
+    @Override
+    public long beecraft$getHoney() {
+        return entityData.get(DATA_HONEY);
+    }
+
+    @Override
+    public void beecraft$setHoney(long slots) {
+        entityData.set(DATA_HONEY, slots);
+    }
+
+    @Override
+    public void beecraft$respawnBees() {
+        beecraft$removeBees();
+        bees.clear();
+
+        for (ItemStack item : beecraft$getBees().items) {
+            BeeType type = BeeType.BY_ICON.get(item.getItem());
+
+            if (type == null) continue;
+            BeecraftBee bee = new BeecraftBee(ModEntities.BEE, level());
+            bee.setPos(position());
+            bee.setBeeType(type);
+            bee.setOwner((Player) (Object) this);
+            Set<BeecraftBee> hasher = bees.getOrDefault(type, new HashSet<>());
+            hasher.add(bee);
+            bees.put(type, hasher);
+            level().addFreshEntity(bee);
+        }
+    }
+
+    @Override
+    public void beecraft$removeBees() {
+        for (Set<BeecraftBee> set : bees.values())
+            for (BeecraftBee bee : set)
+                bee.discard();
+    }
+
+    @Override
+    public List<EntityDataAccessor<?>> beecraft$getPersistentEntityData() {
+        return List.of(
+                DATA_BEES,
+                DATA_SLOTS,
+                DATA_HONEY
+        );
+    }
+
+    @Override
+    public EntityParaphernalia beecraft$getParaphernalia() {
+        return paraphernalia;
+    }
+
+    @Override
+    public ItemStack beecraft$getParaphernalia(ParaphernaliaSlot slot) {
+        return paraphernalia.get(slot);
+    }
+
+    @Override
+    public void beecraft$setParaphernalia(ParaphernaliaSlot slot, ItemStack itemStack) {
+        paraphernalia.set(slot, itemStack);
+    }
+
+    @Override
+    public void beecraft$setTickingTradeData(@Nullable TradeData tradeData) {
+        tickingTradeData = tradeData;
+    }
+
+    @Unique
+    @Nullable
+    public TradeCommand.PendingTrade sentTrade = null;
+
+    @Nullable
+    @Override
+    public TradeCommand.PendingTrade beecraft$getSentTrade() {
+        return sentTrade;
+    }
+
+    @Override
+    public void beecraft$setSentTrade(@Nullable TradeCommand.PendingTrade sentTrade) {
+        this.sentTrade = sentTrade;
+    }
+}

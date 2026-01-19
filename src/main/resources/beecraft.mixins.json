@@ -1,23 +1,35 @@
 {
   "required": true,
   "minVersion": "0.8",
-  "package": "net.misteritems.beecraft.mixin",
+  "package": "net.beecraft.mixin",
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "DamageSourcesMixin",
     "DataComponentsMixin",
+    "DataFixersMixin",
     "InventoryMenuMixin",
     "InventoryMixin",
+    "ItemAttributeModifiersEntryMixin",
+    "ItemAttributeModifiersMixin",
     "ItemEntityMixin",
     "ItemMixin",
     "ItemStackMixin",
+    "LivingEntityMixin",
+    "PlayerEquipmentFixMixin",
     "PlayerListMixin",
     "PlayerMixin",
     "ServerEntityMixin",
     "ServerGamePacketListenerImplMixin",
-    "ServerPlayerMixin"
+    "ServerPlayerMixin",
+    "V4290Mixin"
   ],
   "injectors": {
     "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  },
+  "mixinextras": {
+    "minVersion": "0.5.0"
   }
 }

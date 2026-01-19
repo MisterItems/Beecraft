@@ -1,0 +1,92 @@
+package net.beecraft.block.custom;
+
+import com.mojang.serialization.MapCodec;
+import net.beecraft.block.entity.ModBlockEntities;
+import net.beecraft.block.entity.custom.HoneyConverterBlockEntity;
+import net.beecraft.item.component.ModComponents;
+import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.HoneyUtils;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
+import net.minecraft.world.InteractionResult;
+import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.BaseEntityBlock;
+import net.minecraft.world.level.block.RenderShape;
+import net.minecraft.world.level.block.entity.BlockEntity;
+import net.minecraft.world.level.block.entity.BlockEntityTicker;
+import net.minecraft.world.level.block.entity.BlockEntityType;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.phys.BlockHitResult;
+import org.jetbrains.annotations.Nullable;
+
+import java.util.List;
+
+public class HoneyConverterBlock extends BaseEntityBlock {
+    public static final MapCodec<HoneyConverterBlock> CODEC = simpleCodec(HoneyConverterBlock::new);
+
+    @Override
+    public MapCodec<HoneyConverterBlock> codec() {
+        return CODEC;
+    }
+
+    public HoneyConverterBlock(Properties properties) {
+        super(properties);
+    }
+
+    @Override
+    protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
+            if (level.getBlockEntity(pos) instanceof HoneyConverterBlockEntity blockEntity) {
+                EntityReference<Player> entityReference = EntityReference.of(player);
+                for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
+                    Integer pollen = itemStack.get(ModComponents.POLLEN);
+                    if (pollen != null) {
+                        int totalPollen = pollen * itemStack.getCount();
+                        itemStack.setCount(0);
+                        blockEntity.processPollen(entityReference, 20, totalPollen);
+                        break;
+                    }
+                }
+                List<Integer> storedHoney = blockEntity.getStoredHoney(entityReference);
+                if (storedHoney != null && !storedHoney.isEmpty()) {
+                    blockEntity.clearStoredHoney(entityReference);
+                    int stored = 0;
+                    for (int honey : storedHoney) stored += honey;
+                    ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + stored);
+                    player.displayClientMessage(Component.literal("You dug out §e" + HoneyUtils.HONEY_FORMAT.format(stored) + "§r honey left over from when you were gone."), false);
+                }
+            }
+        }
+        return super.useWithoutItem(state, level, pos, player, hitResult);
+    }
+
+    @Override
+    protected RenderShape getRenderShape(BlockState state) {
+        return RenderShape.INVISIBLE;
+    }
+
+//    @Override
+//    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext context) {
+//        return SHAPE;
+//    }
+
+    @Nullable
+    @Override
+    public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
+        return new HoneyConverterBlockEntity(pos, state);
+    }
+
+    @Nullable
+    @Override
+    public <T extends BlockEntity> BlockEntityTicker<T> getTicker(Level level, BlockState state, BlockEntityType<T> blockEntityType) {
+        return createTickerHelper(blockEntityType, ModBlockEntities.HONEY_CONVERTER, (l, blockPos, blockState, blockEntity) -> blockEntity.tick(l, blockPos, blockState));
+    }
+
+    @Override
+    protected boolean propagatesSkylightDown(BlockState state) {
+        return false;
+    }
+}
