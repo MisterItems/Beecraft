@@ -99,13 +99,9 @@ public class HoneyConverterBlockEntity extends BlockEntity {
                 RunningHoneyConversion conversion = playerConversions.current;
                 if (conversion.finishTime <= gameTime) {
                     Player player = entityReference.getEntity(level, Player.class);
-                    if (player != null) {
-                        System.out.println("ONLINE: " + conversion.amount);
+                    if (player != null)
                         ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + conversion.amount);
-                    } else {
-                        System.out.println("STORED: " + conversion.amount);
-                        storeHoney(entityReference, conversion.amount);
-                    }
+                    else storeHoney(entityReference, conversion.amount);
                     playerConversions.current = null;
                     changed = true;
                 }

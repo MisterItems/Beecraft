@@ -40,8 +40,9 @@ public abstract class GuiMixin {
             Profiler.get().push("honeyOverlay");
             guiGraphics.pose().pushMatrix();
             guiGraphics.pose().translate((float) (guiGraphics.guiWidth() / 2), 16);
-            int k = font.width(honeyString);
-            guiGraphics.drawStringWithBackdrop(font, Component.literal("Honey: ").append(Component.literal(honeyString).withStyle(ChatFormatting.YELLOW)), -k / 2, -4, k, -1);
+            Component component = Component.literal("Honey: ").append(Component.literal(honeyString).withStyle(ChatFormatting.YELLOW));
+            int k = font.width(component);
+            guiGraphics.drawStringWithBackdrop(font, component, -k / 2, -4, k, -1);
             guiGraphics.pose().popMatrix();
             Profiler.get().pop();
         }

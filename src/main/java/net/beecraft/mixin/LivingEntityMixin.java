@@ -34,8 +34,13 @@ public abstract class LivingEntityMixin {
                     if (cur.equals(itemEntity.getItem()) && cur.getCount() < cur.getMaxStackSize() && itemEntity.getItem().getCount() == 1) {
                         cur.setCount(cur.getCount() + 1);
                         setItemInHand(InteractionHand.MAIN_HAND, cur);
-                    } else if (!player.getInventory().add(itemEntity.getItem())) return original.call(instance, entity);
-                } else setItemInHand(InteractionHand.MAIN_HAND, itemEntity.getItem());
+                    } else if (!player.getInventory().add(itemEntity.getItem()))
+                        return original.call(instance, entity);
+                } else if (!player.getInventory().add(itemEntity.getItem())) {
+                    if (player.containerMenu != null)
+                        player.containerMenu.setCarried(itemEntity.getItem());
+                    else return original.call(instance, entity);
+                }
             return false;
         }
         return original.call(instance, entity);

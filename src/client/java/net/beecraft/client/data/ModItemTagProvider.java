@@ -28,6 +28,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.WARP_WAND)
                 .add(ModItems.SMALL_DIAMOND_KEY)
                 .add(ModItems.LARGE_DIAMOND_KEY)
+                .add(ModItems.HONEY_PACK)
         ;
         valueLookupBuilder(ModItemTags.TELEKINETIC)
                 .addTag(ModItemTags.UNDROPPABLE)
