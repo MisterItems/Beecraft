@@ -16,6 +16,7 @@
     "LayerDefinitionsMixin",
     "ParticleEngineMixin",
     "SlotWrapperMixin",
+    "SpecialModelRenderersMixin",
     "TitleScreenMixin"
   ],
   "injectors": {

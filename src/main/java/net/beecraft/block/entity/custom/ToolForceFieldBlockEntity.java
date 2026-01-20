@@ -16,12 +16,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.TagValueOutput;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
-import org.jetbrains.annotations.Nullable;
 import org.slf4j.Logger;
 
+import java.util.ArrayList;
+import java.util.List;
+
 public class ToolForceFieldBlockEntity extends BlockEntity {
-    @Nullable
-    private Holder<Item> tool = null;
+    private final List<Holder<Item>> tools = new ArrayList<>();
 
     public ToolForceFieldBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.TOOL_FORCE_FIELD, pos, blockState);
@@ -31,25 +32,28 @@ public class ToolForceFieldBlockEntity extends BlockEntity {
         super(type, pos, blockState);
     }
 
-    @Nullable
-    public Holder<Item> getTool() {
-        return tool;
+    public List<Holder<Item>> getTools() {
+        return tools;
     }
 
-    public void setTool(Holder<Item> tool) {
-        this.tool = tool;
+    public void addTool(Holder<Item> item) {
+        tools.add(item);
+        setChanged();
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (tool != null) output.store("tool", Item.CODEC, tool);
+        if (!tools.isEmpty()) output.store("tools", Item.CODEC.listOf(), tools);
     }
 
     @Override
     protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
-        input.read("tool", Item.CODEC).ifPresent(value -> tool = value);
+        input.read("tools", Item.CODEC.listOf()).ifPresent(value -> {
+            tools.clear();
+            tools.addAll(value);
+        });
     }
 
     @Override
@@ -67,8 +71,8 @@ public class ToolForceFieldBlockEntity extends BlockEntity {
     private static final Logger LOGGER = LogUtils.getLogger();
 
     public void saveSynched(CompoundTag tag) {
-        if (tool != null) try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(LOGGER)) {
-            new TagValueOutput(scopedCollector.forChild(problemPath()), NbtOps.INSTANCE, tag).store("tool", Item.CODEC, tool);
+        if (!tools.isEmpty()) try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(LOGGER)) {
+            new TagValueOutput(scopedCollector.forChild(problemPath()), NbtOps.INSTANCE, tag).store("tools", Item.CODEC.listOf(), tools);
         }
     }
 }

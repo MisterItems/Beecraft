@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.blockentity;
+package net.beecraft.client.renderer.honeyconverter;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 import net.minecraft.network.chat.Component;

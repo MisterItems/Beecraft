@@ -22,6 +22,8 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
+
 public class ToolForceFieldBlock extends BaseEntityBlock {
     public static final MapCodec<ToolForceFieldBlock> CODEC = simpleCodec(ToolForceFieldBlock::new);
 
@@ -38,8 +40,8 @@ public class ToolForceFieldBlock extends BaseEntityBlock {
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (context instanceof EntityCollisionContext entityContext) {
             if (level.getBlockEntity(pos) instanceof ToolForceFieldBlockEntity blockEntity) {
-                Holder<Item> tool = blockEntity.getTool();
-                if (tool == null || entityContext.isHoldingItem(tool.value())) return Shapes.empty();
+                List<Holder<Item>> tools = blockEntity.getTools();
+                if (tools.isEmpty() || tools.stream().anyMatch(tool -> entityContext.isHoldingItem(tool.value()))) return Shapes.empty();
             }
         }
         return Shapes.block();
@@ -48,7 +50,7 @@ public class ToolForceFieldBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
         if (player.getAbilities().instabuild && hand == InteractionHand.MAIN_HAND && !stack.isEmpty() && level.getBlockEntity(pos) instanceof ToolForceFieldBlockEntity blockEntity)
-            blockEntity.setTool(stack.getItemHolder());
+            blockEntity.addTool(stack.getItemHolder());
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 

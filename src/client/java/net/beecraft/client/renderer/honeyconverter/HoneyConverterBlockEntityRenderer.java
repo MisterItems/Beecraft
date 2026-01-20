@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.blockentity;
+package net.beecraft.client.renderer.honeyconverter;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.beecraft.Beecraft;
@@ -17,7 +17,6 @@ import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.client.resources.model.MaterialSet;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
@@ -29,11 +28,9 @@ import org.jspecify.annotations.Nullable;
 @Environment(EnvType.CLIENT)
 public final class HoneyConverterBlockEntityRenderer implements BlockEntityRenderer<HoneyConverterBlockEntity, HoneyConverterRenderState> {
     public static final Identifier TEXTURE = Beecraft.id("textures/entity/honey_converter/honey_converter.png");
-    private final MaterialSet materials;
     private final HoneyConverterModel model;
 
     public HoneyConverterBlockEntityRenderer(BlockEntityRendererProvider.Context context) {
-        materials = context.materials();
         model = new HoneyConverterModel(context.bakeLayer(ModModelLayers.HONEY_CONVERTER));
     }
 

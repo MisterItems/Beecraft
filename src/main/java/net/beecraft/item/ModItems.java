@@ -46,6 +46,7 @@ public class ModItems {
     public static final Item TOKEN = registerBlock(ModBlocks.TOKEN, (block, properties) -> new PropertyDescriptionItem<>(block, properties, TokenBlock.TYPE));
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
     public static final Item TOOL_FORCE_FIELD = registerBlock(ModBlocks.TOOL_FORCE_FIELD);
+    public static final Item HONEY_CONVERTER = registerBlock(ModBlocks.HONEY_CONVERTER);
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,

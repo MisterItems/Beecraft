@@ -32,6 +32,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.TOKEN, "Token");
         builder.add(ModBlocks.BEE_FORCE_FIELD, "Bee Force Field");
         builder.add(ModBlocks.TOOL_FORCE_FIELD, "Tool Force Field");
+        builder.add(ModBlocks.HONEY_CONVERTER, "Honey Converter");
 
         builder.add(ModItems.POLLEN_BLOCK, "Pollen");
         //TOOLS

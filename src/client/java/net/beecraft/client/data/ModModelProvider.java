@@ -6,6 +6,7 @@ import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.custom.RedstoneLayerBlock;
 import net.beecraft.block.custom.SlimeLayerBlock;
 import net.beecraft.block.custom.TokenBlock;
+import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
@@ -18,6 +19,9 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -38,6 +42,16 @@ public class ModModelProvider extends FabricModelProvider {
 
         generator.createAirLikeBlock(ModBlocks.BEE_FORCE_FIELD, ModItems.BEE_FORCE_FIELD);
         generator.createAirLikeBlock(ModBlocks.TOOL_FORCE_FIELD, ModItems.TOOL_FORCE_FIELD);
+
+        createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
+    }
+
+    public void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {
+        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(ModelTemplates.PARTICLE_ONLY.create(block, TextureMapping.particle(particle), generator.modelOutput))));
+        Item item = block.asItem();
+        Identifier modelLocation = ModModelTemplates.HONEY_CONVERTER.create(item, TextureMapping.particle(particle), generator.modelOutput);
+        ItemModel.Unbaked unbaked = ItemModelUtils.specialModel(modelLocation, new HoneyConverterSpecialRenderer.Unbaked());
+        generator.itemModelOutput.accept(item, unbaked);
     }
 
     @Override

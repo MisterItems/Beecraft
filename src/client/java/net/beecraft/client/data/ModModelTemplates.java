@@ -80,6 +80,8 @@ public class ModModelTemplates {
 
     public static final ModelTemplate TOKEN = create("template_token", TextureSlot.ALL);
 
+    public static final ModelTemplate HONEY_CONVERTER = create("template_honey_converter", TextureSlot.PARTICLE);
+
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);
     }
