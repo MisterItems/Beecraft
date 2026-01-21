@@ -97,6 +97,15 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
+    public static final Block HONEY_ATM = register("honey_atm",
+            HoneyATMBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_YELLOW)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .sound(SoundType.WOOD)
+                    .noOcclusion()
+    );
+
     /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

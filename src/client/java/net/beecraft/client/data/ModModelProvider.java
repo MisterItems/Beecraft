@@ -2,10 +2,7 @@ package net.beecraft.client.data;
 
 import net.beecraft.Beecraft;
 import net.beecraft.block.*;
-import net.beecraft.block.custom.PollenBlock;
-import net.beecraft.block.custom.RedstoneLayerBlock;
-import net.beecraft.block.custom.SlimeLayerBlock;
-import net.beecraft.block.custom.TokenBlock;
+import net.beecraft.block.custom.*;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -22,6 +19,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.Half;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -44,14 +42,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.createAirLikeBlock(ModBlocks.TOOL_FORCE_FIELD, ModItems.TOOL_FORCE_FIELD);
 
         createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
-    }
-
-    public void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {
-        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(ModelTemplates.PARTICLE_ONLY.create(block, TextureMapping.particle(particle), generator.modelOutput))));
-        Item item = block.asItem();
-        Identifier modelLocation = ModModelTemplates.HONEY_CONVERTER.create(item, TextureMapping.particle(particle), generator.modelOutput);
-        ItemModel.Unbaked unbaked = ItemModelUtils.specialModel(modelLocation, new HoneyConverterSpecialRenderer.Unbaked());
-        generator.itemModelOutput.accept(item, unbaked);
+        createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
     }
 
     @Override
@@ -298,6 +289,49 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
+    }
+
+    private void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {
+        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(block, BlockModelGenerators.plainVariant(ModelTemplates.PARTICLE_ONLY.create(block, TextureMapping.particle(particle), generator.modelOutput))));
+        Item item = block.asItem();
+        Identifier modelLocation = ModModelTemplates.HONEY_CONVERTER.create(item, TextureMapping.particle(particle), generator.modelOutput);
+        ItemModel.Unbaked unbaked = ItemModelUtils.specialModel(modelLocation, new HoneyConverterSpecialRenderer.Unbaked());
+        generator.itemModelOutput.accept(item, unbaked);
+    }
+
+    private void createHoneyAtm(BlockModelGenerators generator, Block block, Block particle) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(HoneyATMBlock.HALF)
+                        .generate((half) -> {
+                            Identifier resourceLocation = switch (half) {
+                                case BOTTOM -> {
+                                    TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block, "_tap")).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle));
+                                    yield ModModelTemplates.HONEY_ATM_TAP.createWithSuffix(block, "_tap", textureMapping, generator.modelOutput);
+                                }
+                                case TOP -> {
+                                    TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block, "_slot")).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle));
+                                    yield ModModelTemplates.HONEY_ATM_SLOT.createWithSuffix(block, "_slot", textureMapping, generator.modelOutput);
+                                }
+                            };
+                            return BlockModelGenerators.plainVariant(resourceLocation);
+                        })
+                ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        createHoneyAtmItem(generator);
+    }
+
+    private void createHoneyAtmItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.HONEY_ATM, "_tap"));
+        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        for (Half half : HoneyATMBlock.HALF.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(ModBlocks.HONEY_ATM, "_" + switch (half) {
+                        case BOTTOM -> "tap";
+                        case TOP -> "slot";
+                    })
+            );
+            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(HoneyATMBlock.HALF.getName(half)), unbaked));
+        }
+        generator.itemModelOutput.accept(ModItems.HONEY_ATM, ItemModelUtils.select(new ItemBlockState(HoneyATMBlock.HALF.getName()), defaultModel, typeSwitch));
     }
 
     private void createPollen(BlockModelGenerators generator) {

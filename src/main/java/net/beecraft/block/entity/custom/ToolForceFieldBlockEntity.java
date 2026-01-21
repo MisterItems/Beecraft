@@ -18,11 +18,11 @@ import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import org.slf4j.Logger;
 
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 
 public class ToolForceFieldBlockEntity extends BlockEntity {
-    private final List<Holder<Item>> tools = new ArrayList<>();
+    private final Set<Holder<Item>> tools = new HashSet<>();
 
     public ToolForceFieldBlockEntity(BlockPos pos, BlockState blockState) {
         super(ModBlockEntities.TOOL_FORCE_FIELD, pos, blockState);
@@ -32,19 +32,24 @@ public class ToolForceFieldBlockEntity extends BlockEntity {
         super(type, pos, blockState);
     }
 
-    public List<Holder<Item>> getTools() {
+    public Set<Holder<Item>> getTools() {
         return tools;
     }
 
     public void addTool(Holder<Item> item) {
         tools.add(item);
         setChanged();
+        if (level != null) {
+            BlockPos pos = getBlockPos();
+            BlockState state = getBlockState();
+            level.sendBlockUpdated(pos, state, state, 2);
+        }
     }
 
     @Override
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
-        if (!tools.isEmpty()) output.store("tools", Item.CODEC.listOf(), tools);
+        if (!tools.isEmpty()) output.store("tools", Item.CODEC.listOf(), tools.stream().toList());
     }
 
     @Override
@@ -72,7 +77,7 @@ public class ToolForceFieldBlockEntity extends BlockEntity {
 
     public void saveSynched(CompoundTag tag) {
         if (!tools.isEmpty()) try (ProblemReporter.ScopedCollector scopedCollector = new ProblemReporter.ScopedCollector(LOGGER)) {
-            new TagValueOutput(scopedCollector.forChild(problemPath()), NbtOps.INSTANCE, tag).store("tools", Item.CODEC.listOf(), tools);
+            new TagValueOutput(scopedCollector.forChild(problemPath()), NbtOps.INSTANCE, tag).store("tools", Item.CODEC.listOf(), tools.stream().toList());
         }
     }
 }

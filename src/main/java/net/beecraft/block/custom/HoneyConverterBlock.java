@@ -7,7 +7,15 @@ import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.HoneyUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.ItemParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
@@ -44,6 +52,11 @@ public class HoneyConverterBlock extends BaseEntityBlock {
                 for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
                     Integer pollen = itemStack.get(ModComponents.POLLEN);
                     if (pollen != null) {
+                        ItemStack particleStack = itemStack.copy();
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BEEHIVE_ENTER), SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.5F, 1.0F, level.random.nextLong());
+                        ((ServerPlayer) player).connection.send(soundPacket);
+                        ((ServerLevel) level).sendParticles(((ServerPlayer) player), new ItemParticleOption(ParticleTypes.ITEM, particleStack), true, true, pos.getX() + 0.5F, pos.getY() + 1.1F, pos.getZ() + 0.5F, 10, 0.1, 0.1, 0.1, 0.05);
+
                         int totalPollen = pollen * itemStack.getCount();
                         itemStack.setCount(0);
                         blockEntity.processPollen(entityReference, 20, totalPollen);
@@ -60,18 +73,13 @@ public class HoneyConverterBlock extends BaseEntityBlock {
                 }
             }
         }
-        return super.useWithoutItem(state, level, pos, player, hitResult);
+        return InteractionResult.SUCCESS;
     }
 
     @Override
     protected RenderShape getRenderShape(BlockState state) {
         return RenderShape.INVISIBLE;
     }
-
-//    @Override
-//    protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext context) {
-//        return SHAPE;
-//    }
 
     @Nullable
     @Override
@@ -87,6 +95,6 @@ public class HoneyConverterBlock extends BaseEntityBlock {
 
     @Override
     protected boolean propagatesSkylightDown(BlockState state) {
-        return false;
+        return true;
     }
 }

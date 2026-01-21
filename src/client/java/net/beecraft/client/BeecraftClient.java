@@ -11,6 +11,7 @@ import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRend
 import net.beecraft.client.renderer.honeyconverter.TokenBlockEntityRenderer;
 import net.beecraft.client.renderer.sprout.SproutModel;
 import net.beecraft.client.renderer.sprout.SproutRenderer;
+import net.beecraft.client.screen.HoneyAtmScreen;
 import net.beecraft.client.screen.HoneyPackScreen;
 import net.beecraft.client.screen.TradeScreen;
 import net.beecraft.entity.ModEntities;
@@ -42,6 +43,7 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
         MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);
+        MenuScreens.register(ModMenuType.HONEY_ATM, HoneyAtmScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);
@@ -55,10 +57,6 @@ public class BeecraftClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.SPROUT, SproutRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TOKEN, TokenBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer::new);
-
-//        ParaphernaliaModelSet<LayerDefinition> set = createParaphernaliaMeshSet(HumanoidModel::createBaseArmorMesh, PARAPHERNALIA_DEFORMATION).map(meshDefinition -> LayerDefinition.create(meshDefinition, 64, 32));
-//        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PLAYER_PARAPHERNALIA.belt(), set::belt);
-//        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PLAYER_PARAPHERNALIA.gloves(), set::gloves);
 
         initNetworking();
     }

@@ -76,7 +76,6 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
 
     @Override
     public void render(GuiGraphics guiGraphics, int i, int j, float f) {
-        renderBackground(guiGraphics, i, j, f);
         super.render(guiGraphics, i, j, f);
         renderTooltip(guiGraphics, i, j);
     }
@@ -91,7 +90,7 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
     @Environment(EnvType.CLIENT)
     public class IsAcceptedButton extends IconButton {
         protected IsAcceptedButton(int x, int y, int sourceX, int sourceY, int selectedX, int selectedY, int iconX, int iconY, Consumer<IconButton> onPress) {
-            super(x, y, sourceX, sourceY, selectedX, selectedY, iconX, iconY, onPress);
+            this(x, y, sourceX, sourceY, selectedX, selectedY, iconX, iconY, onPress, CommonComponents.EMPTY);
         }
 
         protected IsAcceptedButton(int x, int y, int sourceX, int sourceY, int selectedX, int selectedY, int iconX, int iconY, Consumer<IconButton> onPress, Component message) {
@@ -123,7 +122,7 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
     @Environment(EnvType.CLIENT)
     public class TradeAcceptButton extends IconButton {
         protected TradeAcceptButton(int x, int y, int sourceX, int sourceY, int selectedX, int selectedY, int iconX, int iconY, Consumer<IconButton> onPress) {
-            super(x, y, sourceX, sourceY, selectedX, selectedY, iconX, iconY, onPress);
+            this(x, y, sourceX, sourceY, selectedX, selectedY, iconX, iconY, onPress, CommonComponents.EMPTY);
         }
 
         protected TradeAcceptButton(int x, int y, int sourceX, int sourceY, int selectedX, int selectedY, int iconX, int iconY, Consumer<IconButton> onPress, Component message) {

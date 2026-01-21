@@ -5,10 +5,7 @@ import net.beecraft.block.PollenType;
 import net.beecraft.block.RedstoneType;
 import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
-import net.beecraft.block.custom.PollenBlock;
-import net.beecraft.block.custom.RedstoneLayerBlock;
-import net.beecraft.block.custom.SlimeLayerBlock;
-import net.beecraft.block.custom.TokenBlock;
+import net.beecraft.block.custom.*;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -16,6 +13,7 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.properties.Half;
 
 public class ModCreativeModeTabs {
     public static final ResourceKey<CreativeModeTab> BEECRAFT_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft"));
@@ -37,6 +35,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.SEEDLING);
                         output.accept(ModItems.BEE_FORCE_FIELD);
                         output.accept(ModItems.TOOL_FORCE_FIELD);
+                        output.accept(ModItems.HONEY_CONVERTER);
+                        for (Half half : HoneyATMBlock.HALF.getPossibleValues())
+                            output.accept(HoneyATMBlock.itemStack(new ItemStack(ModItems.HONEY_ATM), half));
 
                         output.accept(ModItems.SCOOPER);
                         output.accept(ModItems.RAKE);

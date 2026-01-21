@@ -111,7 +111,7 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
 //
 //            renderPass.drawMultipleIndexed(arrayList, null, null, Collections.emptyList(), this);
 //        }
-
+        poseStack.translate(-0.5F, 0.0F, -0.5F);
         nodeCollector.submitCustomGeometry(poseStack, ModRenderTypes.SPROUT_BORDER.apply(BORDER), (pose, vertexConsumer) -> {
             float minX = (float) (BOUNDS.minX);
             float minY = 0.0F;

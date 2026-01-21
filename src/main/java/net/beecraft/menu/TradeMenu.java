@@ -170,10 +170,12 @@ public class TradeMenu extends AbstractContainerMenu {
         return false;
     }
 
+    @Nullable
     private Player getTradeulous() {
         return tradeData == null ? null : isSelf ? tradeData.tradeulous : tradeData.player;
     }
 
+    @Nullable
     private Player getPlayer() {
         return tradeData == null ? null : isSelf ? tradeData.player : tradeData.tradeulous;
     }

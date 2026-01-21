@@ -2,32 +2,21 @@ package net.beecraft.item;
 
 import net.beecraft.Beecraft;
 import net.beecraft.block.ModBlocks;
-import net.beecraft.block.custom.RedstoneLayerBlock;
-import net.beecraft.block.custom.SeedlingBlock;
-import net.beecraft.block.custom.SlimeLayerBlock;
-import net.beecraft.block.custom.TokenBlock;
+import net.beecraft.block.custom.*;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
-import net.beecraft.entity.equipment.ParaphernaliaSlotGroup;
 import net.beecraft.food.ModFoods;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.component.ModConsumables;
 import net.beecraft.item.custom.*;
-import net.beecraft.mixingainsboro.ModItemAttributeEntry;
-import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.EquipmentSlotGroup;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemContainerContents;
 import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
@@ -47,6 +36,7 @@ public class ModItems {
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
     public static final Item TOOL_FORCE_FIELD = registerBlock(ModBlocks.TOOL_FORCE_FIELD);
     public static final Item HONEY_CONVERTER = registerBlock(ModBlocks.HONEY_CONVERTER);
+    public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.HALF));
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
@@ -683,12 +673,6 @@ public class ModItems {
                     "§7There is also a 10% chance to active a",
                     "§7token twice."
             )));
-
-    public static final Item MUSEUM_TALISMAN = registerItem("museum_talisman", properties -> new MuseumTalismanItem(properties,
-            List.of(
-                    ""
-            )));
-
 
     public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
             List.of("§7Worth 50 honey when used for crafting.")));
@@ -1428,15 +1412,15 @@ public class ModItems {
         return Registry.register(BuiltInRegistries.ITEM, resourceKey, item);
     }
 
-    public static ItemAttributeModifiers.Entry paraphernaliaAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, ParaphernaliaSlot slot) {
-        ItemAttributeModifiers.Entry entry = new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("paraphernalia." + slot.getSerializedName()), amount, operation), null);
-        ((ModItemAttributeEntry) (Object) entry).beecraft$setParaphernaliaSlot(ParaphernaliaSlotGroup.bySlot(slot));
-        return entry;
-    }
-
-    public static ItemAttributeModifiers.Entry equipmentAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, EquipmentSlot slot) {
-        return new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("equipment." + slot.getSerializedName()), amount, operation), EquipmentSlotGroup.bySlot(slot));
-    }
+//    public static ItemAttributeModifiers.Entry paraphernaliaAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, ParaphernaliaSlot slot) {
+//        ItemAttributeModifiers.Entry entry = new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("paraphernalia." + slot.getSerializedName()), amount, operation), null);
+//        ((ModItemAttributeEntry) (Object) entry).beecraft$setParaphernaliaSlot(ParaphernaliaSlotGroup.bySlot(slot));
+//        return entry;
+//    }
+//
+//    public static ItemAttributeModifiers.Entry equipmentAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, EquipmentSlot slot) {
+//        return new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("equipment." + slot.getSerializedName()), amount, operation), EquipmentSlotGroup.bySlot(slot));
+//    }
 
     public static void init() {
     }

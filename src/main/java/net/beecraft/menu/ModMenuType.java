@@ -13,18 +13,14 @@ import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
 public class ModMenuType {
-    public static final MenuType<HoneyPackMenu> HONEY_PACK = register("honeypack", HoneyPackMenu::new);
+    public static final MenuType<HoneyPackMenu> HONEY_PACK = register("honey_pack", HoneyPackMenu::new);
     public static final MenuType<WormholeMenu> WORMHOLE = register("wormhole", (i, inventory) -> {
         ItemStack mainHand = inventory.player.getItemInHand(InteractionHand.MAIN_HAND);
         ItemStack offHand = inventory.player.getItemInHand(InteractionHand.OFF_HAND);
         return new WormholeMenu(i, inventory, new SimpleContainer(54), 6, mainHand.is(ModItems.HONEY_WORMHOLE) ? mainHand : (offHand.is(ModItems.HONEY_WORMHOLE) ? offHand : null));
     });
-    public static final MenuType<MuseumTalismanMenu> MUSEUM_TALISMAN = register("museum_talisman", (i, inventory) -> {
-        ItemStack mainHand = inventory.player.getItemInHand(InteractionHand.MAIN_HAND);
-        ItemStack offHand = inventory.player.getItemInHand(InteractionHand.OFF_HAND);
-        return new MuseumTalismanMenu(i, inventory, new SimpleContainer(54), 6, mainHand.is(ModItems.HONEY_WORMHOLE) ? mainHand : (offHand.is(ModItems.HONEY_WORMHOLE) ? offHand : null));
-    });
     public static final MenuType<TradeMenu> TRADE = register("trade", TradeMenu::new);
+    public static final MenuType<HoneyAtmMenu> HONEY_ATM = register("honey_atm", HoneyAtmMenu::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> menuSupplier) {
         return Registry.register(BuiltInRegistries.MENU, Beecraft.id(name), new MenuType<>(menuSupplier, FeatureFlags.VANILLA_SET));

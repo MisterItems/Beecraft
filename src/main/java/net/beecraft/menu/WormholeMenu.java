@@ -22,7 +22,7 @@ public class WormholeMenu extends ChestMenu {
         this.itemStack = itemStack;
     }
 
-    public WormholeMenu(int i, Inventory inventory, SimpleContainer container, int j, ItemStack itemStack) {
+    public WormholeMenu(int i, Inventory inventory, SimpleContainer container, int j, @Nullable ItemStack itemStack) {
         this(ModMenuType.WORMHOLE, i, inventory, container, j, itemStack);
     }
 

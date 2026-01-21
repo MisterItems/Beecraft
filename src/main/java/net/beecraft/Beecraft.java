@@ -9,15 +9,22 @@ import net.beecraft.entity.ModEntityDataSerializers;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.menu.HoneyAtmMenu;
 import net.beecraft.menu.ModMenuType;
+import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.ModPackets;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.sound.ModSounds;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.command.v2.CommandRegistrationCallback;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricDefaultAttributeRegistry;
 import net.minecraft.resources.Identifier;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.bee.Bee;
+import net.minecraft.world.entity.player.Inventory;
+import net.minecraft.world.item.ItemStack;
 
 public class Beecraft implements ModInitializer {
     public static final String MOD_ID = "beecraft";
@@ -38,9 +45,102 @@ public class Beecraft implements ModInitializer {
         ModSounds.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> TradeCommand.register(dispatcher));
+
+        initNetworking();
     }
 
     public static Identifier id(String name) {
         return Identifier.fromNamespaceAndPath(MOD_ID, name);
+    }
+
+    public void initNetworking() {
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.ATM_CONDENSE, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (player.containerMenu instanceof HoneyAtmMenu) {
+                int amount = payload.amount();
+                condenseAmount(amount, player);
+            }
+        });
+        ServerPlayNetworking.registerGlobalReceiver(ModPackets.ATM_LIQUIFY, (payload, context) -> {
+            ServerPlayer player = context.player();
+            if (player.containerMenu instanceof HoneyAtmMenu) {
+                int amount = payload.amount();
+
+                long inventoryTotal = 0L;
+                for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
+                    if (itemStack.is(ModItems.CONDENSED_FIFTY_MILLION)) {
+                        inventoryTotal += 50_000_000L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    } else if (itemStack.is(ModItems.CONDENSED_ONE_MILLION)) {
+                        inventoryTotal += 1_000_000L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    } else if (itemStack.is(ModItems.CONDENSED_FIFTY_THOUSAND)) {
+                        inventoryTotal += 50_000L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    } else if (itemStack.is(ModItems.CONDENSED_ONE_THOUSAND)) {
+                        inventoryTotal += 1_000L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    } else if (itemStack.is(ModItems.CONDENSED_FIFTY)) {
+                        inventoryTotal += 50L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    }
+                }
+
+                amount = (int) Math.min(amount, inventoryTotal);
+
+                long newInvAmount = inventoryTotal - amount;
+
+                ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + amount);
+
+                condenseAmount(newInvAmount, player);
+            }
+        });
+    }
+
+    private static void condenseAmount(long amount, ServerPlayer player) {
+        amount = Math.min(amount, ((ModPlayer) player).beecraft$getHoney());
+        int requiredSpace = 0;
+
+        int fiftyM = (int) Math.floorDiv(amount, 50_000_000);
+        amount -= fiftyM * 50_000_000L;
+        requiredSpace += Mth.positiveCeilDiv(fiftyM, 64);
+
+        int oneM = (int) Math.floorDiv(amount, 1_000_000);
+        amount -= oneM * 1_000_000L;
+        requiredSpace += Mth.positiveCeilDiv(oneM, 64);
+
+        int fiftyK = (int) Math.floorDiv(amount, 50_000);
+        amount -= fiftyK * 50_000L;
+        requiredSpace += Mth.positiveCeilDiv(fiftyK, 64);
+
+        int oneK = (int) Math.floorDiv(amount, 1_000);
+        amount -= oneK * 1_000L;
+        requiredSpace += Mth.positiveCeilDiv(oneK, 64);
+
+        int fifty = (int) Math.floorDiv(amount, 50);
+        requiredSpace += Mth.positiveCeilDiv(fifty, 64);
+
+        if (requiredSpace <= 0) return;
+
+        Inventory inventory = player.getInventory();
+        for (ItemStack itemStack : inventory.getNonEquipmentItems())
+            if (itemStack.isEmpty() && --requiredSpace <= 0)
+                break;
+
+        if (requiredSpace > 0) return;
+
+        int total = fiftyM * 50_000_000
+                + oneM * 1_000_000
+                + fiftyK * 50_000
+                + oneK * 1_000
+                + fifty * 50;
+
+        ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() - total);
+
+        if (fiftyM > 0) inventory.add(new ItemStack(ModItems.CONDENSED_FIFTY_MILLION, fiftyM));
+        if (oneM > 0) inventory.add(new ItemStack(ModItems.CONDENSED_ONE_MILLION, oneM));
+        if (fiftyK > 0) inventory.add(new ItemStack(ModItems.CONDENSED_FIFTY_THOUSAND, fiftyK));
+        if (oneK > 0) inventory.add(new ItemStack(ModItems.CONDENSED_ONE_THOUSAND, oneK));
+        if (fifty > 0) inventory.add(new ItemStack(ModItems.CONDENSED_FIFTY, fifty));
     }
 }

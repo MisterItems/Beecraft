@@ -4,6 +4,7 @@ import com.mojang.serialization.MapCodec;
 import net.beecraft.block.entity.custom.ToolForceFieldBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.player.Player;
@@ -22,7 +23,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
-import java.util.List;
+import java.util.Set;
 
 public class ToolForceFieldBlock extends BaseEntityBlock {
     public static final MapCodec<ToolForceFieldBlock> CODEC = simpleCodec(ToolForceFieldBlock::new);
@@ -40,7 +41,7 @@ public class ToolForceFieldBlock extends BaseEntityBlock {
     protected VoxelShape getCollisionShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
         if (context instanceof EntityCollisionContext entityContext) {
             if (level.getBlockEntity(pos) instanceof ToolForceFieldBlockEntity blockEntity) {
-                List<Holder<Item>> tools = blockEntity.getTools();
+                Set<Holder<Item>> tools = blockEntity.getTools();
                 if (tools.isEmpty() || tools.stream().anyMatch(tool -> entityContext.isHoldingItem(tool.value()))) return Shapes.empty();
             }
         }
@@ -49,8 +50,15 @@ public class ToolForceFieldBlock extends BaseEntityBlock {
 
     @Override
     protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
-        if (player.getAbilities().instabuild && hand == InteractionHand.MAIN_HAND && !stack.isEmpty() && level.getBlockEntity(pos) instanceof ToolForceFieldBlockEntity blockEntity)
-            blockEntity.addTool(stack.getItemHolder());
+        if (player.getAbilities().instabuild && hand == InteractionHand.MAIN_HAND && !stack.isEmpty() && level.getBlockEntity(pos) instanceof ToolForceFieldBlockEntity blockEntity) {
+            if (!level.isClientSide()) {
+                blockEntity.addTool(stack.getItemHolder());
+                player.displayClientMessage(Component.literal("Contents:"), false);
+                for (Holder<Item> tool : blockEntity.getTools())
+                    player.displayClientMessage(tool.value().getName(), false);
+            }
+            return InteractionResult.SUCCESS;
+        }
         return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 

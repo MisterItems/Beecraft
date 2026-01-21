@@ -8,14 +8,23 @@ import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.ModCodecs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.protocol.Packet;
 import net.minecraft.network.protocol.game.ClientGamePacketListener;
 import net.minecraft.network.protocol.game.ClientboundBlockEntityDataPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.ExtraCodecs;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockState;
@@ -69,7 +78,7 @@ public class HoneyConverterBlockEntity extends BlockEntity {
     }
 
     public HoneyConverterBlockEntity(BlockPos pos, BlockState blockState) {
-        super(ModBlockEntities.HONEY_CONVERTER, pos, blockState);
+        this(ModBlockEntities.HONEY_CONVERTER, pos, blockState);
     }
 
     public HoneyConverterBlockEntity(BlockEntityType<?> type, BlockPos pos, BlockState blockState) {
@@ -99,9 +108,15 @@ public class HoneyConverterBlockEntity extends BlockEntity {
                 RunningHoneyConversion conversion = playerConversions.current;
                 if (conversion.finishTime <= gameTime) {
                     Player player = entityReference.getEntity(level, Player.class);
-                    if (player != null)
+                    if (player != null) {
                         ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + conversion.amount);
-                    else storeHoney(entityReference, conversion.amount);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BEEHIVE_EXIT), SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.5F, 1.0F, level.random.nextLong());
+                        ((ServerPlayer) player).connection.send(soundPacket);
+                        ((ServerLevel) level).sendParticles(((ServerPlayer) player), new BlockParticleOption(ParticleTypes.BLOCK, Blocks.HONEY_BLOCK.defaultBlockState()), true, true, pos.getX() + 0.5F, pos.getY() + 1.1F, pos.getZ() + 0.5F, 10, 0.1, 0.1, 0.1, 0.05);
+
+                    } else storeHoney(entityReference, conversion.amount);
+
                     playerConversions.current = null;
                     changed = true;
                 }

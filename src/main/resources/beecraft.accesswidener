@@ -29,3 +29,4 @@ accessible class net/minecraft/client/gui/screens/inventory/CreativeModeInventor
 accessible method net/minecraft/client/gui/components/AbstractWidget isValidClickButton (Lnet/minecraft/client/input/MouseButtonInfo;)Z
 accessible method net/minecraft/client/model/HumanoidModel createBaseArmorMesh (Lnet/minecraft/client/model/geom/builders/CubeDeformation;)Lnet/minecraft/client/model/geom/builders/MeshDefinition;
 accessible field net/minecraft/world/item/ItemCooldowns tickCount I
+accessible field net/minecraft/client/data/models/BlockModelGenerators ROTATION_HORIZONTAL_FACING Lnet/minecraft/client/data/models/blockstates/PropertyDispatch;
