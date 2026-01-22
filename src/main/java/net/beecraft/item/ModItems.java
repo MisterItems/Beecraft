@@ -690,7 +690,7 @@ public class ModItems {
     public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new DescriptionItem(properties,
             List.of("§7Used to magically pass to the Desert Field.")), new Item.Properties().stacksTo(1));
     public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new DescriptionItem(properties,
-            List.of("§7Used to magically pass to the Red Desert Field.")), new Item.Properties().stacksTo(1));
+            List.of("§7Used to magically pass to the Desert Field and the Red Desert Field.")), new Item.Properties().stacksTo(1));
 
     public static final Item BEE_SLOT_1 = registerItem("bee_slot_1", properties -> new BeeSlotItem(properties, 0,
             List.of("§7Consume to unlock the first hive slot inside of the Honey Pack.")));
