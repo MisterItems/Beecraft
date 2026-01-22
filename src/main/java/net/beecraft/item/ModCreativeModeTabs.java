@@ -166,6 +166,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.AUBERGINE);
                         output.accept(ModItems.SLIME_WAD);
 
+                        output.accept(ModItems.POMEGRANATE);
+                        output.accept(ModItems.PAPAYA);
+                        output.accept(ModItems.DRAGONFRUIT);
+                        output.accept(ModItems.STARFRUIT);
+                        output.accept(ModItems.RAMBUTAN);
+                        output.accept(ModItems.DURIAN);
+
                         output.accept(ModItems.OAK_APPLE_JAM);
                         output.accept(ModItems.APRICOT_JAM);
                         output.accept(ModItems.ELDERBERRY_JAM);

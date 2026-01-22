@@ -59,6 +59,13 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.BEANS)
                 .add(ModItems.PICKLE)
                 .add(ModItems.AUBERGINE)
+
+                .add(ModItems.POMEGRANATE)
+                .add(ModItems.PAPAYA)
+                .add(ModItems.DRAGONFRUIT)
+                .add(ModItems.STARFRUIT)
+                .add(ModItems.RAMBUTAN)
+                .add(ModItems.DURIAN)
         ;
         TagAppender<Item, Item> soulbound = valueLookupBuilder(ModItemTags.SOULBOUND);
         soulbound
