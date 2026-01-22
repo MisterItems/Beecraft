@@ -371,19 +371,19 @@ public class ModItems {
             new Item.Properties().stacksTo(1));
 
     public static final Item POLLEN = registerItem("pollen", properties -> new DescriptionItem(properties,
-                    List.of("§7Exchange pollen at the hive in stacks of 4 or 64.")),
+                    List.of("§7Can be exchanged at the hives for 1 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 1));
     public static final Item COMPRESSED_POLLEN = registerItem("compressed_pollen", properties -> new DescriptionItem(properties,
-                    List.of("§7Exchange compressed pollen at the hive in stacks of 4 or 64.")),
+                    List.of("§7Can be exchanged at the hives for 16 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 16));
     public static final Item SUPER_COMPRESSED_POLLEN = registerItem("super_compressed_pollen", properties -> new DescriptionItem(properties,
-                    List.of("§7Exchange super compressed pollen at the hive in stacks of 4 or 64.")),
+                    List.of("§7Can be exchanged at the hives for 256 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 256));
     public static final Item SUPER_DUPER_COMPRESSED_POLLEN = registerItem("super_duper_compressed_pollen", properties -> new DescriptionItem(properties,
-                    List.of("§7Exchange super duper compressed pollen at the hive in stacks of 4 or 64.")),
+                    List.of("§7Can be exchanged at the hives for 4,096 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 4096));
     public static final Item GOD_POLLEN = registerItem("god_pollen", properties -> new DescriptionItem(properties,
-                    List.of("§7Exchange god pollen at the hive in stacks of 4 or 64.")),
+                    List.of("§7Can be exchanged at the hives for 65,536 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 65536));
     //    public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
 //            List.of("§7Yummy honey, if you have this, the command is still processing.")));
@@ -1218,6 +1218,25 @@ public class ModItems {
             List.of("§7A aubergine, gotten in the Red Desert Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
+
+    public static final Item POMEGRANATE = registerItem("pomegranate", properties -> new DescriptionItem(properties,
+            List.of("§7A pomegranate, a rare fruit that can be obtained in",
+                    "§7the Plains, Birch and Taiga Fields.")));
+    public static final Item PAPAYA = registerItem("papaya", properties -> new DescriptionItem(properties,
+            List.of("§7A papaya, a rare fruit that can be obtained in",
+                    "§7the Dark Oak, Acacia and Azalea Fields.")));
+    public static final Item DRAGONFRUIT = registerItem("dragonfruit", properties -> new DescriptionItem(properties,
+            List.of("§7A dragonfruit, a rare fruit that can be obtained in",
+                    "§7the Jungle, Cherry and Bamboo Fields.")));
+    public static final Item STARFRUIT = registerItem("starfruit", properties -> new DescriptionItem(properties,
+            List.of("§7A starfruit, a rare fruit that can be obtained in",
+                    "§7the Mangrove, Mushroom and Volcano Fields.")));
+    public static final Item RAMBUTAN = registerItem("rambutan", properties -> new DescriptionItem(properties,
+            List.of("§7A rambutan, a rare fruit that can be obtained in",
+                    "§7the Pale Garden, Tundra and Ice Spikes Fields.")));
+    public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
+            List.of("§7A durian, a rare fruit that can be obtained in",
+                    "§7the Desert and Red Desert Fields.")));
 
     public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some oak apple jam, made from 64 oak apples.")));
