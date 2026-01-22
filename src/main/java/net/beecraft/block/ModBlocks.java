@@ -2,6 +2,7 @@ package net.beecraft.block;
 
 import net.beecraft.Beecraft;
 import net.beecraft.block.custom.*;
+import net.minecraft.SharedConstants;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -83,6 +84,7 @@ public class ModBlocks {
     public static final Block SEEDLING = register("seedling",
             SeedlingBlock::new,
             BlockBehaviour.Properties.of()
+                    .strength(1.5F)
                     .mapColor(MapColor.COLOR_LIGHT_GREEN)
                     .sound(SoundType.MOSS)
                     .noCollision()
@@ -91,6 +93,7 @@ public class ModBlocks {
     public static final Block HONEY_CONVERTER = register("honey_converter",
             HoneyConverterBlock::new,
             BlockBehaviour.Properties.of()
+                    .strength(-1.0F, SharedConstants.MAXIMUM_BLOCK_EXPLOSION_RESISTANCE)
                     .mapColor(MapColor.COLOR_YELLOW)
                     .instrument(NoteBlockInstrument.BASS)
                     .sound(SoundType.WOOD)
@@ -100,6 +103,7 @@ public class ModBlocks {
     public static final Block HONEY_ATM = register("honey_atm",
             HoneyATMBlock::new,
             BlockBehaviour.Properties.of()
+                    .strength(-1.0F, SharedConstants.MAXIMUM_BLOCK_EXPLOSION_RESISTANCE)
                     .mapColor(MapColor.COLOR_YELLOW)
                     .instrument(NoteBlockInstrument.BASS)
                     .sound(SoundType.WOOD)
