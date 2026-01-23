@@ -267,6 +267,13 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.AUBERGINE_JAM, "Aubergine Jam");
         builder.add(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, "Unusually Large Slime Chunk");
 
+        builder.add(ModItems.POMEGRANATE_JAM, "Pomegranate Jam");
+        builder.add(ModItems.PAPAYA_JAM, "Papaya Jam");
+        builder.add(ModItems.DRAGONFRUIT_JAM, "Dragonfruit Jam");
+        builder.add(ModItems.STARFRUIT_JAM, "Starfruit Jam");
+        builder.add(ModItems.RAMBUTAN_JAM, "Rambutan Jam");
+        builder.add(ModItems.DURIAN_JAM, "Durian Jam");
+
         builder.add(ModItems.WHITE_POWDER, "White Powder");
         builder.add(ModItems.YELLOW_POWDER, "Yellow Powder");
         builder.add(ModItems.GREEN_POWDER, "Green Powder");

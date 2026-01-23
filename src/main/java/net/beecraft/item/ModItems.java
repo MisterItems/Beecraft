@@ -448,11 +448,11 @@ public class ModItems {
     public static final Item POLLEN_COMPRESSOR = registerItem("pollen_compressor", properties -> new DescriptionItem(properties,
             List.of("§7Automatically compresses sixteen pollen into a compressed pollen.",
                     "§7Compressed pollen can be converted to honey at the hives",
-                    "§7just like normal pollen, in stacks of 4 or 64.")), new Item.Properties().stacksTo(1));
+                    "§7just like normal pollen.")), new Item.Properties().stacksTo(1));
     public static final Item SUPER_POLLEN_COMPRESSOR = registerItem("super_pollen_compressor", properties -> new DescriptionItem(properties,
             List.of("§7Automatically compresses sixteen compressed pollen into a super compressed pollen.",
                     "§7Super compressed pollen can be converted to honey at the hives",
-                    "§7just like normal pollen, in stacks of 4 or 64.")), new Item.Properties().stacksTo(1));
+                    "§7just like normal pollen.")), new Item.Properties().stacksTo(1));
     public static final Item MULTI_PURPOSE_COMPRESSOR = registerItem("multi_purpose_compressor", properties -> new DescriptionItem(properties,
             List.of("§7The ultimate inventory saver.",
                     "",
@@ -463,8 +463,7 @@ public class ModItems {
                     "§7Turns sixteen super compressed pollen to one super duper",
                     "§7compressed pollen.",
                     "",
-                    "§7Turns 64 of any fruit into its jam type.",
-                    "§7Condenses 64 honey into a honey jar"
+                    "§7Turns 64 of any fruit into its jam type."
             )), new Item.Properties().stacksTo(1));
     public static final Item ALL_PURPOSE_COMPRESSOR = registerItem("all_purpose_compressor", properties -> new DescriptionItem(properties,
             List.of("§7I didnt think it would go this far...",
@@ -478,15 +477,13 @@ public class ModItems {
                     "§7Turns sixteen super duper compressed pollen to one",
                     "§7god pollen.",
                     "",
-                    "§7Turns 64 of any fruit into its jam type.",
-                    "§7Condenses 64 honey into a honey jar",
-                    "§7Condenses 64 honey jars into a honey canister"
+                    "§7Turns 64 of any fruit into its jam type."
             )), new Item.Properties().stacksTo(1));
 
     public static final Item FRUIT_JAMMER = registerItem("fruit_jammer", properties -> new DescriptionItem(properties,
             List.of("§7Compresses fruits inside your inventory into jam.")));
     public static final Item HONEY_CONDENSER = registerItem("honey_condenser", properties -> new DescriptionItem(properties,
-            List.of("§7Condenses honey into jars")));
+            List.of("§7Condenses honey into jars, though that makes no sense.")));
 
     public static final Item STRENGTH_TALISMAN = registerItem("strength_talisman", properties -> new DescriptionItem(properties,
             List.of("§7A magical talisman, rewarded by the Coal Miner.",
@@ -1283,6 +1280,25 @@ public class ModItems {
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.",
                     "§7do whatever it takes to complete quests I guess.")));
+
+    public static final Item POMEGRANATE_JAM = registerItem("pomegranate_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some pomegranate jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item PAPAYA_JAM = registerItem("papaya_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some pomegranate jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item DRAGONFRUIT_JAM = registerItem("dragonfruit_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some dragonfruit jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item STARFRUIT_JAM = registerItem("starfruit_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some starfruit jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item RAMBUTAN_JAM = registerItem("rambutan_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some rambutan jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item DURIAN_JAM = registerItem("durian_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some durian jam, you might be able to use this",
+                    "§7to make some magical things.")));
 
     public static final Item WHITE_POWDER = registerItem("white_powder", properties -> new DescriptionItem(properties,
                     List.of("§7A little bit of white powder (don't ask for its exact recipe).",

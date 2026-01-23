@@ -193,6 +193,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.AUBERGINE_JAM);
                         output.accept(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
 
+                        output.accept(ModItems.POMEGRANATE_JAM);
+                        output.accept(ModItems.PAPAYA_JAM);
+                        output.accept(ModItems.DRAGONFRUIT_JAM);
+                        output.accept(ModItems.STARFRUIT_JAM);
+                        output.accept(ModItems.RAMBUTAN_JAM);
+                        output.accept(ModItems.DURIAN_JAM);
+
                         output.accept(ModItems.WHITE_POWDER);
                         output.accept(ModItems.YELLOW_POWDER);
                         output.accept(ModItems.GREEN_POWDER);
