@@ -15,10 +15,6 @@ import net.minecraft.util.RandomSource;
 public class SlimeParticle extends SingleQuadParticle {
     public SlimeParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, TextureAtlasSprite sprite) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed, sprite);
-        float f = this.random.nextFloat() * 0.1F + 0.2F;
-        this.rCol = f;
-        this.gCol = f;
-        this.bCol = f;
         this.setSize(0.02F, 0.02F);
         this.quadSize *= this.random.nextFloat() * 0.6F + 0.5F;
         this.xd *= 0.02;

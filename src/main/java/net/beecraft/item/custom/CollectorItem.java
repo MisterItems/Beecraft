@@ -70,7 +70,7 @@ public class CollectorItem extends DescriptionItem {
                 .add(
                         Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID, attackSpeed, AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.MAINHAND
                 )
-                .build());
+                .build()).stacksTo(1);
     }
 
     @Override
