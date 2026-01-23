@@ -535,13 +535,41 @@ public class ModItems {
                     "§7Also gives a small 5% chance to double token pickups."
             )));
 
-    public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new DescriptionItem(properties,
+    public static final Item IRISH_FAMINE_TALISMAN_OFF = registerItem("irish_famine_talisman_off", properties -> new FamineItem(properties,
             List.of("§7I can feel the hunger growing...",
                     "§7Grants an effect when inside your inventory.",
                     "§2Boosts stack with other talismans.",
                     "",
-                    "§7You can no longer get fruits from pollen.",
-                    "§cDo not leave this in your inventory accidentaly."
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You can get fruits, the talisman",
+                    "§7is inactive.",
+                    "§cDo not leave this in your inventory accidentally."
+            )));
+    public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new FamineItem(properties,
+            List.of("§7I can feel the hunger growing...",
+                    "§7Grants an effect when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You no longer get fruits, but still get",
+                    "§7rare fruits.",
+                    "§cDo not leave this in your inventory accidentally."
+            )));
+    public static final Item IRISH_FAMINE_TALISMAN_ALL = registerItem("irish_famine_talisman_all", properties -> new FamineItem(properties,
+            List.of("§7I can feel the hunger growing...",
+                    "§7Grants an effect when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You cannot drop fruits or rare",
+                    "§7fruits, worst famine of all...",
+                    "§cDo not leave this in your inventory accidentally."
             )));
 
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,

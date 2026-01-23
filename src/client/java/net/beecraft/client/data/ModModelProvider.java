@@ -112,7 +112,9 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK4, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WELL_FED_TALISMAN_MK5, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.IRISH_FAMINE_TALISMAN_OFF, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.IRISH_FAMINE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.IRISH_FAMINE_TALISMAN_ALL, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WEST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WEST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);

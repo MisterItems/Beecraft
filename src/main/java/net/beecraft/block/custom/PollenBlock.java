@@ -42,7 +42,6 @@ import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
-import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.List;
@@ -101,6 +100,7 @@ public class PollenBlock extends Block {
         int height = blockState.getValue(HEIGHT);
         float fruitChance = 0.02F;
         boolean irishFamine = false;
+        boolean rareIrishFamine = false;
 
         boolean instantConvert = false;
         RandomSource random = level.getRandom();
@@ -117,8 +117,10 @@ public class PollenBlock extends Block {
         };
         if (player instanceof ServerPlayer) {
             for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                if (item.is(ModItems.IRISH_FAMINE_TALISMAN))
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN) || item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL))
                     irishFamine = true;
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL))
+                    rareIrishFamine = true;
                 if (height < HEIGHT.max) {
                     if ((item.is(ModItems.STRENGTH_TALISMAN) && random.nextFloat() <= 0.40F))
                         number++;
@@ -724,18 +726,20 @@ public class PollenBlock extends Block {
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
             fruitChance *= 1.5F;
 
-        if (!irishFamine) {
-            Set<String> tags = player.getTags();
-            String selectedTag = null;
+        Set<String> tags = player.getTags();
+        String selectedTag = null;
 
-            for (int i = 1; i <= 18; i++) {
-                String tag = String.valueOf(i);
-                if (tags.contains(tag)) {
-                    selectedTag = tag;
-                    break;
-                }
+
+
+        for (int i = 1; i <= 18; i++) {
+            String tag = String.valueOf(i);
+            if (tags.contains(tag)) {
+                selectedTag = tag;
+                break;
             }
+        }
 
+        if (!irishFamine) {
             //normal fruits
             if (random.nextFloat() < fruitChance) {
                 ItemStack fruit = ItemStack.EMPTY;
@@ -764,7 +768,9 @@ public class PollenBlock extends Block {
                     popPlayerboundResource(level, blockPos, fruit, player);
                 }
             }
+        }
 
+        if (!rareIrishFamine){
             //rare fruits
             int playerBeeCount = 0;
             for (ItemStack item : ((ModPlayer)player).beecraft$getBees().items) {

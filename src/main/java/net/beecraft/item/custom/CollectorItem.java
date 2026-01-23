@@ -254,7 +254,7 @@ public class CollectorItem extends DescriptionItem {
             chance += 0.008F;
         if (livingEntity instanceof ServerPlayer player)
             for (ItemStack item : player.getInventory().getNonEquipmentItems())
-                if (item.is(ModItems.IRISH_FAMINE_TALISMAN)) {
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN) || item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL)) {
                     chance = -5F;
                 } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
                     chance += 0.0012F;
