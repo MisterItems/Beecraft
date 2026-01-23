@@ -267,6 +267,13 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.AUBERGINE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.POMEGRANATE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PAPAYA_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DRAGONFRUIT_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.STARFRUIT_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RAMBUTAN_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.DURIAN_JAM, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.WHITE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.YELLOW_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.GREEN_POWDER, ModelTemplates.FLAT_ITEM);
