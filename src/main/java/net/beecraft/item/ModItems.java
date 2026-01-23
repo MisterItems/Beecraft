@@ -741,6 +741,15 @@ public class ModItems {
                     new EffectBonus(ModMobEffects.COMPARING, 0),
                     new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             4));
+    public static final Item NETHERITE_TALISMAN = registerItem("netherite_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
+            List.of(List.of(
+                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
+            5));
 
 
     public static final Item POLLEN_HELMET = registerItem("pollen_helmet", properties -> new DescriptionItem(

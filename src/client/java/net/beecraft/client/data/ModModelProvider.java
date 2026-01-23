@@ -188,6 +188,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GOLD_TALISMAN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.DIAMOND_TALISMAN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EMERALD_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.NETHERITE_TALISMAN, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.BASIC_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HANK_BEE_ICON, ModelTemplates.FLAT_ITEM);
