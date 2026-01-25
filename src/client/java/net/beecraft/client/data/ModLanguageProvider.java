@@ -116,7 +116,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.WELL_FED_TALISMAN_MK4, "Well Fed Talisman MK4");
         builder.add(ModItems.WELL_FED_TALISMAN_MK5, "Well Fed Talisman MK5");
 
+        builder.add(ModItems.IRISH_FAMINE_TALISMAN_OFF, "Irish Famine Talisman");
         builder.add(ModItems.IRISH_FAMINE_TALISMAN, "Irish Famine Talisman");
+        builder.add(ModItems.IRISH_FAMINE_TALISMAN_ALL, "Irish Famine Talisman");
 
         builder.add(ModItems.WEST_TALISMAN_MK1, "West Talisman MK1");
         builder.add(ModItems.WEST_TALISMAN_MK2, "West Talisman MK2");
@@ -192,6 +194,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.GOLD_TALISMAN, "Gold Star Talisman");
         builder.add(ModItems.DIAMOND_TALISMAN, "Diamond Star Talisman");
         builder.add(ModItems.EMERALD_TALISMAN, "Emerald Star Talisman");
+        builder.add(ModItems.NETHERITE_TALISMAN, "Netherite Star Talisman");
 
         builder.add(ModItems.BASIC_BEE_ICON, "Basic Bee");
         builder.add(ModItems.HANK_BEE_ICON, "Hank Bee");

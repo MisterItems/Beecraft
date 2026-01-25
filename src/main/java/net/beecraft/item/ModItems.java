@@ -40,7 +40,7 @@ public class ModItems {
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
     public static final Item TOOL_FORCE_FIELD = registerBlock(ModBlocks.TOOL_FORCE_FIELD);
     public static final Item HONEY_CONVERTER = registerBlock(ModBlocks.HONEY_CONVERTER);
-    public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.HALF));
+    public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.PART));
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
@@ -539,13 +539,41 @@ public class ModItems {
                     "§7Also gives a small 5% chance to double token pickups."
             )));
 
-    public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new DescriptionItem(properties,
+    public static final Item IRISH_FAMINE_TALISMAN_OFF = registerItem("irish_famine_talisman_off", properties -> new FamineItem(properties,
             List.of("§7I can feel the hunger growing...",
                     "§7Grants an effect when inside your inventory.",
                     "§2Boosts stack with other talismans.",
                     "",
-                    "§7You can no longer get fruits from pollen.",
-                    "§cDo not leave this in your inventory accidentaly."
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You can get fruits, the talisman",
+                    "§7is inactive.",
+                    "§cDo not leave this in your inventory accidentally."
+            )));
+    public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new FamineItem(properties,
+            List.of("§7I can feel the hunger growing...",
+                    "§7Grants an effect when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You no longer get fruits, but still get",
+                    "§7rare fruits.",
+                    "§cDo not leave this in your inventory accidentally."
+            )));
+    public static final Item IRISH_FAMINE_TALISMAN_ALL = registerItem("irish_famine_talisman_all", properties -> new FamineItem(properties,
+            List.of("§7I can feel the hunger growing...",
+                    "§7Grants an effect when inside your inventory.",
+                    "§2Boosts stack with other talismans.",
+                    "",
+                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                    "§7talisman by right clicking it to disable it",
+                    "§7or enable it.",
+                    "§7Currently: You cannot drop fruits or rare",
+                    "§7fruits, worst famine of all...",
+                    "§cDo not leave this in your inventory accidentally."
             )));
 
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -745,6 +773,15 @@ public class ModItems {
                     new EffectBonus(ModMobEffects.COMPARING, 0),
                     new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             4));
+    public static final Item NETHERITE_TALISMAN = registerItem("netherite_talisman", properties -> new TalismanItem(properties,
+            List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
+            List.of(List.of(
+                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
+                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
+                    new EffectBonus(ModMobEffects.COMPARING, 0),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
+            5));
 
 
     public static final Item POLLEN_HELMET = registerItem("pollen_helmet", properties -> new DescriptionItem(

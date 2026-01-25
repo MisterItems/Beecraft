@@ -5,6 +5,7 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.RedstoneType;
 import net.beecraft.effect.ModMobEffects;
+import net.beecraft.entity.BeeType;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
@@ -99,6 +100,7 @@ public class PollenBlock extends Block {
         int height = blockState.getValue(heightProperty);
         float fruitChance = 0.02F;
         boolean irishFamine = false;
+        boolean rareIrishFamine = false;
 
         boolean instantConvert = false;
         RandomSource random = level.getRandom();
@@ -116,8 +118,10 @@ public class PollenBlock extends Block {
         };
         if (player instanceof ServerPlayer) {
             for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                if (item.is(ModItems.IRISH_FAMINE_TALISMAN))
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN) || item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL))
                     irishFamine = true;
+                if (item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL))
+                    rareIrishFamine = true;
                 if (height > heightProperty.min) {
                     if ((item.is(ModItems.STRENGTH_TALISMAN) && random.nextFloat() <= 0.40F))
                         number++;
@@ -722,46 +726,73 @@ public class PollenBlock extends Block {
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
             fruitChance *= 1.5F;
 
-        if (!irishFamine && random.nextFloat() < fruitChance) {
-            Set<String> tags = player.getTags();
-            ItemStack fruit = ItemStack.EMPTY;
-            if (tags.contains("1"))
-                fruit = new ItemStack(ModItems.OAK_APPLE, 1);
-            if (tags.contains("2"))
-                fruit = new ItemStack(ModItems.APRICOT, 1);
-            if (tags.contains("3"))
-                fruit = new ItemStack(ModItems.ELDERBERRIES, 1);
-            if (tags.contains("4"))
-                fruit = new ItemStack(ModItems.GRAPES, 1);
-            if (tags.contains("5"))
-                fruit = new ItemStack(ModItems.OLIVE, 1);
-            if (tags.contains("6"))
-                fruit = new ItemStack(ModItems.FIG, 1);
-            if (tags.contains("7"))
-                fruit = new ItemStack(ModItems.BANANA, 1);
-            if (tags.contains("8"))
-                fruit = new ItemStack(ModItems.CHERRIES, 1);
-            if (tags.contains("9"))
-                fruit = new ItemStack(ModItems.AVOCADO, 1);
-            if (tags.contains("10"))
-                fruit = new ItemStack(ModItems.RAISINS, 1);
-            if (tags.contains("11"))
-                fruit = new ItemStack(ModItems.SQUASH, 1);
-            if (tags.contains("12"))
-                fruit = new ItemStack(ModItems.GUAVA, 1);
-            if (tags.contains("13"))
-                fruit = new ItemStack(ModItems.MULTI_HYPHAE, 1);
-            if (tags.contains("14"))
-                fruit = new ItemStack(ModItems.PEAR, 1);
-            if (tags.contains("15"))
-                fruit = new ItemStack(ModItems.PLUM, 1);
-            if (tags.contains("16"))
-                fruit = new ItemStack(ModItems.BEANS, 1);
-            if (tags.contains("17"))
-                fruit = new ItemStack(ModItems.PICKLE, 1);
-            if (tags.contains("18"))
-                fruit = new ItemStack(ModItems.AUBERGINE, 1);
-            popPlayerboundResource(level, blockPos, fruit, player);
+        Set<String> tags = player.getTags();
+        String selectedTag = null;
+
+
+
+        for (int i = 1; i <= 18; i++) {
+            String tag = String.valueOf(i);
+            if (tags.contains(tag)) {
+                selectedTag = tag;
+                break;
+            }
+        }
+
+        if (!irishFamine) {
+            //normal fruits
+            if (random.nextFloat() < fruitChance) {
+                ItemStack fruit = ItemStack.EMPTY;
+
+                if (selectedTag != null) {
+                    switch (selectedTag) {
+                        case "1" -> fruit = new ItemStack(ModItems.OAK_APPLE, 1);
+                        case "2" -> fruit = new ItemStack(ModItems.APRICOT, 1);
+                        case "3" -> fruit = new ItemStack(ModItems.ELDERBERRIES, 1);
+                        case "4" -> fruit = new ItemStack(ModItems.GRAPES, 1);
+                        case "5" -> fruit = new ItemStack(ModItems.OLIVE, 1);
+                        case "6" -> fruit = new ItemStack(ModItems.FIG, 1);
+                        case "7" -> fruit = new ItemStack(ModItems.BANANA, 1);
+                        case "8" -> fruit = new ItemStack(ModItems.CHERRIES, 1);
+                        case "9" -> fruit = new ItemStack(ModItems.AVOCADO, 1);
+                        case "10" -> fruit = new ItemStack(ModItems.RAISINS, 1);
+                        case "11" -> fruit = new ItemStack(ModItems.SQUASH, 1);
+                        case "12" -> fruit = new ItemStack(ModItems.GUAVA, 1);
+                        case "13" -> fruit = new ItemStack(ModItems.MULTI_HYPHAE, 1);
+                        case "14" -> fruit = new ItemStack(ModItems.PEAR, 1);
+                        case "15" -> fruit = new ItemStack(ModItems.PLUM, 1);
+                        case "16" -> fruit = new ItemStack(ModItems.BEANS, 1);
+                        case "17" -> fruit = new ItemStack(ModItems.PICKLE, 1);
+                        case "18" -> fruit = new ItemStack(ModItems.AUBERGINE, 1);
+                    }
+                    popPlayerboundResource(level, blockPos, fruit, player);
+                }
+            }
+        }
+
+        if (!rareIrishFamine){
+            //rare fruits
+            int playerBeeCount = 0;
+            for (ItemStack item : ((ModPlayer)player).beecraft$getBees().items) {
+                BeeType type = BeeType.BY_ICON.get(item.getItem());
+                if (type != null && !type.ignoreCount) playerBeeCount++;
+            }
+
+            if (playerBeeCount >= 9 && random.nextFloat() < fruitChance / 100) {
+                ItemStack rareFruit = ItemStack.EMPTY;
+
+                if (selectedTag != null) {
+                    switch (selectedTag) {
+                        case "1", "2", "3" -> rareFruit = new ItemStack(ModItems.POMEGRANATE, 1);
+                        case "4", "5", "6" -> rareFruit = new ItemStack(ModItems.PAPAYA, 1);
+                        case "7", "8", "9" -> rareFruit = new ItemStack(ModItems.DRAGONFRUIT, 1);
+                        case "10", "11", "12" -> rareFruit = new ItemStack(ModItems.STARFRUIT, 1);
+                        case "13", "14", "15" -> rareFruit = new ItemStack(ModItems.RAMBUTAN, 1);
+                        case "17", "18" -> rareFruit = new ItemStack(ModItems.DURIAN, 1);
+                    }
+                    popPlayerboundResource(level, blockPos, rareFruit, player);
+                }
+            }
         }
 
         if (random.nextFloat() < (fruitChance / 2))

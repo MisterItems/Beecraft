@@ -94,8 +94,9 @@ public class ModModelTemplates {
 
     public static final ModelTemplate HONEY_CONVERTER = create("template_honey_converter", TextureSlot.PARTICLE);
 
-    public static final ModelTemplate HONEY_ATM_TAP = create("template_honey_atm_tap", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
-    public static final ModelTemplate HONEY_ATM_SLOT = create("template_honey_atm_slot", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
+    public static final ModelTemplate HONEY_ATM_TOP = create("template_honey_atm_top", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
+    public static final ModelTemplate HONEY_ATM_BOTTOM = create("template_honey_atm_bottom", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
+    public static final ModelTemplate HONEY_ATM_SIDE = create("template_honey_atm_side", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
 
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);
