@@ -277,7 +277,7 @@ public class CollectorItem extends DescriptionItem {
             }
         }
 
-        if (blockState.is(ModBlocks.POLLEN))
+        if (blockState.getBlock() instanceof PollenBlock)
             if (level.getRandom().nextFloat() <= chance) {
                 Set<String> tags = livingEntity.getTags();
                 whatSeedlingTag(level, blockPos, tags, "1");

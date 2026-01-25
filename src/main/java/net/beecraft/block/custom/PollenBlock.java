@@ -47,37 +47,35 @@ import java.util.List;
 import java.util.Set;
 
 public class PollenBlock extends Block {
-    public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 10);
-    public static final IntegerProperty COUNT = IntegerProperty.create("count", 1, 4);
+    public final int flowerCount;
+    public final IntegerProperty heightProperty;
     public static final EnumProperty<PollenType> TYPE = EnumProperty.create("type", PollenType.class);
-    public static final VoxelShape[] SHAPE_BY_HEIGHT = new VoxelShape[]{
-            Block.box(0, 0, 0, 16, 16, 16),
-            Block.box(0, 0, 0, 16, 15, 16),
-            Block.box(0, 0, 0, 16, 13, 16),
-            Block.box(0, 0, 0, 16, 12, 16),
-            Block.box(0, 0, 0, 16, 10, 16),
-            Block.box(0, 0, 0, 16, 9, 16),
-            Block.box(0, 0, 0, 16, 7, 16),
-            Block.box(0, 0, 0, 16, 6, 16),
-            Block.box(0, 0, 0, 16, 4, 16),
-            Block.box(0, 0, 0, 16, 2, 16)
-    };
+    public final VoxelShape[] shapeByHeight;
 
-
-    public PollenBlock(Properties properties) {
+    public PollenBlock(Properties properties, int maxHeight, int flowerCount) {
         super(properties);
-        registerDefaultState(stateDefinition.any().setValue(HEIGHT, 1).setValue(COUNT, 1).setValue(TYPE, PollenType.WHITE));
+        heightProperty = IntegerProperty.create("height", 1, maxHeight);
+
+        StateDefinition.Builder<Block, BlockState> builder = new StateDefinition.Builder<>(this);
+        createBlockStateDefinition(builder);
+        stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
+
+        shapeByHeight = new VoxelShape[maxHeight];
+        for (int i = 0; i < maxHeight; i++) shapeByHeight[i] = Block.box(0, 0, 0, 16, Mth.floor(Mth.lerp((float) i / (float) (maxHeight - 1), 1.0F, 16.0F)), 16);
+        registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE));
+
+        this.flowerCount = flowerCount;
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(HEIGHT, COUNT, TYPE);
+        if (heightProperty != null) builder.add(heightProperty, TYPE);
     }
 
     @Override
     protected VoxelShape getShape(BlockState blockState, BlockGetter blockGetter, BlockPos blockPos, CollisionContext collisionContext) {
-        return SHAPE_BY_HEIGHT[blockState.getValue(HEIGHT) - 1];
+        return shapeByHeight[blockState.getValue(heightProperty) - 1];
     }
 
     @Override
@@ -96,7 +94,9 @@ public class PollenBlock extends Block {
 
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player, BreakSource source) {
         PollenType pollenType = blockState.getValue(TYPE);
-        int height = blockState.getValue(HEIGHT);
+        PollenBlock pollenBlock = (PollenBlock) blockState.getBlock();
+        IntegerProperty heightProperty = pollenBlock.heightProperty;
+        int height = blockState.getValue(heightProperty);
         float fruitChance = 0.02F;
         boolean irishFamine = false;
 
@@ -107,17 +107,18 @@ public class PollenBlock extends Block {
         boolean doubleMadScientist = false;
         boolean doubleUltimateAttribute = false;
         boolean talisman = false;
-        float number = switch (blockState.getValue(COUNT)) {
+        float number = switch (pollenBlock.flowerCount) {
             case 2 -> 3;
             case 3 -> 4;
             case 4 -> 5;
+            case 5 -> 7;
             default -> 2;
         };
         if (player instanceof ServerPlayer) {
             for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
                 if (item.is(ModItems.IRISH_FAMINE_TALISMAN))
                     irishFamine = true;
-                if (height < HEIGHT.max) {
+                if (height > heightProperty.min) {
                     if ((item.is(ModItems.STRENGTH_TALISMAN) && random.nextFloat() <= 0.40F))
                         number++;
                     if ((item.is(ModItems.WELL_FED_TALISMAN_MK1) && random.nextFloat() <= 0.01F)
@@ -259,7 +260,7 @@ public class PollenBlock extends Block {
                 }
             }
         }
-        if (height < HEIGHT.max) {
+        if (height > heightProperty.min) {
             float convert = random.nextFloat();
             boolean autoCompact = false;
             ItemStack mainhand = player.getMainHandItem();
@@ -444,7 +445,6 @@ public class PollenBlock extends Block {
                 if (random.nextFloat() <= 0.45F)
                     number++;
             }
-
 
             for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
                 if (!equipmentSlot.isArmor()) continue;
@@ -700,7 +700,7 @@ public class PollenBlock extends Block {
 
             level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
 
-            blockState = blockState.setValue(HEIGHT, Math.min(height + getProportionateNumber(blockState.getValue(COUNT), random.nextIntBetweenInclusive(1, 2)), HEIGHT.max));
+            blockState = blockState.setValue(heightProperty, Math.max(height - 1, heightProperty.min));
             if (pollenType == PollenType.BLUE)
                 blockState = dropAndSetHeight(level, blockPos, blockState, player);
         }
@@ -798,9 +798,9 @@ public class PollenBlock extends Block {
 
     @Override
     protected void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
-        int height = Math.max(blockState.getValue(HEIGHT) - getProportionateNumber(blockState.getValue(COUNT), serverLevel.getRandom().nextIntBetweenInclusive(1, 2)), HEIGHT.min);
-        serverLevel.setBlock(blockPos, blockState.setValue(HEIGHT, height), Block.UPDATE_ALL);
-        if (height > HEIGHT.min) serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
+        int height = Math.min(blockState.getValue(heightProperty) + 1, heightProperty.max);
+        serverLevel.setBlock(blockPos, blockState.setValue(heightProperty, height), Block.UPDATE_ALL);
+        if (height < heightProperty.max) serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
         BlockState above = serverLevel.getBlockState(blockPos.above(3));
         if (above.is(ModBlocks.REDSTONE_LAYER)) {
             RedstoneType type = above.getValue(RedstoneLayerBlock.TYPE);
@@ -816,14 +816,18 @@ public class PollenBlock extends Block {
     }
 
     public static int getDelay(BlockState blockState, BlockPos blockPos, Level level) {
-        int ticks = blockState.getValue(TYPE) == PollenType.GREEN ? 40 : 80;
-        BlockState blocky = level.getBlockState(blockPos.above(3));
+        int ticks = switch (blockState.getValue(TYPE)) {
+            case GREEN -> 40;
+            case RED -> 160;
+            default -> 80;
+        };
+        BlockState redstoneState = level.getBlockState(blockPos.above(3));
         if (level.isRaining())
             ticks /= 2;
-        if (blocky.is(ModBlocks.REDSTONE_LAYER)) {
+        if (redstoneState.is(ModBlocks.REDSTONE_LAYER)) {
             ticks /= 2;
             BlockPos above = blockPos.above();
-            RedstoneType type = blocky.getValue(RedstoneLayerBlock.TYPE);
+            RedstoneType type = redstoneState.getValue(RedstoneLayerBlock.TYPE);
             if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC) {
                 ticks /= 2;
                 if (level instanceof ServerLevel serverLevel)
@@ -841,20 +845,11 @@ public class PollenBlock extends Block {
         return ticks;
     }
 
-    public static ItemStack itemStack(ItemStack itemStack, PollenType type, int count) {
-        if (type == PollenType.WHITE && count == 1) return itemStack;
-        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type).with(COUNT, count));
+    public static ItemStack itemStack(ItemStack itemStack, PollenType type) {
+        if (type == PollenType.WHITE) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
         return itemStack;
     }
-
-    public static int getProportionateNumber(int count, int random) {
-        return switch (count) {
-            case 1 -> 2;
-            case 2 -> random;
-            default -> 1;
-        };
-    }
-
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {

@@ -27,7 +27,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModEntities.SPROUT, "Sprout");
 
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
-        builder.add(ModBlocks.POLLEN, "Pollen");
+        builder.add(ModBlocks.POLLEN_SINGLE, "Pollen");
         builder.add(ModBlocks.REDSTONE_LAYER, "Redstone Layer");
         builder.add(ModBlocks.TOKEN, "Token");
         builder.add(ModBlocks.BEE_FORCE_FIELD, "Bee Force Field");
@@ -35,7 +35,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.HONEY_CONVERTER, "Honey Converter");
         builder.add(ModBlocks.HONEY_ATM, "Honey Atm");
 
-        builder.add(ModItems.POLLEN_BLOCK, "Pollen");
+        builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
+        builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");
+        builder.add(ModItems.POLLEN_BLOCK_TRIPLE, "Pollen Triple");
+        builder.add(ModItems.POLLEN_BLOCK_QUADRUPLE, "Pollen Quadruple");
+        builder.add(ModItems.POLLEN_BLOCK_QUINTUPLE, "Pollen Quintuple");
         //TOOLS
         builder.add(ModItems.SCOOPER, "Scooper");
         builder.add(ModItems.RAKE, "Rake");

@@ -15,6 +15,13 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE).add(ModBlocks.POLLEN).add(ModBlocks.SEEDLING);
+        valueLookupBuilder(BlockTags.MINEABLE_WITH_HOE)
+                .add(ModBlocks.POLLEN_SINGLE)
+                .add(ModBlocks.POLLEN_DOUBLE)
+                .add(ModBlocks.POLLEN_TRIPLE)
+                .add(ModBlocks.POLLEN_QUADRUPLE)
+                .add(ModBlocks.POLLEN_QUINTUPLE)
+                .add(ModBlocks.SEEDLING)
+        ;
     }
 }

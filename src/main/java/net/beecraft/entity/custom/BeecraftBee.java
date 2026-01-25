@@ -2,6 +2,7 @@ package net.beecraft.entity.custom;
 
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.TokenType;
+import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.custom.TokenBlock;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
 import net.beecraft.entity.BeeType;
@@ -81,7 +82,7 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                         if (bee.to != null) taken.add(BlockPos.containing(bee.to).below());
                     for (BlockPos pos : BlockPos.betweenClosed(playerPos.offset(-3, -3, -3), playerPos.offset(3, 3, 3))) {
                         BlockState state = level().getBlockState(pos);
-                        if (state.is(ModBlocks.POLLEN) && level().getBlockState(pos.above()).isAir() && !taken.contains(pos))
+                        if (state.getBlock() instanceof PollenBlock && level().getBlockState(pos.above()).isAir() && !taken.contains(pos))
                             possibilities.add(pos.immutable());
                     }
                     if (possibilities.isEmpty()) {

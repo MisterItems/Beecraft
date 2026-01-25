@@ -1,6 +1,5 @@
 package net.beecraft.block.custom;
 
-import net.beecraft.block.ModBlocks;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
@@ -71,8 +70,8 @@ public class SlimeLayerBlock extends Block {
     }
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
-        if (level.getBlockState(blockPos.below()).is(ModBlocks.POLLEN)) {
-            float number = (4 * blockState.getValue(HEIGHT)) * (level.getBlockState(blockPos.below()).getValue(PollenBlock.COUNT));
+        if (level.getBlockState(blockPos.below()).getBlock() instanceof PollenBlock pollenBlock) {
+            float number = (4 * blockState.getValue(HEIGHT)) * pollenBlock.flowerCount;
 
             ItemStack mainhand = player.getMainHandItem();
             ItemStack offhand = player.getOffhandItem();

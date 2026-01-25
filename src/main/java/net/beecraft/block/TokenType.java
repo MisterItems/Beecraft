@@ -191,15 +191,15 @@ public enum TokenType implements StringRepresentable {
             BlockPos.MutableBlockPos cursor = the.mutable();
             for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
                 BlockState curState = level.getBlockState(cursor);
-                if (!curState.is(ModBlocks.POLLEN)) return;
+                if (!(curState.getBlock() instanceof PollenBlock pollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
                 level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
-                for (int glorp = 0; glorp < PollenBlock.HEIGHT.max; glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
+                for (int glorp = 0; glorp < pollenBlock.heightProperty.max; glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
                 TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
                 for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
                     BlockState scanState = level.getBlockState(scan);
-                    if (!scanState.is(ModBlocks.POLLEN) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
-                    int height = PollenBlock.HEIGHT.max - scanState.getValue(PollenBlock.HEIGHT);
+                    if (!(scanState.getBlock() instanceof PollenBlock) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
+                    int height = pollenBlock.heightProperty.max - scanState.getValue(pollenBlock.heightProperty);
                     if (!zeep.containsKey(height)) zeep.put(height, new ArrayList<>(9));
                     zeep.get(height).add(scan.immutable());
                 }
@@ -214,7 +214,7 @@ public enum TokenType implements StringRepresentable {
 
     @Nullable
     public static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
-        return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlocks.POLLEN);
+        return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlocks.POLLEN_SINGLE);
     }
 
     @Nullable
@@ -420,7 +420,7 @@ public enum TokenType implements StringRepresentable {
                 BlockPos.MutableBlockPos scanCursor = cursor.mutable();
                 for (int i = 0; i < 8; i++) {
                     scanCursor.move(Direction.DOWN);
-                    if (level.getBlockState(scanCursor).is(ModBlocks.POLLEN)) {
+                    if (level.getBlockState(scanCursor).getBlock() instanceof PollenBlock) {
                         if (level instanceof ServerLevel serverLevel)
                             spawnRedstoneParticle(serverLevel, blockPos.below(2));
                         for (int i1 = 0; i1 < 3; i1++) CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
@@ -639,7 +639,7 @@ public enum TokenType implements StringRepresentable {
                         for (int i1 = 0; i1 < 2; i1++) {
                             cursor.move(Direction.DOWN);
                             BlockState glockstate = level.getBlockState(cursor);
-                            if (glockstate.is(ModBlocks.POLLEN)) {
+                            if (glockstate.getBlock() instanceof PollenBlock) {
                                 cursor.move(Direction.UP);
                                 if (!coagulated || level.getBlockState(cursor).is(ModBlocks.SLIME_LAYER)) spawn = true;
                                 break;
@@ -652,7 +652,7 @@ public enum TokenType implements StringRepresentable {
                         for (int i1 = 0; i1 < 2; i1++) {
                             cursor.move(Direction.UP);
                             BlockState glockstate = level.getBlockState(cursor);
-                            if ((!coagulated && glockstate.isAir() && level.getBlockState(cursor.below()).is(ModBlocks.POLLEN)) || glockstate.is(ModBlocks.SLIME_LAYER)) {
+                            if ((!coagulated && glockstate.isAir() && level.getBlockState(cursor.below()).getBlock() instanceof PollenBlock) || glockstate.is(ModBlocks.SLIME_LAYER)) {
                                 spawn = true;
                                 break;
                             }
@@ -698,8 +698,8 @@ public enum TokenType implements StringRepresentable {
     public static void growFlowers(ServerLevel level, BlockPos pos) {
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
             BlockState state = level.getBlockState(cursor);
-            if (state.is(ModBlocks.POLLEN))
-                level.setBlock(cursor, state.setValue(PollenBlock.HEIGHT, Math.max(state.getValue(PollenBlock.HEIGHT) - 5, PollenBlock.HEIGHT.min)), 3);
+            if (state.getBlock() instanceof PollenBlock pollenBlock)
+                level.setBlock(cursor, state.setValue(pollenBlock.heightProperty, Math.min(state.getValue(pollenBlock.heightProperty) + 5, pollenBlock.heightProperty.max)), 2);
         }
     }
 }

@@ -27,7 +27,11 @@ import java.util.function.Function;
 import java.util.function.UnaryOperator;
 
 public class ModItems {
-    public static final Item POLLEN_BLOCK = registerItem("pollen_block", createBlockItemWithCustomItemName(ModBlocks.POLLEN));
+    public static final Item POLLEN_BLOCK_SINGLE = registerItem("pollen_block_single", createBlockItemWithCustomItemName(ModBlocks.POLLEN_SINGLE));
+    public static final Item POLLEN_BLOCK_DOUBLE = registerItem("pollen_block_double", createBlockItemWithCustomItemName(ModBlocks.POLLEN_DOUBLE));
+    public static final Item POLLEN_BLOCK_TRIPLE = registerItem("pollen_block_triple", createBlockItemWithCustomItemName(ModBlocks.POLLEN_TRIPLE));
+    public static final Item POLLEN_BLOCK_QUADRUPLE = registerItem("pollen_block_quadruple", createBlockItemWithCustomItemName(ModBlocks.POLLEN_QUADRUPLE));
+    public static final Item POLLEN_BLOCK_QUINTUPLE = registerItem("pollen_block_quintuple", createBlockItemWithCustomItemName(ModBlocks.POLLEN_QUINTUPLE));
     public static final Item SLIME_LAYER = registerBlock(ModBlocks.SLIME_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, SlimeLayerBlock.TYPE));
     public static final Item REDSTONE_LAYER = registerBlock(ModBlocks.REDSTONE_LAYER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, RedstoneLayerBlock.TYPE));
     public static final Item ATOMIC_LAYER = registerBlock(ModBlocks.ATOMIC_LAYER);

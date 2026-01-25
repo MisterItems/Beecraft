@@ -17,6 +17,12 @@ public class ModModelTemplates {
     public static final ModelTemplate POLLEN_8 = create("template_pollen_8", TextureSlot.TOP, TextureSlot.SIDE);
     public static final ModelTemplate POLLEN_9 = create("template_pollen_9", TextureSlot.TOP, TextureSlot.SIDE);
     public static final ModelTemplate POLLEN_10 = create("template_pollen_10", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_11 = create("template_pollen_11", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_12 = create("template_pollen_12", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_13 = create("template_pollen_13", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_14 = create("template_pollen_14", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_15 = create("template_pollen_15", TextureSlot.TOP, TextureSlot.SIDE);
+    public static final ModelTemplate POLLEN_16 = create("template_pollen_16", TextureSlot.TOP, TextureSlot.SIDE);
 
     public static final ModelTemplate[] POLLEN_TEMPLATES = new ModelTemplate[]{
             POLLEN_1,
@@ -28,7 +34,13 @@ public class ModModelTemplates {
             POLLEN_7,
             POLLEN_8,
             POLLEN_9,
-            POLLEN_10
+            POLLEN_10,
+            POLLEN_11,
+            POLLEN_12,
+            POLLEN_13,
+            POLLEN_14,
+            POLLEN_15,
+            POLLEN_16
     };
 
     public static final ModelTemplate SLIME_LAYER_1 = create("template_slime_layer_1", TextureSlot.ALL);

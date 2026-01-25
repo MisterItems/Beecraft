@@ -16,6 +16,7 @@ import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.Mth;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
@@ -31,7 +32,11 @@ public class ModModelProvider extends FabricModelProvider {
 
     @Override
     public void generateBlockStateModels(BlockModelGenerators generator) {
-        createPollen(generator);
+        createPollen(generator, (PollenBlock) ModBlocks.POLLEN_SINGLE);
+        createPollen(generator, (PollenBlock) ModBlocks.POLLEN_DOUBLE);
+        createPollen(generator, (PollenBlock) ModBlocks.POLLEN_TRIPLE);
+        createPollen(generator, (PollenBlock) ModBlocks.POLLEN_QUADRUPLE);
+        createPollen(generator, (PollenBlock) ModBlocks.POLLEN_QUINTUPLE);
         createSlimeLayer(generator);
         createRedstoneLayer(generator);
         createAtomicLayer(generator);
@@ -348,39 +353,30 @@ public class ModModelProvider extends FabricModelProvider {
         generator.itemModelOutput.accept(ModItems.HONEY_ATM, ItemModelUtils.select(new ItemBlockState(HoneyATMBlock.HALF.getName()), defaultModel, typeSwitch));
     }
 
-    private void createPollen(BlockModelGenerators generator) {
+    private void createPollen(BlockModelGenerators generator, PollenBlock block) {
         generator.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(ModBlocks.POLLEN).with(PropertyDispatch.initial(PollenBlock.TYPE, PollenBlock.COUNT, PollenBlock.HEIGHT)
-                        .generate((type, count, height) -> {
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(PollenBlock.TYPE, block.heightProperty)
+                        .generate((type, height) -> {
                             TextureMapping textureMapping = new TextureMapping()
-                                    .put(TextureSlot.TOP, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count))
-                                    .put(TextureSlot.SIDE, TextureMapping.getBlockTexture(ModBlocks.POLLEN, "_side"));
-                            Identifier resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[height - 1].createWithSuffix(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count + "_" + height, textureMapping, generator.modelOutput);
+                                    .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_" + type.getSerializedName()))
+                                    .put(TextureSlot.SIDE, Beecraft.id("pollen").withPath((string2) -> "block/" + string2 + (type == PollenType.RED ? "_side_red" : "_side")));
+                            Identifier resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[Mth.floor(Mth.lerp((float) (height - 1) / (float) (block.heightProperty.max - 1), 1.0F, 16.0F)) - 1].createWithSuffix(block, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
                             return BlockModelGenerators.plainVariant(resourceLocation);
                         })
                 ));
-        createPollenItem(generator);
+        createPollenItem(generator, block);
     }
 
-    private void createPollenItem(BlockModelGenerators generator) {
-        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.POLLEN, "_" + PollenType.WHITE.getSerializedName() + "_1_1"));
+    private void createPollenItem(BlockModelGenerators generator, PollenBlock block) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(block, "_" + PollenType.WHITE.getSerializedName() + "_" + block.heightProperty.max));
         ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
         for (PollenType type : PollenBlock.TYPE.getPossibleValues()) {
-            List<SelectItemModel.SwitchCase<String>> countSwitch = new ArrayList<>();
-            for (Integer count : PollenBlock.COUNT.getPossibleValues()) {
-                ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
-                        ModelLocationUtils.getModelLocation(ModBlocks.POLLEN, "_" + type.getSerializedName() + "_" + count + "_1")
-                );
-                countSwitch.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.COUNT.getName(count)), unbaked));
-            }
-            list.add(
-                    new SelectItemModel.SwitchCase<>(
-                            List.of(PollenBlock.TYPE.getName(type)),
-                            ItemModelUtils.select(new ItemBlockState(PollenBlock.COUNT.getName()), defaultModel, countSwitch)
-                    )
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(block, "_" + type.getSerializedName() + "_" + block.heightProperty.max)
             );
+            list.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.TYPE.getName(type)), unbaked));
         }
-        generator.itemModelOutput.accept(ModItems.POLLEN_BLOCK, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+        generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {

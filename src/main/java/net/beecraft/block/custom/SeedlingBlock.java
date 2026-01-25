@@ -110,7 +110,7 @@ public class SeedlingBlock extends BaseEntityBlock {
                     BlockPos newPos = pos.mutable().setX(pos.getX() + level.getRandom().nextIntBetweenInclusive(-2, 2)).setZ(pos.getZ() + level.getRandom().nextIntBetweenInclusive(-2, 2)).below();
                     BlockState newState = level.getBlockState(newPos);
                     BlockState aboveState = level.getBlockState(newPos.above());
-                    if (newState.is(ModBlocks.POLLEN) && aboveState.isAir()) {
+                    if (newState.getBlock() instanceof PollenBlock && aboveState.isAir()) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SHEEP_SHEAR), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.7F, (1F + (chance * 0.05F)), level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
 

@@ -19,11 +19,17 @@ public class ModCreativeModeTabs {
     public static final ResourceKey<CreativeModeTab> BEECRAFT_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft"));
     public static final CreativeModeTab BEECRAFT = register(BEECRAFT_KEY,
             FabricItemGroup.builder()
-                    .icon(() -> new ItemStack(ModItems.POLLEN_BLOCK))
+                    .icon(() -> new ItemStack(ModItems.POLLEN_BLOCK_SINGLE))
                     .displayItems((parameters, output) -> {
                         for (PollenType type : PollenBlock.TYPE.getPossibleValues())
-                            for (int i = PollenBlock.COUNT.min; i <= PollenBlock.COUNT.max; i++)
-                                output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK), type, i));
+//                            for (int i = PollenBlock.COUNT.min; i <= PollenBlock.COUNT.max; i++)
+                        {
+                            output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK_SINGLE), type));
+                            output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK_DOUBLE), type));
+                            output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK_TRIPLE), type));
+                            output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK_QUADRUPLE), type));
+                            output.accept(PollenBlock.itemStack(new ItemStack(ModItems.POLLEN_BLOCK_QUINTUPLE), type));
+                        }
                         for (SlimeType type : SlimeLayerBlock.TYPE.getPossibleValues())
                             for (boolean sculk : SlimeLayerBlock.SCULK.getPossibleValues())
                                 output.accept(SlimeLayerBlock.itemStack(new ItemStack(ModItems.SLIME_LAYER), type, !sculk));

@@ -17,8 +17,40 @@ import net.minecraft.world.level.material.MapColor;
 import java.util.function.Function;
 
 public class ModBlocks {
-    public static final Block POLLEN = register("pollen",
-            PollenBlock::new,
+    public static final Block POLLEN_SINGLE = register("pollen_single",
+            properties -> new PollenBlock(properties, 5, 1),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1F)
+                    .sound(SoundType.MOSS)
+                    .noCollision()
+    );
+    public static final Block POLLEN_DOUBLE = register("pollen_double",
+            properties -> new PollenBlock(properties, 7, 2),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1F)
+                    .sound(SoundType.MOSS)
+                    .noCollision()
+    );
+    public static final Block POLLEN_TRIPLE = register("pollen_triple",
+            properties -> new PollenBlock(properties, 10, 3),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1F)
+                    .sound(SoundType.MOSS)
+                    .noCollision()
+    );
+    public static final Block POLLEN_QUADRUPLE = register("pollen_quadruple",
+            properties -> new PollenBlock(properties, 13, 4),
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.COLOR_GREEN)
+                    .strength(1F)
+                    .sound(SoundType.MOSS)
+                    .noCollision()
+    );
+    public static final Block POLLEN_QUINTUPLE = register("pollen_quintuple",
+            properties -> new PollenBlock(properties, 16, 5),
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.COLOR_GREEN)
                     .strength(1F)
