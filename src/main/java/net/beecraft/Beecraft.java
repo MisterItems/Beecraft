@@ -90,7 +90,7 @@ public class Beecraft implements ModInitializer {
 
                 long newInvAmount = inventoryTotal - amount;
 
-                ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + amount);
+                ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + amount + newInvAmount);
 
                 condenseAmount(newInvAmount, player);
             }

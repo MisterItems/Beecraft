@@ -36,7 +36,7 @@ public class ModItems {
     public static final Item BEE_FORCE_FIELD = registerBlock(ModBlocks.BEE_FORCE_FIELD);
     public static final Item TOOL_FORCE_FIELD = registerBlock(ModBlocks.TOOL_FORCE_FIELD);
     public static final Item HONEY_CONVERTER = registerBlock(ModBlocks.HONEY_CONVERTER);
-    public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.HALF));
+    public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.PART));
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,

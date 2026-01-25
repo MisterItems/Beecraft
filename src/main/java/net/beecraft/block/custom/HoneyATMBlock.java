@@ -2,11 +2,14 @@ package net.beecraft.block.custom;
 
 import com.mojang.math.OctahedralGroup;
 import com.mojang.serialization.MapCodec;
+import net.beecraft.block.AtmPart;
+import net.beecraft.block.RedstoneType;
 import net.beecraft.menu.HoneyAtmMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
@@ -24,7 +27,6 @@ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.Half;
 import net.minecraft.world.phys.BlockHitResult;
-import net.minecraft.world.phys.shapes.BooleanOp;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
@@ -36,29 +38,31 @@ import java.util.Map;
 public class HoneyATMBlock extends Block {
     public static final MapCodec<HoneyATMBlock> CODEC = simpleCodec(HoneyATMBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
-    public static final EnumProperty<Half> HALF = BlockStateProperties.HALF;
-    public static final EnumMap<Direction, VoxelShape> TAP_SHAPES;
-    public static final EnumMap<Direction, VoxelShape> SLOT_SHAPES;
-    public static final VoxelShape TAP;
-    public static final VoxelShape SLOT;
+    public static final EnumProperty<AtmPart> PART = EnumProperty.create("part", AtmPart.class);
+    public static final EnumMap<Direction, VoxelShape> BOTTOM_SHAPES;
+    public static final EnumMap<Direction, VoxelShape> TOP_SHAPES;
+    public static final EnumMap<Direction, VoxelShape> SIDE_SHAPES;
+    public static final VoxelShape BOTTOM;
+    public static final VoxelShape TOP;
+    public static final VoxelShape SIDE;
 
     static {
-        VoxelShape tap = Shapes.empty();
-        tap = Shapes.join(tap, Shapes.box(0, 0, 0.875, 1, 1, 1), BooleanOp.OR);
-        tap = Shapes.join(tap, Shapes.box(0.375, 0.375, 0.375, 0.625, 0.625, 0.875), BooleanOp.OR);
-        tap = Shapes.join(tap, Shapes.box(0.34375, 0.25, 0.34375, 0.65625, 0.375, 0.65625), BooleanOp.OR);
-        TAP = tap;
-
-        SLOT = Shapes.box(0, 0, 0.875, 1, 1, 1);
+        BOTTOM = Block.box(0, 0, 1, 16, 16 ,16);
+        TOP = Block.box(0, 0, 1, 16, 16 ,16);
+        SIDE = Block.box(10, 0, 7, 16, 11 ,13);
 
         List<Direction> values = BlockStateProperties.HORIZONTAL_FACING.getPossibleValues();
-        TAP_SHAPES = new EnumMap<>(Direction.class);
-        SLOT_SHAPES = new EnumMap<>(Direction.class);
-        Map<Direction, VoxelShape> tapRotated = Shapes.rotateHorizontal(TAP, OctahedralGroup.IDENTITY);
-        Map<Direction, VoxelShape> slotRotated = Shapes.rotateHorizontal(SLOT, OctahedralGroup.IDENTITY);
+        BOTTOM_SHAPES = new EnumMap<>(Direction.class);
+        TOP_SHAPES = new EnumMap<>(Direction.class);
+        SIDE_SHAPES = new EnumMap<>(Direction.class);
+
+        Map<Direction, VoxelShape> bottomRotated = Shapes.rotateHorizontal(BOTTOM, OctahedralGroup.IDENTITY);
+        Map<Direction, VoxelShape> topRotated = Shapes.rotateHorizontal(TOP, OctahedralGroup.IDENTITY);
+        Map<Direction, VoxelShape> sideRotated = Shapes.rotateHorizontal(SIDE, OctahedralGroup.IDENTITY);
         for (Direction direction : values) {
-            TAP_SHAPES.put(direction, tapRotated.get(direction));
-            SLOT_SHAPES.put(direction, slotRotated.get(direction));
+            BOTTOM_SHAPES.put(direction, bottomRotated.get(direction));
+            TOP_SHAPES.put(direction, topRotated.get(direction));
+            SIDE_SHAPES.put(direction, sideRotated.get(direction));
         }
     }
 
@@ -69,13 +73,13 @@ public class HoneyATMBlock extends Block {
 
     public HoneyATMBlock(Properties properties) {
         super(properties);
-        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(HALF, Half.BOTTOM));
+        registerDefaultState(defaultBlockState().setValue(FACING, Direction.NORTH).setValue(PART, AtmPart.BOTTOM));
     }
 
     @Override
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
-        builder.add(FACING, HALF);
+        builder.add(FACING, PART);
     }
 
     @Override
@@ -96,9 +100,10 @@ public class HoneyATMBlock extends Block {
 
     @Override
     protected VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) {
-        return switch (state.getValue(HALF)) {
-            case BOTTOM -> TAP_SHAPES.get(state.getValue(FACING));
-            case TOP -> SLOT_SHAPES.get(state.getValue(FACING));
+        return switch (state.getValue(PART)) {
+            case BOTTOM -> BOTTOM_SHAPES.get(state.getValue(FACING));
+            case TOP -> TOP_SHAPES.get(state.getValue(FACING));
+            case SIDE -> SIDE_SHAPES.get(state.getValue(FACING));
         };
     }
 
@@ -114,9 +119,9 @@ public class HoneyATMBlock extends Block {
         return true;
     }
 
-    public static ItemStack itemStack(ItemStack itemStack, Half half) {
-        if (half == Half.BOTTOM) return itemStack;
-        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(HALF, half));
+    public static ItemStack itemStack(ItemStack itemStack, AtmPart part) {
+        if (part == AtmPart.BOTTOM) return itemStack;
+        itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(PART, part));
         return itemStack;
     }
 }
