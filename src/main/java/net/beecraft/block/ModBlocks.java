@@ -144,7 +144,7 @@ public class ModBlocks {
 
     public static final Block BEECRAFTING_TABLE = register(
             "beecrafting_table",
-            Block::new,
+            BeecraftingTableBlock::new,
             BlockBehaviour.Properties.of()
                     .mapColor(MapColor.WOOD)
                     .instrument(NoteBlockInstrument.BASS)
