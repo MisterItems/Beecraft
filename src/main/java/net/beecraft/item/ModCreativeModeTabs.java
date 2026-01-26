@@ -38,6 +38,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEE_FORCE_FIELD);
                         output.accept(ModItems.TOOL_FORCE_FIELD);
                         output.accept(ModItems.HONEY_CONVERTER);
+                        output.accept(ModItems.BEECRAFTING_TABLE);
                         for (AtmPart part : HoneyATMBlock.PART.getPossibleValues())
                             output.accept(HoneyATMBlock.itemStack(new ItemStack(ModItems.HONEY_ATM), part));
 

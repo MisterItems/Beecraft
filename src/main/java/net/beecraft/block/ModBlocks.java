@@ -142,6 +142,16 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
+    public static final Block BEECRAFTING_TABLE = register(
+            "beecrafting_table",
+            Block::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(-1.0F, SharedConstants.MAXIMUM_BLOCK_EXPLOSION_RESISTANCE)
+                    .sound(SoundType.WOOD)
+    );
+
     /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

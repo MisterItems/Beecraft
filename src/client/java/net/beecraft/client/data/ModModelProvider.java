@@ -47,6 +47,8 @@ public class ModModelProvider extends FabricModelProvider {
 
         createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
         createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
+
+        generator.createTrivialBlock(ModBlocks.BEECRAFTING_TABLE, TexturedModel.COLUMN);
     }
 
     @Override
@@ -326,7 +328,7 @@ public class ModModelProvider extends FabricModelProvider {
                         .generate((part) -> {
                             TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block, "_" + part.name)).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle));
 
-                            Identifier resourceLocation = switch (part){
+                            Identifier resourceLocation = switch (part) {
                                 case TOP -> ModModelTemplates.HONEY_ATM_TOP.createWithSuffix(block, "_" + part.name, textureMapping, generator.modelOutput);
                                 case BOTTOM -> ModModelTemplates.HONEY_ATM_BOTTOM.createWithSuffix(block, "_" + part.name, textureMapping, generator.modelOutput);
                                 case SIDE -> ModModelTemplates.HONEY_ATM_SIDE.createWithSuffix(block, "_" + part.name, textureMapping, generator.modelOutput);
