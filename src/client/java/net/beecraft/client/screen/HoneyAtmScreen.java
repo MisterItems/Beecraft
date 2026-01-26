@@ -58,7 +58,7 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
     @Override
     protected void init() {
         super.init();
-        topPos = (height - imageHeight) / 2;
+        topPos = (height - imageHeight) / 2 + 44;
         addRenderableWidget(Button.builder(CONDENSE, button -> {
                     String value = toCondense.getValue();
                     if (!value.isEmpty()) ClientPlayNetworking.send(new AtmCondensePayload(Integer.parseInt(value)));

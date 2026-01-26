@@ -606,9 +606,11 @@ public class PollenBlock extends Block {
             }
 
             if (pollenType == PollenType.YELLOW)
-                number *= 2;
+                number *= 2.0F;
             if (pollenType == PollenType.BLUE)
                 number *= 1.5F;
+            if (pollenType == PollenType.RED)
+                number *= 2.0F;
 
             BlockState atomicState = level.getBlockState(blockPos.above(2));
             if (atomicState.is(ModBlocks.ATOMIC_LAYER)) {
@@ -669,13 +671,11 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.FIZZY_DRINK))
                 convert -= 0.25F;
 
-            if (player.hasEffect(ModMobEffects.OPTIMISATION)) {
-                instantConvert = false;
-                convert += 100F;
-            }
-
             if (convert <= 0.0F || player.hasEffect(ModMobEffects.INSTANT_CONVERSION))
                 instantConvert = true;
+
+            if (player.hasEffect(ModMobEffects.OPTIMISATION) || pollenType == PollenType.RED)
+                instantConvert = false;
 
             //THE BING
             int intNumber = Mth.floor(number);
@@ -730,7 +730,6 @@ public class PollenBlock extends Block {
         String selectedTag = null;
 
 
-
         for (int i = 1; i <= 18; i++) {
             String tag = String.valueOf(i);
             if (tags.contains(tag)) {
@@ -770,10 +769,10 @@ public class PollenBlock extends Block {
             }
         }
 
-        if (!rareIrishFamine){
+        if (!rareIrishFamine) {
             //rare fruits
             int playerBeeCount = 0;
-            for (ItemStack item : ((ModPlayer)player).beecraft$getBees().items) {
+            for (ItemStack item : ((ModPlayer) player).beecraft$getBees().items) {
                 BeeType type = BeeType.BY_ICON.get(item.getItem());
                 if (type != null && !type.ignoreCount) playerBeeCount++;
             }

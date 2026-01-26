@@ -2,6 +2,7 @@ package net.beecraft;
 
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
+import net.beecraft.command.BeecraftCommands;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.ModEntities;
@@ -44,7 +45,10 @@ public class Beecraft implements ModInitializer {
         ModPackets.init();
         ModSounds.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
-        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> TradeCommand.register(dispatcher));
+        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
+            BeecraftCommands.register(dispatcher);
+            TradeCommand.register(dispatcher);
+        });
 
         initNetworking();
     }
