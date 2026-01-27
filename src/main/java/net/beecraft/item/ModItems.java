@@ -720,7 +720,13 @@ public class ModItems {
     public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new DescriptionItem(properties,
             List.of("§7Used to magically pass to the Desert Field.")), new Item.Properties().stacksTo(1));
     public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new DescriptionItem(properties,
-            List.of("§7Used to magically pass to the Desert Field and the Red Desert Field.")), new Item.Properties().stacksTo(1));
+            List.of("§7Used to magically pass to the Red Desert Field.")), new Item.Properties().stacksTo(1));
+    public static final Item SALTY_KEY = registerItem("salty_key", properties -> new DescriptionItem(properties,
+            List.of("§7Used to magically pass to the Desert Field, Red Desert Field",
+                    "§7and the Salt Spikes Field.")), new Item.Properties().stacksTo(1));
+    public static final Item OBSIDIAN_KEY = registerItem("obsidian_key", properties -> new DescriptionItem(properties,
+            List.of("§7Used to magically pass to the Desert Field, Red Desert Field,",
+                    "§7Salt Spikes Field and the Obsidian Spikes Field.")), new Item.Properties().stacksTo(1));
 
     public static final Item BEE_SLOT_1 = registerItem("bee_slot_1", properties -> new BeeSlotItem(properties, 0,
             List.of("§7Consume to unlock the first hive slot inside of the Honey Pack.")));
@@ -1341,6 +1347,9 @@ public class ModItems {
     public static final Item DURIAN_JAM = registerItem("durian_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some durian jam, you might be able to use this",
                     "§7to make some magical things.")));
+
+    public static final Item RARIUM_HYPERMIX = registerItem("rarium_hypermix", properties -> new DescriptionItem(properties,
+            List.of("§7Makes you feel rambunctious, exuberant and quite possibly, boisterous")));
 
     public static final Item WHITE_POWDER = registerItem("white_powder", properties -> new DescriptionItem(properties,
                     List.of("§7A little bit of white powder (don't ask for its exact recipe).",

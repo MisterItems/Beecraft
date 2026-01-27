@@ -175,6 +175,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.WARP_WAND, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SMALL_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.LARGE_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SALTY_KEY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.OBSIDIAN_KEY, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.BEE_SLOT_1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BEE_SLOT_2, ModelTemplates.FLAT_ITEM);
@@ -282,6 +284,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.STARFRUIT_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAMBUTAN_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.DURIAN_JAM, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.RARIUM_HYPERMIX, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WHITE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.YELLOW_POWDER, ModelTemplates.FLAT_ITEM);

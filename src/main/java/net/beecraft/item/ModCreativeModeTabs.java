@@ -133,6 +133,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WARP_WAND);
                         output.accept(ModItems.SMALL_DIAMOND_KEY);
                         output.accept(ModItems.LARGE_DIAMOND_KEY);
+                        output.accept(ModItems.SALTY_KEY);
+                        output.accept(ModItems.OBSIDIAN_KEY);
 
                         output.accept(ModItems.BEE_SLOT_1);
                         output.accept(ModItems.BEE_SLOT_2);
@@ -202,6 +204,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.STARFRUIT_JAM);
                         output.accept(ModItems.RAMBUTAN_JAM);
                         output.accept(ModItems.DURIAN_JAM);
+
+                        output.accept(ModItems.RARIUM_HYPERMIX);
 
                         output.accept(ModItems.WHITE_POWDER);
                         output.accept(ModItems.YELLOW_POWDER);

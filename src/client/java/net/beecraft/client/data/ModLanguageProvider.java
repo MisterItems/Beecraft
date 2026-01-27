@@ -145,6 +145,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.WARP_WAND, "Warp Wand");
         builder.add(ModItems.SMALL_DIAMOND_KEY, "Small Diamond Key");
         builder.add(ModItems.LARGE_DIAMOND_KEY, "Large Diamond Key");
+        builder.add(ModItems.SALTY_KEY, "Salty Key");
+        builder.add(ModItems.OBSIDIAN_KEY, "Obsidian Key");
 
         builder.add(ModItems.POLLEN_HELMET, "Pollen Helmet");
         builder.add(ModItems.POLLEN_CHESTPLATE, "Pollen Chestplate");
@@ -281,6 +283,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.STARFRUIT_JAM, "Starfruit Jam");
         builder.add(ModItems.RAMBUTAN_JAM, "Rambutan Jam");
         builder.add(ModItems.DURIAN_JAM, "Durian Jam");
+
+        builder.add(ModItems.RARIUM_HYPERMIX, "Rarium Hyper-mix");
 
         builder.add(ModItems.WHITE_POWDER, "White Powder");
         builder.add(ModItems.YELLOW_POWDER, "Yellow Powder");
