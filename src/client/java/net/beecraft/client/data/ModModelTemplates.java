@@ -98,6 +98,8 @@ public class ModModelTemplates {
     public static final ModelTemplate HONEY_ATM_BOTTOM = create("template_honey_atm_bottom", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
     public static final ModelTemplate HONEY_ATM_SIDE = create("template_honey_atm_side", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
 
+    public static final ModelTemplate RUNE_TABLE = create("template_rune_table", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
+
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);
     }

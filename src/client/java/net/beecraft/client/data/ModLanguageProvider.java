@@ -35,6 +35,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.HONEY_CONVERTER, "Honey Converter");
         builder.add(ModBlocks.HONEY_ATM, "Honey Atm");
         builder.add(ModBlocks.BEECRAFTING_TABLE, "Beecrafting Table");
+        builder.add(ModBlocks.RUNE_TABLE, "Rune Table");
 
         builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
         builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");

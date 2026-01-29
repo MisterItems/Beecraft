@@ -41,6 +41,7 @@ public class ModModelProvider extends FabricModelProvider {
         createAtomicLayer(generator);
         createSeedling(generator);
         createToken(generator);
+        createRuneTable(generator);
 
         generator.createAirLikeBlock(ModBlocks.BEE_FORCE_FIELD, ModItems.BEE_FORCE_FIELD);
         generator.createAirLikeBlock(ModBlocks.TOOL_FORCE_FIELD, ModItems.TOOL_FORCE_FIELD);
@@ -342,6 +343,13 @@ public class ModModelProvider extends FabricModelProvider {
                         })
                 ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
         createHoneyAtmItem(generator);
+    }
+
+    private void createRuneTable(BlockModelGenerators generator) {
+        TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.RUNE_TABLE));
+        Identifier resourceLocation = ModModelTemplates.RUNE_TABLE.create(ModBlocks.RUNE_TABLE, textureMapping, generator.modelOutput);
+        generator.blockStateOutput.accept(BlockModelGenerators.createSimpleBlock(ModBlocks.RUNE_TABLE, BlockModelGenerators.plainVariant(resourceLocation)));
+        generator.registerSimpleItemModel(ModItems.RUNE_TABLE, resourceLocation);
     }
 
     private void createHoneyAtmItem(BlockModelGenerators generator) {

@@ -133,11 +133,11 @@ public class Beecraft implements ModInitializer {
 
         if (requiredSpace > 0) return;
 
-        int total = fiftyM * 50_000_000
-                + oneM * 1_000_000
-                + fiftyK * 50_000
-                + oneK * 1_000
-                + fifty * 50;
+        long total = fiftyM * 50_000_000L
+                + oneM * 1_000_000L
+                + fiftyK * 50_000L
+                + oneK * 1_000L
+                + fifty * 50L;
 
         ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() - total);
 

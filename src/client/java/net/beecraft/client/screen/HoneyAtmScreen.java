@@ -2,6 +2,7 @@ package net.beecraft.client.screen;
 
 import net.beecraft.Beecraft;
 import net.beecraft.menu.HoneyAtmMenu;
+import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.payload.AtmCondensePayload;
 import net.beecraft.networking.payload.AtmLiquifyPayload;
 import net.fabricmc.api.EnvType;
@@ -27,10 +28,14 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
     private static final Identifier TEXTURE = Beecraft.id("textures/gui/screen/honey_atm.png");
     public static final Component CONDENSE = Component.literal("Condense");
     public static final Component LIQUIFY = Component.literal("Liquify");
+    public static final Component CONDENSE_ALL = Component.literal("Condense All");
+    public static final Component LIQUIFY_ALL = Component.literal("Liquify All");
+    public static final Component ADD_UP = Component.literal("Add up Honey");
 
     public HoneyAtmScreen(HoneyAtmMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageHeight = 176;
+        this.imageHeight = 126;
+        this.imageWidth = 226;
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
@@ -58,15 +63,15 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
     @Override
     protected void init() {
         super.init();
-        topPos = (height - imageHeight) / 2 + 44;
+
         addRenderableWidget(Button.builder(CONDENSE, button -> {
                     String value = toCondense.getValue();
                     if (!value.isEmpty()) ClientPlayNetworking.send(new AtmCondensePayload(Integer.parseInt(value)));
                 })
-                .bounds(leftPos + 8, topPos + 24, 64, 16)
+                .bounds(leftPos + 8, topPos + 24, 80, 16)
                 .build());
 
-        toCondense = new EditBox(font, leftPos + 80, topPos + 24, 64, 16, Component.literal("Condense"));
+        toCondense = new EditBox(font, leftPos + 96, topPos + 24, 64, 16, Component.literal("Condense"));
         toCondense.setFilter(s -> s.isEmpty() || s.matches("[0-9]+\\d*$"));
         toCondense.setTextColor(-1);
         toCondense.setTextColorUneditable(-1);
@@ -80,10 +85,10 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
                     String value = toLiquify.getValue();
                     if (!value.isEmpty()) ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.parseInt(value)));
                 })
-                .bounds(leftPos + 8, topPos + 58, 64, 16)
+                .bounds(leftPos + 8, topPos + 63, 80, 16)
                 .build());
 
-        toLiquify = new EditBox(font, leftPos + 80, topPos + 58, 64, 16, Component.literal("Liquify"));
+        toLiquify = new EditBox(font, leftPos + 96, topPos + 63, 64, 16, Component.literal("Liquify"));
         toLiquify.setFilter(s -> s.isEmpty() || s.matches("[0-9]+\\d*$"));
         toLiquify.setTextColor(-1);
         toLiquify.setTextColorUneditable(-1);
@@ -92,6 +97,26 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
         toLiquify.setMaxLength(9);
         toLiquify.setValue("");
         addRenderableWidget(toLiquify);
+
+
+        addRenderableWidget(Button.builder(CONDENSE_ALL, button -> {
+                    ClientPlayNetworking.send(new AtmCondensePayload(Integer.MAX_VALUE));
+
+                })
+                .bounds(leftPos + 8, topPos + 40, 80, 16)
+                .build());
+        addRenderableWidget(Button.builder(LIQUIFY_ALL, button -> {
+                    ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.MAX_VALUE));
+                })
+                .bounds(leftPos + 8, topPos + 79, 80, 16)
+                .build());
+
+
+        addRenderableWidget(Button.builder(ADD_UP, button -> {
+//                    ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.MAX_VALUE));
+                })
+                .bounds(leftPos + 8, topPos + 102, 80, 16)
+                .build());
     }
 
     @Override
