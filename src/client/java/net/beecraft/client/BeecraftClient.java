@@ -29,6 +29,7 @@ import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
+import net.minecraft.references.Blocks;
 
 public class BeecraftClient implements ClientModInitializer {
     @Override
@@ -39,7 +40,10 @@ public class BeecraftClient implements ClientModInitializer {
                 ModBlocks.SLIME_LAYER,
                 ModBlocks.ATOMIC_LAYER
         );
-        BlockRenderLayerMap.putBlock(ModBlocks.REDSTONE_LAYER, ChunkSectionLayer.CUTOUT);
+        BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT,
+                ModBlocks.REDSTONE_LAYER,
+                ModBlocks.BLENDER
+        );
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
         MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);

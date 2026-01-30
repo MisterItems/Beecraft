@@ -48,6 +48,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
         createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
+        createBlender(generator, ModBlocks.BLENDER, Blocks.QUARTZ_BRICKS);
 
         generator.createTrivialBlock(ModBlocks.BEECRAFTING_TABLE, TexturedModel.COLUMN);
     }
@@ -345,6 +346,23 @@ public class ModModelProvider extends FabricModelProvider {
         createHoneyAtmItem(generator);
     }
 
+    private void createBlender(BlockModelGenerators generator, Block block, Block particle) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(BlenderBlock.PART)
+                        .generate((part) -> {
+                            TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, TextureMapping.getBlockTexture(block, "_" + part.name)).put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(particle));
+
+                            Identifier resourceLocation = switch (part) {
+                                case BOTTOM -> ModModelTemplates.BLENDER_BOTTOM.createWithSuffix(block, "_" + part.name, textureMapping, generator.modelOutput);
+                                case SIDE -> ModModelTemplates.BLENDER_SIDE.createWithSuffix(block, "_" + part.name, textureMapping, generator.modelOutput);
+                            };
+
+                            return BlockModelGenerators.plainVariant(resourceLocation);
+                        })
+                ).with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+        createBlenderItem(generator);
+    }
+
     private void createRuneTable(BlockModelGenerators generator) {
         TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.RUNE_TABLE));
         Identifier resourceLocation = ModModelTemplates.RUNE_TABLE.create(ModBlocks.RUNE_TABLE, textureMapping, generator.modelOutput);
@@ -362,6 +380,18 @@ public class ModModelProvider extends FabricModelProvider {
             typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(HoneyATMBlock.PART.getName(part)), unbaked));
         }
         generator.itemModelOutput.accept(ModItems.HONEY_ATM, ItemModelUtils.select(new ItemBlockState(HoneyATMBlock.PART.getName()), defaultModel, typeSwitch));
+    }
+
+    private void createBlenderItem(BlockModelGenerators generator) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.BLENDER, "_bottom"));
+        List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
+        for (BlenderPart part : BlenderBlock.PART.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(ModBlocks.BLENDER, "_" + part.name)
+            );
+            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(BlenderBlock.PART.getName(part)), unbaked));
+        }
+        generator.itemModelOutput.accept(ModItems.BLENDER, ItemModelUtils.select(new ItemBlockState(BlenderBlock.PART.getName()), defaultModel, typeSwitch));
     }
 
     private void createPollen(BlockModelGenerators generator, PollenBlock block) {

@@ -43,6 +43,7 @@ public class ModItems {
     public static final Item HONEY_ATM = registerBlock(ModBlocks.HONEY_ATM, (block, properties) -> new PropertyDescriptionItem<>(block, properties, HoneyATMBlock.PART));
     public static final Item BEECRAFTING_TABLE = registerBlock(ModBlocks.BEECRAFTING_TABLE);
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
+    public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,

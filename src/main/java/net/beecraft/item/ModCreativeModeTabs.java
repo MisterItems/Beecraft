@@ -42,6 +42,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.RUNE_TABLE);
                         for (AtmPart part : HoneyATMBlock.PART.getPossibleValues())
                             output.accept(HoneyATMBlock.itemStack(new ItemStack(ModItems.HONEY_ATM), part));
+                        for (BlenderPart part : BlenderBlock.PART.getPossibleValues())
+                            output.accept(BlenderBlock.itemStack(new ItemStack(ModItems.BLENDER), part));
 
                         output.accept(ModItems.SCOOPER);
                         output.accept(ModItems.RAKE);
