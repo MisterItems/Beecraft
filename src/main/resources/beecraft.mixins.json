@@ -11,6 +11,7 @@
     "InventoryMixin",
     "ItemAttributeModifiersEntryMixin",
     "ItemAttributeModifiersMixin",
+    "ItemEnchantmentsMixin",
     "ItemEntityMixin",
     "ItemMixin",
     "ItemStackMixin",

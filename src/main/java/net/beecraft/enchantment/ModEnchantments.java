@@ -24,7 +24,7 @@ public class ModEnchantments {
                 Enchantment.enchantment(
                         Enchantment.definition(
                                 holderGetter.getOrThrow(ModItemTags.COLLECTOR_ITEM),
-                                0,
+                                1,
                                 5,
                                 Enchantment.dynamicCost(1, 1),
                                 Enchantment.dynamicCost(1, 1),

@@ -2,12 +2,16 @@ package net.beecraft.client.data;
 
 import net.beecraft.block.ModBlocks;
 import net.beecraft.effect.ModMobEffects;
+import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
+import net.minecraft.resources.Identifier;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.enchantment.Enchantment;
 
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
@@ -338,6 +342,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 
+        builder.add(enchantment(ModEnchantments.TRIGGERING), "Triggering");
+
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 
         builder.add("subtitle.beecraft.item.exploscythe.use", "Exploscythe ability used");
@@ -349,6 +355,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("beecraft.item.modifiers.gloves", "When on hands:");
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
+    }
+
+    public static String enchantment(ResourceKey<Enchantment> key) {
+        Identifier identifier = key.identifier();
+        return "enchantment." + identifier.getNamespace() + "." + identifier.getPath();
     }
 
     public static class RomanNumber {
