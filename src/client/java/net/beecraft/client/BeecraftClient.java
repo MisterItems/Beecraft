@@ -11,6 +11,7 @@ import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRend
 import net.beecraft.client.renderer.honeyconverter.TokenBlockEntityRenderer;
 import net.beecraft.client.renderer.sprout.SproutModel;
 import net.beecraft.client.renderer.sprout.SproutRenderer;
+import net.beecraft.client.screen.BlenderScreen;
 import net.beecraft.client.screen.HoneyAtmScreen;
 import net.beecraft.client.screen.HoneyPackScreen;
 import net.beecraft.client.screen.TradeScreen;
@@ -48,6 +49,7 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
         MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);
         MenuScreens.register(ModMenuType.HONEY_ATM, HoneyAtmScreen::new);
+        MenuScreens.register(ModMenuType.BLENDER, BlenderScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);

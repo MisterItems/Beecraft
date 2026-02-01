@@ -3,10 +3,15 @@ package net.beecraft.block.custom;
 import com.mojang.math.OctahedralGroup;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.block.BlenderPart;
+import net.beecraft.menu.BlenderMenu;
+import net.beecraft.menu.HoneyAtmMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
@@ -96,9 +101,8 @@ public class BlenderBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide()) {
-
-        }
+        if (!level.isClientSide())
+            player.openMenu(new SimpleMenuProvider((i, inventory, player1) -> new BlenderMenu(i, inventory), Component.literal("Blender")));
         return InteractionResult.SUCCESS;
     }
 

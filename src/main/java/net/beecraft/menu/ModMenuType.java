@@ -12,6 +12,8 @@ import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
+import java.awt.*;
+
 public class ModMenuType {
     public static final MenuType<HoneyPackMenu> HONEY_PACK = register("honey_pack", HoneyPackMenu::new);
     public static final MenuType<WormholeMenu> WORMHOLE = register("wormhole", (i, inventory) -> {
@@ -20,7 +22,9 @@ public class ModMenuType {
         return new WormholeMenu(i, inventory, new SimpleContainer(54), 6, mainHand.is(ModItems.HONEY_WORMHOLE) ? mainHand : (offHand.is(ModItems.HONEY_WORMHOLE) ? offHand : null));
     });
     public static final MenuType<TradeMenu> TRADE = register("trade", TradeMenu::new);
+
     public static final MenuType<HoneyAtmMenu> HONEY_ATM = register("honey_atm", HoneyAtmMenu::new);
+    public static final MenuType<BlenderMenu> BLENDER = register("blender", BlenderMenu::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> menuSupplier) {
         return Registry.register(BuiltInRegistries.MENU, Beecraft.id(name), new MenuType<>(menuSupplier, FeatureFlags.VANILLA_SET));
