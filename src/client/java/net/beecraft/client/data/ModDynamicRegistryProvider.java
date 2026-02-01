@@ -15,6 +15,7 @@ public class ModDynamicRegistryProvider extends FabricDynamicRegistryProvider {
     @Override
     protected void configure(HolderLookup.Provider registries, Entries entries) {
         entries.addAll(registries.lookupOrThrow(Registries.DAMAGE_TYPE));
+        entries.addAll(registries.lookupOrThrow(Registries.ENCHANTMENT));
     }
 
     @Override

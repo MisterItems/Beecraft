@@ -1,5 +1,6 @@
 package net.beecraft.client.data;
 
+import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.ModDamageTypes;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
@@ -17,6 +18,7 @@ public class BeecraftDataGenerator implements DataGeneratorEntrypoint {
         ModBlockTagProvider blockTagProvider = pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider((output, lookup) -> new ModItemTagProvider(output, lookup, blockTagProvider));
         pack.addProvider(ModDamageTypeTagProvider::new);
+        pack.addProvider(ModEnchantmentTagProvider::new);
         pack.addProvider(ModLanguageProvider::new);
         pack.addProvider((FabricDataGenerator.Pack.Factory<ModEquipmentAssetProvider>) ModEquipmentAssetProvider::new);
     }
@@ -24,5 +26,6 @@ public class BeecraftDataGenerator implements DataGeneratorEntrypoint {
     @Override
     public void buildRegistry(RegistrySetBuilder builder) {
         builder.add(Registries.DAMAGE_TYPE, ModDamageTypes::bootstrap);
+        builder.add(Registries.ENCHANTMENT, ModEnchantments::bootstrap);
     }
 }

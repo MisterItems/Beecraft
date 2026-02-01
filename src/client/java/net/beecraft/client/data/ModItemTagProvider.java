@@ -161,6 +161,28 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.PRISMATIC_WAX_LEGGINGS)
                 .add(ModItems.PRISMATIC_WAX_BOOTS)
         ;
+
+        valueLookupBuilder(ModItemTags.COLLECTOR_ITEM)
+                .add(ModItems.SCOOPER)
+                .add(ModItems.RAKE)
+                .add(ModItems.MAGNET)
+                .add(ModItems.BROOM)
+                .add(ModItems.SWORD_COLLECTOR)
+                .add(ModItems.SHEARS_COLLECTOR)
+                .add(ModItems.SCYTHE)
+                .add(ModItems.LARGE_MALLET)
+                .add(ModItems.HONEY_SCEPTRE)
+                .add(ModItems.GOLDEN_SAW)
+                .add(ModItems.FRYING_PAN)
+                .add(ModItems.PLATINUM_SCEPTRE)
+                .add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)
+                .add(ModItems.REDSTONE_DOOHICKEY)
+                .add(ModItems.EXPLOSCYTHE)
+                .add(ModItems.COAGO_BALLER)
+                .add(ModItems.REDSTONE_THINGAMAJIG)
+                .add(ModItems.EXPLOSCYTHE_EX)
+                .add(ModItems.OOZED_OUT_COAGO_BALLER)
+        ;
         for (Item item : BuiltInRegistries.ITEM)
             if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);
     }

@@ -19,9 +19,6 @@
     ],
     "main": [
       "net.beecraft.Beecraft"
-    ],
-    "mm_shedaniel:early_risers": [
-      "net.beecraft.ASMEarlyRiser"
     ]
   },
   "mixins": [
