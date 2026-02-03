@@ -181,8 +181,6 @@ public class TokenBlock extends BaseEntityBlock {
                     ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
                     serverPlayer.connection.send(overclockedSoundPacket);
                 }
-// TODO:
-//            if (serverPlayer.getMainHandItem().getEnchantments().keySet().contains(ModEnchantments.TRIGGERING))
 
             //RUN TOKENS
             for (int i = 0; i < tokenDoMultiplier; i++) {
