@@ -5,6 +5,7 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.RedstoneType;
 import net.beecraft.effect.ModMobEffects;
+import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.BeeType;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
@@ -31,6 +32,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelAccessor;
@@ -62,7 +64,8 @@ public class PollenBlock extends Block {
         stateDefinition = builder.create(Block::defaultBlockState, BlockState::new);
 
         shapeByHeight = new VoxelShape[maxHeight];
-        for (int i = 0; i < maxHeight; i++) shapeByHeight[i] = Block.box(0, 0, 0, 16, Mth.floor(Mth.lerp((float) i / (float) (maxHeight - 1), 1.0F, 16.0F)), 16);
+        for (int i = 0; i < maxHeight; i++)
+            shapeByHeight[i] = Block.box(0, 0, 0, 16, Mth.floor(Mth.lerp((float) i / (float) (maxHeight - 1), 1.0F, 16.0F)), 16);
         registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE));
 
         this.flowerCount = flowerCount;
@@ -557,6 +560,10 @@ public class PollenBlock extends Block {
                     player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 2, false, false, true));
                 }
             }
+
+            int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
+            if (random.nextFloat() <= 0.10F * wellRoundedLevel)
+                number++;
             ///////////////////////
 
             if (source == BreakSource.BOMB && mainhand.is(ModItems.EXPLOSCYTHE))
@@ -635,6 +642,7 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.BOMB_STACK))
                 number *= 1.0F + 0.03F * player.getEffect(ModMobEffects.BOMB_STACK).getAmplifier();
 
+
             //INSTA CONVERT CHANCES
             if (belt.is(ModItems.POLLEN_BELT))
                 convert -= 0.05F;
@@ -671,11 +679,15 @@ public class PollenBlock extends Block {
             if (player.hasEffect(ModMobEffects.FIZZY_DRINK))
                 convert -= 0.25F;
 
+            int photosynthesisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.PHOTOSYNTHESIS), player);
+            convert -= 0.02F * photosynthesisLevel;
+
             if (convert <= 0.0F || player.hasEffect(ModMobEffects.INSTANT_CONVERSION))
                 instantConvert = true;
 
             if (player.hasEffect(ModMobEffects.OPTIMISATION) || pollenType == PollenType.RED)
                 instantConvert = false;
+
 
             //THE BING
             int intNumber = Mth.floor(number);
@@ -722,6 +734,10 @@ public class PollenBlock extends Block {
             else if (itemStack.is(ModItems.PRISMATIC_WAX_HELMET))
                 fruitChance += 0.07F;
         }
+
+        int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
+        if (gathererLevel > 0)
+            fruitChance += 0.002f * gathererLevel;
 
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
             fruitChance *= 1.5F;
@@ -830,7 +846,8 @@ public class PollenBlock extends Block {
     protected void tick(BlockState blockState, ServerLevel serverLevel, BlockPos blockPos, RandomSource randomSource) {
         int height = Math.min(blockState.getValue(heightProperty) + 1, heightProperty.max);
         serverLevel.setBlock(blockPos, blockState.setValue(heightProperty, height), Block.UPDATE_ALL);
-        if (height < heightProperty.max) serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
+        if (height < heightProperty.max)
+            serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
         BlockState above = serverLevel.getBlockState(blockPos.above(3));
         if (above.is(ModBlocks.REDSTONE_LAYER)) {
             RedstoneType type = above.getValue(RedstoneLayerBlock.TYPE);

@@ -343,6 +343,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 
         builder.add(enchantment(ModEnchantments.TRIGGERING), "Triggering");
+        builder.add(enchantment(ModEnchantments.GATHERER), "Gatherer");
+        builder.add(enchantment(ModEnchantments.TOKENIZING), "Tokenizing");
+        builder.add(enchantment(ModEnchantments.PHOTOSYNTHESIS), "Photosynthesis");
+        builder.add(enchantment(ModEnchantments.WELL_ROUNDED), "Well Rounded");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 

@@ -5,6 +5,7 @@ import net.beecraft.block.TokenType;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
 import net.beecraft.effect.ModMobEffects;
+import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.BaseEntityBlock;
@@ -167,6 +169,10 @@ public class TokenBlock extends BaseEntityBlock {
             if (serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.2F)
                 tokenDoMultiplier++;
             if (!serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && serverPlayer.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.1F)
+                tokenDoMultiplier++;
+
+            int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
+            if (level.getRandom().nextFloat() <= 0.02F * tokenizingLevel)
                 tokenDoMultiplier++;
 
             int redstoneTokenBonus = 1;

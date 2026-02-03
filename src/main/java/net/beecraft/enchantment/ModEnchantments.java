@@ -11,16 +11,29 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 
 public class ModEnchantments {
-    // pomegranate
-    public static final ResourceKey<Enchantment> TRIGGERING = key("triggering");
+    public static final ResourceKey<Enchantment> TRIGGERING = key("triggering"); // pomegranate
+    public static final ResourceKey<Enchantment> GATHERER = key("gatherer"); // papaya
+    public static final ResourceKey<Enchantment> TOKENIZING = key("tokenizing"); // dragonfruit
+    public static final ResourceKey<Enchantment> PHOTOSYNTHESIS = key("photosynthesis"); // starfruit
+    public static final ResourceKey<Enchantment> WELL_ROUNDED = key("well_rounded"); // starfruit
+
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
 
         HolderGetter<Item> holderGetter = context.lookup(Registries.ITEM);
 
+        registerEnchant(context, TRIGGERING, holderGetter);
+        registerEnchant(context, GATHERER, holderGetter);
+        registerEnchant(context, TOKENIZING, holderGetter);
+        registerEnchant(context, PHOTOSYNTHESIS, holderGetter);
+        registerEnchant(context, WELL_ROUNDED, holderGetter);
+
+    }
+
+    private static void registerEnchant(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> customEnch, HolderGetter<Item> holderGetter) {
         register(
                 context,
-                TRIGGERING,
+                customEnch,
                 Enchantment.enchantment(
                         Enchantment.definition(
                                 holderGetter.getOrThrow(ModItemTags.COLLECTOR_ITEM),
@@ -33,7 +46,6 @@ public class ModEnchantments {
                         )
                 )
         );
-
     }
 
     private static void register(BootstrapContext<Enchantment> context, ResourceKey<Enchantment> key, Enchantment.Builder builder) {
