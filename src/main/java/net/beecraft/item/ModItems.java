@@ -577,13 +577,17 @@ public class ModItems {
             List.of("§7Condenses honey into jars, though that makes no sense.")));
 
     public static final Item STRENGTH_TALISMAN = registerItem("strength_talisman", properties -> new DescriptionItem(properties,
-            List.of("§7A magical talisman, rewarded by the Coal Miner.",
-                    "§7Grants boosts when inside your inventory.",
-                    "§2Boosts stack with other talismans.",
-                    "",
-                    "§7Artificially gives 40% more overall pollen.",
-                    "§7Gives you strength I permanently."
-            )));
+                    List.of("§7A magical talisman, rewarded by the Coal Miner.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Artificially gives 40% more overall pollen.",
+                            "§7Gives you strength I permanently."
+                    )),
+            new Item.Properties()
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    ))));
 
     public static final Item WELL_FED_TALISMAN_MK1 = registerItem("well_fed_talisman_mk1", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -596,7 +600,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.01, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item WELL_FED_TALISMAN_MK2 = registerItem("well_fed_talisman_mk2", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -609,7 +613,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.02, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item WELL_FED_TALISMAN_MK3 = registerItem("well_fed_talisman_mk3", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -622,7 +626,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item WELL_FED_TALISMAN_MK4 = registerItem("well_fed_talisman_mk4", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -635,7 +639,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item WELL_FED_TALISMAN_MK5 = registerItem("well_fed_talisman_mk5", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -648,7 +652,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item IRISH_FAMINE_TALISMAN_OFF = registerItem("irish_famine_talisman_off", properties -> new FamineItem(properties,
@@ -805,7 +809,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item COLLECTION_TALISMAN_MK2 = registerItem("collection_talisman_mk2", properties -> new DescriptionItem(properties,
@@ -820,7 +824,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.55, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item COLLECTION_TALISMAN_MK3 = registerItem("collection_talisman_mk3", properties -> new DescriptionItem(properties,
@@ -835,7 +839,7 @@ public class ModItems {
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
