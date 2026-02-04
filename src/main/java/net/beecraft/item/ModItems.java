@@ -995,10 +995,10 @@ public class ModItems {
                             "§7100% more commonly.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.HELMET)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
                     ))));
     public static final Item POLLEN_CHESTPLATE = registerItem("pollen_chestplate", properties -> new DescriptionItem(
                     properties,
@@ -1009,7 +1009,7 @@ public class ModItems {
                             "§7to activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item POLLEN_LEGGINGS = registerItem("pollen_leggings", properties -> new DescriptionItem(
                     properties,
@@ -1021,10 +1021,10 @@ public class ModItems {
                             "§7Also grants a small, but noticeable 3% instant conversion chance.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.LEGGINGS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
     public static final Item POLLEN_BOOTS = registerItem("pollen_boots", properties -> new DescriptionItem(
                     properties,
@@ -1034,8 +1034,8 @@ public class ModItems {
                             "§7Also grants 10% more honey from slime.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.BOOTS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item GOLDEN_HONEY_HELMET = registerItem("golden_honey_helmet", properties -> new DescriptionItem(
@@ -1049,11 +1049,11 @@ public class ModItems {
                             "§7seedlings is 150% easier while while wearing this.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
                     ))));
     public static final Item GOLDEN_HONEY_CHESTPLATE = registerItem("golden_honey_chestplate", properties -> new DescriptionItem(
                     properties,
@@ -1065,8 +1065,8 @@ public class ModItems {
                             "§7to activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item GOLDEN_HONEY_LEGGINGS = registerItem("golden_honey_leggings", properties -> new DescriptionItem(
                     properties,
@@ -1079,10 +1079,10 @@ public class ModItems {
                             "§7Also grants a 6% chance to instantly convert pollen to honey.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.06, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.06, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
     public static final Item GOLDEN_HONEY_BOOTS = registerItem("golden_honey_boots", properties -> new DescriptionItem(
                     properties,
@@ -1095,9 +1095,9 @@ public class ModItems {
                             "§7activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item PLATINUM_HONEY_HELMET = registerItem("platinum_honey_helmet", properties -> new DescriptionItem(
@@ -1114,11 +1114,11 @@ public class ModItems {
                             "§7200% faster when using this helmet.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
                     ))));
     public static final Item PLATINUM_HONEY_CHESTPLATE = registerItem("platinum_honey_chestplate", properties -> new DescriptionItem(
                     properties,
@@ -1131,9 +1131,9 @@ public class ModItems {
                             "§7to activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item PLATINUM_HONEY_LEGGINGS = registerItem("platinum_honey_leggings", properties -> new DescriptionItem(
                     properties,
@@ -1147,11 +1147,11 @@ public class ModItems {
                             "§7Also grants a 10% chance to instantly convert pollen to honey.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.17, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.17, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
     public static final Item PLATINUM_HONEY_BOOTS = registerItem("platinum_honey_boots", properties -> new DescriptionItem(
                     properties,
@@ -1164,9 +1164,9 @@ public class ModItems {
                             "§7activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item PRISMATIC_WAX_HELMET = registerItem("prismatic_wax_helmet", properties -> new DescriptionItem(
@@ -1183,12 +1183,12 @@ public class ModItems {
                             "§7350% faster when using this helmet.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
                     ))));
     public static final Item PRISMATIC_WAX_CHESTPLATE = registerItem("prismatic_wax_chestplate", properties -> new DescriptionItem(
                     properties,
@@ -1201,9 +1201,9 @@ public class ModItems {
                             "§7to activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item PRISMATIC_WAX_LEGGINGS = registerItem("prismatic_wax_leggings", properties -> new DescriptionItem(
                     properties,
@@ -1217,11 +1217,11 @@ public class ModItems {
                             "§7Also grants a 15% chance to instantly convert pollen to honey.")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 5.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 20, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 5.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 20, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
     public static final Item PRISMATIC_WAX_BOOTS = registerItem("prismatic_wax_boots", properties -> new DescriptionItem(
                     properties,
@@ -1234,9 +1234,9 @@ public class ModItems {
                             "§7activate the effect).")),
             new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
