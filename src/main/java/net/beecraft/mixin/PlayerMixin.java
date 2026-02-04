@@ -2,7 +2,9 @@ package net.beecraft.mixin;
 
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
+import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.datafixers.util.Pair;
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.TokenType;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.effect.ModMobEffects;
@@ -46,6 +48,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
+import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -387,6 +390,33 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             beecraft$setSlots(slots);
             beecraft$respawnBees();
         });
+    }
+
+    @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
+    private static AttributeSupplier.Builder modifyAttributes(AttributeSupplier.Builder original) {
+        return original
+                .add(ModAttributes.POLLEN)
+                .add(ModAttributes.WHITE_POLLEN)
+                .add(ModAttributes.YELLOW_POLLEN)
+                .add(ModAttributes.GREEN_POLLEN)
+                .add(ModAttributes.PINK_POLLEN)
+                .add(ModAttributes.PURPLE_POLLEN)
+                .add(ModAttributes.BLUE_POLLEN)
+                .add(ModAttributes.RED_POLLEN)
+
+                .add(ModAttributes.INSTANT_CONVERT_CHANCE)
+                .add(ModAttributes.HONEY_FROM_SLIME)
+                .add(ModAttributes.FRUIT_CHANCE)
+                .add(ModAttributes.SEEDLING_CHANCE)
+                .add(ModAttributes.SEEDLING_BONUS)
+                .add(ModAttributes.SEEDLING_DUPE)
+
+                .add(ModAttributes.MULTI_TOKEN_ACTIVATE)
+                .add(ModAttributes.MULTI_TOOL_ACTIVATE)
+
+                .add(ModAttributes.REPEATER_ABILITY_BONUS)
+                .add(ModAttributes.BOMB_ABILITY_BONUS)
+                ;
     }
 
     @Override

@@ -17,6 +17,7 @@ import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderGetter;
+import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
@@ -58,11 +59,22 @@ public class CollectorItem extends DescriptionItem {
 
     private static Properties applyProperties(Properties properties, float damage, float attackSpeed, float miningSpeed) {
         HolderGetter<Block> holderGetter = BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK);
+
+        DataComponentMap.Builder components = properties.components;
+        ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
+        if (components.contains(DataComponents.ATTRIBUTE_MODIFIERS)) {
+            ItemAttributeModifiers attributes = components.getOrDefault(DataComponents.ATTRIBUTE_MODIFIERS, ItemAttributeModifiers.EMPTY);
+            for (ItemAttributeModifiers.Entry modifier : attributes.modifiers())
+                builder.add(modifier.attribute(), modifier.modifier(), modifier.slot(), modifier.display());
+        }
+
         return properties
                 .component(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(BlockPredicate.Builder.block().of(
                                 holderGetter, ModBlocks.POLLEN_SINGLE, ModBlocks.POLLEN_DOUBLE, ModBlocks.POLLEN_TRIPLE, ModBlocks.POLLEN_QUADRUPLE, ModBlocks.POLLEN_QUINTUPLE, ModBlocks.SLIME_LAYER, ModBlocks.SEEDLING)
                         .build())))
-                .component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT.withHidden(DataComponents.CAN_BREAK, true))
+                .component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT
+                        .withHidden(DataComponents.CAN_BREAK, true)
+                )
                 .component(
                         DataComponents.TOOL,
                         new Tool(
@@ -71,7 +83,7 @@ public class CollectorItem extends DescriptionItem {
                                 1,
                                 true
                         )
-                ).attributes(ItemAttributeModifiers.builder()
+                ).attributes(builder
                         .add(
                                 Attributes.ATTACK_DAMAGE,
                                 new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID, damage, AttributeModifier.Operation.ADD_VALUE),
@@ -334,7 +346,7 @@ public class CollectorItem extends DescriptionItem {
             Direction down = right.getClockWise();
             for (int r = 0; r < toolBreakMultiplier; r++) {
                 cursor.set(blockPos);
-                
+
                 if (r > 0)
                     breakPollen(level, player, cursor);
 

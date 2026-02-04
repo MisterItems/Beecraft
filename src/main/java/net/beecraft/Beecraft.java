@@ -1,5 +1,6 @@
 package net.beecraft;
 
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.command.BeecraftCommands;
@@ -44,6 +45,7 @@ public class Beecraft implements ModInitializer {
         ModParticles.init();
         ModPackets.init();
         ModSounds.init();
+        ModAttributes.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
             BeecraftCommands.register(dispatcher);
