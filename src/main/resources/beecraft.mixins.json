@@ -9,6 +9,7 @@
     "DataFixersMixin",
     "InventoryMenuMixin",
     "InventoryMixin",
+    "ItemAttributeModifiersDisplayDefaultMixin",
     "ItemAttributeModifiersEntryMixin",
     "ItemAttributeModifiersMixin",
     "ItemEnchantmentsMixin",

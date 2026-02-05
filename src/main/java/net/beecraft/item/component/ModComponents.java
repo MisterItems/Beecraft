@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.EffectBonus;
 import net.beecraft.item.Paraphernalia;
+import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -45,6 +46,10 @@ public class ModComponents {
 
     public static final DataComponentType<Paraphernalia> PARAPHERNALIA = register(
             "paraphernalia", builder -> builder.persistent(Paraphernalia.CODEC).networkSynchronized(Paraphernalia.STREAM_CODEC)
+    );
+
+    public static final DataComponentType<InventoryItemAttributes> INVENTORY_ITEM_ATTRIBUTES = register(
+            "inventory_item_attributes", builder -> builder.persistent(InventoryItemAttributes.CODEC).networkSynchronized(InventoryItemAttributes.STREAM_CODEC)
     );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

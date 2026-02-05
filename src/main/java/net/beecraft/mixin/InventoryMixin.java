@@ -3,12 +3,19 @@ package net.beecraft.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
+import net.beecraft.item.component.ModComponents;
+import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.mixingainsboro.ModInventory;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.TrackedInventoryItemAttributeEntry;
+import net.minecraft.core.NonNullList;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -22,6 +29,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+import java.util.List;
 import java.util.Map;
 
 @Mixin(Inventory.class)
@@ -38,12 +46,17 @@ public abstract class InventoryMixin implements ModInventory {
     @Shadow
     @Final
     public static int INVENTORY_SIZE;
+    @Shadow
+    @Final
+    private NonNullList<ItemStack> items;
     @Unique
     private static final Int2ObjectMap<ParaphernaliaSlot> PARAPHERNALIA_SLOT_MAPPING;
     @Unique
     private static final int PARAPHERNALIA_START;
     @Unique
     private EntityParaphernalia paraphernalia;
+    @Unique
+    private final Object2ObjectOpenHashMap<Identifier, TrackedInventoryItemAttributeEntry> activeInventoryModifiers = new Object2ObjectOpenHashMap<>();
 
     static {
         int highest = INVENTORY_SIZE - 1;
@@ -57,6 +70,43 @@ public abstract class InventoryMixin implements ModInventory {
                         ParaphernaliaSlot.GLOVES
                 )
         );
+    }
+
+    @Inject(method = "setItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/NonNullList;set(ILjava/lang/Object;)Ljava/lang/Object;"))
+    private void updateInventoryModifiers(int slot, ItemStack stack, CallbackInfo ci) {
+        ItemStack last = items.get(slot);
+        InventoryItemAttributes lastAttributes = last.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+        InventoryItemAttributes newAttributes = stack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+        // YE WHEELCHAIR
+        if (lastAttributes != null) {
+            Identifier identifier = lastAttributes.identifier();
+            int count = activeInventoryModifiers.getInt(identifier);
+            if (count <= 1) {
+                activeInventoryModifiers.removeInt(identifier);
+                List<InventoryItemAttributes.Entry> modifiers = lastAttributes.modifiers();
+                for (InventoryItemAttributes.Entry modifier : modifiers) {
+                    AttributeInstance instance = player.getAttributes().getInstance(modifier.attribute());
+                    if (instance != null) instance.removeModifier(identifier);
+                }
+            }
+        }
+        // YE OLDE
+        if (!lastAttributes.identifier().equals(newAttributes.identifier())) {
+            if (lastAttributes != null) {
+                List<InventoryItemAttributes.Entry> modifiers = lastAttributes.modifiers();
+                for (InventoryItemAttributes.Entry modifier : modifiers) {
+                    AttributeInstance instance = player.getAttributes().getInstance(modifier.attribute());
+                    if (instance != null) instance.removeModifier(modifier.modifier().id());
+                }
+            }
+            if (newAttributes != null) {
+                List<InventoryItemAttributes.Entry> modifiers = newAttributes.modifiers();
+                for (InventoryItemAttributes.Entry modifier : modifiers) {
+                    AttributeInstance instance = player.getAttributes().getInstance(modifier.attribute());
+                    if (instance != null) instance.addOrUpdateTransientModifier(modifier.modifier());
+                }
+            }
+        }
     }
 
     @Inject(method = "<init>", at = @At(value = "TAIL"))

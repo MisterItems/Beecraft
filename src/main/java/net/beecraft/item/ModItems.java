@@ -10,8 +10,10 @@ import net.beecraft.entity.equipment.ParaphernaliaSlotGroup;
 import net.beecraft.food.ModFoods;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.component.ModConsumables;
+import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.item.custom.*;
 import net.beecraft.mixingainsboro.ModItemAttributeEntry;
+import net.beecraft.util.ItemUtils;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -201,7 +203,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item EXPLOSCYTHE = registerItem("exploscythe", properties -> new CollectorItem(properties, 12.5F, -1.5F, 2.75F,
                     List.of("§7An insanely cool scythe - made to provide explosive benefits to bombs.",
@@ -413,7 +416,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item POLLEN_CHARM = registerItem("pollen_charm", properties -> new DescriptionItem(properties,
@@ -424,8 +428,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item GOLDEN_HONEY_CHARM = registerItem("golden_honey_charm", properties -> new DescriptionItem(properties,
                     List.of("§7Grants boosts when held in your offhand slot.",
@@ -435,8 +439,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item PLATINUM_HONEY_CHARM = registerItem("platinum_honey_charm", properties -> new DescriptionItem(properties,
                     List.of("§7Grants boosts when held in your offhand slot.",
@@ -446,8 +450,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item PRISMATIC_WAX_CHARM = registerItem("prismatic_wax_charm", properties -> new DescriptionItem(properties,
                     List.of("§7Grants boosts when held in your offhand slot.",
@@ -457,8 +461,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
 
     public static final Item POLLEN = registerItem("pollen", properties -> new DescriptionItem(properties,
@@ -585,8 +589,8 @@ public class ModItems {
                             "§7Gives you strength I permanently."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, "strength_talisman")
                     ))));
 
     public static final Item WELL_FED_TALISMAN_MK1 = registerItem("well_fed_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -598,9 +602,10 @@ public class ModItems {
                             "§7Also gives a small 1% chance to double token pickups."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.01, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            // ITS ULTIMATE BECAUSE IT CAN BE OBTAINED AT THE SAME TIME AS ULTIMATE AND NEEDS TO BE INCOMPATIBLEURGH
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.01, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
     public static final Item WELL_FED_TALISMAN_MK2 = registerItem("well_fed_talisman_mk2", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -611,9 +616,9 @@ public class ModItems {
                             "§7Also gives a small 2% chance to double token pickups."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.02, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.02, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
     public static final Item WELL_FED_TALISMAN_MK3 = registerItem("well_fed_talisman_mk3", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -624,9 +629,9 @@ public class ModItems {
                             "§7Also gives a small 3% chance to double token pickups."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.03, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
     public static final Item WELL_FED_TALISMAN_MK4 = registerItem("well_fed_talisman_mk4", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -637,9 +642,9 @@ public class ModItems {
                             "§7Also gives a small 4% chance to double token pickups."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
     public static final Item WELL_FED_TALISMAN_MK5 = registerItem("well_fed_talisman_mk5", properties -> new DescriptionItem(properties,
                     List.of("§7The king of all minor buffs.",
@@ -650,9 +655,9 @@ public class ModItems {
                             "§7Also gives a small 5% chance to double token pickups."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
 
     public static final Item IRISH_FAMINE_TALISMAN_OFF = registerItem("irish_famine_talisman_off", properties -> new FamineItem(properties,
@@ -668,29 +673,38 @@ public class ModItems {
                     "§cDo not leave this in your inventory accidentally."
             )));
     public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new FamineItem(properties,
-            List.of("§7I can feel the hunger growing...",
-                    "§7Grants an effect when inside your inventory.",
-                    "§2Boosts stack with other talismans.",
-                    "",
-                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
-                    "§7talisman by right clicking it to disable it",
-                    "§7or enable it.",
-                    "§7Currently: You no longer get fruits, but still get",
-                    "§7rare fruits.",
-                    "§cDo not leave this in your inventory accidentally."
-            )));
+                    List.of("§7I can feel the hunger growing...",
+                            "§7Grants an effect when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                            "§7talisman by right clicking it to disable it",
+                            "§7or enable it.",
+                            "§7Currently: You no longer get fruits, but still get",
+                            "§7rare fruits.",
+                            "§cDo not leave this in your inventory accidentally."
+                    )),
+            new Item.Properties()
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -999, AttributeModifier.Operation.ADD_VALUE, "irish_famine")
+                    ))));
     public static final Item IRISH_FAMINE_TALISMAN_ALL = registerItem("irish_famine_talisman_all", properties -> new FamineItem(properties,
-            List.of("§7I can feel the hunger growing...",
-                    "§7Grants an effect when inside your inventory.",
-                    "§2Boosts stack with other talismans.",
-                    "",
-                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
-                    "§7talisman by right clicking it to disable it",
-                    "§7or enable it.",
-                    "§7Currently: You cannot drop fruits or rare",
-                    "§7fruits, worst famine of all...",
-                    "§cDo not leave this in your inventory accidentally."
-            )));
+                    List.of("§7I can feel the hunger growing...",
+                            "§7Grants an effect when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                            "§7talisman by right clicking it to disable it",
+                            "§7or enable it.",
+                            "§7Currently: You cannot drop fruits or rare",
+                            "§7fruits, worst famine of all...",
+                            "§cDo not leave this in your inventory accidentally."
+                    )),
+            new Item.Properties()
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -999, AttributeModifier.Operation.ADD_VALUE, "irish_famine"),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, -999, AttributeModifier.Operation.ADD_VALUE, "irish_famine")
+                    ))));
 
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
                     List.of("§7Best talisman in the western hemisphere.",
@@ -704,11 +718,11 @@ public class ModItems {
                             "§7spawn seedlings by 15%."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.04, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, "west_talisman")
                     ))));
     public static final Item WEST_TALISMAN_MK2 = registerItem("west_talisman_mk2", properties -> new DescriptionItem(properties,
                     List.of("§7Best talisman in the western hemisphere.",
@@ -722,11 +736,11 @@ public class ModItems {
                             "§7spawn seedlings by 30%."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.08, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.08, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, "west_talisman")
                     ))));
     public static final Item WEST_TALISMAN_MK3 = registerItem("west_talisman_mk3", properties -> new DescriptionItem(properties,
                     List.of("§7Best talisman in the western hemisphere.",
@@ -740,11 +754,11 @@ public class ModItems {
                             "§7spawn seedlings by 50%."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, "west_talisman"),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, "west_talisman")
                     ))));
 
     public static final Item ULTIMATE_TALISMAN_MKINF = registerItem("ultimate_talisman_mkinf", properties -> new DescriptionItem(properties,
@@ -762,14 +776,14 @@ public class ModItems {
                             "§7And finally, grants 160% more slime."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 3.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.27, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 3.35, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.27, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.5, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1.6, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
 
     public static final Item ULTIMATE_TALISMAN_MKINFSQUARED = registerItem("ultimate_talisman_mkinfsquared", properties -> new DescriptionItem(properties,
@@ -787,14 +801,14 @@ public class ModItems {
                             "§7And finally, grants 250% more slime."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 1, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 2.5, AttributeModifier.Operation.ADD_VALUE, "ultimate_talisman")
                     ))));
 
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -807,10 +821,10 @@ public class ModItems {
                             "§7Also grants you 20% more honey from slime."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.2, AttributeModifier.Operation.ADD_VALUE, "collection_talisman")
                     ))));
     public static final Item COLLECTION_TALISMAN_MK2 = registerItem("collection_talisman_mk2", properties -> new DescriptionItem(properties,
                     List.of("§7Powered by the determination to collect.",
@@ -822,10 +836,10 @@ public class ModItems {
                             "§7Also grants you 40% more honey from slime."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.4, AttributeModifier.Operation.ADD_VALUE, "collection_talisman")
                     ))));
     public static final Item COLLECTION_TALISMAN_MK3 = registerItem("collection_talisman_mk3", properties -> new DescriptionItem(properties,
                     List.of("§7Powered by the determination to collect.",
@@ -837,10 +851,10 @@ public class ModItems {
                             "§7Also grants you 60% more honey from slime."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, "collection_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.6, AttributeModifier.Operation.ADD_VALUE, "collection_talisman")
                     ))));
 
     public static final Item MAD_SCIENTIST_TALISMAN_MK1 = registerItem("mad_scientist_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -851,13 +865,13 @@ public class ModItems {
                             "§7Artificially gives 35% more overall pollen.",
                             "§7Also modifies slime to give 30% more honey.",
                             "§7There is also a 5% chance to double the",
-                            "§7pollen you just got."
+                            "§7pollen you get."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.3, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman")
                     ))));
     public static final Item MAD_SCIENTIST_TALISMAN_MK2 = registerItem("mad_scientist_talisman_mk2", properties -> new DescriptionItem(properties,
                     List.of("§7Dr. Atomic's second version of his talisman.",
@@ -872,11 +886,11 @@ public class ModItems {
                             "§7token twice."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.6, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman")
                     ))));
     public static final Item MAD_SCIENTIST_TALISMAN_MK3 = registerItem("mad_scientist_talisman_mk3", properties -> new DescriptionItem(properties,
                     List.of("§7Dr. Atomic's third, and last version of his talisman.",
@@ -891,11 +905,11 @@ public class ModItems {
                             "§7token twice."
                     )),
             new Item.Properties()
-                    .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 1.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1.2, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman"),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, "mad_scientist_talisman")
                     ))));
 
     public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
@@ -992,9 +1006,9 @@ public class ModItems {
                             "§7Grants 20% more pollen.",
                             "§7Also grants 10% more pollen from white flowers.",
                             "§7Somehow, you also find fruits, and spawn seedlings",
-                            "§7100% more commonly.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.HELMET)
-                    .attributes(new ItemAttributeModifiers(List.of(
+                            "§7100% more often.")),
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.HELMET), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.FRUIT_CHANCE, 1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1007,8 +1021,8 @@ public class ModItems {
                             "§7Grants 25% more pollen.",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item POLLEN_LEGGINGS = registerItem("pollen_leggings", properties -> new DescriptionItem(
@@ -1019,8 +1033,8 @@ public class ModItems {
                             "§7Grants a 5% for bee tokens to trigger twice.",
                             "§7Also grants a +3 bonus drops from seedlings.",
                             "§7Also grants a small, but noticeable 3% instant conversion chance.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.LEGGINGS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.LEGGINGS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.SEEDLING_BONUS, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1032,8 +1046,8 @@ public class ModItems {
                             "",
                             "§7Grants 15% more pollen overall.",
                             "§7Also grants 10% more honey from slime.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.BOOTS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.BOOTS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
@@ -1047,8 +1061,8 @@ public class ModItems {
                             "§7Wearing this also grants a 30% yellow pollen bonus.",
                             "§7On top of that, finding fruits, and spawning",
                             "§7seedlings is 150% easier while while wearing this.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1063,8 +1077,8 @@ public class ModItems {
                             "§7Also grants 35% more green pollen",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
@@ -1077,8 +1091,8 @@ public class ModItems {
                             "§7Also grants 45% more pollen from pink flowers.",
                             "§7Also grants a +6 bonus drops from seedlings.",
                             "§7Also grants a 6% chance to instantly convert pollen to honey.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.SEEDLING_BONUS, 6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1093,8 +1107,8 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 40%.",
                             "§7Also grants infinite speed I, (mine a pollen block to",
                             "§7activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
@@ -1112,8 +1126,8 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7200% faster when using this helmet.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1129,8 +1143,8 @@ public class ModItems {
                             "§7Also grants 85% more green pollen",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
@@ -1145,8 +1159,8 @@ public class ModItems {
                             "§7Also grants 90% more pollen from pink flowers.",
                             "§7Also grants a +9 bonus drops from seedlings.",
                             "§7Also grants a 10% chance to instantly convert pollen to honey.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.17, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1162,8 +1176,8 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 90%.",
                             "§7Also grants infinite speed II, (mine a pollen block to",
                             "§7activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
@@ -1181,8 +1195,8 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7350% faster when using this helmet.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1199,8 +1213,8 @@ public class ModItems {
                             "§7Also grants 200% more green pollen",
                             "§7As a bonus, grants infinite resistance II, (mine a pollen block",
                             "§7to activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
@@ -1215,8 +1229,8 @@ public class ModItems {
                             "§7Also grants 200% more pollen from pink flowers.",
                             "§7Also grants a +20 bonus drops from seedlings.",
                             "§7Also grants a 15% chance to instantly convert pollen to honey.")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 5.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1232,8 +1246,8 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 200%.",
                             "§7Also grants infinite speed III, (mine a pollen block to",
                             "§7activate the effect).")),
-            new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS)
-                    .attributes(new ItemAttributeModifiers(List.of(
+            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
@@ -1248,8 +1262,8 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item POLLEN_GLOVES = registerItem("pollen_gloves", properties -> new ParaphernaliaItem(
@@ -1261,8 +1275,8 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.04, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES)
                     ))));
 
     public static final Item GOLDEN_HONEY_BELT = registerItem("golden_honey_belt", properties -> new ParaphernaliaItem(
@@ -1275,9 +1289,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item GOLDEN_HONEY_GLOVES = registerItem("golden_honey_gloves", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.GOLDEN_HONEY_GLOVES, properties,
@@ -1289,9 +1303,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.08, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.08, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.HONEY_FROM_SLIME, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES)
                     ))));
 
     public static final Item PLATINUM_HONEY_BELT = registerItem("platinum_honey_belt", properties -> new ParaphernaliaItem(
@@ -1304,9 +1318,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.08, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.08, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item PLATINUM_HONEY_GLOVES = registerItem("platinum_honey_gloves", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PLATINUM_HONEY_GLOVES, properties,
@@ -1318,9 +1332,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 2.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 2.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.HONEY_FROM_SLIME, 0.65, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES)
                     ))));
 
     public static final Item PRISMATIC_WAX_BELT = registerItem("prismatic_wax_belt", properties -> new ParaphernaliaItem(
@@ -1333,9 +1347,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.2, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item PRISMATIC_WAX_GLOVES = registerItem("prismatic_wax_gloves", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.GLOVES, SoundEvents.ARMOR_EQUIP_CHAIN, ModEquipmentAssets.PRISMATIC_WAX_GLOVES, properties,
@@ -1347,9 +1361,9 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 6.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.POLLEN, 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 6.45, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES),
+                            paraphernaliaAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.GLOVES)
                     ))));
 
     public static final Item INCENDIARY_BOMBSHELL_BELT = registerItem("incendiary_bombshell_belt", properties -> new ParaphernaliaItem(
@@ -1369,10 +1383,10 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 14.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 14.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
@@ -1392,11 +1406,11 @@ public class ModItems {
                     )),
             new Item.Properties().component(ModComponents.SLIME_TOKENS, 0)
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 7.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 7.65, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.HONEY_FROM_SLIME, 4, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item VOLTAIC_ELECTRIBELT = registerItem("voltaic_electribelt", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_TURTLE, ModEquipmentAssets.VOLTAIC_ELECTRIBELT, properties,
@@ -1417,10 +1431,10 @@ public class ModItems {
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
-                            equipmentAttribute(ModAttributes.POLLEN, 13.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            paraphernaliaAttribute(ModAttributes.POLLEN, 13.9, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
@@ -1857,6 +1871,10 @@ public class ModItems {
 
     public static ItemAttributeModifiers.Entry equipmentAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, EquipmentSlot slot) {
         return new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("equipment." + slot.getSerializedName()), amount, operation), EquipmentSlotGroup.bySlot(slot));
+    }
+
+    public static InventoryItemAttributes.Entry inventoryItemAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, String modifierId) {
+        return new InventoryItemAttributes.Entry(attribute, new AttributeModifier(Beecraft.id(modifierId), amount, operation));
     }
 
     public static void init() {

@@ -138,14 +138,12 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     if (map == null) map = Maps.newEnumMap(ParaphernaliaSlot.class);
 
                     map.put(slot, itemStack2);
-                    AttributeMap attributeMap = this.getAttributes();
+                    AttributeMap attributeMap = getAttributes();
                     if (!itemStack.isEmpty()) {
 //                        stopLocationBasedEffects(itemStack, slot, attributeMap);
                         ((ModItemStack) (Object) itemStack).beecraft$forEachParaphernaliaModifier(slot, (holder, attributeModifier) -> {
                             AttributeInstance attributeInstance = attributeMap.getInstance(holder);
-                            if (attributeInstance != null) {
-                                attributeInstance.removeModifier(attributeModifier);
-                            }
+                            if (attributeInstance != null) attributeInstance.removeModifier(attributeModifier);
                         });
 //                        EnchantmentHelper.stopLocationBasedEffects(itemStack, this, slot);
                     }
@@ -396,6 +394,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private static AttributeSupplier.Builder modifyAttributes(AttributeSupplier.Builder original) {
         return original
                 .add(ModAttributes.POLLEN)
+                .add(ModAttributes.DOUBLE_POLLEN_CHANCE)
                 .add(ModAttributes.WHITE_POLLEN)
                 .add(ModAttributes.YELLOW_POLLEN)
                 .add(ModAttributes.GREEN_POLLEN)
@@ -407,6 +406,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 .add(ModAttributes.INSTANT_CONVERT_CHANCE)
                 .add(ModAttributes.HONEY_FROM_SLIME)
                 .add(ModAttributes.FRUIT_CHANCE)
+                .add(ModAttributes.RARE_FRUIT_CHANCE)
                 .add(ModAttributes.SEEDLING_CHANCE)
                 .add(ModAttributes.SEEDLING_BONUS)
                 .add(ModAttributes.SEEDLING_DUPE)
@@ -415,6 +415,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 .add(ModAttributes.MULTI_TOOL_ACTIVATE)
 
                 .add(ModAttributes.REPEATER_ABILITY_BONUS)
+                .add(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS)
                 .add(ModAttributes.BOMB_ABILITY_BONUS)
                 ;
     }

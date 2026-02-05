@@ -35,20 +35,20 @@ public class TalismanItem extends Item implements InitializedItem {
     @Override
     public void initializeItemStack(ItemStack stack) {
         if (stack.get(ModComponents.BONUSES).isEmpty() && stack.get(ModComponents.EFFECT_BONUSES).isEmpty()) {
-            ArrayList<BonusType> zooge = new ArrayList<>();
+            ArrayList<BonusType> bonuses = new ArrayList<>();
             RandomSource random = RandomSource.create();
             for (BonusTypeGroup group : availableTypes) {
                 BonusType available = group.types.get(random.nextInt(group.types.size()));
-                zooge.add(available);
+                bonuses.add(available);
             }
-            stack.set(ModComponents.BONUSES, zooge);
+            stack.set(ModComponents.BONUSES, bonuses);
 
-            ArrayList<EffectBonus> isaac = new ArrayList<>();
+            ArrayList<EffectBonus> effectBonuses = new ArrayList<>();
             for (List<EffectBonus> group : availableEffects) {
                 EffectBonus available = group.get(random.nextInt(group.size()));
-                isaac.add(available);
+                effectBonuses.add(available);
             }
-            stack.set(ModComponents.EFFECT_BONUSES, isaac);
+            stack.set(ModComponents.EFFECT_BONUSES, effectBonuses);
         }
     }
 

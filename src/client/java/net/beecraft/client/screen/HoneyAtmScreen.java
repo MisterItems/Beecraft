@@ -2,7 +2,6 @@ package net.beecraft.client.screen;
 
 import net.beecraft.Beecraft;
 import net.beecraft.menu.HoneyAtmMenu;
-import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.payload.AtmCondensePayload;
 import net.beecraft.networking.payload.AtmLiquifyPayload;
 import net.fabricmc.api.EnvType;
@@ -30,11 +29,10 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
     public static final Component LIQUIFY = Component.literal("Liquify");
     public static final Component CONDENSE_ALL = Component.literal("Condense All");
     public static final Component LIQUIFY_ALL = Component.literal("Liquify All");
-    public static final Component ADD_UP = Component.literal("Add up Honey");
 
     public HoneyAtmScreen(HoneyAtmMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        this.imageHeight = 126;
+        this.imageHeight = 110;
         this.imageWidth = 226;
         this.inventoryLabelY = this.imageHeight - 94;
     }
@@ -109,13 +107,6 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
                     ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.MAX_VALUE));
                 })
                 .bounds(leftPos + 8, topPos + 79, 80, 16)
-                .build());
-
-
-        addRenderableWidget(Button.builder(ADD_UP, button -> {
-//                    ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.MAX_VALUE));
-                })
-                .bounds(leftPos + 8, topPos + 102, 80, 16)
                 .build());
     }
 

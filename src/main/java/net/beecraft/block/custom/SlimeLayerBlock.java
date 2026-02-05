@@ -1,9 +1,11 @@
 package net.beecraft.block.custom;
 
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
 import net.beecraft.effect.ModMobEffects;
+import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
@@ -11,6 +13,7 @@ import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -18,12 +21,12 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
@@ -71,99 +74,33 @@ public class SlimeLayerBlock extends Block {
 
     public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level.getBlockState(blockPos.below()).getBlock() instanceof PollenBlock pollenBlock) {
-            float number = (4 * blockState.getValue(HEIGHT)) * pollenBlock.flowerCount;
+            float slimeNumber;
+            RandomSource random = level.getRandom();
 
+            AttributeMap attributes = player.getAttributes();
+            double attributeHoneyFromSlime = attributes.getValue(ModAttributes.HONEY_FROM_SLIME);
             ItemStack mainhand = player.getMainHandItem();
             ItemStack offhand = player.getOffhandItem();
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
             ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
-            /////////////////////////armor
-            RandomSource random = level.getRandom();
-            if (gloves.is(ModItems.GOLDEN_HONEY_GLOVES)) {
-                if (random.nextFloat() <= 0.25F)
-                    number++;
-            } else if (gloves.is(ModItems.PLATINUM_HONEY_GLOVES)) {
-                if (random.nextFloat() <= 0.65F)
-                    number++;
-            } else if (gloves.is(ModItems.PRISMATIC_WAX_GLOVES)) number += 2;
 
-            for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
-                if (!equipmentSlot.isArmor()) continue;
-                ItemStack itemStack = player.getItemBySlot(equipmentSlot);
-                if (itemStack.is(ModItems.POLLEN_BOOTS) && random.nextFloat() <= 0.10F)
-                    number += 1;
-                else if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS) && random.nextFloat() <= 0.25F)
-                    number += 1;
-                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS))
-                    number += 2;
-                else if (itemStack.is(ModItems.PLATINUM_HONEY_HELMET)) {
-                    number++;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE)) {
-                    number++;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS)) {
-                    number++;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS)) {
-                    number += 5;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PRISMATIC_WAX_HELMET)) {
-                    number += 3;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE)) {
-                    number += 3;
-                    if (random.nextFloat() < 0.5F) number++;
-                } else if (itemStack.is(ModItems.PRISMATIC_WAX_LEGGINGS)) {
-                    number += 3;
-                    if (random.nextFloat() < 0.5F) number++;
-                }
-            }
-            ///////////////////////
+            slimeNumber = (4 * blockState.getValue(HEIGHT)) * pollenBlock.flowerCount;
+            slimeNumber += MathUtils.collapseChance((float) attributeHoneyFromSlime, random);
+
 
             if (player instanceof ServerPlayer) {
                 boolean talisman = false;
                 for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK1) && random.nextFloat() <= 0.30F)
-                        number++;
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && random.nextFloat() <= 0.60F)
-                        number++;
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3))
-                        number++;
-
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK1) && random.nextFloat() <= 0.20F)
-                        number++;
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK2) && random.nextFloat() <= 0.40F)
-                        number++;
-                    if (item.is(ModItems.COLLECTION_TALISMAN_MK3) && random.nextFloat() <= 0.60F)
-                        number++;
-
-                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF)) {
-                        number++;
-                        if (random.nextFloat() <= 0.60F)
-                            number++;
-                    }
-                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
-                        number += 2;
-                        if (random.nextFloat() <= 0.50F)
-                            number++;
-                    }
-
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-                        List<BonusType> zooge = item.get(ModComponents.BONUSES);
+                        List<BonusType> bonuses = item.get(ModComponents.BONUSES);
                         int tier = talismanItem.tier;
-                        for (BonusType type : zooge) {
-                            float jerry = random.nextFloat();
-
+                        for (BonusType type : bonuses) {
                             float chance = type.chances[tier];
-                            int floor = Mth.floor(chance);
                             switch (type) {
                                 case SLIME -> {
-                                    number += floor;
-                                    if (jerry < chance - floor)
-                                        number++;
+                                    slimeNumber += MathUtils.collapseChance(chance, random);
                                 }
                             }
                         }
@@ -172,67 +109,37 @@ public class SlimeLayerBlock extends Block {
                 }
             }
 
-            if (offhand.is(ModItems.POLLEN_CHARM) && random.nextFloat() < 0.25F)
-                number++;
-            else if (offhand.is(ModItems.GOLDEN_HONEY_CHARM) && random.nextFloat() < 0.65F)
-                number++;
-            else if (offhand.is(ModItems.PLATINUM_HONEY_CHARM)) {
-                number += 2;
-                if (random.nextFloat() < 0.5F) number++;
-            } else if (offhand.is(ModItems.PRISMATIC_WAX_CHARM)) {
-                number += 5;
-                if (random.nextFloat() < 0.5F) number++;
-            }
 
-            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && random.nextFloat() <= 0.55F)
-                number++;
+            // ADDITIVE OTHER/S
+            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX)) slimeNumber += 0.55F;
+            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX)) slimeNumber += 0.25F;
+            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME)) slimeNumber++;
+            if (player.hasEffect(ModMobEffects.FIZZY_DRINK)) slimeNumber += 0.3F;
+
+            int stankLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.STANK), player);
+            slimeNumber += 0.2F * stankLevel;
+
+
+            // MULTIPLICATIVE OTHER/S
             if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
-                number++;
-            if (player.hasEffect(ModMobEffects.FIZZY_DRINK) && random.nextFloat() <= 0.30F)
-                number++;
+                slimeNumber *= 1.25F;
 
-            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX) && random.nextFloat() <= 0.25F)
-                number++;
-
-            if (mainhand.is(ModItems.COAGO_BALLER))
-                number += 3;
-
-            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER))
-                number += 7;
-
-            if (mainhand.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER) && level.random.nextFloat() <= 0.5F)
-                number++;
-
-            //mult
-            if (player.hasEffect(ModMobEffects.OOZED))
-                number *= (float) (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35));
-
-            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
-                number *= 1.25F;
-
-            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE)
-                number *= 2;
+            if (player.hasEffect(ModMobEffects.OOZED)) slimeNumber *= (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35F));
+            if (player.hasEffect(ModMobEffects.HONEY_DAY)) slimeNumber *= 1.5F;
+            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeNumber *= 2;
 
             SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED)
-                number *= 4.75F;
+            if (type == SlimeType.COAGULATED) slimeNumber *= 4.75F;
+            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
 
-            if (blockState.getValue(SCULK))
-                number *= 2.0F;
 
-            if (mainhand.is(ModItems.PLATINUM_SCEPTRE))
-                number *= 1.25F;
-
-            if (player.hasEffect(ModMobEffects.HONEY_DAY))
-                number *= 1.5F;
-
+            //ABILITY
             if (player instanceof ServerPlayer serverPlayer) {
                 boolean trySlime = false;
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
-                    number *= 1.5F;
                     trySlime = true;
-                    if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
-                        number = (int) Math.round(number * 1.25);
+                    if (blockState.getValue(HEIGHT) >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
+                        slimeNumber = (int) Math.round(slimeNumber * 1.25);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
@@ -240,10 +147,9 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
                 if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
-                    number *= 2F;
                     trySlime = true;
-                    if (blockState.getValue(HEIGHT) >= 8 && level.random.nextFloat() <= 0.05F) {
-                        number = (int) Math.round(number * 1.5);
+                    if (blockState.getValue(HEIGHT) >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
+                        slimeNumber = (int) Math.round(slimeNumber * 1.5);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.6F, 0.6F, level.random.nextLong());
@@ -259,18 +165,10 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
-//            boolean autoCompact = mainhand.is(ModItemTags.AUTO_COMPACTING);
-            int intNumber = Mth.floor(number);
-            float chance = number - intNumber;
-            if (random.nextFloat() < chance) intNumber++;
+
+            int intNumber = MathUtils.collapseChance(slimeNumber, random);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + intNumber);
-//            if (intNumber > 64) {
-//                int sixtyFour = Mth.floor(intNumber / 64.0F);
-//                for (int i = 0; i < sixtyFour; i++)
-//                    PollenBlock.popPlayerboundResource(level, blockPos, autoCompact ? new ItemStack(ModItems.HONEY_JAR, 1) : new ItemStack(ModItems.HONEY, 64), player);
-//                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber % 64), player);
-//            } else
-//                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.HONEY, intNumber), player);
+
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
         }

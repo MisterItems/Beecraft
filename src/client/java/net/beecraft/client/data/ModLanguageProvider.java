@@ -347,6 +347,18 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(enchantment(ModEnchantments.TOKENIZING), "Tokenizing");
         builder.add(enchantment(ModEnchantments.PHOTOSYNTHESIS), "Photosynthesis");
         builder.add(enchantment(ModEnchantments.WELL_ROUNDED), "Well Rounded");
+        builder.add(enchantment(ModEnchantments.STANK), "Stank");
+        builder.add(enchantment(ModEnchantments.FRUITSPLOSION), "Fruitsplosion");
+        builder.add(enchantment(ModEnchantments.TOOLIGHT), "Toolight");
+        builder.add(enchantment(ModEnchantments.TOOLON), "Toolon");
+        builder.add(enchantment(ModEnchantments.MITOSIS), "Mitosis");
+        builder.add(enchantment(ModEnchantments.FRUITOS), "Fruitos");
+        builder.add(enchantment(ModEnchantments.LOW_HANGING), "Low Hanging");
+        builder.add(enchantment(ModEnchantments.COAGEXCHANGE), "Low Hanging");
+        builder.add(enchantment(ModEnchantments.WELL_TAKEN), "Well Taken");
+        builder.add(enchantment(ModEnchantments.SLIMEIFICATION), "Slimeification");
+        builder.add(enchantment(ModEnchantments.HEAVENLY), "Heavenly");
+        builder.add(enchantment(ModEnchantments.PIERCING), "Heavenly");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 

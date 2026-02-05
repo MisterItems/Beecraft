@@ -10,6 +10,7 @@ import org.jetbrains.annotations.NotNull;
 
 public class ModAttributes {
     public static final Holder<Attribute> POLLEN = attribute("pollen");
+    public static final Holder<Attribute> DOUBLE_POLLEN_CHANCE = attribute("double_pollen_chance");
     public static final Holder<Attribute> WHITE_POLLEN = attribute("white_pollen");
     public static final Holder<Attribute> YELLOW_POLLEN = attribute("yellow_pollen");
     public static final Holder<Attribute> GREEN_POLLEN = attribute("green_pollen");
@@ -21,6 +22,7 @@ public class ModAttributes {
     public static final Holder<Attribute> INSTANT_CONVERT_CHANCE = attribute("instant_convert_chance");
     public static final Holder<Attribute> HONEY_FROM_SLIME = attribute("honey_from_slime");
     public static final Holder<Attribute> FRUIT_CHANCE = attribute("fruit_chance");
+    public static final Holder<Attribute> RARE_FRUIT_CHANCE = attribute("rare_fruit_chance");
     public static final Holder<Attribute> SEEDLING_CHANCE = attribute("seedling_chance");
     public static final Holder<Attribute> SEEDLING_BONUS = attribute("seedling_bonus");
     public static final Holder<Attribute> SEEDLING_DUPE = attribute("seedling_dupe");
@@ -29,6 +31,7 @@ public class ModAttributes {
     public static final Holder<Attribute> MULTI_TOOL_ACTIVATE = attribute("multi_tool_activate");
 
     public static final Holder<Attribute> REPEATER_ABILITY_BONUS = attribute("repeater_ability_bonus");
+    public static final Holder<Attribute> REDSTONE_LAYER_EFFECTIVE_BONUS = attribute("redstone_layer_effective_bonus");
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus");
 
     private static @NotNull Holder<Attribute> attribute(String name) {
