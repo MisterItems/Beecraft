@@ -1,18 +1,18 @@
 package net.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.TokenType;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
-import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
-import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.TalismanItem;
-import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -20,9 +20,11 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
@@ -74,6 +76,8 @@ public class TokenBlock extends BaseEntityBlock {
     protected void entityInside(BlockState blockState, Level l, BlockPos blockPos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
         if (entity instanceof ServerPlayer serverPlayer && l.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.getOwner() == null || serverPlayer.equals(blockEntity.getOwner()))) {
             ServerLevel level = (ServerLevel) l;
+            AttributeMap attributes = serverPlayer.getAttributes();
+            RandomSource random = level.getRandom();
             level.removeBlock(blockPos, false);
 
             TokenType tokenType = blockState.getValue(TYPE);
@@ -81,77 +85,12 @@ public class TokenBlock extends BaseEntityBlock {
             ClientboundSoundPacket soundPacket = tokenType.constructSoundPacket(entity.getX(), entity.getY(), entity.getZ(), level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
 
-            int tokenDoMultiplier = 1;
+            float tokenDoMultiplier = 1 + (float) getAndRoundAttribute(attributes, random, ModAttributes.MULTI_TOKEN_ACTIVATE);
 
-            ItemStack mainhand = serverPlayer.getMainHandItem();
-            ItemStack belt = ((ModPlayer) entity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-
-            if (belt.is(ModItems.GOLDEN_HONEY_BELT)) {
-                if (level.getRandom().nextFloat() <= 0.04F)
-                    tokenDoMultiplier++;
-            } else if (belt.is(ModItems.PLATINUM_HONEY_BELT)) {
-                if (level.getRandom().nextFloat() <= 0.08F)
-                    tokenDoMultiplier++;
-            } else if (belt.is(ModItems.PRISMATIC_WAX_BELT)) {
-                if (level.getRandom().nextFloat() <= 0.2F)
-                    tokenDoMultiplier++;
-            } else if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) {
-                if (level.getRandom().nextFloat() <= 0.3F)
-                    tokenDoMultiplier++;
-            } else if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {
-                if (level.getRandom().nextFloat() <= 0.35F)
-                    tokenDoMultiplier++;
-            } else if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
-                if (level.getRandom().nextFloat() <= 0.25F)
-                    tokenDoMultiplier++;
-            }
-
-            if (level.getRandom().nextFloat() <= 0.1F &&
-                    (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ||
-                            mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER) ||
-                            mainhand.is(ModItems.EXPLOSCYTHE_EX)))
-                tokenDoMultiplier++;
-
-
-            /////////////////////////armor
-            for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
-                if (!equipmentSlot.isArmor()) continue;
-                ItemStack itemStack = serverPlayer.getItemBySlot(equipmentSlot);
-                if (itemStack.is(ModItems.POLLEN_LEGGINGS) && level.getRandom().nextFloat() <= 0.05F)
-                    tokenDoMultiplier++;
-                else if (itemStack.is(ModItems.GOLDEN_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.10F)
-                    tokenDoMultiplier++;
-                else if (itemStack.is(ModItems.PLATINUM_HONEY_LEGGINGS) && level.getRandom().nextFloat() <= 0.17F)
-                    tokenDoMultiplier++;
-                else if (itemStack.is(ModItems.PRISMATIC_WAX_LEGGINGS) && level.getRandom().nextFloat() <= 0.35F)
-                    tokenDoMultiplier++;
-            }
-            ///////////////////////
             if (entity instanceof ServerPlayer player) {
                 boolean talisman = false;
 
                 for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                    if (item.is(ModItems.WELL_FED_TALISMAN_MK1) && level.getRandom().nextFloat() <= 0.01F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.WELL_FED_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.02F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.WELL_FED_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.03F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.WELL_FED_TALISMAN_MK4) && level.getRandom().nextFloat() <= 0.04F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.WELL_FED_TALISMAN_MK5) && level.getRandom().nextFloat() <= 0.05F)
-                        tokenDoMultiplier++;
-
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK2) && level.getRandom().nextFloat() <= 0.05F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.MAD_SCIENTIST_TALISMAN_MK3) && level.getRandom().nextFloat() <= 0.10F)
-                        tokenDoMultiplier++;
-
-                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINF) && level.getRandom().nextFloat() <= 0.10F)
-                        tokenDoMultiplier++;
-                    if (item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED) && level.getRandom().nextFloat() <= 0.20F)
-                        tokenDoMultiplier++;
-
                     //TALISMANS
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> zooge = item.get(ModComponents.BONUSES);
@@ -166,39 +105,34 @@ public class TokenBlock extends BaseEntityBlock {
                 }
             }
 
-            if (serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && level.getRandom().nextFloat() <= 0.2F)
-                tokenDoMultiplier++;
-            if (!serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && serverPlayer.hasEffect(ModMobEffects.EVIL_MIX) && level.getRandom().nextFloat() <= 0.1F)
-                tokenDoMultiplier++;
+            if (serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX)) tokenDoMultiplier += 0.2F;
+            if (!serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && serverPlayer.hasEffect(ModMobEffects.EVIL_MIX)) tokenDoMultiplier += 0.1F;
 
             int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
-            if (level.getRandom().nextFloat() <= 0.02F * tokenizingLevel)
-                tokenDoMultiplier++;
+            tokenDoMultiplier += 0.02F * tokenizingLevel;
 
-            int redstoneTokenBonus = 1;
-            if (serverPlayer.hasEffect(ModMobEffects.OVERCLOCKED)) {
-                redstoneTokenBonus = 2;
-                ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
-                serverPlayer.connection.send(overclockedSoundPacket);
-            }
-            if (serverPlayer.hasEffect(ModMobEffects.COMPARING))
-                if (((serverPlayer.getEffect(ModMobEffects.COMPARING).getAmplifier() + 1) * 0.05) >= level.getRandom().nextFloat()) {
-                    redstoneTokenBonus++;
-                    ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
-                    serverPlayer.connection.send(overclockedSoundPacket);
-                }
+
+            // REDSTONE TOKEN DUPE
+            float redstoneTokenBonus = 0;
+            if (serverPlayer.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneTokenBonus++;
+            if (serverPlayer.hasEffect(ModMobEffects.COMPARING)) redstoneTokenBonus += (float) ((serverPlayer.getEffect(ModMobEffects.COMPARING).getAmplifier() + 1) * 0.05);
 
             //RUN TOKENS
-            for (int i = 0; i < tokenDoMultiplier; i++) {
+            for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
                 if (i >= 1) {
                     ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
                     serverPlayer.connection.send(sound);
+
+                    tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
                 }
-                if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
-                    for (int r = 0; r < redstoneTokenBonus; r++)
-                        tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
-                else tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
             }
+            if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
+                for (int r = 0; r < redstoneTokenBonus; r++) {
+                    ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
+                    serverPlayer.connection.send(overclockedSoundPacket);
+
+                    tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+                }
         }
         super.entityInside(blockState, l, blockPos, entity, applier, intersects);
     }
@@ -224,5 +158,10 @@ public class TokenBlock extends BaseEntityBlock {
         if (type == TokenType.BOMB) return itemStack;
         itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
         return itemStack;
+    }
+
+    public static double getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
+        double attribute = attributes.getValue(modAttribute);
+        return MathUtils.collapseChance((float) attribute, random);
     }
 }

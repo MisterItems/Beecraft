@@ -4,13 +4,15 @@ import net.minecraft.core.Holder;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
-public class TrackedInventoryItemAttributeEntry {
-    public int trackedCount;
-    public final Entry entry;
+import java.util.List;
 
-    public TrackedInventoryItemAttributeEntry(int trackedCount, Entry entry) {
+public class TrackedInventoryItemAttributeModifier {
+    public int trackedCount;
+    public final List<Entry> entries;
+
+    public TrackedInventoryItemAttributeModifier(int trackedCount, List<Entry> entry) {
         this.trackedCount = trackedCount;
-        this.entry = entry;
+        this.entries = entry;
     }
 
     public record Entry(Holder<Attribute> attribute, AttributeModifier modifier) {

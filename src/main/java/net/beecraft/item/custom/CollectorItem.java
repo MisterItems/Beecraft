@@ -1,5 +1,6 @@
 package net.beecraft.item.custom;
 
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.custom.RedstoneLayerBlock;
@@ -11,6 +12,7 @@ import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.sound.ModSounds;
+import net.beecraft.util.MathUtils;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
 import net.minecraft.advancements.criterion.BlockPredicate;
@@ -27,13 +29,14 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
-import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
@@ -269,38 +272,19 @@ public class CollectorItem extends DescriptionItem {
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        AttributeMap attributes = livingEntity.getAttributes();
+        RandomSource random = level.getRandom();
 
         //0.004
-        float chance = 0.008F;
-        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI))
-            chance += 0.008F;
-        if (livingEntity instanceof ServerPlayer player)
-            for (ItemStack item : player.getInventory().getNonEquipmentItems())
-                if (item.is(ModItems.IRISH_FAMINE_TALISMAN) || item.is(ModItems.IRISH_FAMINE_TALISMAN_ALL)) {
-                    chance = -5F;
-                } else if (item.is(ModItems.WEST_TALISMAN_MK1)) {
-                    chance += 0.0012F;
-                } else if (item.is(ModItems.WEST_TALISMAN_MK2)) {
-                    chance += 0.0024F;
-                } else if (item.is(ModItems.WEST_TALISMAN_MK3) || item.is(ModItems.ULTIMATE_TALISMAN_MKINF) || item.is(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED)) {
-                    chance += 0.0040F;
-                }
-        for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
-            if (equipmentSlot.isArmor()) {
-                ItemStack armorStack = livingEntity.getItemBySlot(equipmentSlot);
-                if (armorStack.is(ModItems.POLLEN_HELMET))
-                    chance += 0.008F;
-                else if (armorStack.is(ModItems.GOLDEN_HONEY_HELMET))
-                    chance += 0.012F;
-                else if (armorStack.is(ModItems.PLATINUM_HONEY_HELMET))
-                    chance += 0.016F;
-                else if (armorStack.is(ModItems.PRISMATIC_WAX_HELMET))
-                    chance += 0.028F;
-            }
-        }
+        float seedlingChance = 0.008F;
+        float addSeedlingChance = (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.SEEDLING_CHANCE);
+
+        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI)) addSeedlingChance += 1F;
+
+        seedlingChance += 0.008F * addSeedlingChance;
 
         if (blockState.getBlock() instanceof PollenBlock)
-            if (level.getRandom().nextFloat() <= chance) {
+            if (MathUtils.collapseChance(seedlingChance, random) > 0) {
                 Set<String> tags = livingEntity.getTags();
                 whatSeedlingTag(level, blockPos, tags, "1");
                 whatSeedlingTag(level, blockPos, tags, "2");
@@ -320,16 +304,14 @@ public class CollectorItem extends DescriptionItem {
                 whatSeedlingTag(level, blockPos, tags, "16");
             }
 
-        if (livingEntity instanceof Player player) {
-            if (level instanceof ServerLevel serverLevel) {
-                ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-                if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
-                    for (BlockPos offset : (player.hasEffect(ModMobEffects.OVERCLOCKED) ? _3X3 : PLUS)) {
-                        BlockPos found = TokenType.findFirst(serverLevel, blockPos.offset(offset), 4, Direction.UP, ModBlocks.REDSTONE_LAYER);
-                        if (found != null) {
-                            BlockState foundState = serverLevel.getBlockState(found);
-                            serverLevel.setBlock(found, foundState.setValue(RedstoneLayerBlock.TYPE, RedstoneType.values()[Math.min(foundState.getValue(RedstoneLayerBlock.TYPE).ordinal() + 1, RedstoneType.values().length - 1)]), 3);
-                        }
+        if (livingEntity instanceof ServerPlayer player) {
+            ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+            if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
+                for (BlockPos offset : (player.hasEffect(ModMobEffects.OVERCLOCKED) ? _3X3 : PLUS)) {
+                    BlockPos found = TokenType.findFirst(((ServerLevel) level), blockPos.offset(offset), 4, Direction.UP, ModBlocks.REDSTONE_LAYER);
+                    if (found != null) {
+                        BlockState foundState = level.getBlockState(found);
+                        level.setBlock(found, foundState.setValue(RedstoneLayerBlock.TYPE, RedstoneType.values()[Math.min(foundState.getValue(RedstoneLayerBlock.TYPE).ordinal() + 1, RedstoneType.values().length - 1)]), 3);
                     }
                 }
             }
@@ -491,28 +473,28 @@ public class CollectorItem extends DescriptionItem {
                         breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                     cursor.move(up);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(right);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(down);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(down);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(left);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(left);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(up);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
 
                     cursor.move(up);
-                    dog(level, player, cursor);
+                    breakPollenEvenIfItIsYellow(level, player, cursor);
                 } else if (itemStack.is(ModItems.EXPLOSCYTHE)) {
                     cursor.move(right);
                     breakPollen(level, player, cursor);
@@ -586,7 +568,7 @@ public class CollectorItem extends DescriptionItem {
                 } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                     for (PollenModification modification : REDSTONE_THINGAMAJIG)
                         for (int i = 0; i < modification.layers(); i++)
-                            dog(level, player, cursor.setWithOffset(blockPos, modification.pos()));
+                            breakPollenEvenIfItIsYellow(level, player, cursor.setWithOffset(blockPos, modification.pos()));
                 }
             }
         }
@@ -702,7 +684,7 @@ public class CollectorItem extends DescriptionItem {
             level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, source), Block.UPDATE_ALL);
     }
 
-    public static void dog(Level level, Player player, BlockPos pos) {
+    public static void breakPollenEvenIfItIsYellow(Level level, Player player, BlockPos pos) {
         BlockState glockstate = level.getBlockState(pos);
         if (glockstate.getBlock() instanceof PollenBlock)
             level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.DEFAULT), Block.UPDATE_ALL);

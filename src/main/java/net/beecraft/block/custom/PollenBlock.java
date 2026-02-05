@@ -93,6 +93,8 @@ public class PollenBlock extends Block {
             super.playerWillDestroy(level, blockPos, blockState, player);
             return Blocks.AIR.defaultBlockState();
         }
+        if (level.isClientSide()) return super.playerWillDestroy(level, blockPos, blockState, player);
+        
         super.playerWillDestroy(level, blockPos, blockState, player);
         return dropAndSetHeight(level, blockPos, blockState, player);
     }
@@ -106,12 +108,10 @@ public class PollenBlock extends Block {
         PollenBlock pollenBlock = (PollenBlock) blockState.getBlock();
         IntegerProperty heightProperty = pollenBlock.heightProperty;
         AttributeMap attributes = player.getAttributes();
+        RandomSource random = level.getRandom();
         int height = blockState.getValue(heightProperty);
-        boolean irishFamine = false;
-        boolean rareIrishFamine = false;
 
         boolean instantConvert = false;
-        RandomSource random = level.getRandom();
         boolean doubleAttribute = false;
         boolean talisman = false;
 
@@ -281,17 +281,16 @@ public class PollenBlock extends Block {
                 else pollenMult += 2F;
             }
 
-
-            /// IAM UNSURE WHAT THIS IS
-//            if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
-//                RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-//                pollenNumber *= (switch (type) {
-//                    case REDSTONE -> 0.3F;
-//                    case ELECTRIC -> 0.6F;
-//                    case CRYSTAL_REDSTONE -> 0.9F;
-//                    case CRYSTALLIZED_ELECTRIC -> 1.2F;
-//                } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
-//            }
+            //TODO: BUFF THIS LATER
+            if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
+                RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
+                pollenMult += (switch (type) {
+                    case REDSTONE -> 0.3F;
+                    case ELECTRIC -> 0.6F;
+                    case CRYSTAL_REDSTONE -> 0.9F;
+                    case CRYSTALLIZED_ELECTRIC -> 1.2F;
+                } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
+            }
 
             pollenNumber *= pollenMult;
 
@@ -425,7 +424,7 @@ public class PollenBlock extends Block {
             }
         }
 
-        if (MathUtils.collapseChance(fruitChance / 2, random) > 0)
+        if (MathUtils.collapseChance(fruitChance / 2.0F, random) > 0)
             popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
 
         return blockState;

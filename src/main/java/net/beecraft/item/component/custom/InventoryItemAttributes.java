@@ -12,11 +12,11 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 
 import java.util.List;
 
-public record InventoryItemAttributes(Identifier identifier, List<Entry> modifiers, List<Identifier> incompatible) {
+public record InventoryItemAttributes(Identifier identifier, List<Identifier> incompatible, List<Entry> modifiers) {
     public static final Codec<InventoryItemAttributes> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Identifier.CODEC.fieldOf("identifier").forGetter(InventoryItemAttributes::identifier),
-            Entry.CODEC.listOf().fieldOf("modifiers").forGetter(InventoryItemAttributes::modifiers),
-            Identifier.CODEC.listOf().fieldOf("incompatible").forGetter(InventoryItemAttributes::incompatible)
+            Identifier.CODEC.listOf().fieldOf("incompatible").forGetter(InventoryItemAttributes::incompatible),
+            Entry.CODEC.listOf().fieldOf("modifiers").forGetter(InventoryItemAttributes::modifiers)
     ).apply(instance, InventoryItemAttributes::new));
     //            InventoryItemAttributes.Entry.CODEC
 //            .listOf()
@@ -24,10 +24,10 @@ public record InventoryItemAttributes(Identifier identifier, List<Entry> modifie
     public static final StreamCodec<RegistryFriendlyByteBuf, InventoryItemAttributes> STREAM_CODEC = StreamCodec.composite(
             Identifier.STREAM_CODEC,
             InventoryItemAttributes::identifier,
-            InventoryItemAttributes.Entry.STREAM_CODEC.apply(ByteBufCodecs.list()),
-            InventoryItemAttributes::modifiers,
             Identifier.STREAM_CODEC.apply(ByteBufCodecs.list()),
             InventoryItemAttributes::incompatible,
+            InventoryItemAttributes.Entry.STREAM_CODEC.apply(ByteBufCodecs.list()),
+            InventoryItemAttributes::modifiers,
             InventoryItemAttributes::new
     );
 
