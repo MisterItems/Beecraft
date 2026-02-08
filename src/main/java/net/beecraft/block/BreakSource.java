@@ -3,5 +3,6 @@ package net.beecraft.block;
 public enum BreakSource {
     DEFAULT,
     REPEATER,
-    BOMB
+    BOMB,
+    TOOL
 }

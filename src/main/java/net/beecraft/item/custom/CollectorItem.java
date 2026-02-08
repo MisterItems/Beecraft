@@ -330,245 +330,245 @@ public class CollectorItem extends DescriptionItem {
                 cursor.set(blockPos);
 
                 if (r > 0)
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                 if (itemStack.is(ModItems.RAKE)) {
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.MAGNET)) {
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.BROOM)) {
                     plusShapeBreak(level, player, blockPos);
                 } else if (itemStack.is(ModItems.SHEARS_COLLECTOR)) {
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.SCYTHE)) {
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.LARGE_MALLET)) {
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.HONEY_SCEPTRE) || itemStack.is(ModItems.PLATINUM_SCEPTRE)) {
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right, 4);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up, 2);
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down, 4);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.FRYING_PAN)) {
                     fryingPanAbility(itemStack, level, blockState, blockPos, player);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
 
                 } else if (itemStack.is(ModItems.GOLDEN_SAW)) {
                     goldenSawAbility(itemStack, level, blockState, blockPos, player);
 
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down, 3);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
                     for (PollenModification modification : TRAJECTORIAL_NEWTONS_SCOOPER)
-                        breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                        breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(down);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(down);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellow(level, player, cursor);
+                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.EXPLOSCYTHE)) {
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(down);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up);
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                 } else if (itemStack.is(ModItems.COAGO_BALLER)) {
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(up, 2);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(down);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(left);
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
 
                     cursor.move(right);
                     cursor.move(up);
-                    breakPollen(level, player, cursor);
+                    breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
                     for (PollenModification modification : OOZED_OUT_COAGO_BALLER)
                         for (int i = 0; i < modification.layers(); i++)
-                            breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                            breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.EXPLOSCYTHE_EX)) {
                     for (PollenModification modification : EXPLOSCYTHE_EX)
                         for (int i = 0; i < modification.layers(); i++)
-                            breakPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                            breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                     for (PollenModification modification : REDSTONE_THINGAMAJIG)
                         for (int i = 0; i < modification.layers(); i++)
-                            breakPollenEvenIfItIsYellow(level, player, cursor.setWithOffset(blockPos, modification.pos()));
+                            breakPollenEvenIfItIsYellowTool(level, player, cursor.setWithOffset(blockPos, modification.pos()));
                 }
             }
         }
@@ -583,17 +583,17 @@ public class CollectorItem extends DescriptionItem {
         Direction down = right.getClockWise();
 
         cursor.move(right);
-        breakPollen(level, player, cursor);
+        breakPollenTool(level, player, cursor);
 
         cursor.move(left, 2);
-        breakPollen(level, player, cursor);
+        breakPollenTool(level, player, cursor);
 
         cursor.move(up);
         cursor.move(right);
-        breakPollen(level, player, cursor);
+        breakPollenTool(level, player, cursor);
 
         cursor.move(down, 2);
-        breakPollen(level, player, cursor);
+        breakPollenTool(level, player, cursor);
     }
 
     public static void goldenSawAbility(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, Player player) {
@@ -612,51 +612,51 @@ public class CollectorItem extends DescriptionItem {
             Direction left = up.getCounterClockWise();
             Direction down = right.getClockWise();
 
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down, 3);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
 
             cursor.move(right);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(up);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
 
             cursor.move(left, 2);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
 
             cursor.move(down);
-            breakPollen(level, player, cursor);
+            breakPollenTool(level, player, cursor);
         }
     }
 
@@ -678,6 +678,10 @@ public class CollectorItem extends DescriptionItem {
         breakPollen(level, player, pos, BreakSource.DEFAULT);
     }
 
+    public static void breakPollenTool(Level level, Player player, BlockPos pos) {
+        breakPollen(level, player, pos, BreakSource.TOOL);
+    }
+
     public static void breakPollen(Level level, Player player, BlockPos pos, BreakSource source) {
         BlockState glockstate = level.getBlockState(pos);
         if (glockstate.getBlock() instanceof PollenBlock && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
@@ -688,6 +692,12 @@ public class CollectorItem extends DescriptionItem {
         BlockState glockstate = level.getBlockState(pos);
         if (glockstate.getBlock() instanceof PollenBlock)
             level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.DEFAULT), Block.UPDATE_ALL);
+    }
+
+    public static void breakPollenEvenIfItIsYellowTool(Level level, Player player, BlockPos pos) {
+        BlockState glockstate = level.getBlockState(pos);
+        if (glockstate.getBlock() instanceof PollenBlock)
+            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.TOOL), Block.UPDATE_ALL);
     }
 
     public static void redstoneAbilityBreakPollen(Level level, Player player, BlockPos pos) {
