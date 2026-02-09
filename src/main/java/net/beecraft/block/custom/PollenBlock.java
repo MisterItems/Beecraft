@@ -13,6 +13,7 @@ import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
@@ -94,9 +95,9 @@ public class PollenBlock extends Block {
             return Blocks.AIR.defaultBlockState();
         }
         if (level.isClientSide()) return super.playerWillDestroy(level, blockPos, blockState, player);
-        
+
         super.playerWillDestroy(level, blockPos, blockState, player);
-        return dropAndSetHeight(level, blockPos, blockState, player);
+        return dropAndSetHeight(level, blockPos, blockState, player, BreakSource.TOOL);
     }
 
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player) {
@@ -111,9 +112,35 @@ public class PollenBlock extends Block {
         RandomSource random = level.getRandom();
         int height = blockState.getValue(heightProperty);
 
+        float instConvertChance = 0F;
+        boolean autoCompact = false;
+        ItemStack mainhand = player.getMainHandItem();
+        ItemStack offhand = player.getOffhandItem();
+        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+        ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
+
         boolean instantConvert = false;
         boolean doubleAttribute = false;
         boolean talisman = false;
+
+        // (this is done first now cus of an enchant)
+        // INSTA CONVERT CHANCES
+        if (mainhand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
+
+        instConvertChance = (float) getAndRoundAttribute(attributes, random, ModAttributes.INSTANT_CONVERT_CHANCE);
+
+        if (pollenType == PollenType.PINK) instConvertChance += 0.5F;
+
+        if (player.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION)) instConvertChance += 0.1F * (player.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
+        if (player.hasEffect(ModMobEffects.FIZZY_DRINK)) instConvertChance += 0.25F;
+
+        int photosynthesisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.PHOTOSYNTHESIS), player);
+        instConvertChance += 0.02F * photosynthesisLevel;
+        int toolightLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLIGHT), player);
+        if (source == BreakSource.TOOL) instConvertChance += 0.10F * toolightLevel;
+
+        if (MathUtils.collapseChance(instConvertChance, random) > 0 || player.hasEffect(ModMobEffects.INSTANT_CONVERSION)) instantConvert = true;
+        if (player.hasEffect(ModMobEffects.OPTIMISATION) || pollenType == PollenType.RED) instantConvert = false;
 
         // POLLEN
         float pollenNumber = switch (pollenBlock.flowerCount) {
@@ -181,13 +208,6 @@ public class PollenBlock extends Block {
 
 
         if (height > heightProperty.min) {
-            float instConvertChance = 0F;
-            boolean autoCompact = false;
-            ItemStack mainhand = player.getMainHandItem();
-            ItemStack offhand = player.getOffhandItem();
-            ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-            ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
-            float rand = random.nextFloat();
 
             // ADDITIVE OTHER/S
             if (player.hasEffect(ModMobEffects.WHITE_POWDER) && pollenType == PollenType.WHITE) pollenNumber++;
@@ -207,6 +227,10 @@ public class PollenBlock extends Block {
 
             int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
             pollenNumber += 0.10F * wellRoundedLevel;
+            int toolonLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLON), player);
+            if (source == BreakSource.TOOL) pollenNumber += 0.25F * toolonLevel;
+            int wellTakenLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_TAKEN), player);
+            if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
 
 
             BlockState layerState = level.getBlockState(blockPos.above(3));
@@ -226,27 +250,6 @@ public class PollenBlock extends Block {
             }
 
 
-            // ABILITY
-            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
-            if (mainhand.is(ModItems.EXPLOSCYTHE)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
-            if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
-
-
-            for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
-                if (!equipmentSlot.isArmor()) continue;
-                ItemStack itemStack = player.getItemBySlot(equipmentSlot);
-
-                if (itemStack.is(ModItems.POLLEN_CHESTPLATE) || itemStack.is(ModItems.GOLDEN_HONEY_CHESTPLATE) || itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE) || itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE))
-                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 72000, 0, false, false, true));
-
-                if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS))
-                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 0, false, false, true));
-                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS))
-                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 1, false, false, true));
-                else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS))
-                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 2, false, false, true));
-            }
-
             // MULTIPLICATIVE OTHER/S
 
             float pollenMult = 1 + (float) getAndRoundAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE);
@@ -264,7 +267,10 @@ public class PollenBlock extends Block {
             if (pollenType == PollenType.BLUE) pollenMult += 0.5F;
             if (pollenType == PollenType.RED) pollenMult++;
 
-            if (doubleAttribute) pollenMult++; // delete after talisman attributition
+            int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
+            if (instantConvert) pollenMult += 0.05F * heavenlyLevel;
+
+            if (doubleAttribute) pollenMult++; // delete after star talisman attribution
 
             if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
                 if (random.nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
@@ -294,22 +300,27 @@ public class PollenBlock extends Block {
 
             pollenNumber *= pollenMult;
 
-            // INSTA CONVERT CHANCES
-            if (mainhand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
 
-            instConvertChance = (float) getAndRoundAttribute(attributes, random, ModAttributes.INSTANT_CONVERT_CHANCE);
-
-            if (pollenType == PollenType.PINK) instConvertChance += 0.5F;
-
-            if (player.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION)) instConvertChance += 0.1F * (player.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
-            if (player.hasEffect(ModMobEffects.FIZZY_DRINK)) instConvertChance += 0.25F;
-
-            int photosynthesisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.PHOTOSYNTHESIS), player);
-            instConvertChance += 0.02F * photosynthesisLevel;
+            // ABILITY
+            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
+            if (mainhand.is(ModItems.EXPLOSCYTHE)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
+            if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
 
 
-            if (MathUtils.collapseChance(instConvertChance, random) > 0 || player.hasEffect(ModMobEffects.INSTANT_CONVERSION)) instantConvert = true;
-            if (player.hasEffect(ModMobEffects.OPTIMISATION) || pollenType == PollenType.RED) instantConvert = false;
+            for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
+                if (!equipmentSlot.isArmor()) continue;
+                ItemStack itemStack = player.getItemBySlot(equipmentSlot);
+
+                if (itemStack.is(ModItems.POLLEN_CHESTPLATE) || itemStack.is(ModItems.GOLDEN_HONEY_CHESTPLATE) || itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE) || itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE))
+                    player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 72000, 0, false, false, true));
+
+                if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS))
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 0, false, false, true));
+                else if (itemStack.is(ModItems.PLATINUM_HONEY_BOOTS))
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 1, false, false, true));
+                else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS))
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 2, false, false, true));
+            }
 
 
             //THE BING
@@ -353,7 +364,13 @@ public class PollenBlock extends Block {
 
 
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
-        addFruitChance += gathererLevel;
+        addFruitChance += 0.1F * gathererLevel;
+        int fruitosLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITOS), player);
+        if (source == BreakSource.TOKEN) addFruitChance += 0.25F * fruitosLevel;
+        int lowHangingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LOW_HANGING), player);
+        addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
+        int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
+        addFruitChance -= 0.1F * coagexchangeLevel;
 
         fruitChance += 0.02F * addFruitChance;
         rareFruitChance += 0.0002F * addRareFruitChance;
@@ -398,6 +415,19 @@ public class PollenBlock extends Block {
                     case "18" -> fruit = new ItemStack(ModItems.AUBERGINE, 1);
                 }
                 popPlayerboundResource(level, blockPos, fruit, player);
+
+                int fruitsplosionLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITSPLOSION), player);
+                System.out.println("fruitsplosion lvl:::: " + fruitsplosionLevel + "   break source::: " + source);
+                System.out.println("level: " + level + " player: " + player + " blockPos: " + blockPos);
+                if (source == BreakSource.TOOL && fruitsplosionLevel > 0) {
+                    switch (fruitsplosionLevel) {
+                        case 1 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                        case 2 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                        case 3 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                        case 4 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                        case 5 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                    }
+                }
             }
         }
 
@@ -424,7 +454,8 @@ public class PollenBlock extends Block {
             }
         }
 
-        if (MathUtils.collapseChance(fruitChance / 2.0F, random) > 0)
+        float slimeWadChance = fruitChance / 2.0F * (1.1F * coagexchangeLevel);
+        if (MathUtils.collapseChance(slimeWadChance, random) > 0)
             popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
 
         return blockState;

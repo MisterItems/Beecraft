@@ -4,5 +4,7 @@ public enum BreakSource {
     DEFAULT,
     REPEATER,
     BOMB,
-    TOOL
+    TOOL,
+    TOKEN,
+    SLIME
 }

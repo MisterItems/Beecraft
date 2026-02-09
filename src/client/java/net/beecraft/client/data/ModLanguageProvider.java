@@ -358,7 +358,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(enchantment(ModEnchantments.WELL_TAKEN), "Well Taken");
         builder.add(enchantment(ModEnchantments.SLIMEIFICATION), "Slimeification");
         builder.add(enchantment(ModEnchantments.HEAVENLY), "Heavenly");
-        builder.add(enchantment(ModEnchantments.PIERCING), "Heavenly");
+        builder.add(enchantment(ModEnchantments.BLOWTHROUGH), "Blowthrough");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 

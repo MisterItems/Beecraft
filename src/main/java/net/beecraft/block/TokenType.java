@@ -493,7 +493,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
                     spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
@@ -538,7 +538,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
                     spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
@@ -563,7 +563,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
                     spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
@@ -679,7 +679,7 @@ public enum TokenType implements StringRepresentable {
             }
         }
     }
-    
+
 
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
         for (int x = -2; x <= 2; x++) {

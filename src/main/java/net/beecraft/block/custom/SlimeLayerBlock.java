@@ -1,6 +1,7 @@
 package net.beecraft.block.custom;
 
 import net.beecraft.attribute.ModAttributes;
+import net.beecraft.block.BreakSource;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
@@ -11,6 +12,7 @@ import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.MathUtils;
@@ -121,17 +123,20 @@ public class SlimeLayerBlock extends Block {
 
 
             // MULTIPLICATIVE OTHER/S
-            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME))
-                slimeNumber *= 1.25F;
-
-            if (player.hasEffect(ModMobEffects.OOZED)) slimeNumber *= (1 + ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35F));
-            if (player.hasEffect(ModMobEffects.HONEY_DAY)) slimeNumber *= 1.5F;
-            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeNumber *= 2;
+            float slimeMultiplier = 1F;
+            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME)) slimeMultiplier += 0.25F;
+            if (player.hasEffect(ModMobEffects.OOZED)) slimeMultiplier += ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35F);
+            if (player.hasEffect(ModMobEffects.HONEY_DAY)) slimeMultiplier += 0.5F;
+            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeMultiplier += 1F;
 
             SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED) slimeNumber *= 4.75F;
-            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
+            if (type == SlimeType.COAGULATED) slimeMultiplier += 4F;
+            if (blockState.getValue(SCULK)) slimeMultiplier += 1.0F;
 
+            int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
+            slimeMultiplier += 0.02F * mitosisLevel;
+
+            slimeNumber *= slimeMultiplier;
 
             //ABILITY
             if (player instanceof ServerPlayer serverPlayer) {
@@ -165,6 +170,11 @@ public class SlimeLayerBlock extends Block {
                     }
                 }
             }
+
+            int blowthroughLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.BLOWTHROUGH), player);
+            if (blowthroughLevel > 0) for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
+
+            // THE BING
 
             int intNumber = MathUtils.collapseChance(slimeNumber, random);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + intNumber);

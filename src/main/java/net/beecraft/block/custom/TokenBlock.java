@@ -110,6 +110,7 @@ public class TokenBlock extends BaseEntityBlock {
 
             int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
             tokenDoMultiplier += 0.02F * tokenizingLevel;
+            int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
 
 
             // REDSTONE TOKEN DUPE
@@ -119,11 +120,12 @@ public class TokenBlock extends BaseEntityBlock {
 
             //RUN TOKENS
             for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
+                tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+                if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
+                
                 if (i >= 1) {
                     ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
                     serverPlayer.connection.send(sound);
-
-                    tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
                 }
             }
             if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
@@ -132,6 +134,7 @@ public class TokenBlock extends BaseEntityBlock {
                     serverPlayer.connection.send(overclockedSoundPacket);
 
                     tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+                    if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
                 }
         }
         super.entityInside(blockState, l, blockPos, entity, applier, intersects);
