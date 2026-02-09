@@ -151,13 +151,15 @@ public class PollenBlock extends Block {
         };
 
         pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.POLLEN);
-        if (pollenType == PollenType.WHITE) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.WHITE_POLLEN);
-        if (pollenType == PollenType.YELLOW) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.YELLOW_POLLEN);
-        if (pollenType == PollenType.GREEN) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.GREEN_POLLEN);
-        if (pollenType == PollenType.PINK) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PINK_POLLEN);
-        if (pollenType == PollenType.PURPLE) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PURPLE_POLLEN);
-        if (pollenType == PollenType.BLUE) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.BLUE_POLLEN);
-        if (pollenType == PollenType.RED) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.RED_POLLEN);
+        switch (pollenType) {
+            case WHITE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.WHITE_POLLEN);
+            case YELLOW -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.YELLOW_POLLEN);
+            case GREEN -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.GREEN_POLLEN);
+            case PINK -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PINK_POLLEN);
+            case PURPLE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PURPLE_POLLEN);
+            case BLUE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.BLUE_POLLEN);
+            case RED -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.RED_POLLEN);
+        }
 
 
         if (player instanceof ServerPlayer) {
