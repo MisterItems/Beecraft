@@ -5,6 +5,7 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.command.BeecraftCommands;
 import net.beecraft.command.TradeCommand;
+import net.beecraft.crafting.BeecraftingRecipes;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.entity.ModEntityDataSerializers;
@@ -46,6 +47,7 @@ public class Beecraft implements ModInitializer {
         ModPackets.init();
         ModSounds.init();
         ModAttributes.init();
+        BeecraftingRecipes.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
             BeecraftCommands.register(dispatcher);
