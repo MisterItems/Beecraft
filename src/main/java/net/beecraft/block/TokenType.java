@@ -423,7 +423,7 @@ public enum TokenType implements StringRepresentable {
                     if (level.getBlockState(scanCursor).getBlock() instanceof PollenBlock) {
                         if (level instanceof ServerLevel serverLevel)
                             spawnRedstoneParticle(serverLevel, blockPos.below(2));
-                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.redstoneAbilityBreakPollen(level, player, scanCursor);
+                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, scanCursor, BreakSource.REPEATER);
                         break;
                     }
                 }

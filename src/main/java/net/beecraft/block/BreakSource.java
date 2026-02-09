@@ -4,7 +4,18 @@ public enum BreakSource {
     DEFAULT,
     REPEATER,
     BOMB,
-    TOOL,
+    TOOL(false),
+    TOOL_CAN_BREAK_YELLOW,
     TOKEN,
-    SLIME
+    SLIME;
+
+    public final boolean canBreakYellow;
+
+    BreakSource(boolean canBreakYellow) {
+        this.canBreakYellow = canBreakYellow;
+    }
+
+    BreakSource() {
+        this(true);
+    }
 }

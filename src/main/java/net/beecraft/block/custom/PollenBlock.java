@@ -13,7 +13,6 @@ import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
-import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
@@ -163,7 +162,7 @@ public class PollenBlock extends Block {
 
         if (player instanceof ServerPlayer) {
             for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                if (height > heightProperty.min) {
+                if (height > heightProperty.min) { //THEN WHY WOULD THIS ENTIRE FOR LOOP RUN? JUST PUT THIS AT THE BEGINNING OR MOVE IT OR SOMETHING
                     //TALISMAN ATTRIBUTES
                     if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
                         List<BonusType> starBonuses = item.get(ModComponents.BONUSES);
@@ -417,15 +416,13 @@ public class PollenBlock extends Block {
                 popPlayerboundResource(level, blockPos, fruit, player);
 
                 int fruitsplosionLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITSPLOSION), player);
-                System.out.println("fruitsplosion lvl:::: " + fruitsplosionLevel + "   break source::: " + source);
-                System.out.println("level: " + level + " player: " + player + " blockPos: " + blockPos);
                 if (source == BreakSource.TOOL && fruitsplosionLevel > 0) {
                     switch (fruitsplosionLevel) {
-                        case 1 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
-                        case 2 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
-                        case 3 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
-                        case 4 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
-                        case 5 -> CollectorItem.breakPollen(level, player, blockPos, BreakSource.DEFAULT);
+                        case 1 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                        case 2 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                        case 3 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                        case 4 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                        case 5 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
                     }
                 }
             }

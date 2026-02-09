@@ -28,7 +28,7 @@ public class BeecraftingTableBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
-
+                //TODO: OOOOOOH YEAAAH LETS GOOOOO
             }
         }
         return InteractionResult.SUCCESS;

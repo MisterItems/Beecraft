@@ -12,7 +12,6 @@ import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -23,7 +22,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
-import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -85,7 +83,7 @@ public class TokenBlock extends BaseEntityBlock {
             ClientboundSoundPacket soundPacket = tokenType.constructSoundPacket(entity.getX(), entity.getY(), entity.getZ(), level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
 
-            float tokenDoMultiplier = 1 + (float) getAndRoundAttribute(attributes, random, ModAttributes.MULTI_TOKEN_ACTIVATE);
+            float tokenDoMultiplier = 1 + (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.MULTI_TOKEN_ACTIVATE);
 
             if (entity instanceof ServerPlayer player) {
                 boolean talisman = false;
@@ -122,7 +120,7 @@ public class TokenBlock extends BaseEntityBlock {
             for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
                 tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
                 if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
-                
+
                 if (i >= 1) {
                     ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
                     serverPlayer.connection.send(sound);
@@ -161,10 +159,5 @@ public class TokenBlock extends BaseEntityBlock {
         if (type == TokenType.BOMB) return itemStack;
         itemStack.set(DataComponents.BLOCK_STATE, BlockItemStateProperties.EMPTY.with(TYPE, type));
         return itemStack;
-    }
-
-    public static double getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
-        double attribute = attributes.getValue(modAttribute);
-        return MathUtils.collapseChance((float) attribute, random);
     }
 }

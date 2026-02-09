@@ -473,28 +473,28 @@ public class CollectorItem extends DescriptionItem {
                         breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(right);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(down);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(down);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(left);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
 
                     cursor.move(up);
-                    breakPollenEvenIfItIsYellowTool(level, player, cursor);
+                    breakPollenRedstoneTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.EXPLOSCYTHE)) {
                     cursor.move(right);
                     breakPollenTool(level, player, cursor);
@@ -568,7 +568,7 @@ public class CollectorItem extends DescriptionItem {
                 } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
                     for (PollenModification modification : REDSTONE_THINGAMAJIG)
                         for (int i = 0; i < modification.layers(); i++)
-                            breakPollenEvenIfItIsYellowTool(level, player, cursor.setWithOffset(blockPos, modification.pos()));
+                            breakPollenRedstoneTool(level, player, cursor.setWithOffset(blockPos, modification.pos()));
                 }
             }
         }
@@ -682,27 +682,15 @@ public class CollectorItem extends DescriptionItem {
         breakPollen(level, player, pos, BreakSource.TOOL);
     }
 
+    public static void breakPollenRedstoneTool(Level level, Player player, BlockPos pos) {
+        breakPollen(level, player, pos, BreakSource.TOOL_CAN_BREAK_YELLOW);
+    }
+
     public static void breakPollen(Level level, Player player, BlockPos pos, BreakSource source) {
-        BlockState glockstate = level.getBlockState(pos);
-        if (glockstate.getBlock() instanceof PollenBlock && glockstate.getValue(PollenBlock.TYPE) != PollenType.YELLOW)
-            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, source), Block.UPDATE_ALL);
-    }
-
-    public static void breakPollenEvenIfItIsYellow(Level level, Player player, BlockPos pos) {
-        BlockState glockstate = level.getBlockState(pos);
-        if (glockstate.getBlock() instanceof PollenBlock)
-            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.DEFAULT), Block.UPDATE_ALL);
-    }
-
-    public static void breakPollenEvenIfItIsYellowTool(Level level, Player player, BlockPos pos) {
-        BlockState glockstate = level.getBlockState(pos);
-        if (glockstate.getBlock() instanceof PollenBlock)
-            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.TOOL), Block.UPDATE_ALL);
-    }
-
-    public static void redstoneAbilityBreakPollen(Level level, Player player, BlockPos pos) {
-        BlockState glockstate = level.getBlockState(pos);
-        if (glockstate.getBlock() instanceof PollenBlock)
-            level.setBlock(pos, PollenBlock.dropAndSetHeight(level, pos, glockstate, player, BreakSource.REPEATER), Block.UPDATE_ALL);
+        BlockState state = level.getBlockState(pos);
+        if (state.getBlock() instanceof PollenBlock && (source.canBreakYellow || state.getValue(PollenBlock.TYPE) != PollenType.YELLOW)) {
+            BlockState newState = PollenBlock.dropAndSetHeight(level, pos, state, player, source);
+            level.setBlock(pos, newState, Block.UPDATE_ALL);
+        }
     }
 }
