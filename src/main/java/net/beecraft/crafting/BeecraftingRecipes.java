@@ -26,6 +26,30 @@ public class BeecraftingRecipes {
             .pattern(" X ")
             .build()
     );
+    public static final BeecraftingRecipe BLUE_RENCIPE = register("blue_rencipe", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BLUE_POWDER))
+            .define('#', ModItems.BLUE_POWDER, 6)
+            .define('$', ModItems.BLUE_POWDER, 1)
+            .pattern("$ ")
+            .pattern(" #")
+            .build()
+    );
+    public static final BeecraftingRecipe YELLOW_RENCIPE = register("yellow_rencipe", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.YELLOW_POWDER))
+            .define('#', ModItems.YELLOW_POWDER, 6)
+            .define('$', ModItems.YELLOW_POWDER, 1)
+            .pattern("$ ")
+            .pattern(" #")
+            .pattern("# ")
+            .build()
+    );
+    public static final BeecraftingRecipe LONG_RENCIPE = register("long_rencipe", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_BLOCK_QUINTUPLE))
+            .define('E', ModItems.BEE_SLOT_11, 6)
+            .define('V', ModItems.BEE_SLOT_1, 1)
+            .pattern("EEV")
+            .build()
+    );
 
     private static BeecraftingRecipe register(String name, BeecraftingRecipe recipe) {
         return Registry.register(REGISTRY, Beecraft.id(name), recipe);
