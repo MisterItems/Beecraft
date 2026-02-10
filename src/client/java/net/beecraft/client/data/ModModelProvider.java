@@ -251,6 +251,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.BEANS, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PICKLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.AUBERGINE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CAYENNE_PEPPER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HABANERO_PEPPER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLIME_WAD, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POMEGRANATE, ModelTemplates.FLAT_ITEM);
@@ -278,6 +280,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.BEANS_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PICKLE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.AUBERGINE_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CAYENNE_PEPPER_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HABANERO_PEPPER_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POMEGRANATE_JAM, ModelTemplates.FLAT_ITEM);

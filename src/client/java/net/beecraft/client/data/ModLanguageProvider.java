@@ -254,6 +254,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.BEANS, "Beans");
         builder.add(ModItems.PICKLE, "Pickle");
         builder.add(ModItems.AUBERGINE, "Aubergine");
+        builder.add(ModItems.CAYENNE_PEPPER, "Cayenne Pepper");
+        builder.add(ModItems.HABANERO_PEPPER, "Habanero Pepper");
         builder.add(ModItems.SLIME_WAD, "Slime Wad");
 
         builder.add(ModItems.POMEGRANATE, "Pomegranate");
@@ -281,6 +283,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.BEANS_JAM, "Beans Jam");
         builder.add(ModItems.PICKLE_JAM, "Pickle Jam");
         builder.add(ModItems.AUBERGINE_JAM, "Aubergine Jam");
+        builder.add(ModItems.CAYENNE_PEPPER_JAM, "Cayenne Pepper Jam");
+        builder.add(ModItems.HABANERO_PEPPER_JAM, "Habanero Pepper Jam");
         builder.add(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, "Unusually Large Slime Chunk");
 
         builder.add(ModItems.POMEGRANATE_JAM, "Pomegranate Jam");

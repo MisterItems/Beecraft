@@ -56,6 +56,7 @@ public class ModItems {
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
     public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
 
+    
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
             List.of("§7Your first collector.",
@@ -1627,6 +1628,10 @@ public class ModItems {
             List.of("§7A pickle, gotten in the Desert Field.")));
     public static final Item AUBERGINE = registerItem("aubergine", properties -> new DescriptionItem(properties,
             List.of("§7A aubergine, gotten in the Red Desert Field.")));
+    public static final Item CAYENNE_PEPPER = registerItem("cayenne_pepper", properties -> new DescriptionItem(properties,
+            List.of("§7A cayenne pepper, gotten in the Salt Spikes Field.")));
+    public static final Item HABANERO_PEPPER = registerItem("habanero_pepper", properties -> new DescriptionItem(properties,
+            List.of("§7A habanero pepper, gotten in the Obsidian Spikes Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
 
@@ -1691,6 +1696,10 @@ public class ModItems {
     public static final Item AUBERGINE_JAM = registerItem("aubergine_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some aubergine jam, made from 64 aubergine.",
                     "§7Sounds like a springy trap.")));
+    public static final Item CAYENNE_PEPPER_JAM = registerItem("cayenne_pepper_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some cayenne pepper jam, made from 64 cayenne peppers.")));
+    public static final Item HABANERO_PEPPER_JAM = registerItem("habnero_pepper_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some habanero pepper jam, made from 64 habanero peppers.")));
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.",
                     "§7do whatever it takes to complete quests I guess.")));

@@ -1,8 +1,11 @@
 package net.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
+import net.beecraft.menu.RuneTableMenu;
 import net.minecraft.core.BlockPos;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
+import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
@@ -32,9 +35,8 @@ public class RuneTableBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide()) {
-
-        }
+        if (!level.isClientSide())
+            player.openMenu(new SimpleMenuProvider((i, inventory, player1) -> new RuneTableMenu(i, inventory), Component.literal("Rune Table")));
         return InteractionResult.SUCCESS;
     }
 }

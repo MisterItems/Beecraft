@@ -12,6 +12,7 @@ import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
+import net.beecraft.tag.ModBlockTags;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
 import net.minecraft.core.BlockPos;
@@ -24,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.TagKey;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffect;
@@ -214,11 +216,26 @@ public enum TokenType implements StringRepresentable {
 
     @Nullable
     public static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
-        return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlocks.POLLEN_SINGLE);
+        return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlockTags.POLLEN_BLOCK);
     }
 
     @Nullable
     public static BlockPos findFirst(ServerLevel level, BlockPos pos, int searchDepth, Direction direction, Block block) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        BlockPos found = null;
+        for (int i = 0; i < searchDepth; i++) {
+            BlockState current = level.getBlockState(cursor);
+            if (current.is(block)) {
+                found = cursor.immutable();
+                break;
+            }
+            cursor.move(direction);
+        }
+        return found;
+    }
+
+    @Nullable
+    public static BlockPos findFirst(ServerLevel level, BlockPos pos, int searchDepth, Direction direction, TagKey<Block> block) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         BlockPos found = null;
         for (int i = 0; i < searchDepth; i++) {

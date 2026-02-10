@@ -29,6 +29,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("16", ModLootTables.SPROUT_BEANS_BASIC)
             .put("17", ModLootTables.SPROUT_PICKLE_BASIC)
             .put("18", ModLootTables.SPROUT_AUBERGINE_BASIC)
+            .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_BASIC)
+            .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_BASIC)
             .build(), 1.0F),
 
     RARE("rare", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -50,6 +52,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("16", ModLootTables.SPROUT_BEANS_RARE)
             .put("17", ModLootTables.SPROUT_PICKLE_RARE)
             .put("18", ModLootTables.SPROUT_AUBERGINE_RARE)
+            .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_RARE)
+            .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_RARE)
             .build(), 2.0F),
 
     EPIC("epic", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -71,6 +75,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("16", ModLootTables.SPROUT_BEANS_EPIC)
             .put("17", ModLootTables.SPROUT_PICKLE_EPIC)
             .put("18", ModLootTables.SPROUT_AUBERGINE_EPIC)
+            .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_EPIC)
+            .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_EPIC)
             .build(), 5.0F),
 
     LEGENDARY("legendary", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -92,6 +98,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("16", ModLootTables.SPROUT_BEANS_LEGENDARY)
             .put("17", ModLootTables.SPROUT_PICKLE_LEGENDARY)
             .put("18", ModLootTables.SPROUT_AUBERGINE_LEGENDARY)
+            .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_LEGENDARY)
+            .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_LEGENDARY)
             .build(), 10.0F),
 
     SUPREME("supreme", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -113,6 +121,8 @@ public enum SproutRarity implements StringRepresentable {
             .put("16", ModLootTables.SPROUT_BEANS_SUPREME)
             .put("17", ModLootTables.SPROUT_PICKLE_SUPREME)
             .put("18", ModLootTables.SPROUT_AUBERGINE_SUPREME)
+            .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_SUPREME)
+            .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_SUPREME)
             .build(), 20.0F);
 
     public static final StreamCodec<ByteBuf, SproutRarity> STREAM_CODEC = new StreamCodec<>() {

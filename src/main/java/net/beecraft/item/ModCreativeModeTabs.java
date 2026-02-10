@@ -172,6 +172,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEANS);
                         output.accept(ModItems.PICKLE);
                         output.accept(ModItems.AUBERGINE);
+                        output.accept(ModItems.CAYENNE_PEPPER);
+                        output.accept(ModItems.HABANERO_PEPPER);
                         output.accept(ModItems.SLIME_WAD);
 
                         output.accept(ModItems.POMEGRANATE);
@@ -199,6 +201,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BEANS_JAM);
                         output.accept(ModItems.PICKLE_JAM);
                         output.accept(ModItems.AUBERGINE_JAM);
+                        output.accept(ModItems.CAYENNE_PEPPER_JAM);
+                        output.accept(ModItems.HABANERO_PEPPER_JAM);
                         output.accept(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
 
                         output.accept(ModItems.POMEGRANATE_JAM);

@@ -382,7 +382,7 @@ public class PollenBlock extends Block {
         // tags
         Set<String> tags = player.getTags();
         String selectedTag = null;
-        for (int i = 1; i <= 18; i++) {
+        for (int i = 1; i <= 20; i++) {
             String tag = String.valueOf(i);
             if (tags.contains(tag)) {
                 selectedTag = tag;
@@ -414,6 +414,8 @@ public class PollenBlock extends Block {
                     case "16" -> fruit = new ItemStack(ModItems.BEANS, 1);
                     case "17" -> fruit = new ItemStack(ModItems.PICKLE, 1);
                     case "18" -> fruit = new ItemStack(ModItems.AUBERGINE, 1);
+                    case "19" -> fruit = new ItemStack(ModItems.CAYENNE_PEPPER, 1);
+                    case "20" -> fruit = new ItemStack(ModItems.HABANERO_PEPPER, 1);
                 }
                 popPlayerboundResource(level, blockPos, fruit, player);
 

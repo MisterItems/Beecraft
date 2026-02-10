@@ -2,7 +2,6 @@ package net.beecraft.menu;
 
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -34,7 +33,7 @@ public class BlenderMenu extends AbstractContainerMenu {
 
         for (int y = 0; y <= 1; y++) {
             for (int x = 0; x <= 2; x++) {
-                this.addSlot(new Slot(this.craftSlots, x + 3 * y, 26 + (x * 18) ,21 + (y * 18)));
+                this.addSlot(new Slot(this.craftSlots, x + 3 * y, 26 + (x * 18), 21 + (y * 18)));
             }
         }
 
@@ -98,7 +97,10 @@ public class BlenderMenu extends AbstractContainerMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
-        if (player instanceof ServerPlayer) addOrDropBound(craftSlots, player);
+        if (player instanceof ServerPlayer) {
+            addOrDropBound(craftSlots, player);
+            addOrDropBound(resultSlots, player);
+        }
     }
 
     public static void addOrDropBound(Container container, Player player) {

@@ -11,10 +11,7 @@ import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRend
 import net.beecraft.client.renderer.honeyconverter.TokenBlockEntityRenderer;
 import net.beecraft.client.renderer.sprout.SproutModel;
 import net.beecraft.client.renderer.sprout.SproutRenderer;
-import net.beecraft.client.screen.BlenderScreen;
-import net.beecraft.client.screen.HoneyAtmScreen;
-import net.beecraft.client.screen.HoneyPackScreen;
-import net.beecraft.client.screen.TradeScreen;
+import net.beecraft.client.screen.*;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.menu.ModMenuType;
 import net.beecraft.mixingainsboro.ModPlayer;
@@ -30,7 +27,6 @@ import net.minecraft.client.gui.screens.inventory.ContainerScreen;
 import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
-import net.minecraft.references.Blocks;
 
 public class BeecraftClient implements ClientModInitializer {
     @Override
@@ -50,6 +46,7 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);
         MenuScreens.register(ModMenuType.HONEY_ATM, HoneyAtmScreen::new);
         MenuScreens.register(ModMenuType.BLENDER, BlenderScreen::new);
+        MenuScreens.register(ModMenuType.RUNETABLE, RuneTableScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);

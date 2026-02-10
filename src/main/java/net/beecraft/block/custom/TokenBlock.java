@@ -117,7 +117,9 @@ public class TokenBlock extends BaseEntityBlock {
             if (serverPlayer.hasEffect(ModMobEffects.COMPARING)) redstoneTokenBonus += (float) ((serverPlayer.getEffect(ModMobEffects.COMPARING).getAmplifier() + 1) * 0.05);
 
             //RUN TOKENS
+            System.out.println("tokenDoMultiplier: " + tokenDoMultiplier);
             for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
+                System.out.println("im inside you");
                 tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
                 if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
 

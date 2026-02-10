@@ -1,6 +1,7 @@
 package net.beecraft.client.data;
 
 import net.beecraft.block.ModBlocks;
+import net.beecraft.tag.ModBlockTags;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagProvider;
 import net.minecraft.core.HolderLookup;
@@ -22,6 +23,14 @@ public class ModBlockTagProvider extends FabricTagProvider.BlockTagProvider {
                 .add(ModBlocks.POLLEN_QUADRUPLE)
                 .add(ModBlocks.POLLEN_QUINTUPLE)
                 .add(ModBlocks.SEEDLING)
+        ;
+
+        valueLookupBuilder(ModBlockTags.POLLEN_BLOCK)
+                .add(ModBlocks.POLLEN_SINGLE)
+                .add(ModBlocks.POLLEN_DOUBLE)
+                .add(ModBlocks.POLLEN_TRIPLE)
+                .add(ModBlocks.POLLEN_QUADRUPLE)
+                .add(ModBlocks.POLLEN_QUINTUPLE)
         ;
     }
 }
