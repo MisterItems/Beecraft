@@ -1808,6 +1808,10 @@ public class ModItems {
                     "§7sprout of a random rarity."
             )));
 
+    public static final Item RUNE = registerItem("rune", properties -> new DescriptionItem(properties,
+                    List.of("§7Rune temp desc")),
+            new Item.Properties().component(ModComponents.RUNE_TYPE, RuneType.TRIGGERING)); // TRIGERING is default
+
     /// ///////////////////////////////////////////////
     private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(Block block) {
         return properties -> new BlockItem(block, properties.useItemDescriptionPrefix());

@@ -51,22 +51,22 @@ public class RuneTableMenu extends AbstractContainerMenu {
             itemStack = itemStack2.copy();
             if (index == 0) {
                 itemStack2.getItem().onCraftedBy(itemStack2, player);
-                if (!this.moveItemStackTo(itemStack2, 10, 46, true)) {
+                if (!this.moveItemStackTo(itemStack2, 3, 39, true)) {
                     return ItemStack.EMPTY;
                 }
 
                 slot.onQuickCraft(itemStack2, itemStack);
-            } else if (index >= 10 && index < 46) {
-                if (!this.moveItemStackTo(itemStack2, 1, 10, false)) {
-                    if (index < 37) {
-                        if (!this.moveItemStackTo(itemStack2, 37, 46, false)) {
+            } else if (index >= 3 && index < 39) {
+                if (!this.moveItemStackTo(itemStack2, 1, 3, false)) {
+                    if (index < 30) {
+                        if (!this.moveItemStackTo(itemStack2, 30, 39, false)) {
                             return ItemStack.EMPTY;
                         }
-                    } else if (!this.moveItemStackTo(itemStack2, 10, 37, false)) {
+                    } else if (!this.moveItemStackTo(itemStack2, 3, 30, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
-            } else if (!this.moveItemStackTo(itemStack2, 10, 46, false)) {
+            } else if (!this.moveItemStackTo(itemStack2, 3, 39, false)) {
                 return ItemStack.EMPTY;
             }
 
@@ -88,7 +88,7 @@ public class RuneTableMenu extends AbstractContainerMenu {
 
         return itemStack;
     }
-    
+
     @Override
     public void removed(Player player) {
         super.removed(player);

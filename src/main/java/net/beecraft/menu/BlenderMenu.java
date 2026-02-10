@@ -26,14 +26,15 @@ public class BlenderMenu extends AbstractContainerMenu {
         this.level = player.level();
         this.access = access;
 
+        int width = 3;
 
-        this.craftSlots = new TransientCraftingContainer(this, 3, 2);
+        this.craftSlots = new TransientCraftingContainer(this, width, 2);
 
         this.addSlot(new ResultSlot(player, this.craftSlots, this.resultSlots, 0, 124, 31));
 
-        for (int y = 0; y <= 1; y++) {
-            for (int x = 0; x <= 2; x++) {
-                this.addSlot(new Slot(this.craftSlots, x + 3 * y, 26 + (x * 18), 21 + (y * 18)));
+        for (int y = 0; y < 2; y++) {
+            for (int x = 0; x < width; x++) {
+                this.addSlot(new Slot(this.craftSlots, x + (width * y), 26 + (x * 18), 21 + (y * 18)));
             }
         }
 
@@ -56,22 +57,22 @@ public class BlenderMenu extends AbstractContainerMenu {
             itemStack = itemStack2.copy();
             if (index == 0) {
                 itemStack2.getItem().onCraftedBy(itemStack2, player);
-                if (!this.moveItemStackTo(itemStack2, 10, 46, true)) {
+                if (!this.moveItemStackTo(itemStack2, 7, 43, true)) {
                     return ItemStack.EMPTY;
                 }
 
                 slot.onQuickCraft(itemStack2, itemStack);
-            } else if (index >= 10 && index < 46) {
-                if (!this.moveItemStackTo(itemStack2, 1, 10, false)) {
+            } else if (index >= 7 && index < 43) {
+                if (!this.moveItemStackTo(itemStack2, 1, 7, false)) {
                     if (index < 37) {
-                        if (!this.moveItemStackTo(itemStack2, 37, 46, false)) {
+                        if (!this.moveItemStackTo(itemStack2, 34, 43, false)) {
                             return ItemStack.EMPTY;
                         }
-                    } else if (!this.moveItemStackTo(itemStack2, 10, 37, false)) {
+                    } else if (!this.moveItemStackTo(itemStack2, 7, 34, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
-            } else if (!this.moveItemStackTo(itemStack2, 10, 46, false)) {
+            } else if (!this.moveItemStackTo(itemStack2, 7, 43, false)) {
                 return ItemStack.EMPTY;
             }
 

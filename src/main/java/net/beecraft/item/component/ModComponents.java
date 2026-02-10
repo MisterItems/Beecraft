@@ -52,6 +52,13 @@ public class ModComponents {
             "inventory_item_attributes", builder -> builder.persistent(InventoryItemAttributes.CODEC).networkSynchronized(InventoryItemAttributes.STREAM_CODEC)
     );
 
+    public static final DataComponentType<RuneType> RUNE_TYPE = register(
+            "rune_type", builder -> builder.persistent(RuneType.CODEC).networkSynchronized(RuneType.STREAM_CODEC)
+    );
+    public static final DataComponentType<Integer> RUNE_TIER = register(
+            "rune_tier", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
+    );
+
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Beecraft.id(string), unaryOperator.apply(DataComponentType.builder()).build());
     }
