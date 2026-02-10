@@ -13,8 +13,8 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceKeyArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -52,8 +52,8 @@ public class BeecraftCommands {
                                             ServerLevel level = source.getLevel();
                                             if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
                                                 source.sendSystemMessage(Component.literal("Recipe list for block " + pos.toShortString() + ":"));
-                                                for (Identifier identifier : blockEntity.unlockedRecipes)
-                                                    source.sendSystemMessage(Component.literal(identifier.toString()));
+                                                for (Holder<BeecraftingRecipe> identifier : blockEntity.unlockedRecipes)
+                                                    identifier.unwrapKey().ifPresent(value -> source.sendSystemMessage(Component.literal(value.identifier().toString())));
                                                 return 1;
                                             }
                                             source.sendFailure(Component.literal("No Beecrafting Table at block " + pos.toShortString()));
@@ -68,9 +68,8 @@ public class BeecraftCommands {
                                                     ServerLevel level = source.getLevel();
                                                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
                                                         ResourceKey<BeecraftingRecipe> recipe = ResourceKeyArgument.getRegistryKey(context, "recipe", BeecraftingRecipes.REGISTRY_KEY, ERROR_INVALID_RECIPE);
-                                                        Identifier identifier = recipe.identifier();
-                                                        blockEntity.unlockedRecipes.add(identifier);
-                                                        source.sendSystemMessage(Component.literal("Added " + identifier + " to recipe list for block " + pos.toShortString()));
+                                                        blockEntity.unlockedRecipes.add(BeecraftingRecipes.REGISTRY.getOrThrow(recipe));
+                                                        source.sendSystemMessage(Component.literal("Added " + recipe.identifier() + " to recipe list for block " + pos.toShortString()));
                                                         blockEntity.setChanged();
                                                         return 1;
                                                     }
@@ -87,9 +86,8 @@ public class BeecraftCommands {
                                                     ServerLevel level = source.getLevel();
                                                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
                                                         ResourceKey<BeecraftingRecipe> recipe = ResourceKeyArgument.getRegistryKey(context, "recipe", BeecraftingRecipes.REGISTRY_KEY, ERROR_INVALID_RECIPE);
-                                                        Identifier identifier = recipe.identifier();
-                                                        blockEntity.unlockedRecipes.remove(identifier);
-                                                        source.sendSystemMessage(Component.literal("Removed " + identifier + " from recipe list for block " + pos.toShortString()));
+                                                        blockEntity.unlockedRecipes.remove(BeecraftingRecipes.REGISTRY.getOrThrow(recipe));
+                                                        source.sendSystemMessage(Component.literal("Removed " + recipe.identifier() + " from recipe list for block " + pos.toShortString()));
                                                         blockEntity.setChanged();
                                                         return 1;
                                                     }

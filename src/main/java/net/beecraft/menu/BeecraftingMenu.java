@@ -1,15 +1,14 @@
 package net.beecraft.menu;
 
-import net.beecraft.Beecraft;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingIngredient;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.crafting.BeecraftingRecipes;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
-import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
@@ -60,12 +59,12 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                 access.execute((level, pos) -> {
                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
                         Registry<BeecraftingRecipe> recipes = level.registryAccess().lookupOrThrow(BeecraftingRecipes.REGISTRY_KEY);
-                        BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(pos, blockEntity, recipes, craftingInput);
+                        BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, recipes, craftingInput);
                         recipeRef.set(matchingRecipe);
                     }
                 });
                 BeecraftingRecipe recipe = recipeRef.get();
-                
+
                 if (recipe != null) {
                     Optional<BeecraftingIngredient>[] pattern = recipe.pattern().pattern();
 
@@ -74,7 +73,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                             int m = x + left + (y + top) * craftSlots.getWidth();
                             ItemStack itemStack = craftSlots.getItem(m);
                             if (!itemStack.isEmpty()) {
-                                Optional<BeecraftingIngredient> optional = pattern[x + width * y];
+                                Optional<BeecraftingIngredient> optional = pattern[x + craftingInput.width() * y];
                                 if (optional.isPresent()) {
                                     BeecraftingIngredient ingredient = optional.get();
                                     if (itemStack.is(ingredient.values()))
@@ -110,7 +109,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
             CraftingInput craftingInput = craftSlots.asCraftInput();
             Registry<BeecraftingRecipe> recipes = level.registryAccess().lookupOrThrow(BeecraftingRecipes.REGISTRY_KEY);
 
-            BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(pos, blockEntity, recipes, craftingInput);
+            BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, recipes, craftingInput);
 
             if (matchingRecipe != null) itemStack = matchingRecipe.result().get();
         }
@@ -119,14 +118,12 @@ public class BeecraftingMenu extends AbstractContainerMenu {
         serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemStack));
     }
 
-    private static @Nullable BeecraftingRecipe getBeecraftingRecipe(BlockPos pos, BeecraftingTableBlockEntity blockEntity, Registry<BeecraftingRecipe> recipes, CraftingInput craftingInput) {
+    private static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, Registry<BeecraftingRecipe> recipes, CraftingInput craftingInput) {
         BeecraftingRecipe matchingRecipe = null;
-        for (Identifier identifier : blockEntity.unlockedRecipes) {
-            BeecraftingRecipe recipe = recipes.getValue(identifier);
-            if (recipe == null) {
-                Beecraft.LOGGER.warn("Invalid Beecrafting recipe \"{}\" at block pos: {} {} {}", identifier, pos.getX(), pos.getY(), pos.getZ());
-                continue;
-            }
+        System.out.println("RENALDAS:");
+        for (Holder<BeecraftingRecipe> holder : blockEntity.unlockedRecipes) {
+            System.out.println(holder);
+            BeecraftingRecipe recipe = holder.value();
             if (recipe.pattern().matches(craftingInput)) {
                 matchingRecipe = recipe;
                 break;

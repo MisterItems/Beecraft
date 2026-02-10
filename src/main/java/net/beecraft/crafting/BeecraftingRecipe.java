@@ -1,26 +1,16 @@
 package net.beecraft.crafting;
 
+import com.mojang.serialization.Codec;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.ItemLike;
 
 import java.util.function.Supplier;
 
 public record BeecraftingRecipe(BeecraftingPattern pattern, Supplier<ItemStack> result) {
-    public NonNullList<ItemStack> getRemainingItems(CraftingInput input) {
-        NonNullList<ItemStack> nonNullList = NonNullList.withSize(input.size(), ItemStack.EMPTY);
-
-        for (int i = 0; i < nonNullList.size(); i++) {
-            Item item = input.getItem(i).getItem();
-            nonNullList.set(i, item.getCraftingRemainder());
-        }
-
-        return nonNullList;
-    }
+    public static final Codec<Holder<BeecraftingRecipe>> CODEC = BeecraftingRecipes.REGISTRY.holderByNameCodec();
 
     public static Builder builder(Supplier<ItemStack> result) {
         return new Builder(result);
