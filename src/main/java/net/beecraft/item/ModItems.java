@@ -56,7 +56,7 @@ public class ModItems {
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
     public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
 
-    
+
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
             List.of("§7Your first collector.",
