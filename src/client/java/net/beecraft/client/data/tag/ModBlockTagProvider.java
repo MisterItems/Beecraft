@@ -1,4 +1,4 @@
-package net.beecraft.client.data;
+package net.beecraft.client.data.tag;
 
 import net.beecraft.block.ModBlocks;
 import net.beecraft.tag.ModBlockTags;

@@ -4,12 +4,16 @@ import net.beecraft.Beecraft;
 import net.beecraft.item.ModItems;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
+import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.ArrayList;
+import java.util.List;
 
 public class BeecraftingRecipes {
     public static final ResourceKey<Registry<BeecraftingRecipe>> REGISTRY_KEY = ResourceKey
@@ -106,6 +110,9 @@ public class BeecraftingRecipes {
             .pattern("Hh")
             .build()
     );
+    
+    public static final List<Holder<BeecraftingRecipe>> JAMS = new ArrayList<>();
+    public static final List<Holder<BeecraftingRecipe>> POWDERS = new ArrayList<>();
 
     // MILL
     static {
@@ -248,20 +255,24 @@ public class BeecraftingRecipes {
     }
 
     public static BeecraftingRecipe registerJam(Item froot, Item jam) {
-        return register(BuiltInRegistries.ITEM.getKey(jam).getPath(), BeecraftingRecipe.builder(
+        BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jam).getPath(), BeecraftingRecipe.builder(
                         () -> new ItemStack(jam))
                 .define('f', froot, 64)
                 .pattern("f")
                 .build()
         );
+        JAMS.add(REGISTRY.wrapAsHolder(recipe));
+        return recipe;
     }
 
     public static BeecraftingRecipe registerPowder(Item jam, Item powder) {
-        return register(BuiltInRegistries.ITEM.getKey(jam).getPath() + "_" + BuiltInRegistries.ITEM.getKey(powder).getPath(), BeecraftingRecipe.builder(
+        BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jam).getPath() + "_" + BuiltInRegistries.ITEM.getKey(powder).getPath(), BeecraftingRecipe.builder(
                         () -> new ItemStack(powder))
                 .define('f', jam, 5)
                 .pattern("f")
                 .build()
         );
+        POWDERS.add(REGISTRY.wrapAsHolder(recipe));
+        return recipe;
     }
 }

@@ -52,8 +52,8 @@ public class Beecraft implements ModInitializer {
         ModAttributes.init();
         BeecraftingRecipes.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
-        CommandRegistrationCallback.EVENT.register((dispatcher, context, selection) -> {
-            BeecraftCommands.register(dispatcher);
+        CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
+            BeecraftCommands.register(dispatcher, buildContext);
             TradeCommand.register(dispatcher);
         });
 

@@ -1,4 +1,4 @@
-package net.beecraft.client.data;
+package net.beecraft.client.data.tag;
 
 import net.beecraft.damagetype.ModDamageTypes;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;

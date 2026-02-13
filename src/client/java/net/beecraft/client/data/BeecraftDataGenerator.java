@@ -1,5 +1,9 @@
 package net.beecraft.client.data;
 
+import net.beecraft.client.data.tag.BeecraftingRecipeTagProvider;
+import net.beecraft.client.data.tag.ModBlockTagProvider;
+import net.beecraft.client.data.tag.ModDamageTypeTagProvider;
+import net.beecraft.client.data.tag.ModItemTagProvider;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.ModDamageTypes;
 import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
@@ -18,6 +22,7 @@ public class BeecraftDataGenerator implements DataGeneratorEntrypoint {
         ModBlockTagProvider blockTagProvider = pack.addProvider(ModBlockTagProvider::new);
         pack.addProvider((output, lookup) -> new ModItemTagProvider(output, lookup, blockTagProvider));
         pack.addProvider(ModDamageTypeTagProvider::new);
+        pack.addProvider(BeecraftingRecipeTagProvider::new);
         pack.addProvider(ModEnchantmentTagProvider::new);
         pack.addProvider(ModLanguageProvider::new);
         pack.addProvider((FabricDataGenerator.Pack.Factory<ModEquipmentAssetProvider>) ModEquipmentAssetProvider::new);

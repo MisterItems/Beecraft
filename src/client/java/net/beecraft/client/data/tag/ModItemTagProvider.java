@@ -1,4 +1,4 @@
-package net.beecraft.client.data;
+package net.beecraft.client.data.tag;
 
 import net.beecraft.item.ModItems;
 import net.beecraft.item.custom.CollectorItem;

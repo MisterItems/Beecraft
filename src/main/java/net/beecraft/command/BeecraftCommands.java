@@ -3,19 +3,21 @@ package net.beecraft.command;
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
+import com.mojang.datafixers.util.Either;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.crafting.BeecraftingRecipes;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.arguments.EntityArgument;
-import net.minecraft.commands.arguments.ResourceKeyArgument;
+import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
@@ -26,7 +28,7 @@ public class BeecraftCommands {
             object -> Component.translatableEscape("recipe.notFound", object)
     );
 
-    public static void register(CommandDispatcher<CommandSourceStack> dispatcher) {
+    public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         dispatcher.register(
                 Commands.literal("sethoney")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
@@ -61,15 +63,19 @@ public class BeecraftCommands {
                                         })
                                 )
                                 .then(Commands.literal("add")
-                                        .then(Commands.argument("recipe", ResourceKeyArgument.key(BeecraftingRecipes.REGISTRY_KEY))
+                                        .then(Commands.argument("recipe", ResourceOrTagArgument.resourceOrTag(buildContext, BeecraftingRecipes.REGISTRY_KEY))
                                                 .executes(context -> {
                                                     BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
                                                     CommandSourceStack source = context.getSource();
                                                     ServerLevel level = source.getLevel();
                                                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
-                                                        ResourceKey<BeecraftingRecipe> recipe = ResourceKeyArgument.getRegistryKey(context, "recipe", BeecraftingRecipes.REGISTRY_KEY, ERROR_INVALID_RECIPE);
-                                                        blockEntity.unlockedRecipes.add(BeecraftingRecipes.REGISTRY.getOrThrow(recipe));
-                                                        source.sendSystemMessage(Component.literal("Added " + recipe.identifier() + " to recipe list for block " + pos.toShortString()));
+                                                        ResourceOrTagArgument.Result<BeecraftingRecipe> recipeResult = ResourceOrTagArgument.getResourceOrTag(context, "recipe", BeecraftingRecipes.REGISTRY_KEY);
+                                                        Either<Holder.Reference<BeecraftingRecipe>, HolderSet.Named<BeecraftingRecipe>> either = recipeResult.unwrap();
+                                                        either.ifLeft(holder -> addRecipe(blockEntity, holder, source, pos));
+                                                        either.ifRight(holders -> {
+                                                            for (Holder<BeecraftingRecipe> holder : holders)
+                                                                addRecipe(blockEntity, holder, source, pos);
+                                                        });
                                                         blockEntity.setChanged();
                                                         return 1;
                                                     }
@@ -79,15 +85,19 @@ public class BeecraftCommands {
                                         )
                                 )
                                 .then(Commands.literal("remove")
-                                        .then(Commands.argument("recipe", ResourceKeyArgument.key(BeecraftingRecipes.REGISTRY_KEY))
+                                        .then(Commands.argument("recipe", ResourceOrTagArgument.resourceOrTag(buildContext, BeecraftingRecipes.REGISTRY_KEY))
                                                 .executes(context -> {
                                                     BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
                                                     CommandSourceStack source = context.getSource();
                                                     ServerLevel level = source.getLevel();
                                                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
-                                                        ResourceKey<BeecraftingRecipe> recipe = ResourceKeyArgument.getRegistryKey(context, "recipe", BeecraftingRecipes.REGISTRY_KEY, ERROR_INVALID_RECIPE);
-                                                        blockEntity.unlockedRecipes.remove(BeecraftingRecipes.REGISTRY.getOrThrow(recipe));
-                                                        source.sendSystemMessage(Component.literal("Removed " + recipe.identifier() + " from recipe list for block " + pos.toShortString()));
+                                                        ResourceOrTagArgument.Result<BeecraftingRecipe> recipeResult = ResourceOrTagArgument.getResourceOrTag(context, "recipe", BeecraftingRecipes.REGISTRY_KEY);
+                                                        Either<Holder.Reference<BeecraftingRecipe>, HolderSet.Named<BeecraftingRecipe>> either = recipeResult.unwrap();
+                                                        either.ifLeft(holder -> removeRecipe(blockEntity, holder, source, pos));
+                                                        either.ifRight(holders -> {
+                                                            for (Holder<BeecraftingRecipe> holder : holders)
+                                                                removeRecipe(blockEntity, holder, source, pos);
+                                                        });
                                                         blockEntity.setChanged();
                                                         return 1;
                                                     }
@@ -98,5 +108,15 @@ public class BeecraftCommands {
                                 )
                         )
         );
+    }
+
+    private static void removeRecipe(BeecraftingTableBlockEntity blockEntity, Holder<BeecraftingRecipe> recipe, CommandSourceStack source, BlockPos pos) {
+        blockEntity.unlockedRecipes.remove(recipe);
+        source.sendSystemMessage(Component.literal("Removed " + recipe.getRegisteredName() + " from recipe list for block " + pos.toShortString()));
+    }
+
+    private static void addRecipe(BeecraftingTableBlockEntity blockEntity, Holder<BeecraftingRecipe> recipe, CommandSourceStack source, BlockPos pos) {
+        blockEntity.unlockedRecipes.add(recipe);
+        source.sendSystemMessage(Component.literal("Added " + recipe.getRegisteredName() + " to recipe list for block " + pos.toShortString()));
     }
 }
