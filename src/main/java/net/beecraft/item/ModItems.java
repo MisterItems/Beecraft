@@ -1810,7 +1810,7 @@ public class ModItems {
 
     public static final Item RUNE = registerItem("rune", properties -> new DescriptionItem(properties,
                     List.of("§7Rune temp desc")),
-            new Item.Properties().component(ModComponents.RUNE_TYPE, RuneType.TRIGGERING)); // TRIGERING is default
+            new Item.Properties().component(ModComponents.RUNE_TYPE, RuneType.TRIGGERING).component(ModComponents.RUNE_TIER, 1)); // TRIGERING is default
 
     /// ///////////////////////////////////////////////
     private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(Block block) {

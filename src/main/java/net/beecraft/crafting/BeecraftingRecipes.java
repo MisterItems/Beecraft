@@ -2,12 +2,16 @@ package net.beecraft.crafting;
 
 import net.beecraft.Beecraft;
 import net.beecraft.item.ModItems;
+import net.beecraft.item.component.ModComponents;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.MappedRegistry;
 import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
@@ -110,7 +114,7 @@ public class BeecraftingRecipes {
             .pattern("Hh")
             .build()
     );
-    
+
     public static final List<Holder<BeecraftingRecipe>> JAMS = new ArrayList<>();
     public static final List<Holder<BeecraftingRecipe>> POWDERS = new ArrayList<>();
 
@@ -243,6 +247,423 @@ public class BeecraftingRecipes {
             .define('4', ModItems.SUPER_EVIL_MIX, 10)
             .pattern(" 1 ")
             .pattern("234")
+            .build()
+    );
+
+    // SHOP 2
+    public static final BeecraftingRecipe SHEARS = register("shears", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SHEARS_COLLECTOR))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 4)
+            .define('h', ModItems.CONDENSED_FIFTY, 10)
+            .pattern("Hh")
+            .build()
+    );
+    public static final BeecraftingRecipe SCYTHE = register("scythe", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SCYTHE))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 7)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe LARGE_MALLET = register("large_mallet", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.LARGE_MALLET))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 10)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe HONEY_SCEPTRE = register("honey_sceptre", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HONEY_SCEPTRE))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 1)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 5)
+            .pattern("fH")
+            .build()
+    );
+
+    public static final BeecraftingRecipe POLLEN_HELMET = register("pollen_helmet", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_HELMET))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 6)
+            .define('h', ModItems.CONDENSED_FIFTY, 10)
+            .pattern("Hh")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_CHESTPLATE = register("pollen_chestplate", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_CHESTPLATE))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 15)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_LEGGINGS = register("pollen_leggings", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_LEGGINGS))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 1)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 10)
+            .pattern("fH")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_BOOTS = register("pollen_boots", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_BOOTS))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 45)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_GLOVES = register("pollen_gloves", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_GLOVES))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 44)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_BELT = register("pollen_belt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_BELT))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 32)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe POLLEN_CHARM = register("pollen_charm", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_CHARM))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 22)
+            .pattern("H")
+            .build()
+    );
+
+    public static final BeecraftingRecipe POLLEN_COMPRESSOR = register("pollen_compressor", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.POLLEN_COMPRESSOR))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 7)
+            .define('h', ModItems.CONDENSED_FIFTY, 10)
+            .pattern("Hh")
+            .build()
+    );
+    public static final BeecraftingRecipe HONEY_WORMHOLE = register("honey_wormhole", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HONEY_WORMHOLE))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 5)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe ACACIA_WARP_WAND = register("acacia_warp_wand", BeecraftingRecipe.builder(
+                    () -> {
+                        ItemStack f4 = new ItemStack(ModItems.WARP_WAND);
+                        f4.set(ModComponents.TELEPORT_POS, new BlockPos(-40, -48, -56));
+                        f4.set(DataComponents.ITEM_NAME, Component.literal("Acacia Warp Wand"));
+                        return f4;
+                    })
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 1)
+            .pattern("H")
+            .build()
+    );
+
+    public static final BeecraftingRecipe MAJESTIC_JELLY = register("majestic_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.MAJESTIC_JELLY))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 1)
+            .define('h', ModItems.CONDENSED_FIFTY, 10)
+            .pattern("Hh")
+            .build()
+    );
+    public static final BeecraftingRecipe FOURTH_BEE_SLOT = register("fourth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_4))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 11)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe FIFTH_BEE_SLOT = register("fifth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_5))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 1)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe SIXTH_BEE_SLOT = register("sixth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_6))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 3)
+            .pattern("f")
+            .build()
+    );
+
+
+    // hive shop
+
+    public static final BeecraftingRecipe GOLDEN_SAW = register("golden_saw", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_SAW))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 4)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe FRYING_PAN = register("frying_pan", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.FRYING_PAN))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 8)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_SCEPTRE = register("platinum_sceptre", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_SCEPTRE))
+            .define('1', ModItems.WHITE_POWDER, 5)
+            .define('2', ModItems.YELLOW_POWDER, 5)
+            .define('3', ModItems.GREEN_POWDER, 5)
+            .define('4', ModItems.PINK_POWDER, 5)
+            .define('5', ModItems.EVIL_MIX, 5)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 1)
+            .pattern("1 4")
+            .pattern(" F ")
+            .pattern("253")
+            .build()
+    );
+
+    public static final BeecraftingRecipe FRUIT_JAMMER = register("fruit_jammer", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.FRUIT_JAMMER))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 2)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
+            .pattern("fH")
+            .build()
+    );
+    public static final BeecraftingRecipe SUPER_POLLEN_COMPRESSOR = register("super_pollen_compressor", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SUPER_POLLEN_COMPRESSOR))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 6)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe HONEY_CONDENSER = register("honey_condenser", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HONEY_CONDENSER))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
+            .pattern("H")
+            .build()
+    );
+
+    public static final BeecraftingRecipe SACRILEGIOUS_JELLY = register("sacrilegious_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SACRILEGIOUS_JELLY))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 15)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe EVENT_JELLY = register("event_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EVENTS_JELLY))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 10)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe SEVENTH_BEE_SLOT = register("seventh_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_7))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 5)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe EIGHT_BEE_SLOT = register("eight_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_8))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 13)
+            .pattern("f")
+            .build()
+    );
+    public static final BeecraftingRecipe NINTH_BEE_SLOT = register("ninth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_9))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 1)
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 5)
+            .pattern("Ff")
+            .build()
+    );
+    public static final BeecraftingRecipe EVENT_BEE_SLOT = register("event_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EVENTS_JELLY))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 10)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
+            .pattern("fH")
+            .build()
+    );
+
+    public static final BeecraftingRecipe GOLDEN_HONEY_CHARM = register("golden_honey_charm", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_CHARM))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 5)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
+            .define('e', ModItems.POLLEN_CHARM, 1)
+            .pattern("fHe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_HELMET = register("golden_honey_helmet", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_HELMET))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 3)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 15)
+            .define('e', ModItems.POLLEN_HELMET, 1)
+            .pattern("fHe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_CHESTPLATE = register("golden_honey_chestplate", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_CHESTPLATE))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 6)
+            .define('e', ModItems.POLLEN_CHESTPLATE, 1)
+            .pattern("fe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_LEGGINGS = register("golden_honey_leggings", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_LEGGINGS))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 15)
+            .define('e', ModItems.POLLEN_LEGGINGS, 1)
+            .pattern("fe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_BOOTS = register("golden_honey_boots", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_BOOTS))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 1)
+            .define('e', ModItems.POLLEN_BOOTS, 1)
+            .pattern("Fe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_BELT = register("golden_honey_belt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_BELT))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 9)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 5)
+            .define('e', ModItems.POLLEN_BELT, 1)
+            .pattern("fHe")
+            .build()
+    );
+    public static final BeecraftingRecipe GOLDEN_HONEY_GLOVES = register("golden_honey_gloves", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GOLDEN_HONEY_GLOVES))
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 12)
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 35)
+            .define('e', ModItems.POLLEN_GLOVES, 1)
+            .pattern("fHe")
+            .build()
+    );
+
+    // top shop
+
+    public static final BeecraftingRecipe BLASPHEMOUS_JELLY = register("blasphemous_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BLASPHEMOUS_JELLY))
+            .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
+            .pattern("H")
+            .build()
+    );
+    public static final BeecraftingRecipe TENTH_BEE_SLOT = register("tenth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_10))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 3)
+            .pattern("F")
+            .build()
+    );
+    public static final BeecraftingRecipe ELEVENTH_BEE_SLOT = register("eleventh_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_11))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 6)
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 10)
+            .pattern("Ff")
+            .build()
+    );
+    public static final BeecraftingRecipe TWELFTH_BEE_SLOT = register("twelfth_bee_slot", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BEE_SLOT_12))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 10)
+            .pattern("F")
+            .build()
+    );
+
+    public static final BeecraftingRecipe TRAJECTORIAL_NEWTON_SCOOPER = register("trajectorial_newton_scooper", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 5)
+            .pattern("F")
+            .build()
+    );
+
+    public static final BeecraftingRecipe PLATINUM_HONEY_CHARM = register("platinum_honey_charm", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_CHARM))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 4)
+            .define('e', ModItems.GOLDEN_HONEY_CHARM, 1)
+            .pattern("ppp")
+            .pattern("epF")
+            .pattern("ppp")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_BOOTS = register("platinum_honey_boots", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_BOOTS))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 7)
+            .define('e', ModItems.GOLDEN_HONEY_BOOTS, 1)
+            .pattern("pep")
+            .pattern("pFp")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_LEGGINGS = register("platinum_honey_leggings", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_LEGGINGS))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 10)
+            .define('e', ModItems.GOLDEN_HONEY_LEGGINGS, 1)
+            .pattern("ppp")
+            .pattern("pFp")
+            .pattern("pep")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_CHESTPLATE = register("platinum_honey_chestplate", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_CHESTPLATE))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 5)
+            .define('e', ModItems.GOLDEN_HONEY_CHESTPLATE, 1)
+            .pattern("pep")
+            .pattern("pFp")
+            .pattern("ppp")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_HELMET = register("platinum_honey_helmet", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_HELMET))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 3)
+            .define('e', ModItems.GOLDEN_HONEY_HELMET, 1)
+            .pattern("ppp")
+            .pattern("pFp")
+            .pattern(" e ")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_BELT = register("platinum_honey_belt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_BELT))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 6)
+            .define('e', ModItems.GOLDEN_HONEY_BELT, 1)
+            .pattern(" F ")
+            .pattern("pep")
+            .pattern("ppp")
+            .build()
+    );
+    public static final BeecraftingRecipe PLATINUM_HONEY_GLOVES = register("platinum_honey_gloves", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_HONEY_GLOVES))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 2)
+            .define('e', ModItems.GOLDEN_HONEY_GLOVES, 1)
+            .pattern("epp")
+            .pattern("   ")
+            .pattern("Fpp")
+            .build()
+    );
+
+    public static final BeecraftingRecipe EXPLOSCYTHE = register("exploscythe", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EXPLOSCYTHE))
+            .define('p', ModItems.PLATINUM_INGOT, 64)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
+            .define('j', ModItems.POMEGRANATE_JAM, 12)
+            .define('J', ModItems.DRAGONFRUIT_JAM, 12)
+            .pattern("jJ")
+            .pattern(" F")
+            .pattern(" p")
+            .build()
+    );
+    public static final BeecraftingRecipe COAGO_BALLER = register("coago_baller", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.COAGO_BALLER))
+            .define('p', ModItems.PLATINUM_INGOT, 64)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
+            .define('s', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 64)
+            .pattern("sss")
+            .pattern("sFs")
+            .pattern(" p ")
+            .build()
+    );
+    public static final BeecraftingRecipe REDSTONE_DOOHICKEY = register("redstone_doohickey", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.REDSTONE_DOOHICKEY))
+            .define('p', ModItems.PLATINUM_INGOT, 64)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
+            .define('j', ModItems.PAPAYA_JAM, 12)
+            .define('J', ModItems.STARFRUIT_JAM, 12)
+            .pattern("j J")
+            .pattern(" F ")
+            .pattern(" p ")
+            .build()
+    );
+
+    public static final BeecraftingRecipe MULTI_PURPOSE_COMPRESSOR = register("multi_purpose_compressor", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.MULTI_PURPOSE_COMPRESSOR))
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 1)
+            .define('1', ModItems.POLLEN_COMPRESSOR, 1)
+            .define('2', ModItems.SUPER_POLLEN_COMPRESSOR, 1)
+            .define('3', ModItems.FRUIT_JAMMER, 1)
+            .define('4', ModItems.HONEY_CONDENSER, 1)
+            .pattern(" 1 ")
+            .pattern("2F3")
+            .pattern(" 4 ")
             .build()
     );
 

@@ -59,7 +59,7 @@ public enum RuneType implements StringRepresentable, TooltipProvider {
 
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltip, TooltipFlag flag, DataComponentGetter componentGetter) {
-        tooltip.accept(Component.literal("RENALDAS"));
+        tooltip.accept(Component.literal("test"));
     }
 
     @Override
