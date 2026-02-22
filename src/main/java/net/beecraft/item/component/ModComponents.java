@@ -4,7 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.EffectBonus;
 import net.beecraft.item.Paraphernalia;
-import net.beecraft.item.RuneType;
+import net.beecraft.item.RuneEntry;
 import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
@@ -53,12 +53,12 @@ public class ModComponents {
             "inventory_item_attributes", builder -> builder.persistent(InventoryItemAttributes.CODEC).networkSynchronized(InventoryItemAttributes.STREAM_CODEC)
     );
 
-    public static final DataComponentType<RuneType> RUNE_TYPE = register(
-            "rune_type", builder -> builder.persistent(RuneType.CODEC).networkSynchronized(RuneType.STREAM_CODEC)
+    public static final DataComponentType<RuneEntry> RUNE_ENTRY = register(
+            "rune_entry", builder -> builder.persistent(RuneEntry.CODEC).networkSynchronized(RuneEntry.STREAM_CODEC)
     );
-    public static final DataComponentType<Integer> RUNE_TIER = register(
-            "rune_tier", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
-    );
+//    public static final DataComponentType<Integer> RUNE_TIER = register(
+//            "rune_tier", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
+//    );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Beecraft.id(string), unaryOperator.apply(DataComponentType.builder()).build());

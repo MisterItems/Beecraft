@@ -1698,7 +1698,7 @@ public class ModItems {
                     "§7Sounds like a springy trap.")));
     public static final Item CAYENNE_PEPPER_JAM = registerItem("cayenne_pepper_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some cayenne pepper jam, made from 64 cayenne peppers.")));
-    public static final Item HABANERO_PEPPER_JAM = registerItem("habnero_pepper_jam", properties -> new DescriptionItem(properties,
+    public static final Item HABANERO_PEPPER_JAM = registerItem("habanero_pepper_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some habanero pepper jam, made from 64 habanero peppers.")));
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.",
@@ -1808,9 +1808,9 @@ public class ModItems {
                     "§7sprout of a random rarity."
             )));
 
-    public static final Item RUNE = registerItem("rune", properties -> new DescriptionItem(properties,
-                    List.of("§7Rune temp desc")),
-            new Item.Properties().component(ModComponents.RUNE_TYPE, RuneType.TRIGGERING).component(ModComponents.RUNE_TIER, 1)); // TRIGERING is default
+    public static final Item RUNE = registerItem("rune", properties -> new RuneItem(properties,
+                    List.of("§7")),
+            new Item.Properties().component(ModComponents.RUNE_ENTRY, new RuneEntry(RuneType.TRIGGERING, 1))); // TRIGERING is default
 
     /// ///////////////////////////////////////////////
     private static Function<Item.Properties, Item> createBlockItemWithCustomItemName(Block block) {

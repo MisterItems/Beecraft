@@ -2,21 +2,15 @@ package net.beecraft.item;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
-import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.FriendlyByteBuf;
-import net.minecraft.network.chat.Component;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.util.Util;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.component.TooltipProvider;
 
 import java.util.HashMap;
 import java.util.Map;
-import java.util.function.Consumer;
 
-public enum RuneType implements StringRepresentable, TooltipProvider {
+public enum RuneType implements StringRepresentable {
     TRIGGERING("triggering"),
     GATHERER("gatherer"),
     TOKENIZING("tokenizing"),
@@ -55,11 +49,6 @@ public enum RuneType implements StringRepresentable, TooltipProvider {
 
     RuneType(String name) {
         this.name = name;
-    }
-
-    @Override
-    public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltip, TooltipFlag flag, DataComponentGetter componentGetter) {
-        tooltip.accept(Component.literal("test"));
     }
 
     @Override

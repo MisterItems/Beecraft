@@ -625,8 +625,8 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.EXPLOSCYTHE))
             .define('p', ModItems.PLATINUM_INGOT, 64)
             .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
-            .define('j', ModItems.POMEGRANATE_JAM, 12)
-            .define('J', ModItems.DRAGONFRUIT_JAM, 12)
+            .define('j', ModItems.POMEGRANATE_JAM, 2)
+            .define('J', ModItems.DRAGONFRUIT_JAM, 2)
             .pattern("jJ")
             .pattern(" F")
             .pattern(" p")
@@ -646,8 +646,8 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.REDSTONE_DOOHICKEY))
             .define('p', ModItems.PLATINUM_INGOT, 64)
             .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
-            .define('j', ModItems.PAPAYA_JAM, 12)
-            .define('J', ModItems.STARFRUIT_JAM, 12)
+            .define('j', ModItems.PAPAYA_JAM, 2)
+            .define('J', ModItems.STARFRUIT_JAM, 2)
             .pattern("j J")
             .pattern(" F ")
             .pattern(" p ")
@@ -664,6 +664,256 @@ public class BeecraftingRecipes {
             .pattern(" 1 ")
             .pattern("2F3")
             .pattern(" 4 ")
+            .build()
+    );
+
+    // top top shop
+    public static final BeecraftingRecipe ULTIMATE_TALISMAN_MKINF = register("ultimate_talisman_mkinf", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.ULTIMATE_TALISMAN_MKINF))
+            .define('s', ModItems.STRENGTH_TALISMAN, 1)
+            .define('w', ModItems.WEST_TALISMAN_MK3, 1)
+            .define('m', ModItems.MAD_SCIENTIST_TALISMAN_MK3, 1)
+            .define('c', ModItems.COLLECTION_TALISMAN_MK3, 1)
+            .pattern(" s ")
+            .pattern("w m")
+            .pattern(" c ")
+            .build()
+    );
+    public static final BeecraftingRecipe ALL_PURPOSE_COMPRESSOR = register("all_purpose_compressor", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.ALL_PURPOSE_COMPRESSOR))
+            .define('m', ModItems.MULTI_PURPOSE_COMPRESSOR, 1)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 15)
+            .define('r', ModItems.RAINBOW_SMOOTHIE, 5)
+            .define('s', ModItems.MAGIC_SPROUT, 32)
+            .pattern(" m ")
+            .pattern("sFr")
+            .build()
+    );
+    public static final BeecraftingRecipe EVOLVED_JELLY = register("evolved_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EVOLVED_JELLY))
+            .define('r', ModItems.ROYAL_JELLY, 8)
+            .define('m', ModItems.MAJESTIC_JELLY, 8)
+            .define('s', ModItems.SACRILEGIOUS_JELLY, 8)
+            .define('e', ModItems.EVENTS_JELLY, 8)
+            .define('b', ModItems.BLASPHEMOUS_JELLY, 8)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 1)
+            .pattern("rms")
+            .pattern("eFb")
+            .build()
+    );
+
+    public static final BeecraftingRecipe PRISMATIC_WAX_HELMET = register("prismatic_wax_helmet", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_HELMET))
+            .define('e', ModItems.PLATINUM_HONEY_HELMET, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('F', ModItems.CONDENSED_ONE_MILLION, 64)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern("pdp")
+            .pattern("Fer")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_CHESTPLATE = register("prismatic_wax_chestplate", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_CHESTPLATE))
+            .define('e', ModItems.PLATINUM_HONEY_CHESTPLATE, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 7)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern("pep")
+            .pattern("drd")
+            .pattern("pmp")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_LEGGINGS = register("prismatic_wax_leggings", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_LEGGINGS))
+            .define('e', ModItems.PLATINUM_HONEY_LEGGINGS, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 5)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern("pep")
+            .pattern("r m")
+            .pattern("d d")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_BOOTS = register("prismatic_wax_boots", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_BOOTS))
+            .define('e', ModItems.PLATINUM_HONEY_BOOTS, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 2)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern("r m")
+            .pattern("d d")
+            .pattern("pep")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_CHARM = register("prismatic_wax_charm", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_CHARM))
+            .define('e', ModItems.PLATINUM_HONEY_CHARM, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 4)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern(" p ")
+            .pattern("rem")
+            .pattern(" d ")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_BELT = register("prismatic_wax_belt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_BELT))
+            .define('e', ModItems.PLATINUM_HONEY_BELT, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 6)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern("pep")
+            .pattern("rdm")
+            .build()
+    );
+    public static final BeecraftingRecipe PRISMATIC_WAX_GLOVES = register("prismatic_wax_gloves", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PRISMATIC_WAX_GLOVES))
+            .define('e', ModItems.PLATINUM_HONEY_GLOVES, 1)
+            .define('p', ModItems.PLATINUM_INGOT, 32)
+            .define('d', ModItems.DRIED_CLOTH, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 3)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .pattern(" pm")
+            .pattern("p d")
+            .pattern("rde")
+            .build()
+    );
+
+
+    // quartz mill place thing
+    public static final BeecraftingRecipe STUPID_MATTER = register("stupid_matter", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.STUPID_MATTER))
+            .define('1', ModItems.MUTATED_SPIDER_EYE, 16)
+            .define('2', ModItems.LARGE_BONE, 16)
+            .define('3', ModItems.PUTRID_FLESH, 16)
+            .define('4', ModItems.WITHER_REMAINS, 16)
+            .define('5', ModItems.PLAGUED_SPIDER_EYE, 16)
+            .define('6', ModItems.PLATINUM_INGOT, 16)
+            .define('7', ModItems.FROZEN_FEMUR, 16)
+            .define('8', ModItems.DRIED_CLOTH, 16)
+            .define('9', ModItems.ZOGLIN_CAGE, 16)
+            .pattern("123")
+            .pattern("456")
+            .pattern("789")
+            .build()
+    );
+    public static final BeecraftingRecipe RARIUM_HYPERMIX = register("rarium_hypermix", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.RARIUM_HYPERMIX))
+            .define('1', ModItems.POMEGRANATE_JAM, 1)
+            .define('2', ModItems.PAPAYA_JAM, 1)
+            .define('3', ModItems.DRAGONFRUIT_JAM, 1)
+            .define('4', ModItems.STARFRUIT_JAM, 1)
+            .define('5', ModItems.RAMBUTAN_JAM, 1)
+            .define('6', ModItems.DURIAN_JAM, 1)
+            .pattern("123")
+            .pattern("456")
+            .build()
+    );
+
+    public static final BeecraftingRecipe SALTY_KEY = register("salty_key", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SALTY_KEY))
+            .define('r', ModItems.RARIUM_HYPERMIX, 1)
+            .define('k', ModItems.SMALL_DIAMOND_KEY, 1)
+            .define('K', ModItems.LARGE_DIAMOND_KEY, 1)
+            .pattern("r")
+            .pattern("k")
+            .pattern("K")
+            .build()
+    );
+    public static final BeecraftingRecipe OBSIDIAN_KEY = register("obsidian_key", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.OBSIDIAN_KEY))
+            .define('c', ModItems.CAYENNE_PEPPER_JAM, 64)
+            .define('k', ModItems.SALTY_KEY, 1)
+            .pattern("c")
+            .pattern("k")
+            .build()
+    );
+
+
+    // slime hq
+    public static final BeecraftingRecipe OOZED_OUT_COAGO_BALLER = register("oozed_out_coago_baller", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.OOZED_OUT_COAGO_BALLER))
+            .define('u', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 64)
+            .define('v', ModItems.VIAL_OF_UNSTABLE_SLIME, 32)
+            .define('r', ModItems.RAMBUTAN_JAM, 32)
+            .define('d', ModItems.DURIAN_JAM, 32)
+            .define('c', ModItems.COAGO_BALLER, 1)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 5)
+            .pattern(" u ")
+            .pattern("vcr")
+            .pattern(" dm")
+            .build()
+    );
+    public static final BeecraftingRecipe SLIMEGROWTH_SLUDGEBELT = register("slimegrowth_sludgebelt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SLIMEGROWTH_SLUDGEBELT))
+            .define('v', ModItems.VIAL_OF_UNSTABLE_SLIME, 64)
+            .define('r', ModItems.RAMBUTAN_JAM, 32)
+            .define('d', ModItems.DURIAN_JAM, 32)
+            .define('c', ModItems.COAGO_BALLER, 1)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 20)
+            .pattern(" m ")
+            .pattern("rvd")
+            .pattern("ccc")
+            .build()
+    );
+
+    // redstone hq
+    public static final BeecraftingRecipe REDSTONE_THINGAMAJIG = register("redstone_thingamajig", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.REDSTONE_THINGAMAJIG))
+            .define('c', ModItems.COCA_COLA, 20)
+            .define('p', ModItems.PEPSI, 20)
+            .define('P', ModItems.POMEGRANATE_JAM, 32)
+            .define('A', ModItems.PAPAYA_JAM, 32)
+            .define('r', ModItems.REDSTONE_DOOHICKEY, 1)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 5)
+            .pattern("cmp")
+            .pattern(" Pr")
+            .pattern(" A ")
+            .build()
+    );
+    public static final BeecraftingRecipe VOLTAIC_ELECTRIBELT = register("voltaic_electribelt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.VOLTAIC_ELECTRIBELT))
+            .define('d', ModItems.DASTARDLY_DAIQUIRI, 64)
+            .define('P', ModItems.POMEGRANATE_JAM, 32)
+            .define('A', ModItems.PAPAYA_JAM, 32)
+            .define('M', ModItems.MARIO_TOKEN, 64)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 20)
+            .pattern("PMA")
+            .pattern("m d")
+            .build()
+    );
+
+    // bomb hq
+    public static final BeecraftingRecipe EXPLOSCTYHE_EX = register("exploscythe_ex", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EXPLOSCYTHE_EX))
+            .define('e', ModItems.EXPLOSCYTHE, 1)
+            .define('D', ModItems.DRAGONFRUIT_JAM, 32)
+            .define('S', ModItems.STARFRUIT_JAM, 32)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 5)
+            .define('d', ModItems.DASTARDLY_DAIQUIRI, 16)
+            .define('E', ModItems.SUPER_EVIL_MIX, 32)
+            .pattern("DS ")
+            .pattern(" em")
+            .pattern(" dE")
+            .build()
+    );
+    public static final BeecraftingRecipe INCENDIARY_BOMBSHELL_BELT = register("incendiary_bombshell_belt", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.INCENDIARY_BOMBSHELL_BELT))
+            .define('c', ModItems.COCA_COLA, 64)
+            .define('p', ModItems.PEPSI, 64)
+            .define('D', ModItems.DRAGONFRUIT_JAM, 32)
+            .define('S', ModItems.STARFRUIT_JAM, 32)
+            .define('m', ModItems.CONDENSED_FIFTY_MILLION, 20)
+            .define('b', ModItems.BLUE_POWDER, 32)
+            .pattern("c p")
+            .pattern("cmp")
+            .pattern("b b")
             .build()
     );
 

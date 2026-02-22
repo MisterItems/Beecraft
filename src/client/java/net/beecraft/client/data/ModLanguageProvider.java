@@ -6,6 +6,8 @@ import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
+import net.beecraft.item.RuneType;
+import net.beecraft.util.RomanNumber;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -13,7 +15,6 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.item.enchantment.Enchantment;
 
-import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 
 public class ModLanguageProvider extends FabricLanguageProvider {
@@ -358,11 +359,29 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(enchantment(ModEnchantments.MITOSIS), "Mitosis");
         builder.add(enchantment(ModEnchantments.FRUITOS), "Fruitos");
         builder.add(enchantment(ModEnchantments.LOW_HANGING), "Low Hanging");
-        builder.add(enchantment(ModEnchantments.COAGEXCHANGE), "Low Hanging");
+        builder.add(enchantment(ModEnchantments.COAGEXCHANGE), "Coagexchange");
         builder.add(enchantment(ModEnchantments.WELL_TAKEN), "Well Taken");
         builder.add(enchantment(ModEnchantments.SLIMEIFICATION), "Slimeification");
         builder.add(enchantment(ModEnchantments.HEAVENLY), "Heavenly");
         builder.add(enchantment(ModEnchantments.BLOWTHROUGH), "Blowthrough");
+
+        builder.add(runeType(RuneType.TRIGGERING), "Triggering");
+        builder.add(runeType(RuneType.GATHERER), "Gatherer");
+        builder.add(runeType(RuneType.TOKENIZING), "Tokenizing");
+        builder.add(runeType(RuneType.PHOTOSYNTHESIS), "Photosynthesis");
+        builder.add(runeType(RuneType.WELL_ROUNDED), "Well Rounded");
+        builder.add(runeType(RuneType.STANK), "Stank");
+        builder.add(runeType(RuneType.FRUITSPLOSION), "Fruitsplosion");
+        builder.add(runeType(RuneType.TOOLIGHT), "Toolight");
+        builder.add(runeType(RuneType.TOOLON), "Toolon");
+        builder.add(runeType(RuneType.MITOSIS), "Mitosis");
+        builder.add(runeType(RuneType.FRUITOS), "Fruitos");
+        builder.add(runeType(RuneType.LOW_HANGING), "Low Hanging");
+        builder.add(runeType(RuneType.COAGEXCHANGE), "Low Hanging");
+        builder.add(runeType(RuneType.WELL_TAKEN), "Well Taken");
+        builder.add(runeType(RuneType.SLIMEIFICATION), "Slimeification");
+        builder.add(runeType(RuneType.HEAVENLY), "Heavenly");
+        builder.add(runeType(RuneType.BLOWTHROUGH), "Blowthrough");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 
@@ -382,29 +401,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         return "enchantment." + identifier.getNamespace() + "." + identifier.getPath();
     }
 
-    public static class RomanNumber {
-        private final static TreeMap<Integer, String> NUMERALS = new TreeMap<>();
-
-        static {
-            NUMERALS.put(1000, "M");
-            NUMERALS.put(900, "CM");
-            NUMERALS.put(500, "D");
-            NUMERALS.put(400, "CD");
-            NUMERALS.put(100, "C");
-            NUMERALS.put(90, "XC");
-            NUMERALS.put(50, "L");
-            NUMERALS.put(40, "XL");
-            NUMERALS.put(10, "X");
-            NUMERALS.put(9, "IX");
-            NUMERALS.put(5, "V");
-            NUMERALS.put(4, "IV");
-            NUMERALS.put(1, "I");
-        }
-
-        public static String toRoman(int number) {
-            int l = NUMERALS.floorKey(number);
-            if (number == l) return NUMERALS.get(number);
-            return NUMERALS.get(l) + toRoman(number - l);
-        }
+    public static String runeType(RuneType type) {
+        return "runetype.beecraft." + type.getSerializedName() + ".name";
     }
 }

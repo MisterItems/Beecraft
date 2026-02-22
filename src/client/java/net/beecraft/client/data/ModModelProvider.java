@@ -424,6 +424,17 @@ public class ModModelProvider extends FabricModelProvider {
         generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
+//    private void createRuneItem(BlockModelGenerators generator, Item item) {
+//        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+//        for (PollenType type : PollenBlock.TYPE.getPossibleValues()) {
+//            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+//                    ModelLocationUtils.getModelLocation(block, "_" + type.getSerializedName() + "_" + block.heightProperty.max)
+//            );
+//            list.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.TYPE.getName(type)), unbaked));
+//        }
+//        generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+//    }
+
     private void createSlimeLayer(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
                 MultiVariantGenerator.dispatch(ModBlocks.SLIME_LAYER).with(PropertyDispatch.initial(SlimeLayerBlock.HEIGHT, SlimeLayerBlock.TYPE, SlimeLayerBlock.SCULK)
