@@ -25,6 +25,7 @@ public class ModMenuType {
     public static final MenuType<BlenderMenu> BLENDER = register("blender", BlenderMenu::new);
     public static final MenuType<RuneTableMenu> RUNETABLE = register("runetable", RuneTableMenu::new);
     public static final MenuType<BeecraftingMenu> BEECRAFTING = register("beecrafting", BeecraftingMenu::new);
+    public static final MenuType<BeecraftingRecipeBookMenu> BEECRAFTING_RECIPE_BOOK = register("beecrafting_recipe_book", BeecraftingRecipeBookMenu::new);
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> menuSupplier) {
         return Registry.register(BuiltInRegistries.MENU, Beecraft.id(name), new MenuType<>(menuSupplier, FeatureFlags.VANILLA_SET));

@@ -66,7 +66,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                 BeecraftingRecipe recipe = recipeRef.get();
 
                 if (recipe != null) {
-                    Optional<BeecraftingIngredient>[] pattern = recipe.pattern().pattern();
+                    Optional<BeecraftingIngredient>[] pattern = recipe.pattern().ingredients();
 
                     for (int x = 0; x < craftingInput.width(); x++) {
                         for (int y = 0; y < craftingInput.height(); y++) {
@@ -88,11 +88,9 @@ public class BeecraftingMenu extends AbstractContainerMenu {
     }
 
     protected void addCraftingGridSlots(int x, int y) {
-        for (int i = 0; i < width; i++) {
-            for (int j = 0; j < height; j++) {
+        for (int i = 0; i < width; i++)
+            for (int j = 0; j < height; j++)
                 addSlot(new Slot(craftSlots, j + i * width, x + j * 18, y + i * 18));
-            }
-        }
     }
 
     protected static void slotChangedCraftingGrid(
@@ -118,11 +116,9 @@ public class BeecraftingMenu extends AbstractContainerMenu {
         serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemStack));
     }
 
-    private static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, Registry<BeecraftingRecipe> recipes, CraftingInput craftingInput) {
+    public static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, Registry<BeecraftingRecipe> recipes, CraftingInput craftingInput) {
         BeecraftingRecipe matchingRecipe = null;
-        System.out.println("RENALDAS:");
         for (Holder<BeecraftingRecipe> holder : blockEntity.unlockedRecipes) {
-            System.out.println(holder);
             BeecraftingRecipe recipe = holder.value();
             if (recipe.pattern().matches(craftingInput)) {
                 matchingRecipe = recipe;
@@ -201,13 +197,5 @@ public class BeecraftingMenu extends AbstractContainerMenu {
     @Override
     public boolean canTakeItemForPickAll(ItemStack stack, Slot slot) {
         return slot.container != resultSlots && super.canTakeItemForPickAll(stack, slot);
-    }
-
-    public RecipeBookType getRecipeBookType() {
-        return RecipeBookType.CRAFTING;
-    }
-
-    protected Player owner() {
-        return player;
     }
 }

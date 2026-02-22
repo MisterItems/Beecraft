@@ -33,7 +33,7 @@ public class BeecraftingTableBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
-            if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
+            if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity) {
                 player.openMenu(state.getMenuProvider(level, pos));
             }
         }

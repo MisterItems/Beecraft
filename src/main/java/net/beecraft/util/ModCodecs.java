@@ -77,4 +77,12 @@ public class ModCodecs {
                 )
                 .apply(instance, StoredConversionListEntry::new));
     }
+
+    public static <K, V> Codec<Map.Entry<K, V>> entryCodec(Codec<K> keyCodec, Codec<V> valueCodec) {
+        return RecordCodecBuilder.create(instance -> instance.group(
+                        keyCodec.fieldOf("key").forGetter(Map.Entry::getKey),
+                        valueCodec.fieldOf("value").forGetter(Map.Entry::getValue)
+                )
+                .apply(instance, Map::entry));
+    }
 }

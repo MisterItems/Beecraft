@@ -31,8 +31,8 @@ public class BeecraftingTableBlockEntity extends BlockEntity {
         BeecraftingPattern firstPattern = firstRecipe.pattern();
         BeecraftingPattern secondPattern = secondRecipe.pattern();
         if (firstPattern.ingredientCount() != secondPattern.ingredientCount()) return firstId.compareTo(secondId);
-        Optional<BeecraftingIngredient>[] firstGrid = firstPattern.pattern();
-        Optional<BeecraftingIngredient>[] secondGrid = secondPattern.pattern();
+        Optional<BeecraftingIngredient>[] firstGrid = firstPattern.ingredients();
+        Optional<BeecraftingIngredient>[] secondGrid = secondPattern.ingredients();
         int highestFirstCount = 0;
         int highestSecondCount = 0;
         for (int index = 0; index < firstGrid.length; index++) {

@@ -152,6 +152,16 @@ public class ModBlocks {
                     .sound(SoundType.WOOD)
     );
 
+    public static final Block BEECRAFTING_RECIPE_BOOK = register(
+            "beecrafting_recipe_book",
+            BeecraftingRecipeBookBlock::new,
+            BlockBehaviour.Properties.of()
+                    .mapColor(MapColor.WOOD)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .strength(-1.0F, SharedConstants.MAXIMUM_BLOCK_EXPLOSION_RESISTANCE)
+                    .sound(SoundType.WOOD)
+    );
+
     public static final Block RUNE_TABLE = register(
             "rune_table",
             RuneTableBlock::new,

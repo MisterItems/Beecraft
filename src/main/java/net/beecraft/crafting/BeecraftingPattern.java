@@ -14,7 +14,7 @@ import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
 
-public record BeecraftingPattern(int width, int height, Optional<BeecraftingIngredient>[] pattern, Map<Character, BeecraftingIngredient> definitions, int ingredientCount) {
+public record BeecraftingPattern(int width, int height, Optional<BeecraftingIngredient>[] ingredients, Map<Character, BeecraftingIngredient> definitions, int ingredientCount) {
     public boolean matches(CraftingInput input) {
         if (input.ingredientCount() == ingredientCount) {
             if (input.width() == width && input.height() == height) {
@@ -22,7 +22,7 @@ public record BeecraftingPattern(int width, int height, Optional<BeecraftingIngr
                     for (int y = 0; y < height; y++) {
                         int index = x + width * y;
                         ItemStack inputItem = input.getItem(index);
-                        Optional<BeecraftingIngredient> ingredient = pattern[index];
+                        Optional<BeecraftingIngredient> ingredient = ingredients[index];
                         if (!BeecraftingIngredient.testOptional(ingredient, inputItem)) return false;
                     }
                 }

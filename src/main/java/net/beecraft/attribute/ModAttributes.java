@@ -6,7 +6,6 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.RangedAttribute;
-import org.jetbrains.annotations.NotNull;
 
 public class ModAttributes {
     public static final Holder<Attribute> POLLEN = attribute("pollen");
@@ -34,10 +33,8 @@ public class ModAttributes {
     public static final Holder<Attribute> REDSTONE_LAYER_EFFECTIVE_BONUS = attribute("redstone_layer_effective_bonus");
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus");
 
-    private static @NotNull Holder<Attribute> attribute(String name) {
-        return register(
-                name, new RangedAttribute("attribute.name." + name, 0.0, 0.0, Double.MAX_VALUE).setSyncable(true)
-        );
+    private static Holder<Attribute> attribute(String name) {
+        return register(name, new RangedAttribute("attribute.name." + name, 0.0, 0.0, Double.MAX_VALUE).setSyncable(true));
     }
 
     private static Holder<Attribute> register(String name, Attribute attribute) {
