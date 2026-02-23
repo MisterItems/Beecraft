@@ -37,7 +37,7 @@ public class BeecraftingRecipeBookBlockEntity extends BlockEntity {
     protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         output.store("recipes", BeecraftingRecipe.CODEC.listOf(), List.copyOf(recipes));
-        output.store("pages", PAGES_CODEC, List.copyOf(pages.object2IntEntrySet()));
+        output.store("pages", PAGES_CODEC, pages.entrySet().stream().filter(entry -> entry.getValue() != 0).toList());
     }
 
     @Override

@@ -21,6 +21,18 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
     public final ResultContainer resultSlots = new ResultContainer();
     public final ContainerLevelAccess access;
     public final Player player;
+    public final DataSlot currentPageData = new DataSlot() {
+        @Override
+        public int get() {
+            return currentPage;
+        }
+
+        @Override
+        public void set(int value) {
+            currentPage = value;
+        }
+    };
+    private int currentPage;
 
     public BeecraftingRecipeBookMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, ContainerLevelAccess.NULL);
@@ -33,9 +45,20 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
         this.craftSlots = new TransientCraftingContainer(this, width, height);
         this.access = access;
         this.player = playerInventory.player;
-        this.addResultSlot(124, 35);
-        this.addCraftingGridSlots(30, 17);
-        this.addStandardInventorySlots(playerInventory, 8, 84);
+        this.addResultSlot(80, 18);
+        this.addCraftingGridSlots(62, 53);
+        this.addStandardInventorySlots(playerInventory, 8, 120);
+        access.execute((level, pos) -> {
+            if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity blockEntity) {
+                EntityReference<Player> reference = EntityReference.of(player);
+                int index = blockEntity.pages.getOrDefault(reference, 0);
+                if (index == 0) blockEntity.pages.removeInt(reference);
+                else blockEntity.pages.put(reference, index);
+                setRecipe(blockEntity, index);
+                currentPageData.set(index);
+            }
+        });
+        addDataSlot(currentPageData);
     }
 
     protected void addResultSlot(int x, int y) {
@@ -54,10 +77,8 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
             case 0 -> {
                 access.execute((level, pos) -> {
                     if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity blockEntity) {
-                        EntityReference<Player> reference = EntityReference.of(player);
-                        int index = Math.max(blockEntity.pages.getOrDefault(reference, 0) - 1, 0);
-                        blockEntity.pages.put(reference, index);
-                        setRecipe(blockEntity, index);
+                        currentPage = Math.max(currentPage - 1, 0);
+                        setRecipe(blockEntity, currentPage);
                     }
                 });
                 yield true;
@@ -65,10 +86,8 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
             case 1 -> {
                 access.execute((level, pos) -> {
                     if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity blockEntity) {
-                        EntityReference<Player> reference = EntityReference.of(player);
-                        int index = Math.min(blockEntity.pages.getOrDefault(reference, 0) + 1, blockEntity.recipes.size());
-                        blockEntity.pages.put(reference, index);
-                        setRecipe(blockEntity, index);
+                        currentPage = Math.min(currentPage + 1, blockEntity.recipes.size() - 1);
+                        setRecipe(blockEntity, currentPage);
                     }
                 });
                 yield true;
@@ -78,6 +97,7 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
     }
 
     public void setRecipe(BeecraftingRecipeBookBlockEntity blockEntity, int index) {
+        if (blockEntity.recipes.isEmpty()) return;
         Holder<BeecraftingRecipe> holder = blockEntity.recipes.get(index);
         BeecraftingRecipe recipe = holder.value();
         BeecraftingPattern pattern = recipe.pattern();
@@ -95,16 +115,23 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
                         itemStack = new ItemStack(ingredient.values().get(0), ingredient.count());
                     } else itemStack = ItemStack.EMPTY;
                 }
-                craftSlots.setItem(x + y * patternWidth, itemStack);
+                craftSlots.setItem(x + y * width, itemStack);
             }
         }
+        resultSlots.setItem(0, recipe.result().get());
     }
 
-    //TODO: ONLY THE SCREEN
     @Override
     public void removed(Player player) {
+        access.execute((level, pos) -> {
+            if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity blockEntity) {
+                EntityReference<Player> reference = EntityReference.of(player);
+                int index = currentPage;
+                if (index == 0) blockEntity.pages.removeInt(reference);
+                else blockEntity.pages.put(reference, index);
+            }
+        });
         super.removed(player);
-        access.execute((level, blockPos) -> clearContainer(player, craftSlots));
     }
 
     @Override

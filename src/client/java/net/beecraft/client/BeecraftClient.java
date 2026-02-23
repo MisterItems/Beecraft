@@ -48,6 +48,7 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.BLENDER, BlenderScreen::new);
         MenuScreens.register(ModMenuType.RUNETABLE, RuneTableScreen::new);
         MenuScreens.register(ModMenuType.BEECRAFTING, BeecraftingScreen::new);
+        MenuScreens.register(ModMenuType.BEECRAFTING_RECIPE_BOOK, BeecraftingRecipeBookScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);

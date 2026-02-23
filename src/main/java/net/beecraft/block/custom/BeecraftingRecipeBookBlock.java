@@ -1,7 +1,7 @@
 package net.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
-import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
+import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.menu.BeecraftingRecipeBookMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -33,7 +33,7 @@ public class BeecraftingRecipeBookBlock extends BaseEntityBlock {
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
-            if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity) {
+            if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity) {
                 player.openMenu(state.getMenuProvider(level, pos));
             }
         }
@@ -48,6 +48,6 @@ public class BeecraftingRecipeBookBlock extends BaseEntityBlock {
     @Nullable
     @Override
     public BlockEntity newBlockEntity(BlockPos pos, BlockState state) {
-        return new BeecraftingTableBlockEntity(pos, state);
+        return new BeecraftingRecipeBookBlockEntity(pos, state);
     }
 }
