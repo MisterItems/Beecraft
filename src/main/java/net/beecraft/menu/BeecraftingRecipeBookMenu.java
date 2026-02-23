@@ -86,7 +86,7 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
             case 1 -> {
                 access.execute((level, pos) -> {
                     if (level.getBlockEntity(pos) instanceof BeecraftingRecipeBookBlockEntity blockEntity) {
-                        currentPage = Math.min(currentPage + 1, blockEntity.recipes.size() - 1);
+                        currentPage = Math.min(currentPage + 1, Math.max(blockEntity.recipes.size() - 1, 0));
                         setRecipe(blockEntity, currentPage);
                     }
                 });

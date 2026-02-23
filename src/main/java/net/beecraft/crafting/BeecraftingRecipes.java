@@ -912,7 +912,7 @@ public class BeecraftingRecipes {
             .define('m', ModItems.CONDENSED_FIFTY_MILLION, 20)
             .define('b', ModItems.BLUE_POWDER, 32)
             .pattern("c p")
-            .pattern("cmp")
+            .pattern("DmS")
             .pattern("b b")
             .build()
     );

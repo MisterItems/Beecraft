@@ -160,6 +160,7 @@ public class ModBlocks {
                     .instrument(NoteBlockInstrument.BASS)
                     .strength(-1.0F, SharedConstants.MAXIMUM_BLOCK_EXPLOSION_RESISTANCE)
                     .sound(SoundType.WOOD)
+                    .noOcclusion()
     );
 
     public static final Block RUNE_TABLE = register(

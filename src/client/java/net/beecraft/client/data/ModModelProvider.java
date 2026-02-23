@@ -5,6 +5,7 @@ import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.item.ModItems;
+import net.beecraft.item.RuneType;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -49,6 +50,8 @@ public class ModModelProvider extends FabricModelProvider {
         createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
         createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
         createBlender(generator, ModBlocks.BLENDER, Blocks.QUARTZ_BRICKS);
+
+        createBeecraftingRecipeBookBlock(generator, ModBlocks.BEECRAFTING_RECIPE_BOOK, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
 
         generator.createTrivialBlock(ModBlocks.BEECRAFTING_TABLE, TexturedModel.COLUMN);
     }
@@ -367,6 +370,19 @@ public class ModModelProvider extends FabricModelProvider {
         createBlenderItem(generator);
     }
 
+    private void createBeecraftingRecipeBookBlock(BlockModelGenerators generator, Block block, Identifier barticle) {
+        generator.blockStateOutput
+                .accept(MultiVariantGenerator.dispatch(block,
+                                BlockModelGenerators.plainVariant(
+                                        ModModelTemplates.BEECRAFTING_RECIPE_BOOK_BLOCK.create(block,
+                                                new TextureMapping()
+                                                        .put(TextureSlot.TEXTURE, ModelLocationUtils.getModelLocation(block))
+                                                        .put(TextureSlot.PARTICLE, barticle),
+                                                generator.modelOutput)))
+                        .with(BlockModelGenerators.ROTATION_HORIZONTAL_FACING));
+
+    }
+
     private void createRuneTable(BlockModelGenerators generator) {
         TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.RUNE_TABLE));
         Identifier resourceLocation = ModModelTemplates.RUNE_TABLE.create(ModBlocks.RUNE_TABLE, textureMapping, generator.modelOutput);
@@ -424,16 +440,20 @@ public class ModModelProvider extends FabricModelProvider {
         generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
-//    private void createRuneItem(BlockModelGenerators generator, Item item) {
-//        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
-//        for (PollenType type : PollenBlock.TYPE.getPossibleValues()) {
-//            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
-//                    ModelLocationUtils.getModelLocation(block, "_" + type.getSerializedName() + "_" + block.heightProperty.max)
-//            );
-//            list.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.TYPE.getName(type)), unbaked));
-//        }
-//        generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
-//    }
+    // TODO: MAKE BING DING SHLING FLING MY DING GASTER GASTER DEEP ROCK GASTERACTIC ACID
+    private void createRuneItem(BlockModelGenerators generator, Item item) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + RuneType.TRIGGERING));
+        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+        for (RuneType type : RuneType.values()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(item, "_" + type.getSerializedName())
+            );
+            for (int tier = 0; tier < 5; tier++) {
+                list.add(new SelectItemModel.SwitchCase<>(List.of(type.getSerializedName()), unbaked));
+            }
+        }
+//        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+    }
 
     private void createSlimeLayer(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
