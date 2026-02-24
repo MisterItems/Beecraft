@@ -455,7 +455,7 @@ public class BeecraftingRecipes {
             .build()
     );
     public static final BeecraftingRecipe EVENT_BEE_SLOT = register("event_bee_slot", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.EVENTS_JELLY))
+                    () -> new ItemStack(ModItems.BEE_SLOT_13))
             .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 10)
             .define('H', ModItems.CONDENSED_ONE_THOUSAND, 25)
             .pattern("fH")
