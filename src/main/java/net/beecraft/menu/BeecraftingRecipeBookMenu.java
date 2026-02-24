@@ -56,6 +56,7 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
                 else blockEntity.pages.put(reference, index);
                 setRecipe(blockEntity, index);
                 currentPageData.set(index);
+                blockEntity.setChanged();
             }
         });
         addDataSlot(currentPageData);
@@ -129,6 +130,7 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
                 int index = currentPage;
                 if (index == 0) blockEntity.pages.removeInt(reference);
                 else blockEntity.pages.put(reference, index);
+                blockEntity.setChanged();
             }
         });
         super.removed(player);

@@ -47,7 +47,8 @@ public class BeecraftingRecipeBookBlockEntity extends BlockEntity {
         input.read("recipes", BeecraftingRecipe.CODEC.listOf()).ifPresent(recipes::addAll);
         pages.clear();
         input.read("pages", PAGES_CODEC).ifPresent(value -> {
-            for (Map.Entry<EntityReference<Player>, Integer> entry : value) pages.put(entry.getKey(), (int) entry.getValue());
+            for (Map.Entry<EntityReference<Player>, Integer> entry : value)
+                pages.put(entry.getKey(), (int) entry.getValue());
         });
     }
 }
