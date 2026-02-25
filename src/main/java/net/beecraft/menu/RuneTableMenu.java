@@ -1,12 +1,29 @@
 package net.beecraft.menu;
 
+import net.beecraft.item.ModItems;
+import net.beecraft.item.RuneEntry;
+import net.beecraft.item.RuneType;
+import net.beecraft.item.component.ModComponents;
+import net.beecraft.tag.ModItemTags;
+import net.minecraft.core.Registry;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
+import net.minecraft.world.item.enchantment.Enchantment;
+import net.minecraft.world.item.enchantment.EnchantmentHelper;
+import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 
 public class RuneTableMenu extends AbstractContainerMenu {
@@ -26,15 +43,73 @@ public class RuneTableMenu extends AbstractContainerMenu {
         this.level = player.level();
         this.access = access;
 
-        this.craftSlots = new TransientCraftingContainer(this, 3, 2);
+        this.craftSlots = new TransientCraftingContainer(this, 1, 2);
 
         this.addSlot(new ResultSlot(player, this.craftSlots, this.resultSlots, 0, 123, 42));
 
+        this.addSlot(new Slot(this.craftSlots, 0, 65, 19));
         this.addSlot(new Slot(this.craftSlots, 1, 65, 64));
-        this.addSlot(new Slot(this.craftSlots, 2, 65, 19));
 
 
         this.addStandardInventorySlots(player.getInventory(), 8, 89);
+    }
+
+    @Override
+    public boolean clickMenuButton(Player player, int id) {
+        if (id == 0) {
+            if (craftSlots.getSlot(0).get().is(ModItemTags.COLLECTOR_ITEM)) {
+                ItemStack collector = craftSlots.getSlot(0).get();
+                ItemStack rune = craftSlots.getSlot(1).get();
+                if (craftSlots.getSlot(1).get().is(ModItems.RUNE)) {
+                    RuneEntry runeEntry = rune.get(ModComponents.RUNE_ENTRY);
+                    if (runeEntry != null && !EnchantmentHelper.hasAnyEnchantments(collector)) {
+                        RuneType type = runeEntry.type();
+                        int tier = runeEntry.tier();
+
+                        craftSlots.setItem(0, ItemStack.EMPTY);
+                        craftSlots.setItem(1, ItemStack.EMPTY);
+
+                        Registry<Enchantment> enchantments = player.level().registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
+                        collector.enchant(enchantments.getOrThrow(type.enchant), tier);
+                        resultSlots.setItem(0, collector);
+
+                        if (player instanceof ServerPlayer serverPlayer) {
+                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ENCHANTMENT_TABLE_USE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, level.random.nextLong());
+                            serverPlayer.connection.send(soundPacket);
+                        }
+                    }
+                } else {
+                    craftSlots.setItem(0, ItemStack.EMPTY);
+                    resultSlots.setItem(0, removeNonCursesFrom(collector));
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.GRINDSTONE_USE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+
+
+            }
+            return true;
+        }
+
+        return super.clickMenuButton(player, id);
+    }
+
+    private ItemStack removeNonCursesFrom(ItemStack item) {
+        ItemEnchantments itemEnchantments = EnchantmentHelper.updateEnchantments(item, mutable -> mutable.removeIf(holder -> !holder.is(EnchantmentTags.CURSE)));
+        if (item.is(Items.ENCHANTED_BOOK) && itemEnchantments.isEmpty()) {
+            item = item.transmuteCopy(Items.BOOK);
+        }
+
+        int i = 0;
+
+        for (int j = 0; j < itemEnchantments.size(); j++) {
+            i = AnvilMenu.calculateIncreasedRepairCost(i);
+        }
+
+        item.set(DataComponents.REPAIR_COST, i);
+        return item;
     }
 
     @Override

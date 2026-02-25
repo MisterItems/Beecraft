@@ -34,7 +34,6 @@ public class RuneTableScreen extends AbstractContainerScreen<RuneTableMenu> {
         inventoryLabelY = this.imageHeight - 94;
     }
 
-
     protected void init() {
         super.init();
         this.titleLabelX = (this.imageWidth - this.font.width(this.title)) / 2;
@@ -44,9 +43,12 @@ public class RuneTableScreen extends AbstractContainerScreen<RuneTableMenu> {
                 235, 0,
                 235, 21,
                 235, 43,
-                button -> {
-                }
+                button -> sendButtonClick(0)
         ));
+    }
+
+    private void sendButtonClick(int data) {
+        minecraft.gameMode.handleInventoryButtonClick(menu.containerId, data);
     }
 
     public void render(GuiGraphics guiGraphics, int i, int j, float f) {
