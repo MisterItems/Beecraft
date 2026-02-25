@@ -452,7 +452,7 @@ public class ModModelProvider extends FabricModelProvider {
                 list.add(new SelectItemModel.SwitchCase<>(List.of(type.getSerializedName()), unbaked));
             }
         }
-//        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {
