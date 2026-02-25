@@ -32,6 +32,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModEntities.SPROUT, "Sprout");
 
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
+        builder.add(ModCreativeModeTabs.BEECRAFT_RUNES_KEY, "Beecraft Runes");
+
         builder.add(ModBlocks.POLLEN_SINGLE, "Pollen");
         builder.add(ModBlocks.REDSTONE_LAYER, "Redstone Layer");
         builder.add(ModBlocks.TOKEN, "Token");

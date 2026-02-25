@@ -28,7 +28,7 @@ public enum RuneType implements StringRepresentable {
     LOW_HANGING("low_hanging", ModEnchantments.LOW_HANGING),
     COAGEXCHANGE("coagexchange", ModEnchantments.COAGEXCHANGE),
     WELL_TAKEN("well_taken", ModEnchantments.WELL_TAKEN),
-    SLIMEIFICATION("slimification", ModEnchantments.SLIMEIFICATION),
+    SLIMEIFICATION("slimeification", ModEnchantments.SLIMEIFICATION),
     HEAVENLY("heavenly", ModEnchantments.HEAVENLY),
     BLOWTHROUGH("blowthrough", ModEnchantments.BLOWTHROUGH);
 

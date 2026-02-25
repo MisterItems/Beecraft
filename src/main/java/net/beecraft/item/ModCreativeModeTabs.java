@@ -3,6 +3,7 @@ package net.beecraft.item;
 import net.beecraft.Beecraft;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
+import net.beecraft.item.component.ModComponents;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -13,6 +14,23 @@ import net.minecraft.world.item.ItemStack;
 
 public class ModCreativeModeTabs {
     public static final ResourceKey<CreativeModeTab> BEECRAFT_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft"));
+    public static final ResourceKey<CreativeModeTab> BEECRAFT_RUNES_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft_runes"));
+
+    public static final CreativeModeTab BEECRAFT_RUNES = register(BEECRAFT_RUNES_KEY,
+            FabricItemGroup.builder()
+                    .icon(() -> new ItemStack(ModItems.RUNE))
+                    .displayItems((parameters, output) -> {
+                        for (RuneType type : RuneType.values())
+                            for (int tier = 1; tier <= 5; tier++) {
+                                ItemStack itemStack = new ItemStack(ModItems.RUNE);
+                                itemStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(type, tier));
+                                output.accept(itemStack);
+                            }
+                    })
+                    .title(Component.translatable("itemGroup.beecraft.beecraft_runes"))
+                    .build()
+    );
+
     public static final CreativeModeTab BEECRAFT = register(BEECRAFT_KEY,
             FabricItemGroup.builder()
                     .icon(() -> new ItemStack(ModItems.POLLEN_BLOCK_SINGLE))

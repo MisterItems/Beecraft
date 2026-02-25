@@ -5,7 +5,9 @@ import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.item.ModItems;
+import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
+import net.beecraft.item.component.ModComponents;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -15,6 +17,7 @@ import net.minecraft.client.data.models.blockstates.PropertyDispatch;
 import net.minecraft.client.data.models.model.*;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.SelectItemModel;
+import net.minecraft.client.renderer.item.properties.select.ComponentContents;
 import net.minecraft.client.renderer.item.properties.select.ItemBlockState;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
@@ -325,6 +328,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.GOLDEN_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PLATINUM_HONEY_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
+
+        createRuneItem(generator, ModItems.RUNE);
     }
 
     private void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {
@@ -440,19 +445,19 @@ public class ModModelProvider extends FabricModelProvider {
         generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
-    // TODO: MAKE BING DING SHLING FLING MY DING GASTER GASTER DEEP ROCK GASTERACTIC ACID
-    private void createRuneItem(BlockModelGenerators generator, Item item) {
-        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + RuneType.TRIGGERING));
-        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+    private void createRuneItem(ItemModelGenerators generator, Item item) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + RuneType.TRIGGERING.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<RuneEntry>> list = new ArrayList<>();
         for (RuneType type : RuneType.values()) {
-            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
-                    ModelLocationUtils.getModelLocation(item, "_" + type.getSerializedName())
-            );
-            for (int tier = 0; tier < 5; tier++) {
-                list.add(new SelectItemModel.SwitchCase<>(List.of(type.getSerializedName()), unbaked));
+            Identifier location = ModelLocationUtils.getModelLocation(item, "_" + type.getSerializedName());
+            ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(location, TextureMapping.layer0(location), generator.modelOutput));
+
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(location);
+            for (int tier = 1; tier <= 5; tier++) {
+                list.add(new SelectItemModel.SwitchCase<>(List.of(new RuneEntry(type, tier)), unbaked));
             }
         }
-        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.RUNE_ENTRY), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {
