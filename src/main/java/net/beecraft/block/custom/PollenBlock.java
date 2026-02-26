@@ -560,6 +560,6 @@ public class PollenBlock extends Block {
 
     public static double getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
         double attribute = attributes.getValue(modAttribute);
-        return MathUtils.collapseChance((float) attribute, random);
+        return MathUtils.collapseChanceUncapped((float) attribute, random);
     }
 }

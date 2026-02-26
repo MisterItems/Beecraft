@@ -5,7 +5,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 
 public class ModAttributes {
     public static final Holder<Attribute> POLLEN = attribute("pollen");
@@ -34,7 +33,7 @@ public class ModAttributes {
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus");
 
     private static Holder<Attribute> attribute(String name) {
-        return register(name, new RangedAttribute("attribute.name." + name, 0.0, 0.0, Double.MAX_VALUE).setSyncable(true));
+        return register(name, new Attribute("attribute.name." + name, 0.0).setSyncable(true));
     }
 
     private static Holder<Attribute> register(String name, Attribute attribute) {

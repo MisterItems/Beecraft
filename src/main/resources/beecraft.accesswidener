@@ -32,3 +32,4 @@ accessible field net/minecraft/world/item/ItemCooldowns tickCount I
 accessible field net/minecraft/client/data/models/BlockModelGenerators ROTATION_HORIZONTAL_FACING Lnet/minecraft/client/data/models/blockstates/PropertyDispatch;
 mutable field net/minecraft/world/level/block/Block stateDefinition Lnet/minecraft/world/level/block/state/StateDefinition;
 accessible field net/minecraft/world/item/Item$Properties components Lnet/minecraft/core/component/DataComponentMap$Builder;
+accessible method net/minecraft/world/entity/ai/attributes/Attribute <init> (Ljava/lang/String;D)V

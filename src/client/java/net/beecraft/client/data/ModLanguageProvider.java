@@ -396,6 +396,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("beecraft.item.modifiers.gloves", "When on hands:");
 
         builder.add("beecraft.container.beecrafting_recipe_book", "Recipe Book");
+        builder.add("beecraft.container.blender", "Blender");
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }

@@ -24,7 +24,7 @@ public class BeecraftingRecipes {
             .createRegistryKey(Beecraft.id("beecrafting_recipes"));
     public static final MappedRegistry<BeecraftingRecipe> REGISTRY = FabricRegistryBuilder
             .createSimple(REGISTRY_KEY)
-            .attribute(RegistryAttribute.SYNCED)
+            .attribute(RegistryAttribute.OPTIONAL)
             .buildAndRegister();
 
     public static final BeecraftingRecipe REN_RENCIPE = register("ren_rencipe", BeecraftingRecipe.builder(

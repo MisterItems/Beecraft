@@ -4,15 +4,15 @@ import com.mojang.math.OctahedralGroup;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.block.BlenderPart;
 import net.beecraft.menu.BlenderMenu;
-import net.beecraft.menu.HoneyAtmMenu;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.InteractionResult;
-import net.minecraft.world.SimpleContainer;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.SimpleMenuProvider;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.context.BlockPlaceContext;
@@ -35,6 +35,7 @@ import java.util.List;
 import java.util.Map;
 
 public class BlenderBlock extends Block {
+    private static final Component CONTAINER_TITLE = Component.translatable("beecraft.container.blender");
     public static final MapCodec<BlenderBlock> CODEC = simpleCodec(BlenderBlock::new);
     public static final EnumProperty<Direction> FACING = BlockStateProperties.HORIZONTAL_FACING;
     public static final EnumProperty<BlenderPart> PART = EnumProperty.create("part", BlenderPart.class);
@@ -44,8 +45,8 @@ public class BlenderBlock extends Block {
     public static final VoxelShape SIDE;
 
     static {
-        BOTTOM = Block.box(0, 0, 0, 16, 15 ,16);
-        SIDE = Block.box(8, 0, 3, 16, 7.5f ,12);
+        BOTTOM = Block.box(0, 0, 0, 16, 15, 16);
+        SIDE = Block.box(8, 0, 3, 16, 7.5f, 12);
 
         List<Direction> values = BlockStateProperties.HORIZONTAL_FACING.getPossibleValues();
         BOTTOM_SHAPES = new EnumMap<>(Direction.class);
@@ -101,10 +102,15 @@ public class BlenderBlock extends Block {
 
     @Override
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
-        if (!level.isClientSide())
-            player.openMenu(new SimpleMenuProvider((i, inventory, player1) -> new BlenderMenu(i, inventory), Component.literal("Blender")));
+        if (!level.isClientSide()) player.openMenu(state.getMenuProvider(level, pos));
         return InteractionResult.SUCCESS;
     }
+
+    @Override
+    protected MenuProvider getMenuProvider(BlockState state, Level level, BlockPos pos) {
+        return new SimpleMenuProvider((i, inventory, player) -> new BlenderMenu(i, inventory, ContainerLevelAccess.create(level, pos)), CONTAINER_TITLE);
+    }
+
 
     @Override
     protected boolean propagatesSkylightDown(BlockState state) {

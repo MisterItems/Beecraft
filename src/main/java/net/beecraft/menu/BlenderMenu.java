@@ -1,13 +1,25 @@
 package net.beecraft.menu;
 
+import it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap;
+import net.beecraft.block.ModBlocks;
+import net.beecraft.crafting.BlenderIngredient;
+import net.beecraft.crafting.BlenderRecipe;
+import net.beecraft.crafting.BlenderRecipes;
+import net.minecraft.core.Holder;
+import net.minecraft.core.Registry;
+import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
-import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import org.jspecify.annotations.Nullable;
+
+import java.util.List;
 
 public class BlenderMenu extends AbstractContainerMenu {
     public final Player player;
@@ -30,89 +42,137 @@ public class BlenderMenu extends AbstractContainerMenu {
 
         this.craftSlots = new TransientCraftingContainer(this, width, 2);
 
-        this.addSlot(new ResultSlot(player, this.craftSlots, this.resultSlots, 0, 124, 31));
+        addResultSlot(player, 124, 31);
 
-        for (int y = 0; y < 2; y++) {
-            for (int x = 0; x < width; x++) {
-                this.addSlot(new Slot(this.craftSlots, x + (width * y), 26 + (x * 18), 21 + (y * 18)));
-            }
-        }
+        for (int y = 0; y < 2; y++)
+            for (int x = 0; x < width; x++)
+                addSlot(new Slot(craftSlots, x + (width * y), 26 + (x * 18), 21 + (y * 18)));
 
-
-        this.addStandardInventorySlots(player.getInventory(), 8, 75);
+        addStandardInventorySlots(player.getInventory(), 8, 75);
     }
 
+    protected void addResultSlot(Player player, int x, int y) {
+        addSlot(new ResultSlot(player, craftSlots, resultSlots, 0, x, y) {
+            @Override
+            public void onTake(Player player, ItemStack stack) {
+                Level level = player.level();
+                if (level.isClientSide()) return;
+
+                Registry<BlenderRecipe> recipes = level.registryAccess().lookupOrThrow(BlenderRecipes.REGISTRY_KEY);
+
+                BlenderRecipe recipe = getBlenderRecipe(recipes, craftSlots.getItems());
+                if (recipe == null) return;
+
+                for (BlenderIngredient ingredient : recipe.ingredients()) {
+                    int remaining = ingredient.count();
+                    Holder<Item> item = ingredient.value();
+
+                    for (int i = 0; i < craftSlots.getContainerSize() && remaining > 0; i++) {
+                        ItemStack input = craftSlots.getItem(i);
+                        if (input.isEmpty() || !input.is(item)) continue;
+
+                        int toRemove = Math.min(remaining, input.getCount());
+                        craftSlots.removeItem(i, toRemove);
+                        remaining -= toRemove;
+                    }
+                }
+            }
+        });
+    }
+
+    protected static void slotChangedCraftingGrid(
+            AbstractContainerMenu menu,
+            ServerLevel level,
+            Player player,
+            CraftingContainer craftSlots,
+            ResultContainer resultSlots
+    ) {
+        ServerPlayer serverPlayer = (ServerPlayer) player;
+        ItemStack itemStack = ItemStack.EMPTY;
+
+        Registry<BlenderRecipe> recipes = level.registryAccess().lookupOrThrow(BlenderRecipes.REGISTRY_KEY);
+
+        BlenderRecipe matchingRecipe = getBlenderRecipe(recipes, craftSlots.getItems());
+
+        if (matchingRecipe != null) itemStack = matchingRecipe.result().get();
+
+        resultSlots.setItem(0, itemStack);
+        menu.setRemoteSlot(0, itemStack);
+        serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemStack));
+    }
+
+    public static @Nullable BlenderRecipe getBlenderRecipe(Registry<BlenderRecipe> recipes, List<ItemStack> items) {
+        Object2IntOpenHashMap<Holder<Item>> ingredientMap = new Object2IntOpenHashMap<>();
+        for (ItemStack stack : items) {
+            if (stack.isEmpty()) continue;
+            Holder<Item> holder = stack.getItem().builtInRegistryHolder();
+            ingredientMap.addTo(holder, stack.getCount());
+        }
+        recipeLoop:
+        for (BlenderRecipe recipe : recipes) {
+            for (BlenderIngredient ingredient : recipe.ingredients()) {
+                Holder<Item> holder = ingredient.value();
+                int requiredCount = ingredient.count();
+                int value = ingredientMap.getInt(holder);
+                if (value < requiredCount) continue recipeLoop;
+            }
+            return recipe;
+        }
+        return null;
+    }
+
+    @Override
+    public void slotsChanged(Container container) {
+        access.execute((level, blockPos) -> {
+            if (level instanceof ServerLevel serverLevel)
+                slotChangedCraftingGrid(this, serverLevel, player, craftSlots, resultSlots);
+        });
+    }
 
     @Override
     public boolean stillValid(Player player) {
-        return player.isAlive();
+        return stillValid(access, player, ModBlocks.BLENDER);
     }
 
     @Override
     public ItemStack quickMoveStack(Player player, int index) {
         ItemStack itemStack = ItemStack.EMPTY;
-        Slot slot = this.slots.get(index);
+        Slot slot = slots.get(index);
         if (slot != null && slot.hasItem()) {
             ItemStack itemStack2 = slot.getItem();
             itemStack = itemStack2.copy();
             if (index == 0) {
                 itemStack2.getItem().onCraftedBy(itemStack2, player);
-                if (!this.moveItemStackTo(itemStack2, 7, 43, true)) {
+                if (!moveItemStackTo(itemStack2, 7, 43, true))
                     return ItemStack.EMPTY;
-                }
 
                 slot.onQuickCraft(itemStack2, itemStack);
             } else if (index >= 7 && index < 43) {
-                if (!this.moveItemStackTo(itemStack2, 1, 7, false)) {
+                if (!moveItemStackTo(itemStack2, 1, 7, false)) {
                     if (index < 37) {
-                        if (!this.moveItemStackTo(itemStack2, 34, 43, false)) {
+                        if (!moveItemStackTo(itemStack2, 34, 43, false))
                             return ItemStack.EMPTY;
-                        }
-                    } else if (!this.moveItemStackTo(itemStack2, 7, 34, false)) {
+                    } else if (!moveItemStackTo(itemStack2, 7, 34, false))
                         return ItemStack.EMPTY;
-                    }
                 }
-            } else if (!this.moveItemStackTo(itemStack2, 7, 43, false)) {
+            } else if (!moveItemStackTo(itemStack2, 7, 43, false))
                 return ItemStack.EMPTY;
-            }
 
-            if (itemStack2.isEmpty()) {
-                slot.setByPlayer(ItemStack.EMPTY);
-            } else {
-                slot.setChanged();
-            }
 
-            if (itemStack2.getCount() == itemStack.getCount()) {
-                return ItemStack.EMPTY;
-            }
+            if (itemStack2.isEmpty()) slot.setByPlayer(ItemStack.EMPTY);
+            else slot.setChanged();
+
+            if (itemStack2.getCount() == itemStack.getCount()) return ItemStack.EMPTY;
 
             slot.onTake(player, itemStack2);
-            if (index == 0) {
-                player.drop(itemStack2, false);
-            }
+            if (index == 0) player.drop(itemStack2, false);
         }
-
         return itemStack;
     }
 
     @Override
     public void removed(Player player) {
         super.removed(player);
-        if (player instanceof ServerPlayer) {
-            addOrDropBound(craftSlots, player);
-            addOrDropBound(resultSlots, player);
-        }
-    }
-
-    public static void addOrDropBound(Container container, Player player) {
-        if (player instanceof ServerPlayer) for (int i = 0; i < container.getContainerSize(); i++) {
-            ItemStack itemStack = container.getItem(i);
-            if (!player.addItem(itemStack)) {
-                ItemEntity itemEntity = new ItemEntity(player.level(), player.getX(), player.getY(), player.getZ(), itemStack);
-                itemEntity.setTarget(player.getUUID());
-                itemEntity.setNoPickUpDelay();
-                player.level().addFreshEntity(itemEntity);
-            }
-        }
+        access.execute((level, blockPos) -> clearContainer(player, craftSlots));
     }
 }

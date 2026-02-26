@@ -3,24 +3,14 @@ package net.beecraft.mixin;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.beecraft.Beecraft;
 import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
-import net.beecraft.item.component.ModComponents;
-import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.mixingainsboro.ModInventory;
 import net.beecraft.mixingainsboro.ModPlayer;
-import net.beecraft.util.TrackedInventoryItemAttributeModifier;
-import net.minecraft.core.Holder;
+import net.beecraft.util.ItemUtils;
 import net.minecraft.core.NonNullList;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -34,10 +24,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import java.util.ArrayList;
-import java.util.List;
 import java.util.Map;
-import java.util.UUID;
 
 @Mixin(Inventory.class)
 public abstract class InventoryMixin implements ModInventory {
@@ -56,14 +43,16 @@ public abstract class InventoryMixin implements ModInventory {
     @Shadow
     @Final
     private NonNullList<ItemStack> items;
+
+    @Shadow
+    public abstract ItemStack getItem(int slot);
+
     @Unique
     private static final Int2ObjectMap<ParaphernaliaSlot> PARAPHERNALIA_SLOT_MAPPING;
     @Unique
     private static final int PARAPHERNALIA_START;
     @Unique
     private EntityParaphernalia paraphernalia;
-    @Unique
-    private final Object2ObjectOpenHashMap<Identifier, TrackedInventoryItemAttributeModifier> activeInventoryModifiers = new Object2ObjectOpenHashMap<>();
 
     static {
         int highest = INVENTORY_SIZE - 1;
@@ -81,44 +70,9 @@ public abstract class InventoryMixin implements ModInventory {
 
     @Inject(method = "setItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/NonNullList;set(ILjava/lang/Object;)Ljava/lang/Object;"))
     private void updateInventoryModifiers(int slot, ItemStack stack, CallbackInfo ci) {
-        ItemStack last = items.get(slot);
-        InventoryItemAttributes lastAttributes = last.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
-        InventoryItemAttributes newAttributes = stack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
-        if (lastAttributes != null) {
-            Identifier identifier = lastAttributes.identifier();
-            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
-            if (trackedEntry != null) {
-                trackedEntry.trackedCount--;
-                if (trackedEntry.trackedCount <= 0) {
-                    activeInventoryModifiers.remove(identifier);
-                    for (TrackedInventoryItemAttributeModifier.Entry entry : trackedEntry.entries) {
-                        Holder<Attribute> attribute = entry.attribute();
-                        AttributeModifier modifier = entry.modifier();
-                        AttributeInstance attributeInstance = player.getAttribute(attribute);
-                        if (attributeInstance != null) attributeInstance.removeModifier(modifier.id());
-                    }
-                }
-            }
-        }
-        if (newAttributes != null) {
-            Identifier identifier = newAttributes.identifier();
-            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
-            if (trackedEntry == null) {
-                for (Identifier incompatible : newAttributes.incompatible())
-                    if (activeInventoryModifiers.containsKey(incompatible)) return;
-                List<InventoryItemAttributes.Entry> modifiers = newAttributes.modifiers();
-                ArrayList<TrackedInventoryItemAttributeModifier.Entry> entries = new ArrayList<>(modifiers.size());
-                for (InventoryItemAttributes.Entry modifier : modifiers) {
-                    RandomSource random = player.getRandom();
-                    Holder<Attribute> attribute = modifier.attribute();
-                    AttributeInstance attributeInstance = player.getAttribute(attribute);
-                    AttributeModifier attributeModifier = new AttributeModifier(Beecraft.id(new UUID(random.nextLong(), random.nextLong()).toString()), modifier.amount(), modifier.operation());
-                    attributeInstance.addOrUpdateTransientModifier(attributeModifier);
-                    entries.add(new TrackedInventoryItemAttributeModifier.Entry(modifier.attribute(), attributeModifier));
-                }
-                trackedEntry = new TrackedInventoryItemAttributeModifier(1, entries);
-                activeInventoryModifiers.put(identifier, trackedEntry);
-            } else trackedEntry.trackedCount++;
+        if (!player.level().isClientSide()) {
+            ItemStack last = getItem(slot);
+            ItemUtils.handleItemAttributes(player, last, stack);
         }
     }
 

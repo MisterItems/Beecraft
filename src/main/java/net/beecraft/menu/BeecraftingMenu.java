@@ -4,10 +4,8 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingIngredient;
 import net.beecraft.crafting.BeecraftingRecipe;
-import net.beecraft.crafting.BeecraftingRecipes;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.core.Registry;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -58,8 +56,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                 AtomicReference<@Nullable BeecraftingRecipe> recipeRef = new AtomicReference<>();
                 access.execute((level, pos) -> {
                     if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
-                        Registry<BeecraftingRecipe> recipes = level.registryAccess().lookupOrThrow(BeecraftingRecipes.REGISTRY_KEY);
-                        BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, recipes, craftingInput);
+                        BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, craftingInput);
                         recipeRef.set(matchingRecipe);
                     }
                 });
@@ -105,9 +102,8 @@ public class BeecraftingMenu extends AbstractContainerMenu {
         ItemStack itemStack = ItemStack.EMPTY;
         if (level.getBlockEntity(pos) instanceof BeecraftingTableBlockEntity blockEntity) {
             CraftingInput craftingInput = craftSlots.asCraftInput();
-            Registry<BeecraftingRecipe> recipes = level.registryAccess().lookupOrThrow(BeecraftingRecipes.REGISTRY_KEY);
 
-            BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, recipes, craftingInput);
+            BeecraftingRecipe matchingRecipe = getBeecraftingRecipe(blockEntity, craftingInput);
 
             if (matchingRecipe != null) itemStack = matchingRecipe.result().get();
         }
@@ -116,7 +112,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
         serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemStack));
     }
 
-    public static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, Registry<BeecraftingRecipe> recipes, CraftingInput craftingInput) {
+    public static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, CraftingInput craftingInput) {
         BeecraftingRecipe matchingRecipe = null;
         for (Holder<BeecraftingRecipe> holder : blockEntity.unlockedRecipes) {
             BeecraftingRecipe recipe = holder.value();
