@@ -78,18 +78,41 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                     ArrayList<BlockPos> possibilities = new ArrayList<>(49);
                     BlockPos playerPos = owner.blockPosition();
                     HashSet<BlockPos> taken = new HashSet<>();
+                    ArrayList<BlockPos> lowestPossibilities = new ArrayList<>();
+                    int lowest = Integer.MAX_VALUE;
+//                    ArrayList<BlockPos> highestPossibilities = new ArrayList<>();
+//                    int highest = Integer.MIN_VALUE;
                     for (BeecraftBee bee : level().getEntitiesOfClass(getClass(), new AABB(playerPos).inflate(7)))
                         if (bee.to != null) taken.add(BlockPos.containing(bee.to).below());
                     for (BlockPos pos : BlockPos.betweenClosed(playerPos.offset(-3, -3, -3), playerPos.offset(3, 3, 3))) {
                         BlockState state = level().getBlockState(pos);
-                        if (state.getBlock() instanceof PollenBlock && level().getBlockState(pos.above()).isAir() && !taken.contains(pos))
-                            possibilities.add(pos.immutable());
+                        if (state.getBlock() instanceof PollenBlock block && level().getBlockState(pos.above()).isAir() && !taken.contains(pos)) {
+                            int height = state.getValue(block.heightProperty);
+                            BlockPos immutable = pos.immutable();
+//                            if (height >= highest) {
+//                                if (height > highest) {
+//                                    highest = height;
+//                                    highestPossibilities.clear();
+//                                }
+//                                highestPossibilities.add(immutable);
+//                            }
+                            if (height <= lowest) {
+                                if (height < lowest) {
+                                    lowest = height;
+                                    lowestPossibilities.clear();
+                                }
+                                lowestPossibilities.add(immutable);
+                            }
+                            possibilities.add(immutable);
+                        }
                     }
                     if (possibilities.isEmpty()) {
                         from = null;
                         to = null;
                     } else {
-                        BlockPos randPos = possibilities.get(random.nextInt(possibilities.size()));
+                        BlockPos randPos;
+                        if (type == BeeType.MONSOON) randPos = lowestPossibilities.get(random.nextInt(lowestPossibilities.size()));
+                        else randPos = possibilities.get(random.nextInt(possibilities.size()));
                         from = position();
                         to = Vec3.atLowerCornerWithOffset(randPos, 0.5, 1.0, 0.5);
                     }

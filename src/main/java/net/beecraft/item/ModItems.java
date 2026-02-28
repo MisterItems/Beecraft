@@ -590,7 +590,7 @@ public class ModItems {
                             "§7Artificially gives 40% more overall pollen.",
                             "§7Gives you strength I permanently."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("strength_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -603,7 +603,7 @@ public class ModItems {
                             "§7Grants a measly 1% extra pollen.",
                             "§7Also gives a small 1% chance to double token pickups."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.01, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_VALUE)
@@ -616,7 +616,7 @@ public class ModItems {
                             "§7Grants a measly 2% extra pollen.",
                             "§7Also gives a small 2% chance to double token pickups."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.02, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_VALUE)
@@ -629,7 +629,7 @@ public class ModItems {
                             "§7Grants a measly 3% extra pollen.",
                             "§7Also gives a small 3% chance to double token pickups."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.03, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE)
@@ -642,7 +642,7 @@ public class ModItems {
                             "§7Grants a measly 4% extra pollen.",
                             "§7Also gives a small 4% chance to double token pickups."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE)
@@ -655,24 +655,25 @@ public class ModItems {
                             "§7Grants a measly 5% extra pollen.",
                             "§7Also gives a small 5% chance to double token pickups."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item IRISH_FAMINE_TALISMAN_OFF = registerItem("irish_famine_talisman_off", properties -> new FamineItem(properties,
-            List.of("§7I can feel the hunger growing...",
-                    "§7Grants an effect when inside your inventory.",
-                    "§2Boosts stack with other talismans.",
-                    "",
-                    "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
-                    "§7talisman by right clicking it to disable it",
-                    "§7or enable it.",
-                    "§7Currently: You can get fruits, the talisman",
-                    "§7is inactive.",
-                    "§cDo not leave this in your inventory accidentally."
-            )));
+                    List.of("§7I can feel the hunger growing...",
+                            "§7Grants an effect when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7§l[RIGHT CLICK ABILITY] §7change the status of the",
+                            "§7talisman by right clicking it to disable it",
+                            "§7or enable it.",
+                            "§7Currently: You can get fruits, the talisman",
+                            "§7is inactive.",
+                            "§cDo not leave this in your inventory accidentally."
+                    )),
+            new Item.Properties().stacksTo(1));
     public static final Item IRISH_FAMINE_TALISMAN = registerItem("irish_famine_talisman", properties -> new FamineItem(properties,
                     List.of("§7I can feel the hunger growing...",
                             "§7Grants an effect when inside your inventory.",
@@ -685,7 +686,7 @@ public class ModItems {
                             "§7rare fruits.",
                             "§cDo not leave this in your inventory accidentally."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("irish_famine"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
@@ -702,7 +703,7 @@ public class ModItems {
                             "§7fruits, worst famine of all...",
                             "§cDo not leave this in your inventory accidentally."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("irish_famine"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE),
@@ -720,7 +721,7 @@ public class ModItems {
                             "§7Also increases fruit chances, and chances to",
                             "§7spawn seedlings by 15%."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("west_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.04, AttributeModifier.Operation.ADD_VALUE),
@@ -738,7 +739,7 @@ public class ModItems {
                             "§7Also increases fruit chances, and chances to",
                             "§7spawn seedlings by 30%."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("west_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.08, AttributeModifier.Operation.ADD_VALUE),
@@ -756,7 +757,7 @@ public class ModItems {
                             "§7Also increases fruit chances, and chances to",
                             "§7spawn seedlings by 50%."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("west_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 1, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE),
@@ -778,7 +779,7 @@ public class ModItems {
                             "§7from pollen is also increased by 50%",
                             "§7And finally, grants 160% more slime."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("ultimate_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 3.35, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.27, AttributeModifier.Operation.ADD_VALUE),
@@ -803,7 +804,7 @@ public class ModItems {
                             "§7increased by 85%.",
                             "§7And finally, grants 250% more slime."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("ultimate_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE),
@@ -823,7 +824,7 @@ public class ModItems {
                             "§7Also grants 35% more blue pollen.",
                             "§7Also grants you 20% more honey from slime."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("collection_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE),
@@ -838,7 +839,7 @@ public class ModItems {
                             "§7Also grants 55% more blue pollen.",
                             "§7Also grants you 40% more honey from slime."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("collection_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE),
@@ -853,7 +854,7 @@ public class ModItems {
                             "§7Also grants 75% more blue pollen.",
                             "§7Also grants you 60% more honey from slime."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("collection_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
@@ -870,7 +871,7 @@ public class ModItems {
                             "§7There is also a 5% chance to double the",
                             "§7pollen you get."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("mad_scientist_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.05, AttributeModifier.Operation.ADD_VALUE),
@@ -888,7 +889,7 @@ public class ModItems {
                             "§7There is also a 5% chance to active a",
                             "§7token twice."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("mad_scientist_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE),
@@ -907,7 +908,7 @@ public class ModItems {
                             "§7There is also a 10% chance to active a",
                             "§7token twice."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("mad_scientist_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 1.2, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE),

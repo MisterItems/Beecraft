@@ -22,7 +22,7 @@
     "PlayerListMixin",
     "PlayerMixin",
     "ServerEntityMixin",
-    "ServerGamePacketListenerImplMixin",
+    "ServerPlayerGameModeMixin",
     "ServerPlayerMixin",
     "V4290Mixin"
   ],
