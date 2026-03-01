@@ -55,7 +55,7 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
             case LOW_HANGING -> {
                 tooltip.accept(Component.literal("§7Fruits are more common the less flower count"));
                 tooltip.accept(Component.literal("§7is. The formula for extra fruit chance is: "));
-                tooltip.accept(Component.literal("§7+(" + (25 * tier) + " - (FlowerCount * " + (5 * tier) + "))%"));
+                tooltip.accept(Component.literal("§7+(" + (25 * tier) + "% - (FlowerCount * " + (5 * tier) + "%))"));
             }
             case COAGEXCHANGE -> {
                 tooltip.accept(Component.literal("§7Grants x" + (1 + 0.1 * tier) + " slime wads, but"));
@@ -74,8 +74,8 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7pollen thats instantly converted"));
             }
             case BLOWTHROUGH -> {
-                tooltip.accept(Component.literal("§7Grants a +" + (50 * tier) + "% to break pollen beneath"));
-                tooltip.accept(Component.literal("§7a slime drop after breaking a slime layer."));
+                tooltip.accept(Component.literal("§7Grants a " + (50 * tier) + "% chance to break pollen"));
+                tooltip.accept(Component.literal("§7beneath a slime layer after breaking it."));
                 tooltip.accept(Component.literal("§7Having over 100% gurantees one layer broken and"));
                 tooltip.accept(Component.literal("§7gives a chance of breaking an additional one."));
             }

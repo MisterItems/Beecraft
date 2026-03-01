@@ -27,39 +27,39 @@ public class BeecraftingRecipes {
             .attribute(RegistryAttribute.OPTIONAL)
             .buildAndRegister();
 
-    public static final BeecraftingRecipe REN_RENCIPE = register("ren_rencipe", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.ATOMIC_BEE_ICON))
-            .define('X', ModItems.BEE_SLOT_13, 6)
-            .define('B', ModItems.GOLD_TALISMAN, 1)
-            .pattern(" X ")
-            .pattern("XBX")
-            .pattern(" X ")
-            .build()
-    );
-    public static final BeecraftingRecipe BLUE_RENCIPE = register("blue_rencipe", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.BLUE_POWDER))
-            .define('#', ModItems.BLUE_POWDER, 6)
-            .define('$', ModItems.BLUE_POWDER, 1)
-            .pattern("$ ")
-            .pattern(" #")
-            .build()
-    );
-    public static final BeecraftingRecipe YELLOW_RENCIPE = register("yellow_rencipe", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.YELLOW_POWDER))
-            .define('#', ModItems.YELLOW_POWDER, 6)
-            .define('$', ModItems.YELLOW_POWDER, 1)
-            .pattern("$ ")
-            .pattern(" #")
-            .pattern("# ")
-            .build()
-    );
-    public static final BeecraftingRecipe LONG_RENCIPE = register("long_rencipe", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.POLLEN_BLOCK_QUINTUPLE))
-            .define('E', ModItems.BEE_SLOT_11, 6)
-            .define('V', ModItems.BEE_SLOT_1, 1)
-            .pattern("EEV")
-            .build()
-    );
+//    public static final BeecraftingRecipe REN_RENCIPE = register("ren_rencipe", BeecraftingRecipe.builder(
+//                    () -> new ItemStack(ModItems.ATOMIC_BEE_ICON))
+//            .define('X', ModItems.BEE_SLOT_13, 6)
+//            .define('B', ModItems.GOLD_TALISMAN, 1)
+//            .pattern(" X ")
+//            .pattern("XBX")
+//            .pattern(" X ")
+//            .build()
+//    );
+//    public static final BeecraftingRecipe BLUE_RENCIPE = register("blue_rencipe", BeecraftingRecipe.builder(
+//                    () -> new ItemStack(ModItems.BLUE_POWDER))
+//            .define('#', ModItems.BLUE_POWDER, 6)
+//            .define('$', ModItems.BLUE_POWDER, 1)
+//            .pattern("$ ")
+//            .pattern(" #")
+//            .build()
+//    );
+//    public static final BeecraftingRecipe YELLOW_RENCIPE = register("yellow_rencipe", BeecraftingRecipe.builder(
+//                    () -> new ItemStack(ModItems.YELLOW_POWDER))
+//            .define('#', ModItems.YELLOW_POWDER, 6)
+//            .define('$', ModItems.YELLOW_POWDER, 1)
+//            .pattern("$ ")
+//            .pattern(" #")
+//            .pattern("# ")
+//            .build()
+//    );
+//    public static final BeecraftingRecipe LONG_RENCIPE = register("long_rencipe", BeecraftingRecipe.builder(
+//                    () -> new ItemStack(ModItems.POLLEN_BLOCK_QUINTUPLE))
+//            .define('E', ModItems.BEE_SLOT_11, 6)
+//            .define('V', ModItems.BEE_SLOT_1, 1)
+//            .pattern("EEV")
+//            .build()
+//    );
 
     // BASIC SHOP: TOOLS
     public static final BeecraftingRecipe RAKE = register("rake", BeecraftingRecipe.builder(
