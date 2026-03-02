@@ -14,6 +14,7 @@ import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.item.custom.*;
 import net.beecraft.mixingainsboro.ModItemAttributeEntry;
 import net.beecraft.util.ItemUtils;
+import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
@@ -25,6 +26,7 @@ import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.item.AdventureModePredicate;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
@@ -201,6 +203,7 @@ public class ModItems {
                             "§7twice. The ability can be activated every 60 seconds."
                     )),
             new Item.Properties().useCooldown(60.0F)
+                    .component(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(BlockPredicate.Builder.block().of(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK), ModBlocks.REDSTONE_LAYER).build())))
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
@@ -413,6 +416,7 @@ public class ModItems {
                             "§7Shares the same cooldown as the first right click ability."
                     )),
             new Item.Properties().useCooldown(30.0F)
+                    .component(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(BlockPredicate.Builder.block().of(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK), ModBlocks.REDSTONE_LAYER).build())))
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 7.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),

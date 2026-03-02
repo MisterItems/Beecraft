@@ -17,6 +17,7 @@ import java.util.function.Supplier;
 import java.util.stream.Collectors;
 
 public enum BeeType implements StringRepresentable {
+    //400 slow bees
     //300 default bees
     //200 speedier bees
     //125 superfast bees
@@ -62,9 +63,9 @@ public enum BeeType implements StringRepresentable {
 
     MONSOON("monsoon", UniformInt.of(100, 150), 0F, WeightedList.of(),
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON), true),
-    CLOCKWORK("clockwork", UniformInt.of(250, 350), 0.7F, WeightedList.<TokenType>builder().add(TokenType.HASTE, 35).add(TokenType.SPEED, 65).build(),
+    CLOCKWORK("clockwork", UniformInt.of(350, 450), 1.0F, WeightedList.<TokenType>builder().add(TokenType.HASTE, 35).add(TokenType.SPEED, 65).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON), true),
-    MICROWAVED("microwaved", UniformInt.of(250, 350), 1F, WeightedList.<TokenType>builder().add(TokenType.BOOST, 85).add(TokenType.SPEED, 15).build(),
+    MICROWAVED("microwaved", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.BOOST, 85).add(TokenType.SPEED, 15).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON), true),
     MISSING_TEXTURE("missing_texture", UniformInt.of(100, 150), 1.0F, WeightedList.<TokenType>builder()
             .add(TokenType.BOMB, 10)

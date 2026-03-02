@@ -33,3 +33,4 @@ accessible field net/minecraft/client/data/models/BlockModelGenerators ROTATION_
 mutable field net/minecraft/world/level/block/Block stateDefinition Lnet/minecraft/world/level/block/state/StateDefinition;
 accessible field net/minecraft/world/item/Item$Properties components Lnet/minecraft/core/component/DataComponentMap$Builder;
 accessible method net/minecraft/world/entity/ai/attributes/Attribute <init> (Ljava/lang/String;D)V
+accessible field net/minecraft/world/item/AdventureModePredicate predicates Ljava/util/List;

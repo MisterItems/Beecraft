@@ -1,5 +1,6 @@
 package net.beecraft.item.custom;
 
+import com.google.common.collect.ImmutableList;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.PollenBlock;
@@ -71,10 +72,20 @@ public class CollectorItem extends DescriptionItem {
                 builder.add(modifier.attribute(), modifier.modifier(), modifier.slot(), modifier.display());
         }
 
+        AdventureModePredicate predicate = components.getOrDefault(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of()));
+        List<BlockPredicate> predicates = predicate.predicates;
+        predicate = new AdventureModePredicate(ImmutableList.<BlockPredicate>builder().addAll(predicates).add(BlockPredicate.Builder.block().of(holderGetter,
+                ModBlocks.POLLEN_SINGLE,
+                ModBlocks.POLLEN_DOUBLE,
+                ModBlocks.POLLEN_TRIPLE,
+                ModBlocks.POLLEN_QUADRUPLE,
+                ModBlocks.POLLEN_QUINTUPLE,
+                ModBlocks.SLIME_LAYER,
+                ModBlocks.SEEDLING
+        ).build()).build());
+
         return properties
-                .component(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(BlockPredicate.Builder.block().of(
-                                holderGetter, ModBlocks.POLLEN_SINGLE, ModBlocks.POLLEN_DOUBLE, ModBlocks.POLLEN_TRIPLE, ModBlocks.POLLEN_QUADRUPLE, ModBlocks.POLLEN_QUINTUPLE, ModBlocks.SLIME_LAYER, ModBlocks.SEEDLING)
-                        .build())))
+                .component(DataComponents.CAN_BREAK, predicate)
                 .component(DataComponents.TOOLTIP_DISPLAY, TooltipDisplay.DEFAULT
                         .withHidden(DataComponents.CAN_BREAK, true)
                 )

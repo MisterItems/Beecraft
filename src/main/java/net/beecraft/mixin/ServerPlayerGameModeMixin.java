@@ -4,7 +4,10 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.Share;
+import com.llamalad7.mixinextras.sugar.ref.LocalBooleanRef;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
+import net.beecraft.util.DestroyProgress;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.protocol.game.ServerboundPlayerActionPacket;
@@ -24,6 +27,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import java.util.Iterator;
 import java.util.Map;
+import java.util.Objects;
 
 
 @Mixin(ServerPlayerGameMode.class)
@@ -44,11 +48,8 @@ public abstract class ServerPlayerGameModeMixin {
     @Shadow
     private boolean isDestroyingBlock;
 
-    @Shadow
-    public abstract boolean destroyBlock(BlockPos pos);
-
     @Unique
-    private final Map<BlockPos, Integer> destroyStates = new Object2ObjectOpenHashMap<>();
+    private final Map<BlockPos, DestroyProgress> destroyProgress = new Object2ObjectOpenHashMap<>();
 
     @Unique
     private static final int FAR_DISTANCE_SQR = 64 * 64;
@@ -57,7 +58,7 @@ public abstract class ServerPlayerGameModeMixin {
     private void clearFar(CallbackInfo ci) {
         if (gameTicks % 20 == 0) {
             BlockPos playerPos = player.blockPosition();
-            for (Iterator<BlockPos> iterator = destroyStates.keySet().iterator(); iterator.hasNext(); ) {
+            for (Iterator<BlockPos> iterator = destroyProgress.keySet().iterator(); iterator.hasNext(); ) {
                 BlockPos pos = iterator.next();
                 if (playerPos.distSqr(pos) > FAR_DISTANCE_SQR) iterator.remove();
             }
@@ -76,35 +77,50 @@ public abstract class ServerPlayerGameModeMixin {
 
     @WrapOperation(method = "tick", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/server/level/ServerLevel;destroyBlockProgress(ILnet/minecraft/core/BlockPos;I)V"))
     private void modifyProgress(ServerLevel instance, int breakerId, BlockPos pos, int progress, Operation<Void> original) {
-        original.call(instance, pos.hashCode(), pos, progress);
+        original.call(instance, Objects.hash(pos.hashCode()), pos, progress);
     }
 
-    @WrapOperation(method = "tick", slice = @Slice(
-            from = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;isDestroyingBlock:Z")
-    ), at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;incrementDestroyProgress(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;I)F"))
-    private float destroyIfNeeded(ServerPlayerGameMode instance, BlockState state, BlockPos pos, int startTick, Operation<Float> original) {
-        float destroyProgress = original.call(instance, state, pos, startTick);
-        if (destroyProgress >= 1.0F) {
-            level.destroyBlockProgress(destroyPos.hashCode(), destroyPos, -1);
-            isDestroyingBlock = false;
-            destroyProgressStart = gameTicks;
-            destroyBlock(destroyPos);
+//    @WrapOperation(method = "tick", slice = @Slice(
+//            from = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;isDestroyingBlock:Z")
+//    ), at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/server/level/ServerPlayerGameMode;incrementDestroyProgress(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/BlockPos;I)F"))
+//    private float destroyIfNeeded(ServerPlayerGameMode instance, BlockState state, BlockPos pos, int startTick, Operation<Float> original) {
+//        float destroyProgress = original.call(instance, state, pos, startTick);
+//        if (destroyProgress >= 1.0F) {
+//            level.destroyBlockProgress(destroyPos.hashCode(), destroyPos, -1);
+//            isDestroyingBlock = false;
+//            destroyProgressStart = gameTicks;
+//            destroyBlock(destroyPos);
+//        }
+//        return destroyProgress;
+//    }
+
+//    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;gameTicks:I"))
+//    private int addSavedProgress(int original, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
+//        DestroyProgress storedProgress = destroyProgress.get(pos);
+//        destroyProgress.remove(pos);
+//        if (storedProgress != null) return original - storedProgress;
+//        return original;
+//    }
+
+    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/level/block/state/BlockState;getDestroyProgress(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F"))
+    private float modifyDestroyProgress(float original, @Local(ordinal = 0, argsOnly = true) BlockPos pos, @Share("wouldInstamine") LocalBooleanRef wouldInstamine) {
+        DestroyProgress storedProgress = destroyProgress.get(pos);
+        if (original >= 1.0F) wouldInstamine.set(true);
+        if (storedProgress != null) {
+            destroyProgress.remove(pos);
+            destroyProgressStart -= (int) ((float) storedProgress.ticks / original * storedProgress.progressPerTick);
+            return storedProgress.progressPerTick * (storedProgress.ticks + 1);
         }
-        return destroyProgress;
-    }
-
-    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;gameTicks:I"))
-    private int addSavedProgress(int original, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
-        Integer storedProgress = destroyStates.get(pos);
-        destroyStates.remove(pos);
-        if (storedProgress != null) return original - storedProgress;
         return original;
     }
 
-    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/level/block/state/BlockState;getDestroyProgress(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F"))
-    private float modifyDestroyProgress(float original) {
-        return original * (gameTicks - destroyProgressStart + 1);
+    @WrapOperation(method = "handleBlockBreakAction", slice = @Slice(
+            from = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/level/block/state/BlockState;getDestroyProgress(Lnet/minecraft/world/entity/player/Player;Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)F")
+    ), at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/level/block/state/BlockState;isAir()Z"))
+    private boolean fakeAir(BlockState instance, Operation<Boolean> original, @Share("wouldInstamine") LocalBooleanRef wouldInstamine) {
+        return original.call(instance) || wouldInstamine.get();
     }
+
 
     @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;hasDelayedDestroy:Z"))
     private boolean disableDelayedDestroy(boolean original) {
@@ -113,7 +129,7 @@ public abstract class ServerPlayerGameModeMixin {
 
     @WrapOperation(method = "handleBlockBreakAction", at = @At(value = "INVOKE:ALL", target = "Lnet/minecraft/server/level/ServerLevel;destroyBlockProgress(ILnet/minecraft/core/BlockPos;I)V"))
     private void modifyDestroyProgressId(ServerLevel instance, int breakerId, BlockPos pos, int progress, Operation<Void> original) {
-        original.call(instance, pos.hashCode(), pos, progress);
+        original.call(instance, Objects.hash(pos.hashCode()), pos, progress);
     }
 
     @Inject(method = "handleBlockBreakAction", slice = @Slice(
@@ -122,8 +138,8 @@ public abstract class ServerPlayerGameModeMixin {
     private void storeProgress(BlockPos pos, ServerboundPlayerActionPacket.Action action, Direction face, int maxBuildHeight, int sequence, CallbackInfo ci) {
         if (isDestroyingBlock) {
             int progressSoFar = this.gameTicks - this.destroyProgressStart;
-            destroyStates.put(destroyPos, progressSoFar);
-            level.destroyBlockProgress(pos.hashCode(), pos, (int) (progressSoFar * level.getBlockState(pos).getDestroyProgress(player, level, pos) * 10.0F)); /// CHANGE
+            destroyProgress.put(destroyPos, new DestroyProgress(progressSoFar, level.getGameTime() + 400, level.getBlockState(pos).getDestroyProgress(player, level, pos)));
+//            level.destroyBlockProgress(pos.hashCode(), pos, (int) (progressSoFar * level.getBlockState(pos).getDestroyProgress(player, level, pos) * 10.0F)); /// CHANGE
         }
     }
 
@@ -132,4 +148,6 @@ public abstract class ServerPlayerGameModeMixin {
     ), at = @At(value = "INVOKE:ALL", target = "Lnet/minecraft/server/level/ServerLevel;destroyBlockProgress(ILnet/minecraft/core/BlockPos;I)V"))
     private void removeSendProgressReset(ServerLevel instance, int breakerId, BlockPos pos, int progress, Operation<Void> original) {
     }
+
+    //TODO: FIX DOUBLE BREAK, MAKE IT ONLY INSTAMINE IF IT WOULD HAVE ALREADY INSTAMINED FROM ZERO, NOT IF ITS CAUSED BY STORED PROGRESS
 }

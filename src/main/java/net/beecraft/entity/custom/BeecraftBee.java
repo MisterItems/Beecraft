@@ -9,6 +9,8 @@ import net.beecraft.entity.BeeType;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.entity.ModEntityDataSerializers;
 import net.beecraft.item.custom.CollectorItem;
+import net.beecraft.util.PatternUtils;
+import net.beecraft.util.PollenModification;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -62,6 +64,16 @@ public class BeecraftBee extends Bee implements OwnableEntity {
     public BeecraftBee(Level level) {
         this(ModEntities.BEE, level);
     }
+
+    public static final PollenModification[] MONSOON_PATTERN = PatternUtils.readModificationPattern(new BlockPos(3, 0, 3),
+            " | |3|4|3| | ",
+            " |4|5|6|5|4| ",
+            "3|5|6|7|6|5|3",
+            "4|6|7|7|7|6|4",
+            "3|5|6|7|6|5|3",
+            " |4|5|6|5|4| ",
+            " | |3|4|3| | "
+    );
 
     @Override
     public void aiStep() {
@@ -133,12 +145,20 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 serverPlayer.connection.send(soundPacket);
                             }
                             CollectorItem.breakPollen(level(), player, blow);
-                            if (getBeeType() == BeeType.MANLY) {
+                            if (type == BeeType.MANLY) {
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                                 TokenType.basicBombBreakPollen(level(), player, blow);
-                            }
-                            if (getBeeType() == BeeType.MONSOON) {
-                                TokenType.growFlowers(serverLevel, blow);
+                            } else if (type == BeeType.MONSOON) {
+//                                TokenType.growFlowers(serverLevel, blow);
+                                BlockPos.MutableBlockPos cursor = blow.mutable();
+                                for (PollenModification modification : MONSOON_PATTERN) {
+                                    BlockPos offset = modification.pos();
+                                    int layers = modification.layers();
+                                    cursor.setWithOffset(blow, offset);
+                                    BlockState state = level().getBlockState(cursor);
+                                    if (state.getBlock() instanceof PollenBlock pollenBlock)
+                                        level().setBlock(cursor, state.setValue(pollenBlock.heightProperty, Math.min(state.getValue(pollenBlock.heightProperty) + layers, pollenBlock.heightProperty.max)), 2);
+                                }
                             }
                             if (random.nextFloat() < type.tokenChance) {
                                 Optional<TokenType> optionalType = type.whatever.getRandom(random);
