@@ -130,9 +130,6 @@ public class PollenBlock extends Block {
 
         if (pollenType == PollenType.PINK) instConvertChance += 0.5F;
 
-        if (player.hasEffect(ModMobEffects.LESSER_INSTANT_CONVERSION)) instConvertChance += 0.1F * (player.getEffect(ModMobEffects.LESSER_INSTANT_CONVERSION).getAmplifier() + 1);
-        if (player.hasEffect(ModMobEffects.FIZZY_DRINK)) instConvertChance += 0.25F;
-
         int photosynthesisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.PHOTOSYNTHESIS), player);
         instConvertChance += 0.02F * photosynthesisLevel;
         int toolightLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLIGHT), player);
@@ -211,18 +208,6 @@ public class PollenBlock extends Block {
         if (height > heightProperty.min) {
 
             // ADDITIVE OTHER/S
-            if (player.hasEffect(ModMobEffects.WHITE_POWDER) && pollenType == PollenType.WHITE) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.YELLOW_POWDER) && pollenType == PollenType.YELLOW) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.GREEN_POWDER) && pollenType == PollenType.GREEN) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.PINK_POWDER) && pollenType == PollenType.PINK) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.PURPLE_POWDER) && pollenType == PollenType.PURPLE) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.BLUE_POWDER) && pollenType == PollenType.BLUE) pollenNumber++;
-            if (player.hasEffect(ModMobEffects.RAINBOW_SMOOTHIE)) pollenNumber += 1.5F;
-            if (player.hasEffect(ModMobEffects.ZENITH_MIX)) pollenNumber += 5;
-
-            if (player.hasEffect(ModMobEffects.POLLEN_BOOST)) pollenNumber += (float) ((player.getEffect(ModMobEffects.POLLEN_BOOST).getAmplifier() + 1) * 0.15);
-            if (player.hasEffect(ModMobEffects.POLLEN_BOOST_PLUS)) pollenNumber += (float) ((player.getEffect(ModMobEffects.POLLEN_BOOST_PLUS).getAmplifier() + 1) * 0.15);
-            if (player.hasEffect(ModMobEffects.POLLEN_HOUR)) pollenNumber += 2;
 
             if (source == BreakSource.REPEATER) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.REPEATER_ABILITY_BONUS);
 
@@ -253,53 +238,42 @@ public class PollenBlock extends Block {
 
             // MULTIPLICATIVE OTHER/S
 
-            float pollenMult = 1 + (float) getAndRoundAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE);
-
             if (source == BreakSource.BOMB) pollenNumber *= (float) getAndRoundAttribute(attributes, random, ModAttributes.BOMB_ABILITY_BONUS);
-
-            if (player.hasEffect(ModMobEffects.ZENITH_MIX)) pollenNumber *= 1.5F;
-            if (player.hasEffect(ModMobEffects.HONEY_DAY)) pollenMult += 0.5F;
-            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX)) pollenMult += 0.15F;
-            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX)) pollenMult += 0.07F;
-            if (player.hasEffect(ModMobEffects.OPTIMISATION)) pollenMult += 0.5F;
-            if (player.hasEffect(ModMobEffects.BOMB_STACK)) pollenMult += 0.03F * player.getEffect(ModMobEffects.BOMB_STACK).getAmplifier();
-
-            if (pollenType == PollenType.YELLOW) pollenMult++;
-            if (pollenType == PollenType.BLUE) pollenMult += 0.5F;
-            if (pollenType == PollenType.RED) pollenMult++;
+            if (pollenType == PollenType.YELLOW || pollenType == PollenType.RED) pollenNumber *= 2;
+            if (pollenType == PollenType.BLUE) pollenNumber *= 1.5F;
 
             int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
-            if (instantConvert) pollenMult += 0.05F * heavenlyLevel;
+            if (instantConvert) pollenNumber *= 1.0F + (0.05F * heavenlyLevel);
 
-            if (doubleAttribute) pollenMult++; // delete after star talisman attribution
+            if (doubleAttribute) pollenNumber *= 2; // delete after star talisman attribution
 
             if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
                 if (random.nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
                     if (level instanceof ServerLevel serverLevel)
                         serverLevel.sendParticles(ModParticles.EXCLAMATION, true, true, blockPos.getX() + 0.5F, blockPos.getY() + 1.5F, blockPos.getZ() + 0.5F, 1, 0.0, 0.0, 0.0, 0.0);
-                    pollenMult++;
+                    pollenNumber *= 2;
                     instantConvert = true;
                 }
             }
 
             BlockState atomicState = level.getBlockState(blockPos.above(2));
             if (atomicState.is(ModBlocks.ATOMIC_LAYER)) {
-                if (pollenType == PollenType.WHITE) pollenMult++;
-                else pollenMult += 2F;
+                if (pollenType == PollenType.WHITE) pollenNumber *= 2F;
+                else pollenNumber *= 3F;
             }
 
-            //TODO: BUFF THIS LATER
             if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-                pollenMult += (switch (type) {
-                    case REDSTONE -> 0.3F;
-                    case ELECTRIC -> 0.6F;
-                    case CRYSTAL_REDSTONE -> 0.9F;
-                    case CRYSTALLIZED_ELECTRIC -> 1.2F;
+                pollenNumber *= (switch (type) {
+                    case REDSTONE -> 1.3F;
+                    case ELECTRIC -> 1.6F;
+                    case CRYSTAL_REDSTONE -> 1.9F;
+                    case CRYSTALLIZED_ELECTRIC -> 2.2F;
                 } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
-            pollenNumber *= pollenMult;
+            if (getAndRoundAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
+                pollenNumber *= 2;
 
 
             // ABILITY
@@ -558,7 +532,7 @@ public class PollenBlock extends Block {
         }
     }
 
-    public static double getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
+    public static int getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
         double attribute = attributes.getValue(modAttribute);
         return MathUtils.collapseChanceUncapped((float) attribute, random);
     }

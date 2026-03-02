@@ -7,9 +7,13 @@ import net.beecraft.crafting.BlenderIngredient;
 import net.beecraft.crafting.BlenderRecipe;
 import net.beecraft.crafting.BlenderRecipes;
 import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -74,6 +78,12 @@ public class BlenderMenu extends AbstractContainerMenu {
                         craftSlots.removeItem(i, toRemove);
                         remaining -= toRemove;
                     }
+                }
+                if (player instanceof ServerPlayer serverPlayer) {
+                    ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.GRINDSTONE_USE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, level.random.nextLong());
+                    serverPlayer.connection.send(soundPacket);
+                    ClientboundSoundPacket soundPacket2 = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, level.random.nextLong());
+                    serverPlayer.connection.send(soundPacket2);
                 }
             }
         });

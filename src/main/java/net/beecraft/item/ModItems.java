@@ -238,7 +238,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties, 4.5F, -2.75F, 2.75F,
                     List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
@@ -272,8 +272,8 @@ public class ModItems {
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
                     ))));
 
     public static final Item OOZED_OUT_COAGO_BALLER = registerItem("oozed_out_coago_baller", properties -> new CollectorItem(properties, 2F, -3F, 2.75F,
@@ -322,8 +322,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
                     ))));
 
     public static final Item EXPLOSCYTHE_EX = registerItem("exploscythe_ex", properties -> new CollectorItem(properties, 15F, -1.25F, 2.75F,
@@ -367,7 +367,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 2.5, AttributeModifier.Operation.ADD_MULTIPLIED_BASE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item REDSTONE_THINGAMAJIG = registerItem("redstone_thingamajig", properties -> new CollectorItem(properties, 9F, -3F, 2.75F,
@@ -1793,14 +1793,13 @@ public class ModItems {
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK));
     public static final Item VIAL_OF_UNSTABLE_SLIME = registerItem("vial_of_unstable_slime", properties -> new DescriptionItem(properties,
                     List.of("§7A very unstable substance, which tastes... Sweet?.",
-                            "§7Grants 100% more honey from slime.",
-                            "§7Also multiplies honey from slime by x1.25.",
+                            "§7Multiplies honey from slime by x1.35.",
                             "§7This effect lasts for 10 minutes.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.UNSTABLE_SLIME));
     public static final Item ZENITH_MIX = registerItem("zenith_mix", properties -> new DescriptionItem(properties,
                     List.of("§7Pure chemistry...",
                             "§7Grants a massive 500% more pollen.",
-                            "§7Also multiplied all of your pollen output by x1.5.",
+                            "§7Also gives a 35% chance to double pollen.",
                             "§7This effect lasts for 25 minutes.",
                             "§7This boost stacks with all other buffs.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX));
@@ -1888,6 +1887,10 @@ public class ModItems {
 
     public static ItemAttributeModifiers.Entry equipmentAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, EquipmentSlot slot) {
         return new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("equipment." + slot.getSerializedName()), amount, operation), EquipmentSlotGroup.bySlot(slot));
+    }
+
+    public static ItemAttributeModifiers.Entry equipmentAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation, EquipmentSlot slot, String suffix) {
+        return new ItemAttributeModifiers.Entry(attribute, new AttributeModifier(Beecraft.id("equipment." + slot.getSerializedName() + "." + suffix), amount, operation), EquipmentSlotGroup.bySlot(slot));
     }
 
     public static InventoryItemAttributes.Entry inventoryItemAttribute(Holder<Attribute> attribute, double amount, AttributeModifier.Operation operation) {

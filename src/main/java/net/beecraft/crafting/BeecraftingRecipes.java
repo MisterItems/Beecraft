@@ -12,7 +12,11 @@ import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
@@ -120,59 +124,59 @@ public class BeecraftingRecipes {
 
     // MILL
     static {
-        registerJam(ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
-        registerJam(ModItems.APRICOT, ModItems.APRICOT_JAM);
-        registerJam(ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);
-        registerJam(ModItems.GRAPES, ModItems.GRAPE_JAM);
-        registerJam(ModItems.OLIVE, ModItems.OLIVE_JAM);
-        registerJam(ModItems.BANANA, ModItems.BANANA_JAM);
-        registerJam(ModItems.FIG, ModItems.FIG_JAM);
-        registerJam(ModItems.CHERRIES, ModItems.CHERRIES_JAM);
-        registerJam(ModItems.AVOCADO, ModItems.AVOCADO_JAM);
-        registerJam(ModItems.RAISINS, ModItems.RAISIN_JAM);
-        registerJam(ModItems.SQUASH, ModItems.SQUASH_JAM);
-        registerJam(ModItems.GUAVA, ModItems.GUAVA_JAM);
-        registerJam(ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM);
-        registerJam(ModItems.PEAR, ModItems.PEAR_JAM);
-        registerJam(ModItems.PLUM, ModItems.PLUM_JAM);
-        registerJam(ModItems.BEANS, ModItems.BEANS_JAM);
-        registerJam(ModItems.PICKLE, ModItems.PICKLE_JAM);
-        registerJam(ModItems.AUBERGINE, ModItems.AUBERGINE_JAM);
-        registerJam(ModItems.CAYENNE_PEPPER, ModItems.CAYENNE_PEPPER_JAM);
-        registerJam(ModItems.HABANERO_PEPPER, ModItems.HABANERO_PEPPER_JAM);
+        registerJam(ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.APRICOT, ModItems.APRICOT_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.GRAPES, ModItems.GRAPE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.OLIVE, ModItems.OLIVE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.BANANA, ModItems.BANANA_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.FIG, ModItems.FIG_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.CHERRIES, ModItems.CHERRIES_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.AVOCADO, ModItems.AVOCADO_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.RAISINS, ModItems.RAISIN_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.SQUASH, ModItems.SQUASH_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.GUAVA, ModItems.GUAVA_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.MULTI_HYPHAE, ModItems.MULTI_HYPHAE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.PEAR, ModItems.PEAR_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.PLUM, ModItems.PLUM_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.BEANS, ModItems.BEANS_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.PICKLE, ModItems.PICKLE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.AUBERGINE, ModItems.AUBERGINE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.CAYENNE_PEPPER, ModItems.CAYENNE_PEPPER_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.HABANERO_PEPPER, ModItems.HABANERO_PEPPER_JAM, SoundEvents.HONEY_BLOCK_STEP);
 
-        registerJam(ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
+        registerJam(ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, SoundEvents.HONEY_BLOCK_STEP);
 
-        registerJam(ModItems.POMEGRANATE, ModItems.POMEGRANATE_JAM);
-        registerJam(ModItems.PAPAYA, ModItems.PAPAYA_JAM);
-        registerJam(ModItems.DRAGONFRUIT, ModItems.DRAGONFRUIT_JAM);
-        registerJam(ModItems.STARFRUIT, ModItems.STARFRUIT_JAM);
-        registerJam(ModItems.RAMBUTAN, ModItems.RAMBUTAN_JAM);
-        registerJam(ModItems.DURIAN, ModItems.DURIAN_JAM);
+        registerJam(ModItems.POMEGRANATE, ModItems.POMEGRANATE_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.PAPAYA, ModItems.PAPAYA_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.DRAGONFRUIT, ModItems.DRAGONFRUIT_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.STARFRUIT, ModItems.STARFRUIT_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.RAMBUTAN, ModItems.RAMBUTAN_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.DURIAN, ModItems.DURIAN_JAM, SoundEvents.HONEY_BLOCK_STEP);
     }
 
     static {
-        registerPowder(ModItems.OAK_APPLE_JAM, ModItems.WHITE_POWDER);
-        registerPowder(ModItems.APRICOT_JAM, ModItems.WHITE_POWDER);
-        registerPowder(ModItems.ELDERBERRY_JAM, ModItems.WHITE_POWDER);
+        registerPowder(ModItems.OAK_APPLE_JAM, ModItems.WHITE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.APRICOT_JAM, ModItems.WHITE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.ELDERBERRY_JAM, ModItems.WHITE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
-        registerPowder(ModItems.GRAPE_JAM, ModItems.YELLOW_POWDER);
-        registerPowder(ModItems.OLIVE_JAM, ModItems.YELLOW_POWDER);
-        registerPowder(ModItems.FIG_JAM, ModItems.YELLOW_POWDER);
+        registerPowder(ModItems.GRAPE_JAM, ModItems.YELLOW_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.OLIVE_JAM, ModItems.YELLOW_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.FIG_JAM, ModItems.YELLOW_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
-        registerPowder(ModItems.BANANA_JAM, ModItems.GREEN_POWDER);
-        registerPowder(ModItems.AVOCADO_JAM, ModItems.GREEN_POWDER);
-        registerPowder(ModItems.RAISIN_JAM, ModItems.GREEN_POWDER);
+        registerPowder(ModItems.BANANA_JAM, ModItems.GREEN_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.AVOCADO_JAM, ModItems.GREEN_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.RAISIN_JAM, ModItems.GREEN_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
-        registerPowder(ModItems.GUAVA_JAM, ModItems.PINK_POWDER);
-        registerPowder(ModItems.CHERRIES_JAM, ModItems.PINK_POWDER);
+        registerPowder(ModItems.GUAVA_JAM, ModItems.PINK_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.CHERRIES_JAM, ModItems.PINK_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
-        registerPowder(ModItems.SQUASH_JAM, ModItems.PURPLE_POWDER);
-        registerPowder(ModItems.MULTI_HYPHAE_JAM, ModItems.PURPLE_POWDER);
+        registerPowder(ModItems.SQUASH_JAM, ModItems.PURPLE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.MULTI_HYPHAE_JAM, ModItems.PURPLE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
-        registerPowder(ModItems.PEAR_JAM, ModItems.BLUE_POWDER);
-        registerPowder(ModItems.BEANS_JAM, ModItems.BLUE_POWDER);
-        registerPowder(ModItems.PLUM_JAM, ModItems.BLUE_POWDER);
+        registerPowder(ModItems.PEAR_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.BEANS_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.PLUM_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
     }
 
     public static final BeecraftingRecipe MAGIC_SPROUT = register("magic_sprout", BeecraftingRecipe.builder(
@@ -185,6 +189,7 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.SLIME_DROPS, 10))
             .define('X', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 3)
             .pattern("X")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HONEY_BLOCK_STEP), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe EVIL_MIX = register("evil_mix", BeecraftingRecipe.builder(
@@ -205,6 +210,7 @@ public class BeecraftingRecipes {
             .pattern("E")
             .pattern("P")
             .pattern("W")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 
@@ -218,6 +224,7 @@ public class BeecraftingRecipes {
             .pattern("1")
             .pattern("2")
             .pattern("3")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe VIAL_OF_UNSTABLE_SLIME = register("vial_of_unstable_slime", BeecraftingRecipe.builder(
@@ -226,6 +233,7 @@ public class BeecraftingRecipes {
             .define('2', ModItems.PURPLE_POWDER, 2)
             .pattern("1")
             .pattern("2")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe RAINBOW_SMOOTHIE = register("rainbow_smoothie", BeecraftingRecipe.builder(
@@ -237,6 +245,7 @@ public class BeecraftingRecipes {
             .define('5', ModItems.PURPLE_POWDER, 5)
             .pattern("1 5")
             .pattern("234")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe ZENITH_MIX = register("zenith_mix", BeecraftingRecipe.builder(
@@ -247,6 +256,7 @@ public class BeecraftingRecipes {
             .define('4', ModItems.SUPER_EVIL_MIX, 10)
             .pattern(" 1 ")
             .pattern("234")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 
@@ -677,6 +687,7 @@ public class BeecraftingRecipes {
             .pattern(" s ")
             .pattern("w m")
             .pattern(" c ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe ALL_PURPOSE_COMPRESSOR = register("all_purpose_compressor", BeecraftingRecipe.builder(
@@ -848,6 +859,7 @@ public class BeecraftingRecipes {
             .pattern(" u ")
             .pattern("vcr")
             .pattern(" dm")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe SLIMEGROWTH_SLUDGEBELT = register("slimegrowth_sludgebelt", BeecraftingRecipe.builder(
@@ -860,6 +872,7 @@ public class BeecraftingRecipes {
             .pattern(" m ")
             .pattern("rvd")
             .pattern("ccc")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 
@@ -875,6 +888,7 @@ public class BeecraftingRecipes {
             .pattern("cmp")
             .pattern(" Pr")
             .pattern(" A ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe VOLTAIC_ELECTRIBELT = register("voltaic_electribelt", BeecraftingRecipe.builder(
@@ -886,6 +900,7 @@ public class BeecraftingRecipes {
             .define('m', ModItems.CONDENSED_FIFTY_MILLION, 20)
             .pattern("PMA")
             .pattern("m d")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 
@@ -901,6 +916,7 @@ public class BeecraftingRecipes {
             .pattern("DS ")
             .pattern(" em")
             .pattern(" dE")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
     public static final BeecraftingRecipe INCENDIARY_BOMBSHELL_BELT = register("incendiary_bombshell_belt", BeecraftingRecipe.builder(
@@ -914,6 +930,7 @@ public class BeecraftingRecipes {
             .pattern("c p")
             .pattern("DmS")
             .pattern("b b")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 
@@ -925,22 +942,24 @@ public class BeecraftingRecipes {
     public static void init() {
     }
 
-    public static BeecraftingRecipe registerJam(Item froot, Item jam) {
+    public static BeecraftingRecipe registerJam(Item froot, Item jam, SoundEvent sound) {
         BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jam).getPath(), BeecraftingRecipe.builder(
                         () -> new ItemStack(jam))
                 .define('f', froot, 64)
                 .pattern("f")
+                .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
                 .build()
         );
         JAMS.add(REGISTRY.wrapAsHolder(recipe));
         return recipe;
     }
 
-    public static BeecraftingRecipe registerPowder(Item jam, Item powder) {
+    public static BeecraftingRecipe registerPowder(Item jam, Item powder, SoundEvent sound) {
         BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jam).getPath() + "_" + BuiltInRegistries.ITEM.getKey(powder).getPath(), BeecraftingRecipe.builder(
                         () -> new ItemStack(powder))
                 .define('f', jam, 5)
                 .pattern("f")
+                .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(sound), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
                 .build()
         );
         POWDERS.add(REGISTRY.wrapAsHolder(recipe));
