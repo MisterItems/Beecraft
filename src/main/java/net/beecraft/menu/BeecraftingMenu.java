@@ -4,11 +4,16 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingIngredient;
 import net.beecraft.crafting.BeecraftingRecipe;
+import net.beecraft.util.SoundContext;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -19,6 +24,7 @@ import org.jspecify.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
 
 public class BeecraftingMenu extends AbstractContainerMenu {
     public final int width;
@@ -78,6 +84,14 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                                 }
                             }
                         }
+                    }
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        Function<SoundContext, ClientboundSoundPacket> soundPacket = recipe.craftSound();
+                        if (soundPacket != null)
+                            serverPlayer.connection.send(soundPacket.apply(new SoundContext(serverPlayer.level().getRandom().nextLong(), player.getX(), player.getY(), player.getZ())));
+                        else
+                            serverPlayer.connection.send(new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CRAFTER_CRAFT), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, player.level().random.nextLong()));
                     }
                 }
             }

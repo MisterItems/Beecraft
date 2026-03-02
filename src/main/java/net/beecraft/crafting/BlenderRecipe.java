@@ -4,7 +4,6 @@ import com.mojang.serialization.Codec;
 import it.unimi.dsi.fastutil.Hash;
 import it.unimi.dsi.fastutil.objects.ObjectOpenCustomHashSet;
 import net.minecraft.core.Holder;
-import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 
@@ -39,8 +38,8 @@ public record BlenderRecipe(Collection<BlenderIngredient> ingredients, Supplier<
             });
         }
 
-        public Builder add(Holder<Item> values, int count) {
-            BlenderIngredient ingredient = new BlenderIngredient(values, count);
+        public Builder add(ItemStack value) {
+            BlenderIngredient ingredient = new BlenderIngredient(value);
             if (ingredients.contains(ingredient))
                 throw new IllegalStateException("Duplicate ingredient in blender recipe");
             ingredients.add(ingredient);
@@ -48,7 +47,7 @@ public record BlenderRecipe(Collection<BlenderIngredient> ingredients, Supplier<
         }
 
         public Builder add(ItemLike item, int count) {
-            return add(item.asItem().builtInRegistryHolder(), count);
+            return add(new ItemStack(item, count));
         }
 
         public BlenderRecipe build() {

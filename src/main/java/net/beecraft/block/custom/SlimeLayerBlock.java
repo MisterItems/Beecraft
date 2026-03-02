@@ -5,7 +5,6 @@ import net.beecraft.block.BreakSource;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
-import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
@@ -113,30 +112,19 @@ public class SlimeLayerBlock extends Block {
 
 
             // ADDITIVE OTHER/S
-            if (player.hasEffect(ModMobEffects.SUPER_EVIL_MIX)) slimeNumber += 0.55F;
-            if (!player.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && player.hasEffect(ModMobEffects.EVIL_MIX)) slimeNumber += 0.25F;
-            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME)) slimeNumber++;
-            if (player.hasEffect(ModMobEffects.FIZZY_DRINK)) slimeNumber += 0.3F;
-
             int stankLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.STANK), player);
             slimeNumber += 0.2F * stankLevel;
 
 
             // MULTIPLICATIVE OTHER/S
-            float slimeMultiplier = 1F;
-            if (player.hasEffect(ModMobEffects.UNSTABLE_SLIME)) slimeMultiplier += 0.25F;
-            if (player.hasEffect(ModMobEffects.OOZED)) slimeMultiplier += ((player.getEffect(ModMobEffects.OOZED).getAmplifier() + 1) * 0.35F);
-            if (player.hasEffect(ModMobEffects.HONEY_DAY)) slimeMultiplier += 0.5F;
-            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeMultiplier += 1F;
+            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeNumber *= 2F;
 
             SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED) slimeMultiplier += 4F;
-            if (blockState.getValue(SCULK)) slimeMultiplier += 1.0F;
+            if (type == SlimeType.COAGULATED) slimeNumber *= 5.0F;
+            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
 
             int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
-            slimeMultiplier += 0.02F * mitosisLevel;
-
-            slimeNumber *= slimeMultiplier;
+            slimeNumber *= 1.0F + 0.02F * mitosisLevel;
 
             //ABILITY
             if (player instanceof ServerPlayer serverPlayer) {

@@ -17,6 +17,7 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> PHOTOSYNTHESIS = key("photosynthesis"); // starfruit
     public static final ResourceKey<Enchantment> WELL_ROUNDED = key("well_rounded"); // rambutan
     public static final ResourceKey<Enchantment> STANK = key("stank"); // durian
+
     public static final ResourceKey<Enchantment> FRUITSPLOSION = key("fruitsplosion"); // pome + papaya
     public static final ResourceKey<Enchantment> TOOLIGHT = key("toolight"); // pome + starfruit
     public static final ResourceKey<Enchantment> TOOLON = key("toolon"); // pome + rambutan
