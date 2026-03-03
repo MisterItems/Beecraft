@@ -6,21 +6,18 @@ import net.beecraft.item.RuneType;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.tag.ModItemTags;
 import net.minecraft.core.Registry;
-import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
-import net.minecraft.tags.EnchantmentTags;
 import net.minecraft.world.Container;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
@@ -97,18 +94,7 @@ public class RuneTableMenu extends AbstractContainerMenu {
     }
 
     private ItemStack removeNonCursesFrom(ItemStack item) {
-        ItemEnchantments itemEnchantments = EnchantmentHelper.updateEnchantments(item, mutable -> mutable.removeIf(holder -> !holder.is(EnchantmentTags.CURSE)));
-        if (item.is(Items.ENCHANTED_BOOK) && itemEnchantments.isEmpty()) {
-            item = item.transmuteCopy(Items.BOOK);
-        }
-
-        int i = 0;
-
-        for (int j = 0; j < itemEnchantments.size(); j++) {
-            i = AnvilMenu.calculateIncreasedRepairCost(i);
-        }
-
-        item.set(DataComponents.REPAIR_COST, i);
+        EnchantmentHelper.setEnchantments(item, ItemEnchantments.EMPTY);
         return item;
     }
 

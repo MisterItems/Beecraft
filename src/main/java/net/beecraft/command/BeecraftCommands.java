@@ -2,13 +2,14 @@ package net.beecraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.LongArgumentType;
-import com.mojang.brigadier.exceptions.DynamicCommandExceptionType;
 import com.mojang.datafixers.util.Either;
 import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.crafting.BeecraftingRecipes;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.networking.payload.OpenStatsViewerPayload;
+import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
@@ -25,11 +26,19 @@ import net.minecraft.server.level.ServerPlayer;
 import java.util.Collection;
 
 public class BeecraftCommands {
-    private static final DynamicCommandExceptionType ERROR_INVALID_RECIPE = new DynamicCommandExceptionType(
-            object -> Component.translatableEscape("recipe.notFound", object)
-    );
-
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
+        dispatcher.register(Commands.literal("stats")
+                .executes(
+                        commandContext -> {
+                            ServerPlayer player = commandContext.getSource().getPlayer();
+                            if (player != null) {
+                                ServerPlayNetworking.send(player, new OpenStatsViewerPayload());
+                                return 1;
+                            }
+                            return 0;
+                        }
+                )
+        );
         dispatcher.register(
                 Commands.literal("sethoney")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))

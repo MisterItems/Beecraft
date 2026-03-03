@@ -5,7 +5,6 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.beecraft.tag.ModItemTags;
-import net.beecraft.util.ItemUtils;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
@@ -62,6 +61,6 @@ public abstract class LivingEntityMixin extends Entity {
 
     @Inject(method = "onEquipItem", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
     private void updateInventoryModifiers(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
-        ItemUtils.handleItemAttributes(((LivingEntity) (Object) this), oldItem, newItem);
+        if ((Object) this instanceof Player player) player.getInventory().setChanged();
     }
 }

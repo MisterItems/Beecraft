@@ -7,8 +7,6 @@ import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.mixingainsboro.ModInventory;
 import net.beecraft.mixingainsboro.ModPlayer;
-import net.beecraft.util.ItemUtils;
-import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -31,8 +29,6 @@ public abstract class InventoryMixin implements ModInventory {
     @Shadow
     @Final
     public Player player;
-//    @Unique
-//    public /*final*/ EntityParaphernalia paraphernalia;
 
     @Shadow
     @Final
@@ -40,12 +36,12 @@ public abstract class InventoryMixin implements ModInventory {
     @Shadow
     @Final
     public static int INVENTORY_SIZE;
-    @Shadow
-    @Final
-    private NonNullList<ItemStack> items;
 
     @Shadow
     public abstract ItemStack getItem(int slot);
+
+    @Shadow
+    public abstract void setChanged();
 
     @Unique
     private static final Int2ObjectMap<ParaphernaliaSlot> PARAPHERNALIA_SLOT_MAPPING;
@@ -68,12 +64,17 @@ public abstract class InventoryMixin implements ModInventory {
         );
     }
 
-    @Inject(method = "setItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/NonNullList;set(ILjava/lang/Object;)Ljava/lang/Object;"))
-    private void updateInventoryModifiers(int slot, ItemStack stack, CallbackInfo ci) {
-        if (!player.level().isClientSide()) {
-            ItemStack last = getItem(slot);
-            ItemUtils.handleItemAttributes(player, last, stack);
-        }
+//    @Inject(method = "setItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/NonNullList;set(ILjava/lang/Object;)Ljava/lang/Object;"))
+//    private void updateInventoryModifiers(int slot, ItemStack stack, CallbackInfo ci) {
+//        if (!player.level().isClientSide()) {
+//            ItemStack last = getItem(slot);
+//            ItemUtils.handleItemAttributes(player, last, stack);
+//        }
+//    }
+
+    @Inject(method = "addResource(ILnet/minecraft/world/item/ItemStack;)I", at = @At(value = "TAIL"))
+    private void setChangedOnSet(int slot, ItemStack stack, CallbackInfoReturnable<Boolean> cir) {
+        setChanged();
     }
 
     @Inject(method = "<init>", at = @At(value = "TAIL"))

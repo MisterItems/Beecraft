@@ -67,6 +67,9 @@ public class BeecraftClient implements ClientModInitializer {
     }
 
     public void initNetworking() {
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.OPEN_STATS_VIEWER, (payload, context) -> {
+            context.client().setScreen(new StatsViewerScreen(context.player()));
+        });
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_PARAPHERNALIA, (payload, context) -> {
             if (context.client().level.getEntity(payload.entity()) instanceof ModPlayer player)
                 payload.slots().forEach(pair -> player.beecraft$setParaphernalia(pair.getFirst(), pair.getSecond()));

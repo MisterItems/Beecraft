@@ -135,7 +135,6 @@ public class BlenderMenu extends AbstractContainerMenu {
             Holder<Item> holder = stack.getItem().builtInRegistryHolder();
             Object2IntOpenCustomHashMap<ItemStack> specificMap = ingredientMap.computeIfAbsent(holder, h -> new Object2IntOpenCustomHashMap<>(stackHashStrategy));
             specificMap.addTo(stack, stack.getCount());
-//            ingredientMap.addTo(stack, stack.getCount());
         }
         recipeLoop:
         for (BlenderRecipe recipe : recipes) {

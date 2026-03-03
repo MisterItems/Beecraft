@@ -1,27 +1,11 @@
 package net.beecraft.util;
 
-import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
-import net.beecraft.Beecraft;
-import net.beecraft.item.component.ModComponents;
-import net.beecraft.item.component.custom.InventoryItemAttributes;
-import net.beecraft.mixingainsboro.ModAttributeMap;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.Identifier;
-import net.minecraft.util.RandomSource;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeInstance;
-import net.minecraft.world.entity.ai.attributes.AttributeMap;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
-import java.util.ArrayList;
 import java.util.List;
-import java.util.UUID;
 import java.util.function.Consumer;
 
 public class ItemUtils {
@@ -44,48 +28,114 @@ public class ItemUtils {
         return properties;
     }
 
-    public static void handleItemAttributes(LivingEntity entity, ItemStack last, ItemStack stack) {
-        InventoryItemAttributes lastAttributes = last.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
-        InventoryItemAttributes newAttributes = stack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
-        AttributeMap attributes = entity.getAttributes();
-        Object2ObjectOpenHashMap<Identifier, TrackedInventoryItemAttributeModifier> activeInventoryModifiers = ((ModAttributeMap) attributes).beecraft$activeInventoryModifiers();
-        if (lastAttributes != null) {
-            Identifier identifier = lastAttributes.identifier();
-            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
-            if (trackedEntry != null) {
-                trackedEntry.trackedCount--;
-                if (trackedEntry.trackedCount <= 0) {
-                    activeInventoryModifiers.remove(identifier);
-                    for (TrackedInventoryItemAttributeModifier.Entry entry : trackedEntry.entries) {
-                        Holder<Attribute> attribute = entry.attribute();
-                        AttributeModifier modifier = entry.modifier();
-                        AttributeInstance attributeInstance = attributes.getInstance(attribute);
-                        if (attributeInstance != null) attributeInstance.removeModifier(modifier.id());
-                    }
-                }
-            }
-        }
-        if (newAttributes != null) {
-            Identifier identifier = newAttributes.identifier();
-            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
-            if (trackedEntry == null) {
-                for (Identifier incompatible : newAttributes.incompatible())
-                    if (activeInventoryModifiers.containsKey(incompatible)) return;
-                List<InventoryItemAttributes.Entry> modifiers = newAttributes.modifiers();
-                ArrayList<TrackedInventoryItemAttributeModifier.Entry> entries = new ArrayList<>(modifiers.size());
-                for (InventoryItemAttributes.Entry modifier : modifiers) {
-                    RandomSource random = entity.getRandom();
-                    Holder<Attribute> attribute = modifier.attribute();
-                    AttributeInstance attributeInstance = attributes.getInstance(attribute);
-                    AttributeModifier attributeModifier = new AttributeModifier(Beecraft.id(new UUID(random.nextLong(), random.nextLong()).toString()), modifier.amount(), modifier.operation());
-                    attributeInstance.addOrUpdateTransientModifier(attributeModifier);
-                    entries.add(new TrackedInventoryItemAttributeModifier.Entry(modifier.attribute(), attributeModifier));
-                }
-                trackedEntry = new TrackedInventoryItemAttributeModifier(1, entries);
-                activeInventoryModifiers.put(identifier, trackedEntry);
-            } else {
-                trackedEntry.trackedCount++;
-            }
-        }
-    }
+//    public static void handleItemAttributes(LivingEntity entity, ItemStack last, ItemStack stack) {
+//        InventoryItemAttributes lastAttributes = last.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+//        InventoryItemAttributes newAttributes = stack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+//        AttributeMap attributes = entity.getAttributes();
+//        Object2ObjectOpenHashMap<Identifier, TrackedInventoryItemAttributeModifierEntryMap> activeInventoryModifiers = ((ModAttributeMap) attributes).beecraft$activeInventoryModifiers();
+//        if (lastAttributes != null) {
+//            List<InventoryItemAttributes.Entry> modifiers = lastAttributes.modifiers();
+//            Identifier identifier = lastAttributes.identifier();
+//            TrackedInventoryItemAttributeModifierEntryMap entryMap = activeInventoryModifiers.getOrDefault(identifier, null);
+//            if (entryMap != null) {
+//                TrackedInventoryItemAttributeModifier trackedModifier = entryMap.trackedEntries.get(modifiers);
+//                if (trackedModifier != null) {
+//                    trackedModifier.trackedCount--;
+//                    if (trackedModifier.trackedCount <= 0) {
+//                        entryMap.trackedEntries.remove(modifiers);
+//                        for (TrackedInventoryItemAttributeModifier.Entry entry : trackedModifier.entries) {
+//                            Holder<Attribute> attribute = entry.attribute();
+//                            AttributeModifier modifier = entry.modifier();
+//                            AttributeInstance attributeInstance = attributes.getInstance(attribute);
+//                            if (attributeInstance != null) attributeInstance.removeModifier(modifier.id());
+//                        }
+//                        if (!entryMap.trackedEntries.isEmpty()) {
+//                            Optional<TrackedInventoryItemAttributeModifier> optional = entryMap.trackedEntries.values().stream().findFirst();
+//                            TrackedInventoryItemAttributeModifier chosen = optional.get();
+//                            for (TrackedInventoryItemAttributeModifier.Entry entry : chosen.entries) {
+//                                Holder<Attribute> attribute = entry.attribute();
+//                                AttributeModifier modifier = entry.modifier();
+//                                AttributeInstance attributeInstance = attributes.getInstance(attribute);
+//                                if (attributeInstance != null) attributeInstance.addOrUpdateTransientModifier(modifier);
+//                            }
+//                        } else activeInventoryModifiers.remove(identifier);
+//                    }
+//                }
+//            }
+//        }
+//        if (newAttributes != null) {
+//            Identifier identifier = newAttributes.identifier();
+//            TrackedInventoryItemAttributeModifierEntryMap entryMap = activeInventoryModifiers.getOrDefault(identifier, null);
+//            for (Identifier incompatible : newAttributes.incompatible())
+//                if (activeInventoryModifiers.containsKey(incompatible)) return;
+//            List<InventoryItemAttributes.Entry> modifiers = newAttributes.modifiers();
+//            ArrayList<TrackedInventoryItemAttributeModifier.Entry> entries = new ArrayList<>(modifiers.size());
+//            for (InventoryItemAttributes.Entry modifier : modifiers) {
+//                RandomSource random = entity.getRandom();
+//                AttributeModifier attributeModifier = new AttributeModifier(Beecraft.id(new UUID(random.nextLong(), random.nextLong()).toString()), modifier.amount(), modifier.operation());
+//                entries.add(new TrackedInventoryItemAttributeModifier.Entry(modifier.attribute(), attributeModifier));
+//            }
+//            if (entryMap == null) {
+//                entryMap = new TrackedInventoryItemAttributeModifierEntryMap();
+//                entryMap.trackedEntries.put(ImmutableList.copyOf(modifiers), new TrackedInventoryItemAttributeModifier(1, entries));
+//                activeInventoryModifiers.put(identifier, entryMap);
+//
+//                for (TrackedInventoryItemAttributeModifier.Entry entry : entries) {
+//                    Holder<Attribute> attribute = entry.attribute();
+//                    AttributeModifier modifier = entry.modifier();
+//                    AttributeInstance attributeInstance = attributes.getInstance(attribute);
+//                    if (attributeInstance != null) attributeInstance.addOrUpdateTransientModifier(modifier);
+//                }
+//            } else {
+//                TrackedInventoryItemAttributeModifier trackedModifier = entryMap.trackedEntries.get(modifiers);
+//                if (trackedModifier != null) trackedModifier.trackedCount++;
+//                else entryMap.trackedEntries.put(ImmutableList.copyOf(modifiers), new TrackedInventoryItemAttributeModifier(1, entries));
+//            }
+//        }
+//    }
+
+//    public static void handleItemAttributes(LivingEntity entity, ItemStack last, ItemStack stack) {
+//        InventoryItemAttributes lastAttributes = last.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+//        InventoryItemAttributes newAttributes = stack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
+//        AttributeMap attributes = entity.getAttributes();
+//        Object2ObjectOpenHashMap<Identifier, TrackedInventoryItemAttributeModifier> activeInventoryModifiers = ((ModAttributeMap) attributes).beecraft$activeInventoryModifiers();
+//        if (lastAttributes != null) {
+//            Identifier identifier = lastAttributes.identifier();
+//            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
+//            if (trackedEntry != null) {
+//                trackedEntry.trackedCount--;
+//                if (trackedEntry.trackedCount <= 0) {
+//                    activeInventoryModifiers.remove(identifier);
+//                    for (TrackedInventoryItemAttributeModifier.Entry entry : trackedEntry.entries) {
+//                        Holder<Attribute> attribute = entry.attribute();
+//                        AttributeModifier modifier = entry.modifier();
+//                        AttributeInstance attributeInstance = attributes.getInstance(attribute);
+//                        if (attributeInstance != null) attributeInstance.removeModifier(modifier.id());
+//                    }
+//                }
+//            }
+//        }
+//        if (newAttributes != null) {
+//            Identifier identifier = newAttributes.identifier();
+//            TrackedInventoryItemAttributeModifier trackedEntry = activeInventoryModifiers.getOrDefault(identifier, null);
+//            if (trackedEntry == null) {
+//                for (Identifier incompatible : newAttributes.incompatible())
+//                    if (activeInventoryModifiers.containsKey(incompatible)) return;
+//                List<InventoryItemAttributes.Entry> modifiers = newAttributes.modifiers();
+//                ArrayList<TrackedInventoryItemAttributeModifier.Entry> entries = new ArrayList<>(modifiers.size());
+//                for (InventoryItemAttributes.Entry modifier : modifiers) {
+//                    RandomSource random = entity.getRandom();
+//                    Holder<Attribute> attribute = modifier.attribute();
+//                    AttributeInstance attributeInstance = attributes.getInstance(attribute);
+//                    AttributeModifier attributeModifier = new AttributeModifier(Beecraft.id(new UUID(random.nextLong(), random.nextLong()).toString()), modifier.amount(), modifier.operation());
+//                    attributeInstance.addOrUpdateTransientModifier(attributeModifier);
+//                    entries.add(new TrackedInventoryItemAttributeModifier.Entry(modifier.attribute(), attributeModifier));
+//                }
+//                trackedEntry = new TrackedInventoryItemAttributeModifier(1, entries);
+//                activeInventoryModifiers.put(identifier, trackedEntry);
+//            } else {
+//                trackedEntry.trackedCount++;
+//            }
+//        }
+//    }
 }

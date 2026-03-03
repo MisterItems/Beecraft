@@ -44,9 +44,6 @@ public class TalismanItem extends Item implements InitializedItem {
             for (BonusTypeGroup group : availableTypes) {
                 BonusType available = group.types.get(random.nextInt(group.types.size()));
                 bonuses.add(available);
-                stack.set(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("star_talisman"), List.of(), List.of(
-                        ModItems.inventoryItemAttribute(available.attribute, available.chances[tier], AttributeModifier.Operation.ADD_VALUE)
-                )));
             }
             stack.set(ModComponents.BONUSES, bonuses);
 
@@ -56,6 +53,14 @@ public class TalismanItem extends Item implements InitializedItem {
                 effectBonuses.add(available);
             }
             stack.set(ModComponents.EFFECT_BONUSES, effectBonuses);
+        }
+
+        List<BonusType> bonuses = stack.get(ModComponents.BONUSES);
+        if (!bonuses.isEmpty()) {
+            List<InventoryItemAttributes.Entry> list = new ArrayList<>();
+            for (BonusType bonus : bonuses)
+                list.add(ModItems.inventoryItemAttribute(bonus.attribute, bonus.chances[tier], AttributeModifier.Operation.ADD_VALUE));
+            stack.set(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("star_talisman"), List.of(), list));
         }
     }
 
