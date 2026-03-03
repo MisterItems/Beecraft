@@ -77,6 +77,11 @@ public abstract class InventoryMixin implements ModInventory {
         setChanged();
     }
 
+    @Inject(method = "removeItem(II)Lnet/minecraft/world/item/ItemStack;", at = @At(value = "TAIL"))
+    private void setChangedOnRemove(int slot, int amount, CallbackInfoReturnable<ItemStack> cir) {
+        setChanged();
+    }
+
     @Inject(method = "<init>", at = @At(value = "TAIL"))
     private void initParaphernalia(Player player, EntityEquipment equipment, CallbackInfo ci) {
         paraphernalia = ((ModPlayer) player).beecraft$getParaphernalia();

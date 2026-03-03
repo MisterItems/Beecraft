@@ -59,7 +59,7 @@ public abstract class LivingEntityMixin extends Entity {
         return original.call(droppedItem, dropAround, true);
     }
 
-    @Inject(method = "onEquipItem", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/item/ItemStack;isSameItemSameComponents(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemStack;)Z"))
+    @Inject(method = "onEquipItem", at = @At(value = "HEAD"))
     private void updateInventoryModifiers(EquipmentSlot slot, ItemStack oldItem, ItemStack newItem, CallbackInfo ci) {
         if ((Object) this instanceof Player player) player.getInventory().setChanged();
     }
