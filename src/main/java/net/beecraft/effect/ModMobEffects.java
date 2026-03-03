@@ -26,9 +26,11 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> BOMB_BOOST = register("bomb_boost", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
-    public static final Holder<MobEffect> COMPARING = register("comparing", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> COMPARING = register("comparing", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.comparing"), 0.05, AttributeModifier.Operation.ADD_VALUE));
 
-    public static final Holder<MobEffect> OVERCLOCKED = register("overclocked", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+    public static final Holder<MobEffect> OVERCLOCKED = register("overclocked", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.overclocked"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> EXPLOSIVE = register("explosive", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
@@ -42,7 +44,7 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> OOZED = register("oozed", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(Attributes.MOVEMENT_SPEED, Identifier.withDefaultNamespace("effect.slowness"), -0.05F, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.MOVEMENT_SPEED, Identifier.withDefaultNamespace("effect.slowness"), -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.oozed"), 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> POLLEN_HOUR = register("pollen_hour", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
@@ -57,36 +59,39 @@ public class ModMobEffects {
 
 
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.white_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.white_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> YELLOW_POWDER = register("yellow_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.yellow_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.yellow_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> GREEN_POWDER = register("green_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.GREEN_POLLEN, Beecraft.id("effect.green_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.GREEN_POLLEN, Beecraft.id("effect.green_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> PINK_POWDER = register("pink_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.pink_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.pink_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> PURPLE_POWDER = register("purple_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.PURPLE_POLLEN, Beecraft.id("effect.purple_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.PURPLE_POLLEN, Beecraft.id("effect.purple_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> BLUE_POWDER = register("blue_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.BLUE_POLLEN, Beecraft.id("effect.blue_powder"), 1, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.BLUE_POLLEN, Beecraft.id("effect.blue_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> RAINBOW_SMOOTHIE = register("rainbow_smoothie", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rainbow_smoothie"), 1.5, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> EVIL_MIX = register("evil_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.evil_mix"), 0.07, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.evil_mix_slime"), 0.25, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.evil_mix_slime"), 0.25, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.evil_mix_multi_token"), 0.1, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> SUPER_EVIL_MIX = register("super_evil_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.evil_mix"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.evil_mix_slime"), 0.55, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.evil_mix_slime"), 0.55, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.evil_mix_multi_token"), 0.2, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> DASTARDLY_DAIQUIRI = register("dastardly_daiquiri", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> FIZZY_DRINK = register("fizzy_drink", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.fizzy_drink"), 0.25, AttributeModifier.Operation.ADD_VALUE)
@@ -98,7 +103,7 @@ public class ModMobEffects {
     public static final Holder<MobEffect> REALLY_DRANK_IT = register("really_drank_it", new HyphaeJamMobEffect(MobEffectCategory.HARMFUL, 0x888888));
 
     public static final Holder<MobEffect> ZENITH_MIX = register("zenith_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix"), 5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix"), 5.0, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.zenith_mix"), 0.35, AttributeModifier.Operation.ADD_VALUE));
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {

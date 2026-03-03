@@ -1,11 +1,14 @@
 package net.beecraft.menu;
 
 import it.unimi.dsi.fastutil.Hash;
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import it.unimi.dsi.fastutil.objects.Object2IntOpenCustomHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.crafting.BlenderIngredient;
 import net.beecraft.crafting.BlenderRecipe;
 import net.beecraft.crafting.BlenderRecipes;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
@@ -18,11 +21,14 @@ import net.minecraft.world.Container;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import org.jspecify.annotations.Nullable;
 
 import java.util.List;
+import java.util.OptionalInt;
+import java.util.function.Predicate;
 
 public class BlenderMenu extends AbstractContainerMenu {
     public final Player player;
@@ -67,12 +73,13 @@ public class BlenderMenu extends AbstractContainerMenu {
                 if (recipe == null) return;
 
                 for (BlenderIngredient ingredient : recipe.ingredients()) {
-                    ItemStack itemStack = ingredient.value();
-                    int remaining = itemStack.getCount();
+                    Holder<Item> value = ingredient.value();
+                    int remaining = ingredient.count();
+                    Predicate<ItemStack> predicate = ingredient.predicate();
 
                     for (int i = 0; i < craftSlots.getContainerSize() && remaining > 0; i++) {
                         ItemStack input = craftSlots.getItem(i);
-                        if (input.isEmpty() || !ItemStack.isSameItemSameComponents(input, itemStack)) continue;
+                        if (input.isEmpty() || !input.is(value) || (predicate != null && !predicate.test(input))) continue;
 
                         int toRemove = Math.min(remaining, input.getCount());
                         craftSlots.removeItem(i, toRemove);
@@ -111,7 +118,8 @@ public class BlenderMenu extends AbstractContainerMenu {
     }
 
     public static @Nullable BlenderRecipe getBlenderRecipe(Registry<BlenderRecipe> recipes, List<ItemStack> items) {
-        Object2IntOpenCustomHashMap<ItemStack> ingredientMap = new Object2IntOpenCustomHashMap<>(new Hash.Strategy<>() {
+        Object2ObjectOpenHashMap<Holder<Item>, Object2IntOpenCustomHashMap<ItemStack>> ingredientMap = new Object2ObjectOpenHashMap<Holder<Item>, Object2IntOpenCustomHashMap<ItemStack>>();
+        Hash.Strategy<ItemStack> stackHashStrategy = new Hash.Strategy<>() {
             @Override
             public int hashCode(ItemStack itemStack) {
                 return ItemStack.hashItemAndComponents(itemStack);
@@ -121,20 +129,38 @@ public class BlenderMenu extends AbstractContainerMenu {
             public boolean equals(@Nullable ItemStack a, @Nullable ItemStack b) {
                 return a == b || (a != null && b != null && ItemStack.isSameItemSameComponents(a, b));
             }
-        });
+        };
         for (ItemStack stack : items) {
             if (stack.isEmpty()) continue;
-//            Holder<Item> holder = stack.getItem().builtInRegistryHolder();
-            ingredientMap.addTo(stack, stack.getCount());
+            Holder<Item> holder = stack.getItem().builtInRegistryHolder();
+            Object2IntOpenCustomHashMap<ItemStack> specificMap = ingredientMap.computeIfAbsent(holder, h -> new Object2IntOpenCustomHashMap<>(stackHashStrategy));
+            specificMap.addTo(stack, stack.getCount());
+//            ingredientMap.addTo(stack, stack.getCount());
         }
         recipeLoop:
         for (BlenderRecipe recipe : recipes) {
             if (ingredientMap.size() != recipe.ingredients().size()) continue;
             for (BlenderIngredient ingredient : recipe.ingredients()) {
-                ItemStack stack = ingredient.value();
-                int requiredCount = stack.getCount();
-                int value = ingredientMap.getInt(stack);
-                if (value < requiredCount) continue recipeLoop;
+                Holder<Item> item = ingredient.value();
+                int requiredCount = ingredient.count();
+                Predicate<ItemStack> predicate = ingredient.predicate();
+                Object2IntOpenCustomHashMap<ItemStack> specificMap = ingredientMap.get(item);
+                if (specificMap == null) continue recipeLoop;
+                int count = 0;
+                if (predicate != null)
+                    for (Object2IntMap.Entry<ItemStack> entry : specificMap.object2IntEntrySet()) {
+                        ItemStack stack = entry.getKey();
+                        if (predicate.test(stack)) {
+                            count = entry.getIntValue();
+                            break;
+                        }
+                    }
+                else {
+                    OptionalInt optional = specificMap.values().intStream().findAny();
+                    if (optional.isEmpty()) continue recipeLoop;
+                    count = optional.getAsInt();
+                }
+                if (count < requiredCount) continue recipeLoop;
             }
             return recipe;
         }

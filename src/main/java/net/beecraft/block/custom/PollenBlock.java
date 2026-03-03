@@ -9,11 +9,7 @@ import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.BeeType;
 import net.beecraft.entity.custom.Sprout;
-import net.beecraft.entity.equipment.ParaphernaliaSlot;
-import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
-import net.beecraft.item.component.ModComponents;
-import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.tag.ModItemTags;
@@ -23,7 +19,6 @@ import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
@@ -51,7 +46,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
-import java.util.List;
 import java.util.Set;
 
 public class PollenBlock extends Block {
@@ -111,22 +105,17 @@ public class PollenBlock extends Block {
         RandomSource random = level.getRandom();
         int height = blockState.getValue(heightProperty);
 
-        float instConvertChance = 0F;
+        float instConvertChance = 0.0F;
         boolean autoCompact = false;
         ItemStack mainhand = player.getMainHandItem();
-        ItemStack offhand = player.getOffhandItem();
-        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-        ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
         boolean instantConvert = false;
-        boolean doubleAttribute = false;
-        boolean talisman = false;
 
         // (this is done first now cus of an enchant)
         // INSTA CONVERT CHANCES
         if (mainhand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
 
-        instConvertChance = (float) getAndRoundAttribute(attributes, random, ModAttributes.INSTANT_CONVERT_CHANCE);
+        instConvertChance += (float) attributes.getValue(ModAttributes.INSTANT_CONVERT_CHANCE);
 
         if (pollenType == PollenType.PINK) instConvertChance += 0.5F;
 
@@ -147,61 +136,15 @@ public class PollenBlock extends Block {
             default -> 2;
         };
 
-        pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.POLLEN);
+        pollenNumber += (float) attributes.getValue(ModAttributes.POLLEN);
         switch (pollenType) {
-            case WHITE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.WHITE_POLLEN);
-            case YELLOW -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.YELLOW_POLLEN);
-            case GREEN -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.GREEN_POLLEN);
-            case PINK -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PINK_POLLEN);
-            case PURPLE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.PURPLE_POLLEN);
-            case BLUE -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.BLUE_POLLEN);
-            case RED -> pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.RED_POLLEN);
-        }
-
-
-        if (player instanceof ServerPlayer) {
-            for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                if (height > heightProperty.min) { //THEN WHY WOULD THIS ENTIRE FOR LOOP RUN? JUST PUT THIS AT THE BEGINNING OR MOVE IT OR SOMETHING
-                    //TALISMAN ATTRIBUTES
-                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-                        List<BonusType> starBonuses = item.get(ModComponents.BONUSES);
-                        int tier = talismanItem.tier;
-
-                        for (BonusType type : starBonuses) {
-                            float chance = type.chances[tier];
-                            int amount = MathUtils.collapseChance(chance, random);
-
-                            switch (type) {
-                                case OVERALL -> {
-                                    pollenNumber += amount;
-                                }
-                                case WHITE -> {
-                                    if (pollenType == PollenType.WHITE) pollenNumber += amount;
-                                }
-                                case YELLOW -> {
-                                    if (pollenType == PollenType.YELLOW) pollenNumber += amount;
-                                }
-                                case GREEN -> {
-                                    if (pollenType == PollenType.GREEN) pollenNumber += amount;
-                                }
-                                case PINK -> {
-                                    if (pollenType == PollenType.PINK) pollenNumber += amount;
-                                }
-                                case PURPLE -> {
-                                    if (pollenType == PollenType.PURPLE) pollenNumber += amount;
-                                }
-                                case INSTANT_CONVERT -> {
-                                    if (amount > 0) instantConvert = true;
-                                }
-                                case DOUBLE_POLLEN -> {
-                                    if (amount > 0) doubleAttribute = true;
-                                }
-                            }
-                        }
-                        talisman = true;
-                    }
-                }
-            }
+            case WHITE -> pollenNumber += (float) attributes.getValue(ModAttributes.WHITE_POLLEN);
+            case YELLOW -> pollenNumber += (float) attributes.getValue(ModAttributes.YELLOW_POLLEN);
+            case GREEN -> pollenNumber += (float) attributes.getValue(ModAttributes.GREEN_POLLEN);
+            case PINK -> pollenNumber += (float) attributes.getValue(ModAttributes.PINK_POLLEN);
+            case PURPLE -> pollenNumber += (float) attributes.getValue(ModAttributes.PURPLE_POLLEN);
+            case BLUE -> pollenNumber += (float) attributes.getValue(ModAttributes.BLUE_POLLEN);
+            case RED -> pollenNumber += (float) attributes.getValue(ModAttributes.RED_POLLEN);
         }
 
 
@@ -209,7 +152,7 @@ public class PollenBlock extends Block {
 
             // ADDITIVE OTHER/S
 
-            if (source == BreakSource.REPEATER) pollenNumber += (float) getAndRoundAttribute(attributes, random, ModAttributes.REPEATER_ABILITY_BONUS);
+            if (source == BreakSource.REPEATER) pollenNumber += (float) attributes.getValue(ModAttributes.REPEATER_ABILITY_BONUS);
 
             int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
             pollenNumber += 0.10F * wellRoundedLevel;
@@ -230,7 +173,7 @@ public class PollenBlock extends Block {
                             case CRYSTALLIZED_ELECTRIC -> 6.0F;
                         };
                 if (player.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneMult += 3.0F;
-                redstoneMult *= (float) getAndRoundAttribute(attributes, random, ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS);
+                redstoneMult *= (float) attributes.getValue(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS);
 
                 pollenNumber += redstoneMult;
             }
@@ -238,14 +181,12 @@ public class PollenBlock extends Block {
 
             // MULTIPLICATIVE OTHER/S
 
-            if (source == BreakSource.BOMB) pollenNumber *= (float) getAndRoundAttribute(attributes, random, ModAttributes.BOMB_ABILITY_BONUS);
+            if (source == BreakSource.BOMB) pollenNumber *= (float) attributes.getValue(ModAttributes.BOMB_ABILITY_BONUS);
             if (pollenType == PollenType.YELLOW || pollenType == PollenType.RED) pollenNumber *= 2;
             if (pollenType == PollenType.BLUE) pollenNumber *= 1.5F;
 
             int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
             if (instantConvert) pollenNumber *= 1.0F + (0.05F * heavenlyLevel);
-
-            if (doubleAttribute) pollenNumber *= 2; // delete after star talisman attribution
 
             if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
                 if (random.nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
@@ -272,7 +213,7 @@ public class PollenBlock extends Block {
                 } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
-            if (getAndRoundAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
+            if (getAndCollapseAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
                 pollenNumber *= 2;
 
 
@@ -334,8 +275,8 @@ public class PollenBlock extends Block {
         //THE FRUITS
         float fruitChance = 0.02F;
         float rareFruitChance = 0.0002F;
-        float addFruitChance = (float) getAndRoundAttribute(attributes, random, ModAttributes.FRUIT_CHANCE);
-        float addRareFruitChance = (float) getAndRoundAttribute(attributes, random, ModAttributes.RARE_FRUIT_CHANCE);
+        float addFruitChance = (float) (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+        float addRareFruitChance = (float) (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
 
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
@@ -349,9 +290,6 @@ public class PollenBlock extends Block {
 
         fruitChance += 0.02F * addFruitChance;
         rareFruitChance += 0.0002F * addRareFruitChance;
-
-        if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI)) fruitChance *= 1.5F;
-
 
         // tags
         Set<String> tags = player.getTags();
@@ -532,7 +470,7 @@ public class PollenBlock extends Block {
         }
     }
 
-    public static int getAndRoundAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
+    public static int getAndCollapseAttribute(AttributeMap attributes, RandomSource random, Holder<Attribute> modAttribute) {
         double attribute = attributes.getValue(modAttribute);
         return MathUtils.collapseChanceUncapped((float) attribute, random);
     }

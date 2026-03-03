@@ -1,14 +1,18 @@
 package net.beecraft.item.custom;
 
+import net.beecraft.Beecraft;
 import net.beecraft.item.BonusType;
 import net.beecraft.item.BonusTypeGroup;
 import net.beecraft.item.EffectBonus;
+import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.util.InitializedItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
@@ -40,6 +44,9 @@ public class TalismanItem extends Item implements InitializedItem {
             for (BonusTypeGroup group : availableTypes) {
                 BonusType available = group.types.get(random.nextInt(group.types.size()));
                 bonuses.add(available);
+                stack.set(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("star_talisman"), List.of(), List.of(
+                        ModItems.inventoryItemAttribute(available.attribute, available.chances[tier], AttributeModifier.Operation.ADD_VALUE)
+                )));
             }
             stack.set(ModComponents.BONUSES, bonuses);
 

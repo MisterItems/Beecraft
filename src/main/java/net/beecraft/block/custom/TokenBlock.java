@@ -5,11 +5,7 @@ import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.TokenType;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
-import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
-import net.beecraft.item.BonusType;
-import net.beecraft.item.component.ModComponents;
-import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
@@ -42,8 +38,6 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
-
-import java.util.List;
 
 public class TokenBlock extends BaseEntityBlock {
     public static final MapCodec<TokenBlock> CODEC = simpleCodec(TokenBlock::new);
@@ -83,28 +77,7 @@ public class TokenBlock extends BaseEntityBlock {
             ClientboundSoundPacket soundPacket = tokenType.constructSoundPacket(entity.getX(), entity.getY(), entity.getZ(), level.random.nextLong());
             serverPlayer.connection.send(soundPacket);
 
-            float tokenDoMultiplier = 1 + (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.MULTI_TOKEN_ACTIVATE);
-
-            if (entity instanceof ServerPlayer player) {
-                boolean talisman = false;
-
-                for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                    //TALISMANS
-                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-                        List<BonusType> zooge = item.get(ModComponents.BONUSES);
-                        int tier = talismanItem.tier;
-                        for (BonusType bonusType : zooge) {
-                            float jerry = level.getRandom().nextFloat();
-                            float chance = bonusType.chances[tier];
-                            if (bonusType == BonusType.DOUBLE_TOKEN && jerry < chance) tokenDoMultiplier++;
-                        }
-                        talisman = true;
-                    }
-                }
-            }
-
-            if (serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX)) tokenDoMultiplier += 0.2F;
-            if (!serverPlayer.hasEffect(ModMobEffects.SUPER_EVIL_MIX) && serverPlayer.hasEffect(ModMobEffects.EVIL_MIX)) tokenDoMultiplier += 0.1F;
+            float tokenDoMultiplier = 1 + (float) attributes.getValue(ModAttributes.MULTI_TOKEN_ACTIVATE);
 
             int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
             tokenDoMultiplier += 0.02F * tokenizingLevel;
@@ -112,9 +85,7 @@ public class TokenBlock extends BaseEntityBlock {
 
 
             // REDSTONE TOKEN DUPE
-            float redstoneTokenBonus = 0;
-            if (serverPlayer.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneTokenBonus++;
-            if (serverPlayer.hasEffect(ModMobEffects.COMPARING)) redstoneTokenBonus += (float) ((serverPlayer.getEffect(ModMobEffects.COMPARING).getAmplifier() + 1) * 0.05);
+            int redstoneTokenBonus = PollenBlock.getAndCollapseAttribute(attributes, random, ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE);
 
             //RUN TOKENS
             for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {

@@ -414,6 +414,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 .add(ModAttributes.SEEDLING_DUPE)
 
                 .add(ModAttributes.MULTI_TOKEN_ACTIVATE)
+                .add(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE)
                 .add(ModAttributes.MULTI_TOOL_ACTIVATE)
 
                 .add(ModAttributes.REPEATER_ABILITY_BONUS)

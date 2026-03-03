@@ -288,11 +288,9 @@ public class CollectorItem extends DescriptionItem {
 
         //0.004
         float seedlingChance = 0.008F;
-        float addSeedlingChance = (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.SEEDLING_CHANCE);
-
-        if (livingEntity.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI)) addSeedlingChance += 1F;
-
-        seedlingChance += 0.008F * addSeedlingChance;
+        float addSeedlingChance = (float) attributes.getValue(ModAttributes.SEEDLING_CHANCE);
+        
+        seedlingChance += seedlingChance * addSeedlingChance;
 
         if (blockState.getBlock() instanceof PollenBlock)
             if (MathUtils.collapseChance(seedlingChance, random) > 0) {

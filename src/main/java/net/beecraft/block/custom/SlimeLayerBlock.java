@@ -8,11 +8,8 @@ import net.beecraft.block.TokenType;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
-import net.beecraft.item.BonusType;
 import net.beecraft.item.ModItems;
-import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.CollectorItem;
-import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
@@ -40,8 +37,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
-
-import java.util.List;
 
 public class SlimeLayerBlock extends Block {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 8);
@@ -90,25 +85,25 @@ public class SlimeLayerBlock extends Block {
             slimeNumber += MathUtils.collapseChance((float) attributeHoneyFromSlime, random);
 
 
-            if (player instanceof ServerPlayer) {
-                boolean talisman = false;
-                for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-                    //TALISMANS
-                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-                        List<BonusType> bonuses = item.get(ModComponents.BONUSES);
-                        int tier = talismanItem.tier;
-                        for (BonusType type : bonuses) {
-                            float chance = type.chances[tier];
-                            switch (type) {
-                                case SLIME -> {
-                                    slimeNumber += MathUtils.collapseChance(chance, random);
-                                }
-                            }
-                        }
-                        talisman = true;
-                    }
-                }
-            }
+//            if (player instanceof ServerPlayer) {
+//                boolean talisman = false;
+//                for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
+//                    //TALISMANS
+//                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
+//                        List<BonusType> bonuses = item.get(ModComponents.BONUSES);
+//                        int tier = talismanItem.tier;
+//                        for (BonusType type : bonuses) {
+//                            float chance = type.chances[tier];
+//                            switch (type) {
+//                                case SLIME -> {
+//                                    slimeNumber += MathUtils.collapseChance(chance, random);
+//                                }
+//                            }
+//                        }
+//                        talisman = true;
+//                    }
+//                }
+//            }
 
 
             // ADDITIVE OTHER/S

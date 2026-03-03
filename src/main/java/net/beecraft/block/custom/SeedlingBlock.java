@@ -65,7 +65,7 @@ public class SeedlingBlock extends BaseEntityBlock {
         AttributeMap attributes = player.getAttributes();
         RandomSource random = level.getRandom();
 
-        float bonus = 0 + (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.SEEDLING_BONUS);
+        float bonus = (float) attributes.getValue(ModAttributes.SEEDLING_BONUS);
         if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI)) bonus += 6;
 
 
@@ -92,7 +92,7 @@ public class SeedlingBlock extends BaseEntityBlock {
             case 18 -> drops(level, pos, ModItems.AUBERGINE, collapsedBonus);
         }
 
-        float dupeSeedlingChance = (float) PollenBlock.getAndRoundAttribute(attributes, random, ModAttributes.SEEDLING_DUPE);
+        float dupeSeedlingChance = (float) attributes.getValue(ModAttributes.SEEDLING_DUPE);
 
         int chance = state.getValue(CHANCE);
         if (player instanceof ServerPlayer serverPlayer) {

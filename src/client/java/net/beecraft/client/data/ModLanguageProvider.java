@@ -1,5 +1,6 @@
 package net.beecraft.client.data;
 
+import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
@@ -397,6 +398,32 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add("beecraft.container.beecrafting_recipe_book", "Recipe Book");
         builder.add("beecraft.container.blender", "Blender");
+
+        builder.add(ModAttributes.POLLEN, "Pollen");
+        builder.add(ModAttributes.DOUBLE_POLLEN_CHANCE, "Double Pollen Chance");
+        builder.add(ModAttributes.WHITE_POLLEN, "White Pollen");
+        builder.add(ModAttributes.YELLOW_POLLEN, "Yellow Pollen");
+        builder.add(ModAttributes.GREEN_POLLEN, "Green Pollen");
+        builder.add(ModAttributes.PINK_POLLEN, "Pink Pollen");
+        builder.add(ModAttributes.PURPLE_POLLEN, "Purple Pollen");
+        builder.add(ModAttributes.BLUE_POLLEN, "Blue Pollen");
+        builder.add(ModAttributes.RED_POLLEN, "Red Pollen");
+
+        builder.add(ModAttributes.INSTANT_CONVERT_CHANCE, "Instant Conversion Chance");
+        builder.add(ModAttributes.HONEY_FROM_SLIME, "Honey From Slime");
+        builder.add(ModAttributes.FRUIT_CHANCE, "Fruit Chance");
+        builder.add(ModAttributes.RARE_FRUIT_CHANCE, "Rare Fruit Chance");
+        builder.add(ModAttributes.SEEDLING_CHANCE, "Seedling Chance");
+        builder.add(ModAttributes.SEEDLING_BONUS, "Seedling Bonus");
+        builder.add(ModAttributes.SEEDLING_DUPE, "Seedling Dupe");
+
+        builder.add(ModAttributes.MULTI_TOKEN_ACTIVATE, "Multi Token Activate");
+        builder.add(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, "Redstone Multi Token Activate");
+        builder.add(ModAttributes.MULTI_TOOL_ACTIVATE, "Multi Tool Activate");
+
+        builder.add(ModAttributes.REPEATER_ABILITY_BONUS, "Repeater Ability Bonus");
+        builder.add(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, "Redstone Layer Effectivity Bonus");
+        builder.add(ModAttributes.BOMB_ABILITY_BONUS, "Bomb Ability Bonus");
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }

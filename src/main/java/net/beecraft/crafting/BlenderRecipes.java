@@ -62,35 +62,26 @@ public class BlenderRecipes {
     }
 
     public static BlenderRecipe registerRuneSimple(RuneType runeType, int tier) {
-        ItemStack runeStack = new ItemStack(ModItems.RUNE);
-        runeStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier - 1));
-        ItemStack runeUpgrader = runeStack;
-
-        Item rarium = ModItems.RARIUM_HYPERMIX;
-
         BlenderRecipe.Builder builder = BlenderRecipe.builder(
                         () -> {
                             ItemStack itemStack = new ItemStack(ModItems.RUNE);
                             itemStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier));
                             return itemStack;
                         })
-                .add(getJamEquivalentToRune(runeType), getJamCountFromRuneSingle(tier));
+                .add(getJamEquivalentToRune(runeType), getJamCountFromRune(tier));
 
         if (tier >= 5)
-            builder.add(rarium, 32);
+            builder.add(ModItems.RARIUM_HYPERMIX, 32);
         if (tier > 1)
-            builder.add(runeUpgrader);
+            builder.add(ModItems.RUNE, 1, itemStack -> {
+                RuneEntry entry = itemStack.get(ModComponents.RUNE_ENTRY);
+                return entry != null && entry.type() == runeType && entry.tier() == tier - 1;
+            });
 
         return register(runeType.getSerializedName() + "_" + tier, builder.build());
     }
 
     public static BlenderRecipe registerRuneComplex(RuneType runeType, int tier) {
-        ItemStack runeStack = new ItemStack(ModItems.RUNE);
-        runeStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier - 1));
-        ItemStack runeUpgrader = runeStack;
-
-        Item rarium = ModItems.RARIUM_HYPERMIX;
-
         Pair<RuneType, RuneType> pair = getRuneTypeDecomposition(runeType);
 
         BlenderRecipe.Builder builder = BlenderRecipe.builder(
@@ -99,13 +90,16 @@ public class BlenderRecipes {
                             itemStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier));
                             return itemStack;
                         })
-                .add(getJamEquivalentToRune(pair.getFirst()), getJamCountFromRuneDouble(tier))
-                .add(getJamEquivalentToRune(pair.getSecond()), getJamCountFromRuneDouble(tier));
+                .add(getJamEquivalentToRune(pair.getFirst()), getJamCountFromRune(tier) / 2)
+                .add(getJamEquivalentToRune(pair.getSecond()), getJamCountFromRune(tier) / 2);
 
         if (tier >= 5)
-            builder.add(rarium, 32);
+            builder.add(ModItems.RARIUM_HYPERMIX, 32);
         if (tier > 1)
-            builder.add(runeUpgrader);
+            builder.add(ModItems.RUNE, 1, itemStack -> {
+                RuneEntry entry = itemStack.get(ModComponents.RUNE_ENTRY);
+                return entry != null && entry.type() == runeType && entry.tier() == tier - 1;
+            });
 
         return register(runeType.getSerializedName() + "_" + tier, builder.build());
     }
@@ -145,25 +139,12 @@ public class BlenderRecipes {
         };
     }
 
-    public static int getJamCountFromRuneSingle(int tier) {
+    public static int getJamCountFromRune(int tier) {
         return switch (tier) {
             case 1 -> 4;
             case 2 -> 32;
             case 3 -> 96;
-            case 4 -> 256;
-            case 5 -> 256;
             default -> 256;
-        };
-    }
-
-    public static int getJamCountFromRuneDouble(int tier) {
-        return switch (tier) {
-            case 1 -> 2;
-            case 2 -> 16;
-            case 3 -> 48;
-            case 4 -> 128;
-            case 5 -> 128;
-            default -> 128;
         };
     }
 

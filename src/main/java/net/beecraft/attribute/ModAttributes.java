@@ -26,6 +26,7 @@ public class ModAttributes {
     public static final Holder<Attribute> SEEDLING_DUPE = attribute("seedling_dupe");
 
     public static final Holder<Attribute> MULTI_TOKEN_ACTIVATE = attribute("multi_token_activate");
+    public static final Holder<Attribute> REDSTONE_MULTI_TOKEN_ACTIVATE = attribute("redstone_multi_token_activate");
     public static final Holder<Attribute> MULTI_TOOL_ACTIVATE = attribute("multi_tool_activate");
 
     public static final Holder<Attribute> REPEATER_ABILITY_BONUS = attribute("repeater_ability_bonus");
