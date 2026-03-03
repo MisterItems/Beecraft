@@ -41,7 +41,6 @@ public class ModAttributes {
         return attribute(name, 0.0);
     }
 
-
     private static Holder<Attribute> register(String name, Attribute attribute) {
         return Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, Beecraft.id(name), attribute);
     }
