@@ -7,7 +7,6 @@ import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.custom.Sprout;
-import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
@@ -76,34 +75,10 @@ public class SlimeLayerBlock extends Block {
             AttributeMap attributes = player.getAttributes();
             double attributeHoneyFromSlime = attributes.getValue(ModAttributes.HONEY_FROM_SLIME);
             ItemStack mainhand = player.getMainHandItem();
-            ItemStack offhand = player.getOffhandItem();
-            ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-            ItemStack gloves = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.GLOVES);
 
 
             slimeNumber = (4 * blockState.getValue(HEIGHT)) * pollenBlock.flowerCount;
             slimeNumber += MathUtils.collapseChance((float) attributeHoneyFromSlime, random);
-
-
-//            if (player instanceof ServerPlayer) {
-//                boolean talisman = false;
-//                for (ItemStack item : player.getInventory().getNonEquipmentItems()) {
-//                    //TALISMANS
-//                    if (!talisman && item.getItem() instanceof TalismanItem talismanItem) {
-//                        List<BonusType> bonuses = item.get(ModComponents.BONUSES);
-//                        int tier = talismanItem.tier;
-//                        for (BonusType type : bonuses) {
-//                            float chance = type.chances[tier];
-//                            switch (type) {
-//                                case SLIME -> {
-//                                    slimeNumber += MathUtils.collapseChance(chance, random);
-//                                }
-//                            }
-//                        }
-//                        talisman = true;
-//                    }
-//                }
-//            }
 
 
             // ADDITIVE OTHER/S
