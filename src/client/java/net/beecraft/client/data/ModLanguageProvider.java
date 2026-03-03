@@ -399,7 +399,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("beecraft.container.beecrafting_recipe_book", "Recipe Book");
         builder.add("beecraft.container.blender", "Blender");
 
-        builder.add(ModAttributes.POLLEN, "Pollen");
+        builder.add(ModAttributes.POLLEN, "Overall Pollen");
         builder.add(ModAttributes.DOUBLE_POLLEN_CHANCE, "Double Pollen Chance");
         builder.add(ModAttributes.WHITE_POLLEN, "White Pollen");
         builder.add(ModAttributes.YELLOW_POLLEN, "Yellow Pollen");
