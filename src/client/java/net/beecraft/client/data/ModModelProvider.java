@@ -306,6 +306,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PINK_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PURPLE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BLUE_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RED_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAINBOW_SMOOTHIE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVIL_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_EVIL_MIX, ModelTemplates.FLAT_ITEM);
@@ -314,6 +315,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PEPSI, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.VIAL_OF_UNSTABLE_SLIME, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ZENITH_MIX, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.JOLO_MIX, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SALSA, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MAGIC_SPROUT, ModelTemplates.FLAT_ITEM);
 

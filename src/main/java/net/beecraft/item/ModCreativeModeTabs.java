@@ -239,6 +239,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PINK_POWDER);
                         output.accept(ModItems.PURPLE_POWDER);
                         output.accept(ModItems.BLUE_POWDER);
+                        output.accept(ModItems.RED_POWDER);
                         output.accept(ModItems.RAINBOW_SMOOTHIE);
                         output.accept(ModItems.EVIL_MIX);
                         output.accept(ModItems.SUPER_EVIL_MIX);
@@ -247,6 +248,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PEPSI);
                         output.accept(ModItems.VIAL_OF_UNSTABLE_SLIME);
                         output.accept(ModItems.ZENITH_MIX);
+                        output.accept(ModItems.JOLO_MIX);
+                        output.accept(ModItems.SALSA);
 
                         output.accept(ModItems.MAGIC_SPROUT);
 

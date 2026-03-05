@@ -76,6 +76,9 @@ public class ModMobEffects {
     public static final Holder<MobEffect> BLUE_POWDER = register("blue_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.BLUE_POLLEN, Beecraft.id("effect.blue_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
+    public static final Holder<MobEffect> RED_POWDER = register("red_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.red_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
+
     public static final Holder<MobEffect> RAINBOW_SMOOTHIE = register("rainbow_smoothie", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rainbow_smoothie"), 1.5, AttributeModifier.Operation.ADD_VALUE));
 
@@ -105,6 +108,14 @@ public class ModMobEffects {
     public static final Holder<MobEffect> ZENITH_MIX = register("zenith_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix"), 5.0, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.zenith_mix"), 0.35, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> JOLO_MIX = register("jolo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.jolo_mix"), -1, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> SALSA = register("salsa", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.salsa_red_pollen"), 3.5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.salsa_overall_pollen"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Beecraft.id(string), mobEffect);

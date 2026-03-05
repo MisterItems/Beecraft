@@ -177,6 +177,9 @@ public class BeecraftingRecipes {
         registerPowder(ModItems.PEAR_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
         registerPowder(ModItems.BEANS_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
         registerPowder(ModItems.PLUM_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+
+        registerPowder(ModItems.CAYENNE_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.HABANERO_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
     }
 
     public static final BeecraftingRecipe MAGIC_SPROUT = register("magic_sprout", BeecraftingRecipe.builder(
@@ -843,6 +846,17 @@ public class BeecraftingRecipes {
             .define('k', ModItems.SALTY_KEY, 1)
             .pattern("c")
             .pattern("k")
+            .build()
+    );
+    public static final BeecraftingRecipe SALSA = register("salsa", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SALSA))
+            .define('r', ModItems.RED_POWDER, 8)
+            .define('b', ModItems.BANANA_JAM, 1)
+            .define('e', ModItems.EVIL_MIX, 1)
+            .define('w', ModItems.WITHER_REMAINS, 4)
+            .pattern("bwe")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
 

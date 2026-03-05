@@ -34,7 +34,7 @@ public class ModAttributes {
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus", 1.0);
 
     private static Holder<Attribute> attribute(String name, double defaultValue) {
-        return register(name, new Attribute("attribute.name." + name, defaultValue).setSyncable(true));
+        return register(name, new Attribute("attribute.beecraft.name." + name, defaultValue).setSyncable(true));
     }
 
     private static Holder<Attribute> attribute(String name) {

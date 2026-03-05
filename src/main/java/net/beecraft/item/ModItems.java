@@ -1761,6 +1761,10 @@ public class ModItems {
                     List.of("§7A little bit of blue powder (Its slowly disintegrating).",
                             "§7Grants 100% more blue pollen for 10 minutes when consumed.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.BLUE_POWDER));
+    public static final Item RED_POWDER = registerItem("red_powder", properties -> new DescriptionItem(properties,
+                    List.of("§7A little bit of red powder (When my eyes turn run, RED).",
+                            "§7Grants 100% more red pollen for 10 minutes when consumed.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.RED_POWDER));
     public static final Item RAINBOW_SMOOTHIE = registerItem("rainbow_smoothie", properties -> new DescriptionItem(properties,
                     List.of("§7A smoothie, tastes like silicon.",
                             "§7Grants 150% more overall pollen for 15 minutes when consumed.",
@@ -1812,6 +1816,16 @@ public class ModItems {
                             "§7This effect lasts for 25 minutes.",
                             "§7This boost stacks with all other buffs.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX));
+    public static final Item JOLO_MIX = registerItem("jolo_mix", properties -> new DescriptionItem(properties,
+                    List.of("§7Im joloing it",
+                            "§7Grants -100% pollen for 10 minutes.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.JOLO_MIX));
+    public static final Item SALSA = registerItem("salsa", properties -> new DescriptionItem(properties,
+                    List.of("§7Hot hot!",
+                            "§7Grants +350% red pollen.",
+                            "§7Also grants x1.1 overall pollen.",
+                            "§7This effect lasts for 15 minutes.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.SALSA));
 
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",

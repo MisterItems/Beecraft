@@ -26,6 +26,9 @@ public class ModConsumables {
     public static final Consumable BLUE_POWDER = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.BLUE_POWDER, 12000, 0), 1F))
             .build();
+    public static final Consumable RED_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.RED_POWDER, 12000, 0), 1F))
+            .build();
     public static final Consumable RAINBOW_SMOOTHIE = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.RAINBOW_SMOOTHIE, 18000, 0), 1F))
             .build();
@@ -49,6 +52,12 @@ public class ModConsumables {
             .build();
     public static final Consumable ZENITH_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.ZENITH_MIX, 30000, 0), 1F))
+            .build();
+    public static final Consumable JOLO_MIX = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.JOLO_MIX, 12000, 0), 1F))
+            .build();
+    public static final Consumable SALSA = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.SALSA, 18000, 0), 1F))
             .build();
 
     public static Consumable.Builder defaultFood() {
