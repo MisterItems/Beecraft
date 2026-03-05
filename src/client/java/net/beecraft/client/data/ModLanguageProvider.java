@@ -306,6 +306,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PINK_POWDER, "Pink Powder");
         builder.add(ModItems.PURPLE_POWDER, "Purple Powder");
         builder.add(ModItems.BLUE_POWDER, "Blue Powder");
+        builder.add(ModItems.RED_POWDER, "Red Powder");
         builder.add(ModItems.RAINBOW_SMOOTHIE, "Rainbow Smoothie");
         builder.add(ModItems.EVIL_MIX, "Evil Mix");
         builder.add(ModItems.SUPER_EVIL_MIX, "Super Evil Mix");
@@ -314,6 +315,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PEPSI, "Pepsi");
         builder.add(ModItems.VIAL_OF_UNSTABLE_SLIME, "Vial Of Unstable Slime");
         builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
+        builder.add(ModItems.JOLO_MIX, "Jolo Mix");
+        builder.add(ModItems.SALSA, "Salsa");
 
         builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");
 
@@ -340,6 +343,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.PINK_POWDER.value(), "Pink Powder");
         builder.add(ModMobEffects.PURPLE_POWDER.value(), "Purple Powder");
         builder.add(ModMobEffects.BLUE_POWDER.value(), "Blue Powder");
+        builder.add(ModMobEffects.RED_POWDER.value(), "Red Powder");
         builder.add(ModMobEffects.RAINBOW_SMOOTHIE.value(), "Rainbow Smoothie");
         builder.add(ModMobEffects.EVIL_MIX.value(), "Evil Mix");
         builder.add(ModMobEffects.SUPER_EVIL_MIX.value(), "Super Evil Mix");
@@ -347,6 +351,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
         builder.add(ModMobEffects.UNSTABLE_SLIME.value(), "Unstable Slime");
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
+        builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
+        builder.add(ModMobEffects.SALSA.value(), "Salsa");
 
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 

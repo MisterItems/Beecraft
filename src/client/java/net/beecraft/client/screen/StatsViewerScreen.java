@@ -41,7 +41,7 @@ public class StatsViewerScreen extends Screen {
     }
 
     public StatsViewerScreen(Player player) {
-        super(Component.literal("Stats"));
+        super(Component.literal("Your Stats"));
         this.player = player;
     }
 
@@ -53,7 +53,123 @@ public class StatsViewerScreen extends Screen {
         addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 20, 16, 16, TEXTURE, 256, 256, 0, 192,
                 () -> textForAttribute(ModAttributes.POLLEN, this::formatAdditivePercentage),
                 List.of(
-                        Component.literal("The sinister description!").withStyle(ChatFormatting.GRAY)
+                        Component.literal("Grants bonus pollen from any flower").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 103, topPos + 20, 16, 16, TEXTURE, 256, 256, 16, 192,
+                () -> textForAttribute(ModAttributes.DOUBLE_POLLEN_CHANCE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants the chance to double collected pollen").withStyle(ChatFormatting.GRAY),
+                        Component.literal("(Caps at +100%)").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 38, 16, 16, TEXTURE, 256, 256, 32, 192,
+                () -> textForAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants the chance to instantly convert pollen").withStyle(ChatFormatting.GRAY),
+                        Component.literal("into honey").withStyle(ChatFormatting.GRAY),
+                        Component.literal("(Caps at +100%)").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 103, topPos + 38, 16, 16, TEXTURE, 256, 256, 48, 192,
+                () -> textForAttribute(ModAttributes.HONEY_FROM_SLIME, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants the chance to get more honey from").withStyle(ChatFormatting.GRAY),
+                        Component.literal("breaking slime layers").withStyle(ChatFormatting.GRAY)
+                )));
+
+        addRenderableWidget(new IconTooltipWidget(leftPos + 130, topPos + 20, 16, 16, TEXTURE, 256, 256, 0, 208,
+                () -> textForAttribute(ModAttributes.WHITE_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from white flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 148, topPos + 20, 16, 16, TEXTURE, 256, 256, 16, 208,
+                () -> textForAttribute(ModAttributes.YELLOW_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from yellow flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 166, topPos + 20, 16, 16, TEXTURE, 256, 256, 32, 208,
+                () -> textForAttribute(ModAttributes.GREEN_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from green flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 184, topPos + 20, 16, 16, TEXTURE, 256, 256, 48, 208,
+                () -> textForAttribute(ModAttributes.PINK_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from pink flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 130, topPos + 38, 16, 16, TEXTURE, 256, 256, 64, 208,
+                () -> textForAttribute(ModAttributes.PURPLE_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from purple flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 148, topPos + 38, 16, 16, TEXTURE, 256, 256, 80, 208,
+                () -> textForAttribute(ModAttributes.BLUE_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from blue flowers").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 166, topPos + 38, 16, 16, TEXTURE, 256, 256, 96, 208,
+                () -> textForAttribute(ModAttributes.RED_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from red flowers").withStyle(ChatFormatting.GRAY)
+                )));
+
+        addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 65, 16, 16, TEXTURE, 256, 256, 0, 224,
+                () -> textForAttribute(ModAttributes.FRUIT_CHANCE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a higher chance to drop fruits").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 103, topPos + 65, 16, 16, TEXTURE, 256, 256, 16, 224,
+                () -> textForAttribute(ModAttributes.RARE_FRUIT_CHANCE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a higher chance to drop rare fruits").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 121, topPos + 65, 16, 16, TEXTURE, 256, 256, 32, 224,
+                () -> textForAttribute(ModAttributes.SEEDLING_CHANCE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a higher chance to spawn seedlings").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 83, 16, 16, TEXTURE, 256, 256, 48, 224,
+                () -> textForAttribute(ModAttributes.SEEDLING_BONUS, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants more drops from seedlings").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 103, topPos + 83, 16, 16, TEXTURE, 256, 256, 64, 224,
+                () -> textForAttribute(ModAttributes.SEEDLING_DUPE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a chance to duplicate a seedling").withStyle(ChatFormatting.GRAY),
+                        Component.literal("(Caps at +100%)").withStyle(ChatFormatting.GRAY)
+                )));
+
+        addRenderableWidget(new IconTooltipWidget(leftPos + 148, topPos + 65, 16, 16, TEXTURE, 256, 256, 0, 240,
+                () -> textForAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a chance to trigger tokens multiple times").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 166, topPos + 65, 16, 16, TEXTURE, 256, 256, 16, 240,
+                () -> textForAttribute(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a chance to trigger redstone tokens").withStyle(ChatFormatting.GRAY),
+                        Component.literal("multiple times").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 182, topPos + 65, 16, 16, TEXTURE, 256, 256, 32, 240,
+                () -> textForAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants a chance to trigger tool breaking twice").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 148, topPos + 83, 16, 16, TEXTURE, 256, 256, 48, 240,
+                () -> textForAttribute(ModAttributes.REPEATER_ABILITY_BONUS, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Improves how much more pollen the repeater").withStyle(ChatFormatting.GRAY),
+                        Component.literal("token collects").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 166, topPos + 83, 16, 16, TEXTURE, 256, 256, 64, 240,
+                () -> textForAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Improves the multiplier of redstone layers").withStyle(ChatFormatting.GRAY),
+                        Component.literal("on the pollen below them").withStyle(ChatFormatting.GRAY)
+                )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 184, topPos + 83, 16, 16, TEXTURE, 256, 256, 80, 240,
+                () -> textForAttribute(ModAttributes.BOMB_ABILITY_BONUS, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants extra pollen from bomb tokens").withStyle(ChatFormatting.GRAY)
                 )));
     }
 
@@ -70,6 +186,7 @@ public class StatsViewerScreen extends Screen {
         super.render(guiGraphics, mouseX, mouseY, partialTick);
         this.oMouseX = mouseX;
         this.oMouseY = mouseY;
+        guiGraphics.drawString(this.font, this.title, leftPos + 8, topPos + 6, -12566464, false);
     }
 
     @Override
