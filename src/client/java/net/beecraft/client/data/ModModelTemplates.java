@@ -105,6 +105,8 @@ public class ModModelTemplates {
 
     public static final ModelTemplate BEECRAFTING_RECIPE_BOOK_BLOCK = create("template_beecrafting_recipe_book", TextureSlot.TEXTURE, TextureSlot.PARTICLE);
 
+    public static final ModelTemplate MOLE = createItem("template_mole");
+
     private static ModelTemplate create(TextureSlot... textureSlots) {
         return new ModelTemplate(Optional.empty(), Optional.empty(), textureSlots);
     }

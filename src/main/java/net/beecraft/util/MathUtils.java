@@ -10,4 +10,8 @@ public class MathUtils {
     public static int collapseChanceUncapped(float chance, RandomSource random) {
         return random.nextFloat() < chance % 1 ? (int) chance + 1 : (int) chance;
     }
+
+    public static float randomNegPos1Float(RandomSource random) {
+        return random.nextFloat() * 2.0F - 1.0F;
+    }
 }

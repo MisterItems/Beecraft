@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
+import net.beecraft.client.renderer.mole.item.MoleSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
@@ -330,6 +331,13 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         createRuneItem(generator, ModItems.RUNE);
+        createMole(generator, ModItems.MOLE);
+    }
+
+    private static void createMole(ItemModelGenerators generator, Item moleItem) {
+        Identifier modelLocation = ModModelTemplates.MOLE.create(moleItem, new TextureMapping(), generator.modelOutput);
+        ItemModel.Unbaked unbaked = ItemModelUtils.specialModel(modelLocation, new MoleSpecialRenderer.Unbaked());
+        generator.itemModelOutput.accept(moleItem, unbaked);
     }
 
     private void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {

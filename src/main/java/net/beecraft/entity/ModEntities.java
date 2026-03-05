@@ -3,6 +3,7 @@ package net.beecraft.entity;
 import net.beecraft.Beecraft;
 import net.beecraft.entity.custom.BeecraftBee;
 import net.beecraft.entity.custom.Sprout;
+import net.beecraft.entity.custom.mole.Mole;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
@@ -18,6 +19,10 @@ public class ModEntities {
 
     public static final EntityType<Sprout> SPROUT = register(
             "sprout", EntityType.Builder.<Sprout>of(Sprout::new, MobCategory.MISC).sized(0.0F, 0.0F).clientTrackingRange(10).noLootTable()
+    );
+
+    public static final EntityType<Mole> MOLE = register(
+            "mole", EntityType.Builder.<Mole>of(Mole::new, MobCategory.CREATURE).sized(0.5F, 0.5F).eyeHeight(0.3F).clientTrackingRange(8).noLootTable()
     );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> resourceKey, EntityType.Builder<T> builder) {

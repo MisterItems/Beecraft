@@ -3,9 +3,11 @@ package net.beecraft.block.custom;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.HoneyConverterBlockEntity;
+import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.HoneyUtils;
+import net.beecraft.util.MoleType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -16,6 +18,7 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
+import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
@@ -48,7 +51,7 @@ public class HoneyConverterBlock extends BaseEntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player, BlockHitResult hitResult) {
         if (!level.isClientSide()) {
             if (level.getBlockEntity(pos) instanceof HoneyConverterBlockEntity blockEntity) {
-                EntityReference<Player> entityReference = EntityReference.of(player);
+                EntityReference<Player> playerReference = EntityReference.of(player);
                 for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
                     Integer pollen = itemStack.get(ModComponents.POLLEN);
                     if (pollen != null) {
@@ -59,21 +62,45 @@ public class HoneyConverterBlock extends BaseEntityBlock {
 
                         int totalPollen = pollen * itemStack.getCount();
                         itemStack.setCount(0);
-                        blockEntity.processPollen(entityReference, 20, totalPollen);
+                        blockEntity.processPollen(playerReference, 20, totalPollen);
                         break;
                     }
                 }
-                List<Integer> storedHoney = blockEntity.getStoredHoney(entityReference);
+                List<Integer> storedHoney = blockEntity.getStoredHoney(playerReference);
                 if (storedHoney != null && !storedHoney.isEmpty()) {
-                    blockEntity.clearStoredHoney(entityReference);
+                    blockEntity.clearStoredHoney(playerReference);
                     int stored = 0;
                     for (int honey : storedHoney) stored += honey;
                     ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + stored);
                     player.displayClientMessage(Component.literal("You dug out §e" + HoneyUtils.HONEY_FORMAT.format(stored) + "§r honey left over from when you were gone."), false);
                 }
+
+                MoleType storedMole = blockEntity.getStoredMole(playerReference);
+                if (storedMole != null) {
+                    blockEntity.clearStoredMole(playerReference);
+                    player.displayClientMessage(Component.literal("You dug out some mole residue left over from when you were gone."), false);
+                }
             }
         }
         return InteractionResult.SUCCESS;
+    }
+
+    @Override
+    protected InteractionResult useItemOn(ItemStack stack, BlockState state, Level level, BlockPos pos, Player player, InteractionHand hand, BlockHitResult hitResult) {
+        if (!level.isClientSide()) {
+            if (level.getBlockEntity(pos) instanceof HoneyConverterBlockEntity blockEntity) {
+                EntityReference<Player> playerReference = EntityReference.of(player);
+                ItemStack handItem = player.getItemInHand(hand);
+                if (handItem.is(ModItems.MOLE)) {
+                    MoleType moleType = handItem.getOrDefault(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS);
+                    if (blockEntity.tryProcessMole(playerReference, moleType)) {
+                        handItem.shrink(1);
+                        return InteractionResult.SUCCESS_SERVER;
+                    } else player.displayClientMessage(Component.literal("It won't fit!"), true);
+                }
+            }
+        }
+        return super.useItemOn(stack, state, level, pos, player, hand, hitResult);
     }
 
     @Override

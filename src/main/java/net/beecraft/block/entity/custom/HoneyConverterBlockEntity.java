@@ -2,10 +2,12 @@ package net.beecraft.block.entity.custom;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.ModCodecs;
+import net.beecraft.util.MoleType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.particles.BlockParticleOption;
@@ -35,8 +37,11 @@ import org.jetbrains.annotations.Nullable;
 import java.util.*;
 
 public class HoneyConverterBlockEntity extends BlockEntity {
+    public static final Codec<List<Map.Entry<EntityReference<Player>, MoleType>>> MOLE_ENTRY_CODEC = ModCodecs.entryCodec(EntityReference.<Player>codec(), MoleType.CODEC).listOf();
     private final HashMap<EntityReference<Player>, HoneyConversionState> processing = new HashMap<>();
     private final HashMap<EntityReference<Player>, List<Integer>> stored = new HashMap<>();
+    private final Map<EntityReference<Player>, MoleType> processingMoles = new Object2ObjectOpenHashMap<>();
+    private final Map<EntityReference<Player>, MoleType> storedMoles = new Object2ObjectOpenHashMap<>();
     private boolean animating = false;
     public int animateTicks = 0;
 
@@ -145,6 +150,16 @@ public class HoneyConverterBlockEntity extends BlockEntity {
         setChanged();
     }
 
+    public boolean tryProcessMole(EntityReference<Player> player, MoleType conversion) {
+        MoleType moleType = processingMoles.get(player);
+        if (moleType == null) {
+            processingMoles.put(player, conversion);
+            setChanged();
+            return true;
+        }
+        return false;
+    }
+
     public void storeHoney(EntityReference<Player> player, int amount) {
         List<Integer> list = stored.getOrDefault(player, new ArrayList<>());
         list.add(amount);
@@ -157,8 +172,17 @@ public class HoneyConverterBlockEntity extends BlockEntity {
         return stored.get(player);
     }
 
+    @Nullable
+    public MoleType getStoredMole(EntityReference<Player> player) {
+        return storedMoles.get(player);
+    }
+
     public void clearStoredHoney(EntityReference<Player> player) {
         stored.remove(player);
+    }
+
+    public void clearStoredMole(EntityReference<Player> player) {
+        storedMoles.remove(player);
     }
 
     public boolean getAnimating() {
@@ -170,6 +194,9 @@ public class HoneyConverterBlockEntity extends BlockEntity {
         super.saveAdditional(output);
         output.store("processing", ModCodecs.HONEY_CONVERSION_LIST_CODEC, processing);
         output.store("stored", ModCodecs.STORED_HONEY_CONVERSION_LIST_CODEC, stored);
+
+        output.store("processing_moles", MOLE_ENTRY_CODEC, processingMoles.entrySet().stream().toList());
+        output.store("stored_moles", MOLE_ENTRY_CODEC, storedMoles.entrySet().stream().toList());
     }
 
     @Override
@@ -182,6 +209,14 @@ public class HoneyConverterBlockEntity extends BlockEntity {
         input.read("stored", ModCodecs.STORED_HONEY_CONVERSION_LIST_CODEC).ifPresent(value -> {
             stored.clear();
             stored.putAll(value);
+        });
+        input.read("processing_moles", MOLE_ENTRY_CODEC).ifPresent(value -> {
+            processingMoles.clear();
+            for (Map.Entry<EntityReference<Player>, MoleType> entry : value) processingMoles.put(entry.getKey(), entry.getValue());
+        });
+        input.read("stored_moles", MOLE_ENTRY_CODEC).ifPresent(value -> {
+            storedMoles.clear();
+            for (Map.Entry<EntityReference<Player>, MoleType> entry : value) storedMoles.put(entry.getKey(), entry.getValue());
         });
         animating = input.getBooleanOr("animating", false);
     }

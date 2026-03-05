@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.honeyconverter;
+package net.beecraft.client.renderer.token;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.beecraft.block.entity.custom.TokenBlockEntity;

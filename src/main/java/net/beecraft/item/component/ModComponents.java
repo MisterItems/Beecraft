@@ -6,6 +6,7 @@ import net.beecraft.item.EffectBonus;
 import net.beecraft.item.Paraphernalia;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.component.custom.InventoryItemAttributes;
+import net.beecraft.util.MoleType;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -28,10 +29,6 @@ public class ModComponents {
     public static final DataComponentType<Integer> POLLEN = register(
             "pollen", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
     );
-
-//    public static final DataComponentType<SimpleContainer> CONTAINER = register(
-//            "container", builder -> builder.persistent(ModCodecs.CONTAINER_CODEC).networkSynchronized(ModCodecs.CONTAINER_STREAM_CODEC).cacheEncoding()
-//    );
 
     public static final DataComponentType<List<BonusType>> BONUSES = register(
             "bonuses", builder -> builder.persistent(BonusType.CODEC.listOf()).networkSynchronized(BonusType.STREAM_CODEC.apply(ByteBufCodecs.list())).cacheEncoding()
@@ -56,9 +53,10 @@ public class ModComponents {
     public static final DataComponentType<RuneEntry> RUNE_ENTRY = register(
             "rune_entry", builder -> builder.persistent(RuneEntry.CODEC).networkSynchronized(RuneEntry.STREAM_CODEC)
     );
-//    public static final DataComponentType<Integer> RUNE_TIER = register(
-//            "rune_tier", builder -> builder.persistent(ExtraCodecs.NON_NEGATIVE_INT).networkSynchronized(ByteBufCodecs.VAR_INT)
-//    );
+
+    public static final DataComponentType<MoleType> MOLE_TYPE = register(
+            "mole_type", builder -> builder.persistent(MoleType.CODEC).networkSynchronized(MoleType.STREAM_CODEC)
+    );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {
         return Registry.register(BuiltInRegistries.DATA_COMPONENT_TYPE, Beecraft.id(string), unaryOperator.apply(DataComponentType.builder()).build());
