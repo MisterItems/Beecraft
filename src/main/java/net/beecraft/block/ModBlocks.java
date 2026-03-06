@@ -183,6 +183,16 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
+    public static final Block MOLEHILL = register("molehill",
+            MolehillBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(0.5F)
+                    .mapColor(MapColor.DIRT)
+                    .instrument(NoteBlockInstrument.BASS)
+                    .sound(SoundType.ROOTED_DIRT)
+                    .noOcclusion()
+    );
+
     /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

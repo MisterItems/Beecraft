@@ -81,7 +81,8 @@ public class CollectorItem extends DescriptionItem {
                 ModBlocks.POLLEN_QUADRUPLE,
                 ModBlocks.POLLEN_QUINTUPLE,
                 ModBlocks.SLIME_LAYER,
-                ModBlocks.SEEDLING
+                ModBlocks.SEEDLING,
+                ModBlocks.MOLEHILL
         ).build()).build());
 
         return properties
@@ -289,7 +290,7 @@ public class CollectorItem extends DescriptionItem {
         //0.004
         float seedlingChance = 0.008F;
         float addSeedlingChance = (float) attributes.getValue(ModAttributes.SEEDLING_CHANCE);
-        
+
         seedlingChance += seedlingChance * addSeedlingChance;
 
         if (blockState.getBlock() instanceof PollenBlock)

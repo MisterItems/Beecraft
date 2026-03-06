@@ -23,7 +23,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.function.Supplier;
+import java.util.function.Predicate;
 
 public class BeecraftingRecipes {
     public static final ResourceKey<Registry<BeecraftingRecipe>> REGISTRY_KEY = ResourceKey
@@ -916,22 +916,91 @@ public class BeecraftingRecipes {
             .build()
     );
 
-    public static final BeecraftingRecipe RESIDUE_TEST = register("residue_test", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED))
-            .define('c', ModItems.COCA_COLA, 64)
-            .define('p', ModItems.PEPSI, 64)
-            .define('X', ModItems.MOLE, 1, itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == MoleType.SPIKY, MoleType.SPIKY.createMoleItem())
-            .define('Z', ModItems.MOLE_RESIDUE, 4, itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == MoleType.HYPHAE, ((Supplier<ItemStack>) () -> {
-                ItemStack itemStack = MoleType.HYPHAE.createResidueItem();
-                itemStack.setCount(4);
-                return itemStack;
-            }).get())
-            .pattern("cXp")
-            .pattern("   ")
-            .pattern(" Z ")
-            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+    public static final BeecraftingRecipe GRASSLANDS_MOLE_TALISMAN = register("grasslands_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.GRASSLANDS_MOLE_TALISMAN))
+            .define('t', ModItems.SCOOPER, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.GRASSLANDS), MoleType.GRASSLANDS.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
+    public static final BeecraftingRecipe BAMBOO_MOLE_TALISMAN = register("bamboo_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.BAMBOO_MOLE_TALISMAN))
+            .define('t', ModItems.GRASSLANDS_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.BAMBOO), MoleType.BAMBOO.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe MUSHROOM_MOLE_TALISMAN = register("mushroom_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.MUSHROOM_MOLE_TALISMAN))
+            .define('t', ModItems.BAMBOO_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 2, moleTypePredicate(MoleType.MUSHROOM), MoleType.MUSHROOM.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe VOLCANIC_MOLE_TALISMAN = register("volcanic_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.VOLCANIC_MOLE_TALISMAN))
+            .define('t', ModItems.MUSHROOM_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.VOLCANIC), MoleType.VOLCANIC.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe HYPHAE_MOLE_TALISMAN = register("hyphae_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HYPHAE_MOLE_TALISMAN))
+            .define('t', ModItems.VOLCANIC_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.HYPHAE), MoleType.HYPHAE.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe ICY_MOLE_TALISMAN = register("icy_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.ICY_MOLE_TALISMAN))
+            .define('t', ModItems.HYPHAE_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.ICY), MoleType.ICY.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe SPIKY_MOLE_TALISMAN = register("spiky_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SPIKY_MOLE_TALISMAN))
+            .define('t', ModItems.ICY_MOLE_TALISMAN, 1)
+            .define('r', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.SPIKY), MoleType.SPIKY.createResidueItem())
+            .pattern(" r ")
+            .pattern("rtr")
+            .pattern(" r ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+    public static final BeecraftingRecipe EQUINOX_MOLE_TALISMAN = register("equinox_mole_talisman", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.EQUINOX_MOLE_TALISMAN))
+            .define('t', ModItems.SPIKY_MOLE_TALISMAN, 1)
+            .define('d', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.YIN), MoleType.YIN.createResidueItem())
+            .define('l', ModItems.MOLE_RESIDUE, 4, moleTypePredicate(MoleType.YANG), MoleType.YANG.createResidueItem())
+            .pattern(" l ")
+            .pattern("ltd")
+            .pattern(" d ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ROOTED_DIRT_BREAK), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
+
+    private static Predicate<ItemStack> moleTypePredicate(MoleType moleType) {
+        return itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == moleType;
+    }
 
     private static BeecraftingRecipe register(String name, BeecraftingRecipe recipe) {
         return Registry.register(REGISTRY, Beecraft.id(name), recipe);

@@ -160,7 +160,7 @@ public class Mole extends PathfinderMob {
                                 player.displayClientMessage(Component.literal("You caught the mole.").withStyle(ChatFormatting.GREEN), false);
                                 remove(RemovalReason.DISCARDED);
                                 return InteractionResult.SUCCESS_SERVER;
-                            } else player.displayClientMessage(Component.literal("The mole escaped your grasp!").withStyle(ChatFormatting.RED), false);
+                            } else player.displayClientMessage(Component.literal("The mole is still getting ready to flee.").withStyle(ChatFormatting.RED), false);
                         } else player.displayClientMessage(Component.literal("You can't pickup the mole, your hands are full!").withStyle(ChatFormatting.RED), false);
                     } else player.displayClientMessage(Component.literal("The mole's digging is too strong to salvage this situation!").withStyle(ChatFormatting.RED), false);
                 } else player.displayClientMessage(Component.literal("You did not find this mole!").withStyle(ChatFormatting.RED), false);

@@ -2,17 +2,22 @@ package net.beecraft.command;
 
 import com.mojang.brigadier.CommandDispatcher;
 import com.mojang.brigadier.arguments.LongArgumentType;
+import com.mojang.brigadier.arguments.StringArgumentType;
+import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.datafixers.util.Either;
 import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.crafting.BeecraftingRecipes;
+import net.beecraft.mixingainsboro.ModLevelData;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.payload.OpenStatsViewerPayload;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
 import net.minecraft.commands.CommandBuildContext;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
+import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
@@ -23,9 +28,14 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 
+import java.util.Arrays;
 import java.util.Collection;
+import java.util.Map;
 
 public class BeecraftCommands {
+    public static final SuggestionProvider<CommandSourceStack> SUGGEST_MOLE_TYPES = (context, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(MoleType.values()).map(MoleType::getSerializedName).toList(), builder);
+    public static final SuggestionProvider<CommandSourceStack> SUGGEST_MOLEHILLS = (context, builder) -> SharedSuggestionProvider.suggest(((ModLevelData) context.getSource().getLevel().getLevelData()).beecraft$molehillPositions().keySet().stream().map(pos -> pos.getX() + " " + pos.getY() + " " + pos.getZ()), builder);
+
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
         dispatcher.register(Commands.literal("stats")
                 .executes(
@@ -48,6 +58,72 @@ public class BeecraftCommands {
                                             Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
                                             long amount = LongArgumentType.getLong(context, "amount");
                                             for (ServerPlayer player : players) ((ModPlayer) player).beecraft$setHoney(amount);
+                                            return 1;
+                                        })
+                                )
+                        )
+        );
+        dispatcher.register(
+                Commands.literal("modifymolehills")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.literal("add")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos())
+                                        .then(Commands.argument("moleType", StringArgumentType.word()).suggests(SUGGEST_MOLE_TYPES)
+                                                .executes(context -> {
+                                                    CommandSourceStack source = context.getSource();
+                                                    String moleTypeName = StringArgumentType.getString(context, "moleType");
+                                                    MoleType moleType = MoleType.CODEC.byName(moleTypeName);
+                                                    if (moleType == null) {
+                                                        source.sendFailure(Component.literal("Couldn't parse mole type \"" + moleTypeName + "\""));
+                                                        return 0;
+                                                    }
+                                                    BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
+                                                    ServerLevel level = source.getLevel();
+                                                    ModLevelData modLevelData = (ModLevelData) level.getLevelData();
+                                                    modLevelData.beecraft$molehillPositions().put(pos, moleType);
+                                                    source.sendSuccess(() -> Component.literal("Added ").append(moleType.createNameComponent()).append(" molehill at position: " + pos.getX() + " " + pos.getY() + " " + pos.getZ()), true);
+                                                    return 1;
+                                                })
+                                        )
+                                )
+                        )
+                        .then(Commands.literal("remove")
+                                .then(Commands.argument("pos", BlockPosArgument.blockPos()).suggests(SUGGEST_MOLEHILLS)
+                                        .executes(context -> {
+                                            BlockPos pos = BlockPosArgument.getBlockPos(context, "pos");
+                                            CommandSourceStack source = context.getSource();
+                                            ServerLevel level = source.getLevel();
+                                            ModLevelData modLevelData = (ModLevelData) level.getLevelData();
+                                            if (modLevelData.beecraft$molehillPositions().remove(pos) == null) {
+                                                source.sendFailure(Component.literal("There is no molehill here"));
+                                                return 0;
+                                            }
+                                            source.sendSuccess(() -> Component.literal("Removed molehill at position: " + pos.getX() + " " + pos.getY() + " " + pos.getZ()), true);
+                                            return 1;
+                                        })
+                                )
+                        ).then(Commands.literal("list")
+                                .then(Commands.argument("moleType", StringArgumentType.word()).suggests(SUGGEST_MOLE_TYPES)
+                                        .executes(context -> {
+                                            CommandSourceStack source = context.getSource();
+                                            String moleTypeName = StringArgumentType.getString(context, "moleType");
+                                            MoleType moleType = MoleType.CODEC.byName(moleTypeName);
+                                            if (moleType == null) {
+                                                source.sendFailure(Component.literal("Couldn't parse mole type \"" + moleTypeName + "\""));
+                                                return 0;
+                                            }
+                                            ServerLevel level = source.getLevel();
+                                            ModLevelData modLevelData = (ModLevelData) level.getLevelData();
+                                            source.sendSystemMessage(Component.literal("All ").append(moleType.createNameComponent()).append(" molehills:"));
+                                            int count = 0;
+                                            for (Map.Entry<BlockPos, MoleType> entry : modLevelData.beecraft$molehillPositions().entrySet()) {
+                                                if (entry.getValue() == moleType) {
+                                                    BlockPos pos = entry.getKey();
+                                                    source.sendSystemMessage(Component.literal(pos.getX() + " " + pos.getY() + " " + pos.getZ()));
+                                                    count++;
+                                                }
+                                            }
+                                            source.sendSystemMessage(Component.literal("Count: " + count));
                                             return 1;
                                         })
                                 )

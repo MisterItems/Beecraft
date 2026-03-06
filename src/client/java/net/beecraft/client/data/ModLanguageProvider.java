@@ -36,6 +36,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
         builder.add(ModCreativeModeTabs.BEECRAFT_RUNES_KEY, "Beecraft Runes");
+        builder.add(ModCreativeModeTabs.BEECRAFT_MOLES_KEY, "Beecraft Moles");
 
         builder.add(ModBlocks.POLLEN_SINGLE, "Pollen");
         builder.add(ModBlocks.REDSTONE_LAYER, "Redstone Layer");
@@ -47,6 +48,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.BEECRAFTING_TABLE, "Beecrafting Table");
         builder.add(ModBlocks.RUNE_TABLE, "Rune Table");
         builder.add(ModBlocks.BLENDER, "Blender");
+        builder.add(ModBlocks.MOLEHILL, "Molehill");
 
         builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
         builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");
@@ -147,6 +149,15 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK1, "Mad Scientist Talisman MK1");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK2, "Mad Scientist Talisman MK2");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK3, "Mad Scientist Talisman MK3");
+
+        builder.add(ModItems.GRASSLANDS_MOLE_TALISMAN, "Grasslands Mole Talisman");
+        builder.add(ModItems.BAMBOO_MOLE_TALISMAN, "Bamboo Mole Talisman");
+        builder.add(ModItems.MUSHROOM_MOLE_TALISMAN, "Mushroom Mole Talisman");
+        builder.add(ModItems.VOLCANIC_MOLE_TALISMAN, "Volcanic Mole Talisman");
+        builder.add(ModItems.HYPHAE_MOLE_TALISMAN, "Hyphae Mole Talisman");
+        builder.add(ModItems.ICY_MOLE_TALISMAN, "Icy Mole Talisman");
+        builder.add(ModItems.SPIKY_MOLE_TALISMAN, "Spiky Mole Talisman");
+        builder.add(ModItems.EQUINOX_MOLE_TALISMAN, "Equinox Mole Talisman");
 
         builder.add(ModItems.CONDENSED_FIFTY, "Condensed Fifty Honey");
         builder.add(ModItems.CONDENSED_ONE_THOUSAND, "Condensed One Thousand Honey");

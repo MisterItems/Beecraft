@@ -56,6 +56,8 @@ public class ModModelProvider extends FabricModelProvider {
         createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
         createBlender(generator, ModBlocks.BLENDER, Blocks.QUARTZ_BRICKS);
 
+        createMolehill(generator, ModBlocks.MOLEHILL);
+
         createBeecraftingRecipeBookBlock(generator, ModBlocks.BEECRAFTING_RECIPE_BOOK, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
 
         generator.createTrivialBlock(ModBlocks.BEECRAFTING_TABLE, TexturedModel.COLUMN);
@@ -146,6 +148,15 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.GRASSLANDS_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BAMBOO_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MUSHROOM_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.VOLCANIC_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HYPHAE_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ICY_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SPIKY_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EQUINOX_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POLLEN_HELMET, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_CHESTPLATE, ModelTemplates.FLAT_ITEM);
@@ -456,6 +467,33 @@ public class ModModelProvider extends FabricModelProvider {
             list.add(new SelectItemModel.SwitchCase<>(List.of(PollenBlock.TYPE.getName(type)), unbaked));
         }
         generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
+    }
+
+    private void createMolehill(BlockModelGenerators generator, Block block) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(MolehillBlock.TYPE, MolehillBlock.STAGE)
+                        .generate((type, stage) -> {
+                            TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, type.molehillTexture);
+                            Identifier resourceLocation = (switch (stage) {
+                                case FRESH -> ModModelTemplates.MOLEHILL_FRESH;
+                                case DISAPPEARING -> ModModelTemplates.MOLEHILL_DISAPPEARING;
+                            }).createWithSuffix(block, "_" + type.getSerializedName() + "_" + stage.getSerializedName(), textureMapping, generator.modelOutput);
+                            return BlockModelGenerators.plainVariant(resourceLocation);
+                        })
+                ));
+        createMolehillItem(generator, block);
+    }
+
+    private void createMolehillItem(BlockModelGenerators generator, Block block) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(block, "_" + MoleType.GRASSLANDS.getSerializedName() + "_" + MolehillStage.FRESH.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+        for (MoleType type : MolehillBlock.TYPE.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(block, "_" + type.getSerializedName() + "_" + MolehillStage.FRESH.getSerializedName())
+            );
+            list.add(new SelectItemModel.SwitchCase<>(List.of(MolehillBlock.TYPE.getName(type)), unbaked));
+        }
+        generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(MolehillBlock.TYPE.getName()), defaultModel, list));
     }
 
     private void createRuneItem(ItemModelGenerators generator, Item item) {
