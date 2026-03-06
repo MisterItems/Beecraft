@@ -6,8 +6,8 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
 
-public class MoleItem extends DescriptionItem {
-    public MoleItem(Properties properties, List<String> description) {
+public class MoleNamedItem extends DescriptionItem {
+    public MoleNamedItem(Properties properties, List<String> description) {
         super(properties, description);
     }
 

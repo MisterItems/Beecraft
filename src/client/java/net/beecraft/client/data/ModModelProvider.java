@@ -9,6 +9,7 @@ import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -335,6 +336,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         createRuneItem(generator, ModItems.RUNE);
         createMole(generator, ModItems.MOLE);
+        createMoleResidue(generator, ModItems.MOLE_RESIDUE);
     }
 
     private static void createMole(ItemModelGenerators generator, Item moleItem) {
@@ -469,6 +471,19 @@ public class ModModelProvider extends FabricModelProvider {
             }
         }
         generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.RUNE_ENTRY), defaultModel, list));
+    }
+
+    private void createMoleResidue(ItemModelGenerators generator, Item item) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + MoleType.GRASSLANDS.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<MoleType>> list = new ArrayList<>();
+        for (MoleType moleType : MoleType.values()) {
+            Identifier location = ModelLocationUtils.getModelLocation(item, "_" + moleType.getSerializedName());
+            ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(location, TextureMapping.layer0(location), generator.modelOutput));
+
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(location);
+            list.add(new SelectItemModel.SwitchCase<>(List.of(moleType), unbaked));
+        }
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.MOLE_TYPE), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {

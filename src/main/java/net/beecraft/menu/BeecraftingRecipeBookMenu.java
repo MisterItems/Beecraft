@@ -113,7 +113,7 @@ public class BeecraftingRecipeBookMenu extends AbstractContainerMenu {
                     Optional<BeecraftingIngredient> optional = ingredients[x + y * patternWidth];
                     if (optional.isPresent()) {
                         BeecraftingIngredient ingredient = optional.get();
-                        itemStack = new ItemStack(ingredient.values().get(0), ingredient.count());
+                        itemStack = ingredient.recipeBookExample() != null ? ingredient.recipeBookExample() : new ItemStack(ingredient.values().get(0), ingredient.count());
                     } else itemStack = ItemStack.EMPTY;
                 }
                 craftSlots.setItem(x + y * width, itemStack);

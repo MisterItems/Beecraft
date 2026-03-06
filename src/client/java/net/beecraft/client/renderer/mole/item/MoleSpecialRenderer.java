@@ -15,8 +15,8 @@ import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.world.entity.variant.ModelAndTexture;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Vector3fc;
-import org.jspecify.annotations.Nullable;
 
 import java.util.Map;
 import java.util.function.Consumer;
@@ -53,20 +53,11 @@ public class MoleSpecialRenderer implements SpecialModelRenderer<MoleType> {
         poseStack.popPose();
     }
 
-//    @Override
-//    public void getExtents(Consumer<Vector3fc> consumer) {
-//        PoseStack poseStack = new PoseStack();
-//        poseStack.translate(0.0F, 1.0F, 0.0F);
-//        poseStack.scale(1.0F, -1.0F, -1.0F);
-//        MoleModel grasslandsModel = models.get(MoleType.GRASSLANDS).model();
-//        grasslandsModel.root().getExtentsForGui(poseStack, consumer);
-//    }
-
     @Override
     public void getExtents(Consumer<Vector3fc> consumer) {
         PoseStack poseStack = new PoseStack();
-        poseStack.translate(0.5F, 3.0F, 0.5F);
-        poseStack.scale(-2.0F, -2.0F, 2.0F);
+        poseStack.translate(0.5F, 1.75F, 0.5F);
+        poseStack.scale(-1.0F, -1.0F, 1.0F);
         MoleModel grasslandsModel = models.get(MoleType.GRASSLANDS).model();
         grasslandsModel.root().getExtentsForGui(poseStack, consumer);
     }

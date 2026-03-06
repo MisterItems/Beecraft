@@ -3,6 +3,7 @@ package net.beecraft.crafting;
 import net.beecraft.Beecraft;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.event.registry.FabricRegistryBuilder;
 import net.fabricmc.fabric.api.event.registry.RegistryAttribute;
 import net.minecraft.core.BlockPos;
@@ -22,6 +23,7 @@ import net.minecraft.world.item.ItemStack;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Supplier;
 
 public class BeecraftingRecipes {
     public static final ResourceKey<Registry<BeecraftingRecipe>> REGISTRY_KEY = ResourceKey
@@ -30,40 +32,6 @@ public class BeecraftingRecipes {
             .createSimple(REGISTRY_KEY)
             .attribute(RegistryAttribute.OPTIONAL)
             .buildAndRegister();
-
-//    public static final BeecraftingRecipe REN_RENCIPE = register("ren_rencipe", BeecraftingRecipe.builder(
-//                    () -> new ItemStack(ModItems.ATOMIC_BEE_ICON))
-//            .define('X', ModItems.BEE_SLOT_13, 6)
-//            .define('B', ModItems.GOLD_TALISMAN, 1)
-//            .pattern(" X ")
-//            .pattern("XBX")
-//            .pattern(" X ")
-//            .build()
-//    );
-//    public static final BeecraftingRecipe BLUE_RENCIPE = register("blue_rencipe", BeecraftingRecipe.builder(
-//                    () -> new ItemStack(ModItems.BLUE_POWDER))
-//            .define('#', ModItems.BLUE_POWDER, 6)
-//            .define('$', ModItems.BLUE_POWDER, 1)
-//            .pattern("$ ")
-//            .pattern(" #")
-//            .build()
-//    );
-//    public static final BeecraftingRecipe YELLOW_RENCIPE = register("yellow_rencipe", BeecraftingRecipe.builder(
-//                    () -> new ItemStack(ModItems.YELLOW_POWDER))
-//            .define('#', ModItems.YELLOW_POWDER, 6)
-//            .define('$', ModItems.YELLOW_POWDER, 1)
-//            .pattern("$ ")
-//            .pattern(" #")
-//            .pattern("# ")
-//            .build()
-//    );
-//    public static final BeecraftingRecipe LONG_RENCIPE = register("long_rencipe", BeecraftingRecipe.builder(
-//                    () -> new ItemStack(ModItems.POLLEN_BLOCK_QUINTUPLE))
-//            .define('E', ModItems.BEE_SLOT_11, 6)
-//            .define('V', ModItems.BEE_SLOT_1, 1)
-//            .pattern("EEV")
-//            .build()
-//    );
 
     // BASIC SHOP: TOOLS
     public static final BeecraftingRecipe RAKE = register("rake", BeecraftingRecipe.builder(
@@ -948,6 +916,22 @@ public class BeecraftingRecipes {
             .build()
     );
 
+    public static final BeecraftingRecipe RESIDUE_TEST = register("residue_test", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED))
+            .define('c', ModItems.COCA_COLA, 64)
+            .define('p', ModItems.PEPSI, 64)
+            .define('X', ModItems.MOLE, 1, itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == MoleType.SPIKY, MoleType.SPIKY.createMoleItem())
+            .define('Z', ModItems.MOLE_RESIDUE, 4, itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == MoleType.HYPHAE, ((Supplier<ItemStack>) () -> {
+                ItemStack itemStack = MoleType.HYPHAE.createResidueItem();
+                itemStack.setCount(4);
+                return itemStack;
+            }).get())
+            .pattern("cXp")
+            .pattern("   ")
+            .pattern(" Z ")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.UI_TOAST_CHALLENGE_COMPLETE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
 
     private static BeecraftingRecipe register(String name, BeecraftingRecipe recipe) {
         return Registry.register(REGISTRY, Beecraft.id(name), recipe);

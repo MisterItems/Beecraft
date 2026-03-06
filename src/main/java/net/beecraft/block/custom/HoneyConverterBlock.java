@@ -93,10 +93,10 @@ public class HoneyConverterBlock extends BaseEntityBlock {
                 ItemStack handItem = player.getItemInHand(hand);
                 if (handItem.is(ModItems.MOLE)) {
                     MoleType moleType = handItem.getOrDefault(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS);
-                    if (blockEntity.tryProcessMole(playerReference, moleType)) {
+                    if (blockEntity.tryProcessMole(playerReference, 100, moleType)) {
                         handItem.shrink(1);
                         return InteractionResult.SUCCESS_SERVER;
-                    } else player.displayClientMessage(Component.literal("It won't fit!"), true);
+                    } else player.displayClientMessage(Component.literal("He won't fit!"), true);
                 }
             }
         }

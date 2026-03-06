@@ -1641,10 +1641,10 @@ public class ModItems {
             List.of("§7A habanero pepper, gotten in the Obsidian Spikes Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
-    public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new DescriptionItem(properties,
+    public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new MoleNamedItem(properties,
             List.of("§7Extracted mole essence.")), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
-    public static final Item MOLE = registerItem("mole", properties -> new MoleItem(properties,
-            List.of("§7A mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
+    public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
+            List.of("§7He's just a mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
 
     public static final Item POMEGRANATE = registerItem("pomegranate", properties -> new DescriptionItem(properties,
             List.of("§7A pomegranate, a rare fruit that can be obtained in",

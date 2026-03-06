@@ -25,7 +25,7 @@ import java.util.function.Consumer;
 @Environment(EnvType.CLIENT)
 public class RuneTableScreen extends AbstractContainerScreen<RuneTableMenu> {
     private static final Identifier TEXTURE = Beecraft.id("textures/gui/container/runetable.png");
-    
+
     public RuneTableScreen(RuneTableMenu menu, Inventory inventory, Component component) {
         super(menu, inventory, component);
         this.imageWidth = 176;

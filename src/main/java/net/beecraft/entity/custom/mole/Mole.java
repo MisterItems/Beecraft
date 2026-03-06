@@ -3,8 +3,6 @@ package net.beecraft.entity.custom.mole;
 import com.mojang.serialization.Dynamic;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.entity.ModEntityDataSerializers;
-import net.beecraft.item.ModItems;
-import net.beecraft.item.component.ModComponents;
 import net.beecraft.util.MathUtils;
 import net.beecraft.util.MoleType;
 import net.minecraft.ChatFormatting;
@@ -33,7 +31,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 public class Mole extends PathfinderMob {
     public static final int PICKUP_TIME = 40;
@@ -157,8 +155,7 @@ public class Mole extends PathfinderMob {
                         ItemStack mainHandItem = player.getItemInHand(hand);
                         if (mainHandItem.isEmpty()) {
                             if (level.getGameTime() >= pickupTime) {
-                                ItemStack moleStack = new ItemStack(ModItems.MOLE);
-                                moleStack.set(ModComponents.MOLE_TYPE, getMoleType());
+                                ItemStack moleStack = getMoleType().createMoleItem();
                                 player.setItemInHand(hand, moleStack);
                                 player.displayClientMessage(Component.literal("You caught the mole.").withStyle(ChatFormatting.GREEN), false);
                                 remove(RemovalReason.DISCARDED);
