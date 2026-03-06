@@ -5,7 +5,6 @@ import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.SeedlingBlockEntity;
-import net.beecraft.effect.ModMobEffects;
 import net.beecraft.item.ModItems;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
@@ -66,8 +65,6 @@ public class SeedlingBlock extends BaseEntityBlock {
         RandomSource random = level.getRandom();
 
         float bonus = (float) attributes.getValue(ModAttributes.SEEDLING_BONUS);
-        if (player.hasEffect(ModMobEffects.DASTARDLY_DAIQUIRI)) bonus += 6;
-
 
         int collapsedBonus = MathUtils.collapseChance(bonus, random);
         int type = state.getValue(TYPE);
