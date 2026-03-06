@@ -283,6 +283,14 @@ public class CollectorItem extends DescriptionItem {
 
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
+        AttributeMap attributes = livingEntity.getAttributes();
+        float multiToolChance = (float) attributes.getValue(ModAttributes.MULTI_TOOL_ACTIVATE);
+        int times = 1 + MathUtils.collapseChance(multiToolChance, level.getRandom());
+        for (int i = 0; i < times; i++) doMine(itemStack, level, blockState, blockPos, livingEntity);
+        return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
+    }
+
+    public void doMine(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         AttributeMap attributes = livingEntity.getAttributes();
         RandomSource random = level.getRandom();
@@ -582,7 +590,6 @@ public class CollectorItem extends DescriptionItem {
                 }
             }
         }
-        return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
     }
 
     public static void plusShapeBreak(Level level, Player player, BlockPos blockPos) {
