@@ -57,7 +57,6 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.honey_day"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.honey_day_slime"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
-
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.white_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
@@ -94,7 +93,8 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> DASTARDLY_DAIQUIRI = register("dastardly_daiquiri", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.dastardly_daiquiri"), 6.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> FIZZY_DRINK = register("fizzy_drink", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.fizzy_drink"), 0.25, AttributeModifier.Operation.ADD_VALUE)

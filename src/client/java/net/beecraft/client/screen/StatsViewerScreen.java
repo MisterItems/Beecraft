@@ -9,6 +9,7 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.gui.screens.inventory.InventoryScreen;
+import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
@@ -127,7 +128,7 @@ public class StatsViewerScreen extends Screen {
                         Component.literal("Grants a higher chance to spawn seedlings").withStyle(ChatFormatting.GRAY)
                 )));
         addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 83, 16, 16, TEXTURE, 256, 256, 48, 224,
-                () -> textForAttribute(ModAttributes.SEEDLING_BONUS, this::formatAdditivePercentage),
+                () -> textForAttribute(ModAttributes.SEEDLING_BONUS, this::formatAdditive),
                 List.of(
                         Component.literal("Grants more drops from seedlings").withStyle(ChatFormatting.GRAY)
                 )));
@@ -179,6 +180,19 @@ public class StatsViewerScreen extends Screen {
 
     public MutableComponent formatAdditivePercentage(Holder<Attribute> attribute) {
         return Component.literal("+").append(DECIMAL_FORMAT.format(player.getAttributes().getValue(attribute) * 100.0)).append("%");
+    }
+
+    public MutableComponent formatAdditive(Holder<Attribute> attribute) {
+        return Component.literal("+").append(DECIMAL_FORMAT.format(player.getAttributes().getValue(attribute)));
+    }
+
+    @Override
+    public boolean keyPressed(KeyEvent event) {
+        if (minecraft.options.keyInventory.matches(event)) {
+            onClose();
+            return true;
+        }
+        return super.keyPressed(event);
     }
 
     @Override
