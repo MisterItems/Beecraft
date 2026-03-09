@@ -3,6 +3,7 @@ package net.beecraft.menu;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingIngredient;
+import net.beecraft.crafting.BeecraftingPattern;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.util.SoundContext;
 import net.minecraft.core.BlockPos;
@@ -126,16 +127,35 @@ public class BeecraftingMenu extends AbstractContainerMenu {
         serverPlayer.connection.send(new ClientboundContainerSetSlotPacket(menu.containerId, menu.incrementStateId(), 0, itemStack));
     }
 
-    public static @Nullable BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, CraftingInput craftingInput) {
-        BeecraftingRecipe matchingRecipe = null;
+    @Nullable
+    public static BeecraftingRecipe getBeecraftingRecipe(BeecraftingTableBlockEntity blockEntity, CraftingInput craftingInput) {
+        BeecraftingRecipe bestRecipe = null;
         for (Holder<BeecraftingRecipe> holder : blockEntity.unlockedRecipes) {
             BeecraftingRecipe recipe = holder.value();
-            if (recipe.pattern().matches(craftingInput)) {
-                matchingRecipe = recipe;
-                break;
+            if (!recipe.pattern().matches(craftingInput)) continue;
+            if (bestRecipe == null || isBetterMatch(recipe, bestRecipe)) bestRecipe = recipe;
+        }
+        return bestRecipe;
+    }
+
+    public static boolean isBetterMatch(BeecraftingRecipe candidate, BeecraftingRecipe current) {
+        BeecraftingPattern candidatePattern = candidate.pattern();
+        BeecraftingPattern currentPattern = current.pattern();
+        if (candidatePattern.ingredientCount() != currentPattern.ingredientCount()) return false;
+        Optional<BeecraftingIngredient>[] candidateGrid = candidatePattern.ingredients();
+        Optional<BeecraftingIngredient>[] currentGrid = currentPattern.ingredients();
+        for (int i = 0; i < candidateGrid.length; i++) {
+            Optional<BeecraftingIngredient> a = candidateGrid[i];
+            Optional<BeecraftingIngredient> b = currentGrid[i];
+            if (a.isPresent() != b.isPresent()) return false;
+            if (a.isPresent() && !a.get().values().equals(b.get().values())) return false;
+            if (a.isPresent()) {
+                int candidateCount = a.get().count();
+                int currentCount = b.get().count();
+                if (candidateCount != currentCount) return candidateCount > currentCount;
             }
         }
-        return matchingRecipe;
+        return false;
     }
 
     @Override

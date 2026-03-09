@@ -22,6 +22,7 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.sounds.SoundEvents;
+import net.minecraft.util.Unit;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -1015,7 +1016,7 @@ public class ModItems {
                             "§7Also grants 10% more pollen from white flowers.",
                             "§7Somehow, you also find fruits, and spawn seedlings",
                             "§7100% more often.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.HELMET), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1029,7 +1030,7 @@ public class ModItems {
                             "§7Grants 25% more pollen.",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.CHESTPLATE), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
@@ -1041,7 +1042,7 @@ public class ModItems {
                             "§7Grants a 5% for bee tokens to trigger twice.",
                             "§7Also grants a +3 bonus drops from seedlings.",
                             "§7Also grants a small, but noticeable 3% instant conversion chance.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.LEGGINGS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.LEGGINGS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1054,7 +1055,7 @@ public class ModItems {
                             "",
                             "§7Grants 15% more pollen overall.",
                             "§7Also grants 10% more honey from slime.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.BOOTS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.POLLEN, ArmorType.BOOTS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
@@ -1069,7 +1070,7 @@ public class ModItems {
                             "§7Wearing this also grants a 30% yellow pollen bonus.",
                             "§7On top of that, finding fruits, and spawning",
                             "§7seedlings is 150% easier while while wearing this.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1085,7 +1086,7 @@ public class ModItems {
                             "§7Also grants 35% more green pollen",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.CHESTPLATE), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
@@ -1099,7 +1100,7 @@ public class ModItems {
                             "§7Also grants 45% more pollen from pink flowers.",
                             "§7Also grants a +6 bonus drops from seedlings.",
                             "§7Also grants a 6% chance to instantly convert pollen to honey.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.LEGGINGS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1115,7 +1116,7 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 40%.",
                             "§7Also grants infinite speed I, (mine a pollen block to",
                             "§7activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.GOLDEN_HONEY, ArmorType.BOOTS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 0.6, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
@@ -1134,7 +1135,7 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7200% faster when using this helmet.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1151,7 +1152,7 @@ public class ModItems {
                             "§7Also grants 85% more green pollen",
                             "§7As a bonus, grants infinite resistance I, (mine a pollen block",
                             "§7to activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.CHESTPLATE), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
@@ -1167,7 +1168,7 @@ public class ModItems {
                             "§7Also grants 90% more pollen from pink flowers.",
                             "§7Also grants a +9 bonus drops from seedlings.",
                             "§7Also grants a 10% chance to instantly convert pollen to honey.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.LEGGINGS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1184,7 +1185,7 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 90%.",
                             "§7Also grants infinite speed II, (mine a pollen block to",
                             "§7activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.BOOTS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 0.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
@@ -1203,7 +1204,7 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7350% faster when using this helmet.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1221,7 +1222,7 @@ public class ModItems {
                             "§7Also grants 200% more green pollen",
                             "§7As a bonus, grants infinite resistance II, (mine a pollen block",
                             "§7to activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.CHESTPLATE), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 6.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
@@ -1237,7 +1238,7 @@ public class ModItems {
                             "§7Also grants 200% more pollen from pink flowers.",
                             "§7Also grants a +20 bonus drops from seedlings.",
                             "§7Also grants a 15% chance to instantly convert pollen to honey.")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.LEGGINGS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 5.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
@@ -1254,7 +1255,7 @@ public class ModItems {
                             "§7Pollen from purple flowers are also boosted by 200%.",
                             "§7Also grants infinite speed III, (mine a pollen block to",
                             "§7activate the effect).")),
-            ItemUtils.apply(new Item.Properties().humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS), properties ->
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PRISMATIC_WAX, ArmorType.BOOTS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
@@ -1593,7 +1594,7 @@ public class ModItems {
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Can only spawn quasar tokens.",
                     "§7Quasar tokens search for the pollen blocks",
-                    "§7with the msot pollen on them, and break all",
+                    "§7with the most pollen on them, and break all",
                     "§7of their layers. Having gunpowderful",
                     "§7causes the quasar effeect to happen to",
                     "§7more blocks.")));
