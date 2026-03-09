@@ -200,8 +200,8 @@ public enum TokenType implements StringRepresentable {
                 TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
                 for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
                     BlockState scanState = level.getBlockState(scan);
-                    if (!(scanState.getBlock() instanceof PollenBlock) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
-                    int height = pollenBlock.heightProperty.max - scanState.getValue(pollenBlock.heightProperty);
+                    if (!(scanState.getBlock() instanceof PollenBlock scanBlock) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
+                    int height = scanState.getValue(scanBlock.heightProperty);
                     if (!zeep.containsKey(height)) zeep.put(height, new ArrayList<>(9));
                     zeep.get(height).add(scan.immutable());
                 }

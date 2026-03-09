@@ -13,6 +13,7 @@ import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.sound.ModSounds;
+import net.beecraft.util.InitializedItem;
 import net.beecraft.util.MathUtils;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
@@ -56,7 +57,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import java.util.List;
 import java.util.Set;
 
-public class CollectorItem extends DescriptionItem {
+public class CollectorItem extends DescriptionItem implements InitializedItem {
     public CollectorItem(Properties properties, float damage, float attackSpeed, float miningSpeed, List<String> description) {
         super(applyProperties(properties, damage, attackSpeed, miningSpeed), description);
     }
@@ -709,5 +710,10 @@ public class CollectorItem extends DescriptionItem {
             BlockState newState = PollenBlock.dropAndSetHeight(level, pos, state, player, source);
             level.setBlock(pos, newState, Block.UPDATE_ALL);
         }
+    }
+
+    @Override
+    public void initializeItemStack(ItemStack stack) {
+        stack.set(DataComponents.CAN_BREAK, stack.getItem().components().get(DataComponents.CAN_BREAK));
     }
 }
