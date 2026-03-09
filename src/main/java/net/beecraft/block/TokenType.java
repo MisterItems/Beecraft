@@ -439,8 +439,8 @@ public enum TokenType implements StringRepresentable {
             BlockPos.MutableBlockPos cursor = redstoneLayerStart.mutable();
             Set<BlockPos> visited = new ObjectOpenHashSet<>();
             int i = 0;
-            ArrayList<BlockPos> electricPositions = BlockPos.betweenClosedStream(-2, 0, -2, +2, 0, +2).collect(() -> new ArrayList<>(25), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
-            ArrayList<BlockPos> redstonePositions = BlockPos.betweenClosedStream(-1, 0, -1, +1, 0, +1).collect(() -> new ArrayList<>(9), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> electricPositions = BlockPos.betweenClosedStream(-2, 0, -2, 2, 0, 2).collect(() -> new ArrayList<>(25), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> redstonePositions = BlockPos.betweenClosedStream(-1, 0, -1, 1, 0, 1).collect(() -> new ArrayList<>(9), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
             while (i < iterations) {
                 BlockState curState = level.getBlockState(cursor);
                 RedstoneType type = curState.getValue(RedstoneLayerBlock.TYPE);

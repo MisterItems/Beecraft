@@ -21,11 +21,6 @@ public class ElectricRepeaterParticle extends RepeaterParticle {
 
     public ElectricRepeaterParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed);
-        this.xd = 0;
-        this.yd = 0;
-        this.zd = 0;
-        maxLifetime = 20;
-        lifetimeO = maxLifetime;
     }
 
     public RepeaterParticleGroup.RepeaterParticleRenderState extractRenderState(Camera camera, float partialTick) {

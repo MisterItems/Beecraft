@@ -20,7 +20,7 @@ import net.minecraft.util.RandomSource;
 @Environment(EnvType.CLIENT)
 public class RepeaterParticle extends Particle {
     public static final Identifier REPEATER = Beecraft.id("textures/particle/repeater.png");
-    public int maxLifetime = 20;
+    public int maxLifetime = 30;
     protected int lifetimeO;
 
     public RepeaterParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed) {
