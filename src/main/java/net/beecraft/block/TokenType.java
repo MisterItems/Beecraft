@@ -446,6 +446,8 @@ public enum TokenType implements StringRepresentable {
                 RedstoneType type = curState.getValue(RedstoneLayerBlock.TYPE);
                 ArrayList<BlockPos> positions = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC ? electricPositions : redstonePositions;
                 int order = level.random.nextInt(positions.size());
+                boolean any = false;
+                found:
                 for (int k = 0; k < positions.size(); k++) {
                     BlockPos relPos = cursor.offset(positions.get((k + order) % positions.size()));
                     if (!visited.contains(relPos)) {
@@ -460,16 +462,17 @@ public enum TokenType implements StringRepresentable {
                                         case REDSTONE, CRYSTAL_REDSTONE -> ModParticles.REPEATER;
                                         case ELECTRIC, CRYSTALLIZED_ELECTRIC -> ModParticles.ELECTRIC_REPEATER;
                                     }), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
-                                    break;
+                                    visited.add(relPos);
+                                    cursor.set(relPos);
+                                    i++;
+                                    any = true;
+                                    break found;
                                 }
                             }
-                            visited.add(relPos);
-                            cursor.set(relPos);
-                            break;
                         }
                     }
                 }
-                i++;
+                if (!any) break;
             }
         }
     }
