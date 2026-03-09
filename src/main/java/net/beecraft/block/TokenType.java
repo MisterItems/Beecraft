@@ -1,5 +1,6 @@
 package net.beecraft.block;
 
+import it.unimi.dsi.fastutil.objects.ObjectOpenHashSet;
 import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.custom.RedstoneLayerBlock;
 import net.beecraft.block.custom.SlimeLayerBlock;
@@ -57,7 +58,7 @@ public enum TokenType implements StringRepresentable {
                     )),
     SPEED("speed", SoundEvents.NOTE_BLOCK_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, MobEffects.SPEED, 300, 4)),
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
-    REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, TokenType::repeaterTokenBreak),
+    REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, (level, pos, state, player) -> repeater(level, pos, player, 24)),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
     COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> {
         slimeLayersSpawn(level, pos, 25, false, true, false);
@@ -426,52 +427,51 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static void repeaterTokenFill(Level level, Player player, BlockState blockState, HashSet<BlockPos> hashy, BlockPos blockPos, ThreadLocal<Integer> recursion) {
-        var type = blockState.getValue(RedstoneLayerBlock.TYPE);
-        var zerg = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC
-                ? BlockPos.betweenClosed(blockPos.offset(-2, 0, -2), blockPos.offset(2, 0, 2))
-                : BlockPos.betweenClosed(blockPos.offset(-1, 0, -1), blockPos.offset(1, 0, 1));
-        for (BlockPos cursor : zerg) {
-            if (!hashy.contains(cursor) && level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER)) {
-                hashy.add(cursor.immutable());
-                BlockPos.MutableBlockPos scanCursor = cursor.mutable();
-                for (int i = 0; i < 8; i++) {
-                    scanCursor.move(Direction.DOWN);
-                    if (level.getBlockState(scanCursor).getBlock() instanceof PollenBlock) {
-                        if (level instanceof ServerLevel serverLevel)
-                            spawnRedstoneParticle(serverLevel, blockPos.below(2));
-                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, scanCursor, BreakSource.REPEATER);
-                        break;
-                    }
-                }
-                if (recursion.get() > 0) {
-                    recursion.set(recursion.get() - 1);
-                    repeaterTokenFill(level, player, blockState, hashy, cursor.immutable(), recursion);
-                }
-            }
-        }
-    }
-
-    public static void repeaterTokenBreak(ServerLevel level, BlockPos blockPos, BlockState blockState, ServerPlayer player) {
-        BlockPos pos = null;
-        for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-1, 0, -1), blockPos.offset(1, 8, 1))) {
-            blockState = level.getBlockState(cursor);
-            if (blockState.is(ModBlocks.REDSTONE_LAYER)) {
-                pos = cursor.immutable();
+    public static void repeater(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations) {
+        BlockPos redstoneLayerStart = null;
+        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 8, 1))) {
+            if (level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER)) {
+                redstoneLayerStart = cursor.immutable();
                 break;
             }
         }
-        if (pos != null && blockState.is(ModBlocks.REDSTONE_LAYER)) {
-            HashSet<BlockPos> hashy = new HashSet<>();
-            ThreadLocal<Integer> recursion = ThreadLocal.withInitial(() -> 24);
-            repeaterTokenFill(level, player, blockState, hashy, pos, recursion);
+        if (redstoneLayerStart != null) {
+            BlockPos.MutableBlockPos cursor = redstoneLayerStart.mutable();
+            Set<BlockPos> visited = new ObjectOpenHashSet<>();
+            int i = 0;
+            ArrayList<BlockPos> electricPositions = BlockPos.betweenClosedStream(-2, 0, -2, +2, 0, +2).collect(() -> new ArrayList<>(25), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> redstonePositions = BlockPos.betweenClosedStream(-1, 0, -1, +1, 0, +1).collect(() -> new ArrayList<>(9), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            while (i < iterations) {
+                BlockState curState = level.getBlockState(cursor);
+                RedstoneType type = curState.getValue(RedstoneLayerBlock.TYPE);
+                ArrayList<BlockPos> positions = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC ? electricPositions : redstonePositions;
+                int order = level.random.nextInt(positions.size());
+                for (int k = 0; k < positions.size(); k++) {
+                    BlockPos relPos = cursor.offset(positions.get((k + order) % positions.size()));
+                    if (!visited.contains(relPos)) {
+                        BlockState relState = level.getBlockState(relPos);
+                        if (relState.is(ModBlocks.REDSTONE_LAYER)) {
+                            for (int j = 0; j < 8; j++) {
+                                cursor.move(Direction.DOWN);
+                                if (level.getBlockState(cursor).getBlock() instanceof PollenBlock) {
+                                    for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, cursor, BreakSource.REPEATER);
+                                    Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
+                                    level.sendParticles((switch (relState.getValue(RedstoneLayerBlock.TYPE)) {
+                                        case REDSTONE, CRYSTAL_REDSTONE -> ModParticles.REPEATER;
+                                        case ELECTRIC, CRYSTALLIZED_ELECTRIC -> ModParticles.ELECTRIC_REPEATER;
+                                    }), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
+                                    break;
+                                }
+                            }
+                            visited.add(relPos);
+                            cursor.set(relPos);
+                            break;
+                        }
+                    }
+                }
+                i++;
+            }
         }
-    }
-
-    private static void spawnRedstoneParticle(ServerLevel serverLevel, BlockPos above) {
-        serverLevel.sendParticles(ModParticles.REDSTONE,
-                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                5, 0.25, 0, 0.25, 1);
     }
 
     public static final PollenModification[] BOMB_PATTERN = PatternUtils.readModificationPattern(new BlockPos(1, 0, 1),
@@ -697,7 +697,6 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
         for (int x = -2; x <= 2; x++) {
             for (int z = -2; z <= 2; z++) {
@@ -710,14 +709,6 @@ public enum TokenType implements StringRepresentable {
                         level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTALLIZED_ELECTRIC), Block.UPDATE_ALL);
                 }
             }
-        }
-    }
-
-    public static void growFlowers(ServerLevel level, BlockPos pos) {
-        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
-            BlockState state = level.getBlockState(cursor);
-            if (state.getBlock() instanceof PollenBlock pollenBlock)
-                level.setBlock(cursor, state.setValue(pollenBlock.heightProperty, Math.min(state.getValue(pollenBlock.heightProperty) + 5, pollenBlock.heightProperty.max)), 2);
         }
     }
 }

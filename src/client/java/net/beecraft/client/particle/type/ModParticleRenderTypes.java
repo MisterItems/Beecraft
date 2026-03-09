@@ -4,4 +4,5 @@ import net.minecraft.client.particle.ParticleRenderType;
 
 public class ModParticleRenderTypes {
     public static final ParticleRenderType QUASAR = new ParticleRenderType("beecraft:quasar");
+    public static final ParticleRenderType REPEATER = new ParticleRenderType("beecraft:repeater");
 }
