@@ -661,9 +661,11 @@ public class BeecraftingRecipes {
             .define('p', ModItems.PLATINUM_INGOT, 64)
             .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
             .define('s', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 64)
+            .define('j', ModItems.PAPAYA_JAM, 2)
+            .define('J', ModItems.DRAGONFRUIT_JAM, 2)
             .pattern("sss")
             .pattern("sFs")
-            .pattern(" p ")
+            .pattern("jpJ")
             .build()
     );
     public static final BeecraftingRecipe REDSTONE_DOOHICKEY = register("redstone_doohickey", BeecraftingRecipe.builder(
