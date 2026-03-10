@@ -93,8 +93,8 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> DASTARDLY_DAIQUIRI = register("dastardly_daiquiri", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.dastardly_daiquiri"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.dastardly_daiquiri"), 6.0, AttributeModifier.Operation.ADD_VALUE));
+            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.dastardly_daiquiri_seedling_chance"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.dastardly_daiquiri_seedling_bonus"), 6.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> FIZZY_DRINK = register("fizzy_drink", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.fizzy_drink"), 0.25, AttributeModifier.Operation.ADD_VALUE)
@@ -108,6 +108,12 @@ public class ModMobEffects {
     public static final Holder<MobEffect> ZENITH_MIX = register("zenith_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix"), 5.0, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.zenith_mix"), 0.35, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> TREACHEROUS_TONIC = register("treacherous_tonic", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 0.65, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.RARE_FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 1.0, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.treacherous_tonic_seedling_chance"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.treacherous_tonic_seedling_bonus"), 9.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> JOLO_MIX = register("jolo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.jolo_mix"), -1, AttributeModifier.Operation.ADD_VALUE));

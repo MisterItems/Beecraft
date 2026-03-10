@@ -311,6 +311,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.EVIL_MIX, "Evil Mix");
         builder.add(ModItems.SUPER_EVIL_MIX, "Super Evil Mix");
         builder.add(ModItems.DASTARDLY_DAIQUIRI, "Dastardly Daiquiri");
+        builder.add(ModItems.TREACHEROUS_TONIC, "Treacherous Tonic");
         builder.add(ModItems.COCA_COLA, "Coca-cola");
         builder.add(ModItems.PEPSI, "Pepsi");
         builder.add(ModItems.VIAL_OF_UNSTABLE_SLIME, "Vial Of Unstable Slime");
@@ -348,6 +349,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.EVIL_MIX.value(), "Evil Mix");
         builder.add(ModMobEffects.SUPER_EVIL_MIX.value(), "Super Evil Mix");
         builder.add(ModMobEffects.DASTARDLY_DAIQUIRI.value(), "Dastardly Daiquiri");
+        builder.add(ModMobEffects.TREACHEROUS_TONIC.value(), "Treacherous Tonic");
         builder.add(ModMobEffects.FIZZY_DRINK.value(), "Fizzy Drink");
         builder.add(ModMobEffects.UNSTABLE_SLIME.value(), "Unstable Slime");
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");

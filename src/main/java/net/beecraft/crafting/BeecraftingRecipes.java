@@ -262,6 +262,17 @@ public class BeecraftingRecipes {
             .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
+    public static final BeecraftingRecipe TREACHEROUS_TONIC = register("treacherous_tonic", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.TREACHEROUS_TONIC))
+            .define('d', ModItems.DASTARDLY_DAIQUIRI, 3)
+            .define('f', ModItems.FROZEN_FEMUR, 16)
+            .define('r', ModItems.RAINBOW_SMOOTHIE, 8)
+            .pattern("d")
+            .pattern("f")
+            .pattern("r")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
 
     // SHOP 2
     public static final BeecraftingRecipe SHEARS = register("shears", BeecraftingRecipe.builder(

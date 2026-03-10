@@ -80,9 +80,14 @@ public class ModItems {
                     "",
                     "§7Collects one layer from five blocks in a five block plus pattern.")));
     public static final Item SWORD_COLLECTOR = registerItem("sword_collector", properties -> new CollectorItem(properties, 4.5F, -2.4F, 10F,
-            List.of("§7A sharp sword.",
-                    "",
-                    "§7Collects really fast from a single block.")));
+                    List.of("§7A sharp sword.",
+                            "",
+                            "§7Collects really fast from a single block.",
+                            "§7Seedlings only spawn x0.5 as frequently.")),
+            new Item.Properties().component(ModComponents.BLOCKS_BROKEN, 0)
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                    ))));
     public static final Item SHEARS_COLLECTOR = registerItem("shears_collector", properties -> new CollectorItem(properties, 2.0F, -3F, 1.5F,
             List.of("§7Some trusty shears.",
                     "",
@@ -1779,6 +1784,14 @@ public class ModItems {
                             "§7And finally, grants +6 bonus drops from seedlings.",
                             "§7This effect lasts for 10 minutes.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.DASTARDLY_DAIQUIRI));
+    public static final Item TREACHEROUS_TONIC = registerItem("treacherous_tonic", properties -> new DescriptionItem(properties,
+                    List.of("§7An diabolical mix that is mostly hot chocolate.",
+                            "§7Grants x1.65 more fruit chance.",
+                            "§7Also grants +70% more rare fruit chance.",
+                            "§7Also increases seedling spawn rates by double.",
+                            "§7And grants +9 bonus drops from seedlings.",
+                            "§7This effect lasts for 15 minutes.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TREACHEROUS_TONIC));
     public static final Item COCA_COLA = registerItem("coca_cola", properties -> new DescriptionItem(properties,
                     List.of("§7A fizzy drink, quite literary tastes the same as pepsi.",
                             "§7Grants a 25% instant conversion chance.",

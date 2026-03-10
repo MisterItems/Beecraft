@@ -244,6 +244,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EVIL_MIX);
                         output.accept(ModItems.SUPER_EVIL_MIX);
                         output.accept(ModItems.DASTARDLY_DAIQUIRI);
+                        output.accept(ModItems.TREACHEROUS_TONIC);
                         output.accept(ModItems.COCA_COLA);
                         output.accept(ModItems.PEPSI);
                         output.accept(ModItems.VIAL_OF_UNSTABLE_SLIME);

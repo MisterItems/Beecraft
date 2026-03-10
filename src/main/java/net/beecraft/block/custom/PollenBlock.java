@@ -274,7 +274,7 @@ public class PollenBlock extends Block {
 
         //THE FRUITS
         float fruitChance = 0.02F;
-        float rareFruitChance = 0.0002F;
+        float rareFruitChance = 0.0005F;
         float addFruitChance = (float) (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
         float addRareFruitChance = (float) (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
@@ -289,7 +289,7 @@ public class PollenBlock extends Block {
         addFruitChance -= 0.1F * coagexchangeLevel;
 
         fruitChance += 0.02F * addFruitChance;
-        rareFruitChance += 0.0002F * addRareFruitChance;
+        rareFruitChance += 0.0005F * addRareFruitChance;
 
         // tags
         Set<String> tags = player.getTags();
