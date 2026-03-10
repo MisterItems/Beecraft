@@ -416,6 +416,9 @@ public class PollenBlock extends Block {
         };
         if (level.isRaining())
             ticks /= 2;
+        BlockState redstoneState = level.getBlockState(blockPos.above(3));
+        if (redstoneState.is(ModBlocks.REDSTONE_LAYER))
+            ticks /= 2;
         return ticks;
     }
 
