@@ -430,7 +430,7 @@ public enum TokenType implements StringRepresentable {
     public static void repeater(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations) {
         BlockPos redstoneLayerStart = null;
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 8, 1))) {
-            if (level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER)) {
+            if (level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER) && level.getBlockState(cursor.below(3)).getBlock() instanceof PollenBlock) {
                 redstoneLayerStart = cursor.immutable();
                 break;
             }
@@ -466,11 +466,10 @@ public enum TokenType implements StringRepresentable {
                     if (!visited.contains(relPos)) {
                         BlockState relState = level.getBlockState(relPos);
                         if (relState.is(ModBlocks.REDSTONE_LAYER)) {
-                            BlockPos pollenPos = cursor.offset(0, -3, 0);
+                            BlockPos pollenPos = relPos.below(3);
                             if (level.getBlockState(pollenPos).getBlock() instanceof PollenBlock) {
-                                if (count <= 0) {
-                                    cursor.set(relPos);
-                                } else if (count > 1) break;
+                                if (count <= 0) cursor.set(relPos);
+                                else if (count > 1) break;
                                 count++;
                                 fallback.addFirst(cursor.immutable());
                             }
@@ -525,7 +524,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
 //                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
@@ -573,7 +572,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
 //                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
@@ -601,7 +600,7 @@ public enum TokenType implements StringRepresentable {
                     BlockPos offset = destroyPos.pos();
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
-                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
 //                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
