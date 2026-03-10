@@ -58,6 +58,7 @@ public class BeecraftClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.QUASAR, new QuasarParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.REPEATER, new RepeaterParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC_REPEATER, new ElectricRepeaterParticle.Provider());
+        ParticleFactoryRegistry.getInstance().register(ModParticles.BOOM, new BoomParticle.Provider());
         EntityRenderers.register(ModEntities.BEE, BeecraftBeeRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer.HoneyConverterModel::createBodyLayer);

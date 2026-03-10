@@ -129,14 +129,15 @@ public abstract class ServerPlayerGameModeMixin {
         return original.call(instance) || wouldInstamine.get();
     }
 
-    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;hasDelayedDestroy:Z"))
-    private boolean disableDelayedDestroy(boolean original) {
-        return true;
-    }
+//    @ModifyExpressionValue(method = "handleBlockBreakAction", at = @At(value = "FIELD:FIRST", opcode = Opcodes.GETFIELD, target = "Lnet/minecraft/server/level/ServerPlayerGameMode;hasDelayedDestroy:Z"))
+//    private boolean disableDelayedDestroy(boolean original) {
+//        return true;
+//    }
 
     @WrapOperation(method = "handleBlockBreakAction", at = @At(value = "INVOKE:ALL", target = "Lnet/minecraft/server/level/ServerLevel;destroyBlockProgress(ILnet/minecraft/core/BlockPos;I)V"))
     private void modifyDestroyProgressId(ServerLevel instance, int breakerId, BlockPos pos, int progress, Operation<Void> original) {
-        original.call(instance, Objects.hash(pos.hashCode()), pos, progress);
+//        original.call(instance, Objects.hash(pos.hashCode()), pos, progress);
+//        original.call(instance, pos.hashCode(), pos, progress);
     }
 
     @Inject(method = "handleBlockBreakAction", slice = @Slice(

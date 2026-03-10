@@ -441,38 +441,47 @@ public enum TokenType implements StringRepresentable {
             int i = 0;
             ArrayList<BlockPos> electricPositions = BlockPos.betweenClosedStream(-2, 0, -2, 2, 0, 2).collect(() -> new ArrayList<>(25), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
             ArrayList<BlockPos> redstonePositions = BlockPos.betweenClosedStream(-1, 0, -1, 1, 0, 1).collect(() -> new ArrayList<>(9), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            ArrayDeque<BlockPos> fallback = new ArrayDeque<>();
             while (i < iterations) {
                 BlockState curState = level.getBlockState(cursor);
                 RedstoneType type = curState.getValue(RedstoneLayerBlock.TYPE);
+                if (!visited.contains(cursor)) {
+                    BlockPos pollenPos = cursor.offset(0, -3, 0);
+                    if (level.getBlockState(pollenPos).getBlock() instanceof PollenBlock) {
+                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, pollenPos, BreakSource.REPEATER);
+                        Vec3 particlePos = Vec3.atBottomCenterOf(pollenPos);
+                        level.sendParticles((switch (type) {
+                            case REDSTONE, CRYSTAL_REDSTONE -> ModParticles.REPEATER;
+                            case ELECTRIC, CRYSTALLIZED_ELECTRIC -> ModParticles.ELECTRIC_REPEATER;
+                        }), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
+                        i++;
+                        visited.add(cursor.immutable());
+                    }
+                }
                 ArrayList<BlockPos> positions = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC ? electricPositions : redstonePositions;
                 int order = level.random.nextInt(positions.size());
-                boolean any = false;
-                found:
+                int count = 0;
                 for (int k = 0; k < positions.size(); k++) {
                     BlockPos relPos = cursor.offset(positions.get((k + order) % positions.size()));
                     if (!visited.contains(relPos)) {
                         BlockState relState = level.getBlockState(relPos);
                         if (relState.is(ModBlocks.REDSTONE_LAYER)) {
-                            for (int j = 0; j < 8; j++) {
-                                cursor.move(Direction.DOWN);
-                                if (level.getBlockState(cursor).getBlock() instanceof PollenBlock) {
-                                    for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, cursor, BreakSource.REPEATER);
-                                    Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
-                                    level.sendParticles((switch (relState.getValue(RedstoneLayerBlock.TYPE)) {
-                                        case REDSTONE, CRYSTAL_REDSTONE -> ModParticles.REPEATER;
-                                        case ELECTRIC, CRYSTALLIZED_ELECTRIC -> ModParticles.ELECTRIC_REPEATER;
-                                    }), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
-                                    visited.add(relPos);
+                            BlockPos pollenPos = cursor.offset(0, -3, 0);
+                            if (level.getBlockState(pollenPos).getBlock() instanceof PollenBlock) {
+                                if (count <= 0) {
                                     cursor.set(relPos);
-                                    i++;
-                                    any = true;
-                                    break found;
-                                }
+                                } else if (count > 1) break;
+                                count++;
+                                fallback.addFirst(cursor.immutable());
                             }
                         }
                     }
                 }
-                if (!any) break;
+                if (count <= 0) {
+                    BlockPos fallbackPos = fallback.pollLast();
+                    if (fallbackPos == null) break;
+                    cursor.set(fallbackPos);
+                }
             }
         }
     }
@@ -501,6 +510,9 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ModParticles.BOOM,
+                    blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
+                    1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
                 if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
                     bombMultiplier = 0F;
@@ -514,7 +526,7 @@ public enum TokenType implements StringRepresentable {
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
                     for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
-                    spawnBombParticle(serverLevel, cursor.above());
+//                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
                 i++;
@@ -536,7 +548,7 @@ public enum TokenType implements StringRepresentable {
             int i = 1;
             while (i <= (1 + bombMultiplier)) {
                 CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                spawnBombParticle(serverLevel, cursor.above());
+//                spawnBombParticle(serverLevel, cursor.above());
                 i++;
             }
         }
@@ -546,6 +558,9 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ModParticles.BOOM,
+                    blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
+                    1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
                 if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
                     bombMultiplier = 0F;
@@ -559,7 +574,7 @@ public enum TokenType implements StringRepresentable {
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
                     for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
-                    spawnBombParticle(serverLevel, cursor.above());
+//                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
                 i++;
@@ -571,6 +586,9 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(ModParticles.BOOM,
+                    blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
+                    1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
                 if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
                     bombMultiplier = 0F;
@@ -584,7 +602,7 @@ public enum TokenType implements StringRepresentable {
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
                     for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.TOKEN);
-                    spawnBombParticle(serverLevel, cursor.above());
+//                    spawnBombParticle(serverLevel, cursor.above());
                 }
                 cursor.set(blockPos);
                 i++;
@@ -639,11 +657,11 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
-        serverLevel.sendParticles(ModParticles.BOMB,
-                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                5, 0.25, 0, 0.25, 1);
-    }
+//    public static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
+//        serverLevel.sendParticles(ModParticles.BOMB,
+//                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
+//                5, 0.25, 0, 0.25, 1);
+//    }
 
     public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated, boolean sculk) {
         if (!level.isClientSide()) {

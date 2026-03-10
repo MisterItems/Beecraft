@@ -54,7 +54,7 @@ public class TradeCommand {
                                                 });
                                                 modPlayer.beecraft$setSentTrade(pendingTrade);
                                                 Component displayName = player.getDisplayName();
-                                                source.sendSuccess(() -> Component.literal("Sent trade request to ").append(tradeulous.getDisplayName()).withStyle(ChatFormatting.GREEN).append(Component.literal(" (expires in 30s)").withStyle(ChatFormatting.GRAY)), false);
+                                                source.sendSystemMessage(Component.literal("Sent trade request to ").append(tradeulous.getDisplayName()).withStyle(ChatFormatting.GREEN).append(Component.literal(" (expires in 30s)").withStyle(ChatFormatting.GRAY)));
                                                 tradeulous.sendSystemMessage(displayName.copy().append(" sent you a trade request. ").append(Component.literal("[click to accept]").withStyle(
                                                         style -> style.withColor(ChatFormatting.GREEN)
                                                                 .withClickEvent(new ClickEvent.RunCommand("/trade " + displayName.getString()))

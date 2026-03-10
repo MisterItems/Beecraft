@@ -99,10 +99,10 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
 
         @Override
         public void renderContents(GuiGraphics guiGraphics, int mouseX, int mouseY, float partialTick) {
-//            active = menu.tradeTime() >= menu.maxTradeTime();
+            active = menu.tradeTime() >= menu.maxTradeTime();
             selected = menu.isSelf() ? menu.otherConfirm() : menu.selfConfirm();
             if (active) super.renderContents(guiGraphics, mouseX, mouseY, partialTick);
-//            else guiGraphics.drawString(font, Component.literal(String.valueOf(Mth.ceil(menu.tradeTime() * 0.05F))), getX() + 6, getY() + 6, 0x404040, false);
+            else guiGraphics.drawString(font, Component.literal(String.valueOf(Mth.ceil(menu.tradeTime() * 0.05F))), getX() + 6, getY() + 6, 0xFF404040, false);
         }
 
         @Override
@@ -134,7 +134,7 @@ public class TradeScreen extends AbstractContainerScreen<TradeMenu> {
             active = menu.tradeTime() >= menu.maxTradeTime();
             selected = menu.isSelf() ? menu.selfConfirm() : menu.otherConfirm();
             if (active) super.renderContents(guiGraphics, mouseX, mouseY, partialTick);
-            else guiGraphics.drawString(font, Component.literal(String.valueOf(Mth.ceil(menu.tradeTime() * 0.05F))), getX() + 6, getY() + 6, 0x404040, false);
+            else guiGraphics.drawString(font, Component.literal(String.valueOf(Mth.ceil(menu.tradeTime() * 0.05F))), getX() + 6, getY() + 6, 0xFF404040, false);
         }
 
         @Override

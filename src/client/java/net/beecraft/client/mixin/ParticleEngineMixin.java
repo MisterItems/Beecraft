@@ -4,6 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.beecraft.client.particle.type.ModParticleRenderTypes;
+import net.beecraft.client.particle.type.group.BoomParticleGroup;
 import net.beecraft.client.particle.type.group.QuasarParticleGroup;
 import net.beecraft.client.particle.type.group.RepeaterParticleGroup;
 import net.minecraft.client.particle.ParticleEngine;
@@ -24,6 +25,7 @@ public abstract class ParticleEngineMixin {
         return ImmutableList.<ParticleRenderType>builder().addAll(list)
                 .add(ModParticleRenderTypes.QUASAR)
                 .add(ModParticleRenderTypes.REPEATER)
+                .add(ModParticleRenderTypes.BOOM)
                 .build();
     }
 
@@ -33,5 +35,7 @@ public abstract class ParticleEngineMixin {
             cir.setReturnValue(new QuasarParticleGroup((ParticleEngine) (Object) this));
         else if (renderType == ModParticleRenderTypes.REPEATER)
             cir.setReturnValue(new RepeaterParticleGroup((ParticleEngine) (Object) this));
+        else if (renderType == ModParticleRenderTypes.BOOM)
+            cir.setReturnValue(new BoomParticleGroup((ParticleEngine) (Object) this));
     }
 }

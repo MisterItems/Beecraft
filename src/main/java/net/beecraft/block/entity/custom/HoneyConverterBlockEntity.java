@@ -125,9 +125,11 @@ public class HoneyConverterBlockEntity extends BlockEntity {
             if (animating && processing.isEmpty()) {
                 animating = false;
                 level.blockEvent(pos, ModBlocks.HONEY_CONVERTER, 1, 0);
+                setChanged();
             } else if (!animating && !processing.isEmpty()) {
                 animating = true;
                 level.blockEvent(pos, ModBlocks.HONEY_CONVERTER, 1, 1);
+                setChanged();
             }
         } else {
             animateTicks++;
