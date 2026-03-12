@@ -9,10 +9,12 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
 import net.minecraft.world.level.ItemLike;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.Map;
 import java.util.Optional;
+import java.util.function.Predicate;
 
 public record BeecraftingPattern(int width, int height, Optional<BeecraftingIngredient>[] ingredients, Map<Character, BeecraftingIngredient> definitions, int ingredientCount) {
     public boolean matches(CraftingInput input) {
@@ -66,17 +68,17 @@ public record BeecraftingPattern(int width, int height, Optional<BeecraftingIngr
             return this;
         }
 
-        public Builder define(char c, HolderSet<Item> values, int count) {
-            definitions.put(c, new BeecraftingIngredient(values, count));
+        public Builder define(char c, HolderSet<Item> values, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            definitions.put(c, new BeecraftingIngredient(values, count, predicate, recipeBookExample));
             return this;
         }
 
-        public Builder define(char c, Holder<Item> holder, int count) {
-            return define(c, HolderSet.direct(holder), count);
+        public Builder define(char c, Holder<Item> holder, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            return define(c, HolderSet.direct(holder), count, predicate, recipeBookExample);
         }
 
-        public Builder define(char c, ItemLike item, int count) {
-            return define(c, item.asItem().builtInRegistryHolder(), count);
+        public Builder define(char c, ItemLike item, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            return define(c, item.asItem().builtInRegistryHolder(), count, predicate, recipeBookExample);
         }
 
         public BeecraftingPattern build() {

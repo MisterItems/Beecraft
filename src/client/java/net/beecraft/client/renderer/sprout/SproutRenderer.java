@@ -31,8 +31,7 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
     public static final Identifier BORDER = Beecraft.id("textures/entity/sprout/border.png");
     public final EntityModel<SproutRenderState> model;
     private static final AABB BOUNDS = new AABB(new BlockPos(0, 0, 0)).inflate(8);
-
-
+    
     public SproutRenderer(EntityRendererProvider.Context context) {
         super(context);
         model = new SproutModel(context.bakeLayer(SproutModel.LAYER_LOCATION));

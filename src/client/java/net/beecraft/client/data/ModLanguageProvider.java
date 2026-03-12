@@ -8,6 +8,7 @@ import net.beecraft.entity.ModEntities;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneType;
+import net.beecraft.util.MoleType;
 import net.beecraft.util.RomanNumber;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
@@ -31,9 +32,11 @@ public class ModLanguageProvider extends FabricLanguageProvider {
     public void generateTranslations(HolderLookup.Provider provider, TranslationBuilder builder) {
         builder.add(ModEntities.BEE, "Bee");
         builder.add(ModEntities.SPROUT, "Sprout");
+        builder.add(ModEntities.MOLE, "Mole");
 
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
         builder.add(ModCreativeModeTabs.BEECRAFT_RUNES_KEY, "Beecraft Runes");
+        builder.add(ModCreativeModeTabs.BEECRAFT_MOLES_KEY, "Beecraft Moles");
 
         builder.add(ModBlocks.POLLEN_SINGLE, "Pollen");
         builder.add(ModBlocks.REDSTONE_LAYER, "Redstone Layer");
@@ -45,6 +48,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.BEECRAFTING_TABLE, "Beecrafting Table");
         builder.add(ModBlocks.RUNE_TABLE, "Rune Table");
         builder.add(ModBlocks.BLENDER, "Blender");
+        builder.add(ModBlocks.MOLEHILL, "Molehill");
 
         builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
         builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");
@@ -145,6 +149,15 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK1, "Mad Scientist Talisman MK1");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK2, "Mad Scientist Talisman MK2");
         builder.add(ModItems.MAD_SCIENTIST_TALISMAN_MK3, "Mad Scientist Talisman MK3");
+
+        builder.add(ModItems.GRASSLANDS_MOLE_TALISMAN, "Grasslands Mole Talisman");
+        builder.add(ModItems.BAMBOO_MOLE_TALISMAN, "Bamboo Mole Talisman");
+        builder.add(ModItems.MUSHROOM_MOLE_TALISMAN, "Mushroom Mole Talisman");
+        builder.add(ModItems.VOLCANIC_MOLE_TALISMAN, "Volcanic Mole Talisman");
+        builder.add(ModItems.HYPHAE_MOLE_TALISMAN, "Hyphae Mole Talisman");
+        builder.add(ModItems.ICY_MOLE_TALISMAN, "Icy Mole Talisman");
+        builder.add(ModItems.SPIKY_MOLE_TALISMAN, "Spiky Mole Talisman");
+        builder.add(ModItems.EQUINOX_MOLE_TALISMAN, "Equinox Mole Talisman");
 
         builder.add(ModItems.CONDENSED_FIFTY, "Condensed Fifty Honey");
         builder.add(ModItems.CONDENSED_ONE_THOUSAND, "Condensed One Thousand Honey");
@@ -261,6 +274,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CAYENNE_PEPPER, "Cayenne Pepper");
         builder.add(ModItems.HABANERO_PEPPER, "Habanero Pepper");
         builder.add(ModItems.SLIME_WAD, "Slime Wad");
+        builder.add(ModItems.MOLE_RESIDUE, "Mole Residue");
+        builder.add(ModItems.MOLE, "Mole");
 
         builder.add(ModItems.POMEGRANATE, "Pomegranate");
         builder.add(ModItems.PAPAYA, "Papaya");
@@ -433,6 +448,16 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, "Redstone Layer Effectivity Bonus");
         builder.add(ModAttributes.BOMB_ABILITY_BONUS, "Bomb Ability Bonus");
 
+        builder.add(moleType(MoleType.GRASSLANDS), "Grasslands");
+        builder.add(moleType(MoleType.BAMBOO), "Bamboo");
+        builder.add(moleType(MoleType.MUSHROOM), "Mushroom");
+        builder.add(moleType(MoleType.VOLCANIC), "Volcanic");
+        builder.add(moleType(MoleType.HYPHAE), "Hyphae");
+        builder.add(moleType(MoleType.ICY), "Icy");
+        builder.add(moleType(MoleType.SPIKY), "Spiky");
+        builder.add(moleType(MoleType.YIN), "Yin");
+        builder.add(moleType(MoleType.YANG), "Yang");
+
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }
 
@@ -443,5 +468,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
     public static String runeType(RuneType type) {
         return "runetype.beecraft." + type.getSerializedName() + ".name";
+    }
+
+    public static String moleType(MoleType moleType) {
+        return "beecraft.mole." + moleType.getSerializedName();
     }
 }

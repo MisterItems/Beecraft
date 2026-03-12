@@ -8,9 +8,11 @@ import net.beecraft.client.renderer.ModRenderPipelines;
 import net.beecraft.client.renderer.ModRenderTypes;
 import net.beecraft.client.renderer.bee.BeecraftBeeRenderer;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRenderer;
-import net.beecraft.client.renderer.honeyconverter.TokenBlockEntityRenderer;
+import net.beecraft.client.renderer.mole.MoleRenderer;
+import net.beecraft.client.renderer.mole.model.*;
 import net.beecraft.client.renderer.sprout.SproutModel;
 import net.beecraft.client.renderer.sprout.SproutRenderer;
+import net.beecraft.client.renderer.token.TokenBlockEntityRenderer;
 import net.beecraft.client.screen.*;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.menu.ModMenuType;
@@ -63,8 +65,17 @@ public class BeecraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer.HoneyConverterModel::createBodyLayer);
         EntityRenderers.register(ModEntities.SPROUT, SproutRenderer::new);
+        EntityRenderers.register(ModEntities.MOLE, MoleRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TOKEN, TokenBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer::new);
+
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.DEFAULT_MOLE, MoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.BAMBOO_MOLE, BamMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.MUSHROOM_MOLE, MushroomMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.VOLCANIC_MOLE, VolcanicMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HYPHAE_MOLE, HyphaeMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ICY_MOLE, IcyMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SPIKY_MOLE, SpikyMoleModel::createBodyLayer);
 
         initNetworking();
     }

@@ -21,7 +21,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.*;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.crafting.CraftingInput;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
@@ -80,7 +80,7 @@ public class BeecraftingMenu extends AbstractContainerMenu {
                                 Optional<BeecraftingIngredient> optional = pattern[x + craftingInput.width() * y];
                                 if (optional.isPresent()) {
                                     BeecraftingIngredient ingredient = optional.get();
-                                    if (itemStack.is(ingredient.values()))
+                                    if (itemStack.is(ingredient.values()) && (ingredient.predicate() == null || ingredient.predicate().test(itemStack)))
                                         craftSlots.removeItem(m, ingredient.count());
                                 }
                             }

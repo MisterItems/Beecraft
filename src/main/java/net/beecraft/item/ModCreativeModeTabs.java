@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.itemgroup.v1.FabricItemGroup;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -15,6 +16,22 @@ import net.minecraft.world.item.ItemStack;
 public class ModCreativeModeTabs {
     public static final ResourceKey<CreativeModeTab> BEECRAFT_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft"));
     public static final ResourceKey<CreativeModeTab> BEECRAFT_RUNES_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft_runes"));
+    public static final ResourceKey<CreativeModeTab> BEECRAFT_MOLES_KEY = ResourceKey.create(BuiltInRegistries.CREATIVE_MODE_TAB.key(), Beecraft.id("beecraft_moles"));
+
+    public static final CreativeModeTab BEECRAFT_MOLES = register(BEECRAFT_MOLES_KEY,
+            FabricItemGroup.builder()
+                    .icon(() -> new ItemStack(ModItems.MOLE))
+                    .displayItems((parameters, output) -> {
+                        for (MoleType moleType : MoleType.values())
+                            output.accept(moleType.createMoleItem());
+                        for (MoleType moleType : MoleType.values())
+                            output.accept(moleType.createResidueItem());
+                        for (MoleType moleType : MoleType.values())
+                            output.accept(MolehillBlock.itemStack(new ItemStack(ModItems.MOLEHILL), moleType));
+                    })
+                    .title(Component.translatable("itemGroup.beecraft.beecraft_moles"))
+                    .build()
+    );
 
     public static final CreativeModeTab BEECRAFT_RUNES = register(BEECRAFT_RUNES_KEY,
             FabricItemGroup.builder()
@@ -145,6 +162,15 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.MAD_SCIENTIST_TALISMAN_MK1);
                         output.accept(ModItems.MAD_SCIENTIST_TALISMAN_MK2);
                         output.accept(ModItems.MAD_SCIENTIST_TALISMAN_MK3);
+
+                        output.accept(ModItems.GRASSLANDS_MOLE_TALISMAN);
+                        output.accept(ModItems.BAMBOO_MOLE_TALISMAN);
+                        output.accept(ModItems.MUSHROOM_MOLE_TALISMAN);
+                        output.accept(ModItems.VOLCANIC_MOLE_TALISMAN);
+                        output.accept(ModItems.HYPHAE_MOLE_TALISMAN);
+                        output.accept(ModItems.ICY_MOLE_TALISMAN);
+                        output.accept(ModItems.SPIKY_MOLE_TALISMAN);
+                        output.accept(ModItems.EQUINOX_MOLE_TALISMAN);
 
                         output.accept(ModItems.CONDENSED_FIFTY);
                         output.accept(ModItems.CONDENSED_ONE_THOUSAND);

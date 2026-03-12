@@ -14,6 +14,7 @@ import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.item.custom.*;
 import net.beecraft.mixingainsboro.ModItemAttributeEntry;
 import net.beecraft.util.ItemUtils;
+import net.beecraft.util.MoleType;
 import net.minecraft.advancements.criterion.BlockPredicate;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -59,6 +60,7 @@ public class ModItems {
     public static final Item BEECRAFTING_RECIPE_BOOK = registerBlock(ModBlocks.BEECRAFTING_RECIPE_BOOK);
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
     public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
+    public static final Item MOLEHILL = registerBlock(ModBlocks.MOLEHILL, (block, properties) -> new PropertyDescriptionItem<>(block, properties, MolehillBlock.TYPE));
 
 
     //TOOLS
@@ -917,6 +919,178 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
+    public static final Item GRASSLANDS_MOLE_TALISMAN = registerItem("grasslands_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of grasslands moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 30% more overall pollen.",
+                            "§7Also gives you a 3% chance to trigger tool",
+                            "§7breaking twice."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("grass_lands_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.3, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item BAMBOO_MOLE_TALISMAN = registerItem("bamboo_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of bamboo moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 50% more overall pollen.",
+                            "§7Also gives you a 6% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7Additionally gives 25% more green pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("bamboo_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.06, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item MUSHROOM_MOLE_TALISMAN = registerItem("mushroom_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of mushroom moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 85% more overall pollen.",
+                            "§7Also gives you a 9% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7Additionally gives 25% more green pollen.",
+                            "§7Additionally gives 25% more purple pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("mushroom_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.09, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item VOLCANIC_MOLE_TALISMAN = registerItem("volcanic_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of volcanic moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 105% more overall pollen.",
+                            "§7Also gives you a 12% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 10% more commonly.",
+                            "§7Additionally gives 25% more green pollen.",
+                            "§7Additionally gives 25% more purple pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("volcanic_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1.05, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.12, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item HYPHAE_MOLE_TALISMAN = registerItem("hyphae_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of hyphae moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 125% more overall pollen.",
+                            "§7Also gives you a 15% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 17% more commonly.",
+                            "§7Additionally gives 25% more green pollen.",
+                            "§7Additionally gives 25% more purple pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("hyphae_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.15, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.17, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item ICY_MOLE_TALISMAN = registerItem("icy_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of icy moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 185% more overall pollen.",
+                            "§7Also gives you a 18% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 26% more commonly.",
+                            "§7Additionally gives 25% more green pollen.",
+                            "§7Additionally gives 25% more purple pollen.",
+                            "§7Additionally gives 25% more blue pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("icy_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1.85, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.18, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.26, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item SPIKY_MOLE_TALISMAN = registerItem("spiky_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of spiky moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 245% more overall pollen.",
+                            "§7Also gives you a 21% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 38% more commonly.",
+                            "§7Additionally gives 45% more green pollen.",
+                            "§7Additionally gives 45% more purple pollen.",
+                            "§7Additionally gives 45% more blue pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("spiky_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 2.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.21, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.38, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item EQUINOX_MOLE_TALISMAN = registerItem("equinox_mole_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7A dirty talisman with the scent of yin yang moles.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans, §cbut not with",
+                            "§cother mole talismans",
+                            "",
+                            "§7Grants you 400% more overall pollen.",
+                            "§7Also gives you a 30% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 50% more commonly.",
+                            "§7Additionally gives 45% more green pollen.",
+                            "§7Additionally gives 45% more purple pollen.",
+                            "§7Additionally gives 45% more blue pollen.",
+                            "§7Additionally gives 45% more red pollen."
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("equinox_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 4.0, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.30, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.50, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
     public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
             List.of("§7Worth 50 honey when used for crafting.")));
     public static final Item CONDENSED_ONE_THOUSAND = registerItem("condensed_one_thousand_honey", properties -> new DescriptionItem(properties,
@@ -1638,6 +1812,14 @@ public class ModItems {
             List.of("§7A habanero pepper, gotten in the Obsidian Spikes Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
+    public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new MoleNamedItem(properties,
+            List.of(
+                    "§7Extracted mole essence.",
+                    "It's pointing to the local blackstone structure.",
+                    "(look at its little pointy finger)"
+            )), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
+    public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
+            List.of("§7He's just a mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
 
     public static final Item POMEGRANATE = registerItem("pomegranate", properties -> new DescriptionItem(properties,
             List.of("§7A pomegranate, a rare fruit that can be obtained in",

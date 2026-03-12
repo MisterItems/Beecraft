@@ -8,9 +8,10 @@ import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
-import org.jspecify.annotations.Nullable;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.function.Function;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
 
 public record BeecraftingRecipe(BeecraftingPattern pattern, Supplier<ItemStack> result, @Nullable Function<SoundContext, ClientboundSoundPacket> craftSound) {
@@ -41,17 +42,32 @@ public record BeecraftingRecipe(BeecraftingPattern pattern, Supplier<ItemStack> 
         }
 
         public Builder define(char c, HolderSet<Item> values, int count) {
-            patternBuilder.define(c, values, count);
+            define(c, values, count, null, null);
             return this;
         }
 
         public Builder define(char c, Holder<Item> holder, int count) {
-            patternBuilder.define(c, holder, count);
+            define(c, holder, count, null, null);
             return this;
         }
 
         public Builder define(char c, ItemLike item, int count) {
-            patternBuilder.define(c, item, count);
+            define(c, item, count, null, null);
+            return this;
+        }
+
+        public Builder define(char c, HolderSet<Item> values, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            patternBuilder.define(c, values, count, predicate, recipeBookExample);
+            return this;
+        }
+
+        public Builder define(char c, Holder<Item> holder, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            patternBuilder.define(c, holder, count, predicate, recipeBookExample);
+            return this;
+        }
+
+        public Builder define(char c, ItemLike item, int count, @Nullable Predicate<ItemStack> predicate, @Nullable ItemStack recipeBookExample) {
+            patternBuilder.define(c, item, count, predicate, recipeBookExample);
             return this;
         }
 

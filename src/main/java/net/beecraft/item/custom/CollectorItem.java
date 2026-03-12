@@ -82,7 +82,8 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                 ModBlocks.POLLEN_QUADRUPLE,
                 ModBlocks.POLLEN_QUINTUPLE,
                 ModBlocks.SLIME_LAYER,
-                ModBlocks.SEEDLING
+                ModBlocks.SEEDLING,
+                ModBlocks.MOLEHILL
         ).build()).build());
 
         return properties

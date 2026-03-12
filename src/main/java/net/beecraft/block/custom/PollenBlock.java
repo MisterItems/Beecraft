@@ -275,8 +275,8 @@ public class PollenBlock extends Block {
         //THE FRUITS
         float fruitChance = 0.02F;
         float rareFruitChance = 0.0005F;
-        float addFruitChance = (float) (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
-        float addRareFruitChance = (float) (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
+        float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+        float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
 
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);

@@ -21,9 +21,9 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.util.Mth;
 import net.minecraft.util.Unit;
 import net.minecraft.world.phys.Vec3;
+import org.jetbrains.annotations.Nullable;
 import org.joml.Matrix4f;
 import org.joml.Vector3f;
-import org.jspecify.annotations.Nullable;
 
 @Environment(EnvType.CLIENT)
 public final class HoneyConverterBlockEntityRenderer implements BlockEntityRenderer<HoneyConverterBlockEntity, HoneyConverterRenderState> {

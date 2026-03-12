@@ -10,6 +10,7 @@ import net.beecraft.crafting.BlenderRecipes;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.entity.ModEntityDataSerializers;
+import net.beecraft.entity.custom.mole.Mole;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
@@ -54,6 +55,7 @@ public class Beecraft implements ModInitializer {
         BeecraftingRecipes.init();
         BlenderRecipes.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
+        FabricDefaultAttributeRegistry.register(ModEntities.MOLE, Mole.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {
             BeecraftCommands.register(dispatcher, buildContext);
             TradeCommand.register(dispatcher);

@@ -4,10 +4,12 @@ import net.beecraft.Beecraft;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
+import net.beecraft.client.renderer.mole.item.MoleSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
 import net.beecraft.item.component.ModComponents;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -53,6 +55,8 @@ public class ModModelProvider extends FabricModelProvider {
         createHoneyConverter(generator, ModBlocks.HONEY_CONVERTER, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
         createHoneyAtm(generator, ModBlocks.HONEY_ATM, Blocks.QUARTZ_BRICKS);
         createBlender(generator, ModBlocks.BLENDER, Blocks.QUARTZ_BRICKS);
+
+        createMolehill(generator, ModBlocks.MOLEHILL);
 
         createBeecraftingRecipeBookBlock(generator, ModBlocks.BEECRAFTING_RECIPE_BOOK, TextureMapping.getBlockTexture(Blocks.BEE_NEST, "_side"));
 
@@ -144,6 +148,15 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MAD_SCIENTIST_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.GRASSLANDS_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BAMBOO_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MUSHROOM_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.VOLCANIC_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.HYPHAE_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ICY_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SPIKY_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.EQUINOX_MOLE_TALISMAN, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POLLEN_HELMET, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_CHESTPLATE, ModelTemplates.FLAT_ITEM);
@@ -334,6 +347,14 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHARM, ModelTemplates.FLAT_HANDHELD_ITEM);
 
         createRuneItem(generator, ModItems.RUNE);
+        createMole(generator, ModItems.MOLE);
+        createMoleResidue(generator, ModItems.MOLE_RESIDUE);
+    }
+
+    private static void createMole(ItemModelGenerators generator, Item moleItem) {
+        Identifier modelLocation = ModModelTemplates.MOLE.create(moleItem, new TextureMapping(), generator.modelOutput);
+        ItemModel.Unbaked unbaked = ItemModelUtils.specialModel(modelLocation, new MoleSpecialRenderer.Unbaked());
+        generator.itemModelOutput.accept(moleItem, unbaked);
     }
 
     private void createHoneyConverter(BlockModelGenerators generator, Block block, Identifier particle) {
@@ -449,6 +470,33 @@ public class ModModelProvider extends FabricModelProvider {
         generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(PollenBlock.TYPE.getName()), defaultModel, list));
     }
 
+    private void createMolehill(BlockModelGenerators generator, Block block) {
+        generator.blockStateOutput.accept(
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(MolehillBlock.TYPE, MolehillBlock.STAGE)
+                        .generate((type, stage) -> {
+                            TextureMapping textureMapping = new TextureMapping().put(TextureSlot.TEXTURE, type.molehillTexture);
+                            Identifier resourceLocation = (switch (stage) {
+                                case FRESH -> ModModelTemplates.MOLEHILL_FRESH;
+                                case DISAPPEARING -> ModModelTemplates.MOLEHILL_DISAPPEARING;
+                            }).createWithSuffix(block, "_" + type.getSerializedName() + "_" + stage.getSerializedName(), textureMapping, generator.modelOutput);
+                            return BlockModelGenerators.plainVariant(resourceLocation);
+                        })
+                ));
+        createMolehillItem(generator, block);
+    }
+
+    private void createMolehillItem(BlockModelGenerators generator, Block block) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(block, "_" + MoleType.GRASSLANDS.getSerializedName() + "_" + MolehillStage.FRESH.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<String>> list = new ArrayList<>();
+        for (MoleType type : MolehillBlock.TYPE.getPossibleValues()) {
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                    ModelLocationUtils.getModelLocation(block, "_" + type.getSerializedName() + "_" + MolehillStage.FRESH.getSerializedName())
+            );
+            list.add(new SelectItemModel.SwitchCase<>(List.of(MolehillBlock.TYPE.getName(type)), unbaked));
+        }
+        generator.itemModelOutput.accept(block.asItem(), ItemModelUtils.select(new ItemBlockState(MolehillBlock.TYPE.getName()), defaultModel, list));
+    }
+
     private void createRuneItem(ItemModelGenerators generator, Item item) {
         ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + RuneType.TRIGGERING.getSerializedName()));
         ArrayList<SelectItemModel.SwitchCase<RuneEntry>> list = new ArrayList<>();
@@ -462,6 +510,19 @@ public class ModModelProvider extends FabricModelProvider {
             }
         }
         generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.RUNE_ENTRY), defaultModel, list));
+    }
+
+    private void createMoleResidue(ItemModelGenerators generator, Item item) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + MoleType.GRASSLANDS.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<MoleType>> list = new ArrayList<>();
+        for (MoleType moleType : MoleType.values()) {
+            Identifier location = ModelLocationUtils.getModelLocation(item, "_" + moleType.getSerializedName());
+            ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(location, TextureMapping.layer0(location), generator.modelOutput));
+
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(location);
+            list.add(new SelectItemModel.SwitchCase<>(List.of(moleType), unbaked));
+        }
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.MOLE_TYPE), defaultModel, list));
     }
 
     private void createSlimeLayer(BlockModelGenerators generator) {

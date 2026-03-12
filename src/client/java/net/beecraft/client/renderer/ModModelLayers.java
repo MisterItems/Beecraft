@@ -8,7 +8,13 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 public class ModModelLayers {
     public static final ParaphernaliaModelSet<ModelLayerLocation> PLAYER_PARAPHERNALIA = registerParaphernaliaSet("player");
     public static final ModelLayerLocation HONEY_CONVERTER = register("honey_converter");
-//    public static final ParaphernaliaModelSet<ModelLayerLocation> PLAYER_SLIM_PARAPHERNALIA = registerParaphernaliaSet("player_slim");
+    public static final ModelLayerLocation DEFAULT_MOLE = register("mole");
+    public static final ModelLayerLocation BAMBOO_MOLE = register("bamboo_mole");
+    public static final ModelLayerLocation MUSHROOM_MOLE = register("mushroom_mole");
+    public static final ModelLayerLocation VOLCANIC_MOLE = register("volcanic_mole");
+    public static final ModelLayerLocation HYPHAE_MOLE = register("hyphae_mole");
+    public static final ModelLayerLocation ICY_MOLE = register("icy_mole");
+    public static final ModelLayerLocation SPIKY_MOLE = register("spiky_mole");
 
     private static ModelLayerLocation register(String path) {
         return register(path, "main");

@@ -17,6 +17,7 @@
     "LayerDefinitionsMixin",
     "MultiPlayerGameModeMixin",
     "ParticleEngineMixin",
+    "PlayerTabOverlayMixin",
     "SlotWrapperMixin",
     "SpecialModelRenderersMixin",
     "TitleScreenMixin"

@@ -2,6 +2,7 @@ package net.beecraft.entity;
 
 import net.beecraft.Beecraft;
 import net.beecraft.util.ModCodecs;
+import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.object.builder.v1.entity.FabricTrackedDataRegistry;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -28,11 +29,13 @@ public class ModEntityDataSerializers {
         }
     });
     public static final EntityDataSerializer<SproutRarity> SPROUT_RARITY = EntityDataSerializer.forValueType(SproutRarity.STREAM_CODEC);
+    public static final EntityDataSerializer<MoleType> MOLE_TYPE = EntityDataSerializer.forValueType(MoleType.STREAM_CODEC);
 
     public static void init() {
         FabricTrackedDataRegistry.register(Beecraft.id("simple_container"), SIMPLE_CONTAINER);
         FabricTrackedDataRegistry.register(Beecraft.id("bee_type"), BEE_TYPE);
         FabricTrackedDataRegistry.register(Beecraft.id("boolean_array"), BOOLEAN_ARRAY);
         FabricTrackedDataRegistry.register(Beecraft.id("sprout_rarity"), SPROUT_RARITY);
+        FabricTrackedDataRegistry.register(Beecraft.id("mole_type"), MOLE_TYPE);
     }
 }

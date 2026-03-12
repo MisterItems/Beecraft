@@ -8,6 +8,7 @@
     "DamageSourcesMixin",
     "DataComponentsMixin",
     "DataFixersMixin",
+    "DerivedLevelDataMixin",
     "InventoryMenuMixin",
     "InventoryMixin",
     "ItemAttributeModifiersDisplayDefaultMixin",
@@ -21,8 +22,10 @@
     "PlayerEquipmentFixMixin",
     "PlayerListMixin",
     "PlayerMixin",
+    "PrimaryLevelDataMixin",
     "ServerEntityMixin",
     "ServerGamePacketListenerImplMixin",
+    "ServerLevelMixin",
     "ServerPlayerGameModeMixin",
     "ServerPlayerMixin",
     "V4290Mixin"
