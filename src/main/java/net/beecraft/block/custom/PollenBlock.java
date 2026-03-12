@@ -274,9 +274,9 @@ public class PollenBlock extends Block {
 
         //THE FRUITS
         float fruitChance = 0.02F;
-        float rareFruitChance = 0.0002F;
-        float addFruitChance = (float) (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
-        float addRareFruitChance = (float) (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
+        float rareFruitChance = 0.0005F;
+        float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+        float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
 
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
@@ -289,7 +289,7 @@ public class PollenBlock extends Block {
         addFruitChance -= 0.1F * coagexchangeLevel;
 
         fruitChance += 0.02F * addFruitChance;
-        rareFruitChance += 0.0002F * addRareFruitChance;
+        rareFruitChance += 0.0005F * addRareFruitChance;
 
         // tags
         Set<String> tags = player.getTags();
@@ -406,18 +406,6 @@ public class PollenBlock extends Block {
         serverLevel.setBlock(blockPos, blockState.setValue(heightProperty, height), Block.UPDATE_ALL);
         if (height < heightProperty.max)
             serverLevel.scheduleTick(blockPos, this, getDelay(blockState, blockPos, serverLevel));
-        BlockState above = serverLevel.getBlockState(blockPos.above(3));
-        if (above.is(ModBlocks.REDSTONE_LAYER)) {
-            RedstoneType type = above.getValue(RedstoneLayerBlock.TYPE);
-            if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE)
-                serverLevel.sendParticles(ModParticles.REDSTONE,
-                        blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
-                        10, 0.25, 0, 0.25, 1);
-            if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC)
-                serverLevel.sendParticles(ModParticles.ELECTRIC,
-                        blockPos.getX() + 0.5, blockPos.getY(), blockPos.getZ() + 0.5,
-                        10, 0.25, 0, 0.25, 1);
-        }
     }
 
     public static int getDelay(BlockState blockState, BlockPos blockPos, Level level) {
@@ -426,27 +414,11 @@ public class PollenBlock extends Block {
             case RED -> 160;
             default -> 80;
         };
-        BlockState redstoneState = level.getBlockState(blockPos.above(3));
         if (level.isRaining())
             ticks /= 2;
-        if (redstoneState.is(ModBlocks.REDSTONE_LAYER)) {
+        BlockState redstoneState = level.getBlockState(blockPos.above(3));
+        if (redstoneState.is(ModBlocks.REDSTONE_LAYER))
             ticks /= 2;
-            BlockPos above = blockPos.above();
-            RedstoneType type = redstoneState.getValue(RedstoneLayerBlock.TYPE);
-            if (type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC) {
-                ticks /= 2;
-                if (level instanceof ServerLevel serverLevel)
-                    serverLevel.sendParticles(ModParticles.ELECTRIC,
-                            above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                            10, 0.25, 0, 0.25, 1);
-            }
-            if (type == RedstoneType.REDSTONE || type == RedstoneType.CRYSTAL_REDSTONE) {
-                if (level instanceof ServerLevel serverLevel)
-                    serverLevel.sendParticles(ModParticles.REDSTONE,
-                            above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-                            10, 0.25, 0, 0.25, 1);
-            }
-        }
         return ticks;
     }
 

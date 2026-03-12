@@ -230,6 +230,17 @@ public class BeecraftingRecipes {
             .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
+    public static final BeecraftingRecipe TREACHEROUS_TONIC = register("treacherous_tonic", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.TREACHEROUS_TONIC))
+            .define('d', ModItems.DASTARDLY_DAIQUIRI, 3)
+            .define('f', ModItems.FROZEN_FEMUR, 16)
+            .define('r', ModItems.RAINBOW_SMOOTHIE, 8)
+            .pattern("d")
+            .pattern("f")
+            .pattern("r")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
 
     // SHOP 2
     public static final BeecraftingRecipe SHEARS = register("shears", BeecraftingRecipe.builder(
@@ -618,9 +629,11 @@ public class BeecraftingRecipes {
             .define('p', ModItems.PLATINUM_INGOT, 64)
             .define('F', ModItems.CONDENSED_ONE_MILLION, 25)
             .define('s', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 64)
+            .define('j', ModItems.PAPAYA_JAM, 2)
+            .define('J', ModItems.DRAGONFRUIT_JAM, 2)
             .pattern("sss")
             .pattern("sFs")
-            .pattern(" p ")
+            .pattern("jpJ")
             .build()
     );
     public static final BeecraftingRecipe REDSTONE_DOOHICKEY = register("redstone_doohickey", BeecraftingRecipe.builder(

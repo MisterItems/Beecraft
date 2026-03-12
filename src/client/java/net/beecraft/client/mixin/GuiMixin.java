@@ -23,6 +23,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Gui.class)
 public abstract class GuiMixin {
+    @Unique
     private static final Identifier HONEY_RESERVE_BG = Beecraft.id("textures/gui/sprites/honey_reserve_bg.png");
 
     @Shadow
@@ -43,7 +44,7 @@ public abstract class GuiMixin {
             Profiler.get().push("honeyOverlay");
 
             float scale = 2.5f;
-            int bgX = (int)(guiGraphics.guiWidth() / 2.0f), bgY = 0, bgFromX = 0, bgFromY = 0, bgToX = 64, bgToY = 9;
+            int bgX = (int) (guiGraphics.guiWidth() / 2.0f), bgY = 0, bgFromX = 0, bgFromY = 0, bgToX = 64, bgToY = 9;
             guiGraphics.pose().pushMatrix();
             guiGraphics.pose().translate(bgX - (bgToX * scale / 2.0f), bgY);
             guiGraphics.pose().scale(scale);

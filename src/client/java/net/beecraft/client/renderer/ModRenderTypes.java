@@ -8,6 +8,16 @@ import net.minecraft.util.Util;
 import java.util.function.Function;
 
 public class ModRenderTypes {
+    public static final Function<Identifier, RenderType> BOOM = Util.memoize(
+            identifier -> {
+                RenderSetup renderSetup = RenderSetup.builder(ModRenderPipelines.BOOM)
+                        .withTexture("Sampler0", identifier)
+                        .sortOnUpload()
+                        .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+                        .createRenderSetup();
+                return RenderType.create("beecraft:boom", renderSetup);
+            }
+    );
     public static final Function<Identifier, RenderType> QUASAR = Util.memoize(
             identifier -> {
                 RenderSetup renderSetup = RenderSetup.builder(ModRenderPipelines.QUASAR)

@@ -53,6 +53,9 @@ public class ModConsumables {
     public static final Consumable ZENITH_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.ZENITH_MIX, 30000, 0), 1F))
             .build();
+    public static final Consumable TREACHEROUS_TONIC = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.TREACHEROUS_TONIC, 18000, 0), 1F))
+            .build();
     public static final Consumable JOLO_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.JOLO_MIX, 12000, 0), 1F))
             .build();

@@ -3,7 +3,7 @@ package net.beecraft.block;
 public enum BreakSource {
     DEFAULT,
     REPEATER,
-    BOMB,
+    BOMB(false),
     TOOL(false),
     TOOL_CAN_BREAK_YELLOW,
     TOKEN,

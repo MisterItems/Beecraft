@@ -8,19 +8,32 @@ import net.beecraft.Beecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 
 public class ModRenderPipelines {
+    public static final RenderPipeline BOOM = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
+                    .withLocation(Beecraft.id("pipeline/boom"))
+                    .withVertexShader("core/position_tex_color")
+                    .withFragmentShader("core/position_tex_color")
+                    .withSampler("Sampler0")
+                    .withBlend(BlendFunction.OVERLAY)
+                    .withCull(false)
+                    .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
+                    .withDepthBias(-1.0F, -10.0F)
+                    .build()
+    );
+
     public static final RenderPipeline QUASAR = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
-                    .withLocation(Beecraft.id("pipeline/sprout_border"))
+                    .withLocation(Beecraft.id("pipeline/quasar"))
                     .withVertexShader(Beecraft.id("sprout_border"))
                     .withFragmentShader(Beecraft.id("sprout_border"))
                     .withSampler("Sampler0")
                     .withBlend(BlendFunction.OVERLAY)
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
-                    .withDepthBias(-3.0F, -3.0F)
+                    .withDepthBias(-1.0F, -10.0F)
                     .build()
     );
-    
+
     public static final RenderPipeline SPROUT_BORDER = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                     .withLocation(Beecraft.id("pipeline/sprout_border"))
@@ -30,7 +43,7 @@ public class ModRenderPipelines {
                     .withBlend(BlendFunction.TRANSLUCENT)
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
-                    .withDepthBias(-3.0F, -3.0F)
+                    .withDepthBias(-1.0F, -10.0F)
                     .build()
     );
 
