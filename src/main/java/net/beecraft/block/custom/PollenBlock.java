@@ -360,7 +360,7 @@ public class PollenBlock extends Block {
                     case "4", "5", "6" -> rareFruit = new ItemStack(ModItems.PAPAYA, 1);
                     case "7", "8", "9" -> rareFruit = new ItemStack(ModItems.DRAGONFRUIT, 1);
                     case "10", "11", "12" -> rareFruit = new ItemStack(ModItems.STARFRUIT, 1);
-                    case "13", "14", "15" -> rareFruit = new ItemStack(ModItems.RAMBUTAN, 1);
+                    case "13", "14", "15", "16" -> rareFruit = new ItemStack(ModItems.RAMBUTAN, 1);
                     case "17", "18" -> rareFruit = new ItemStack(ModItems.DURIAN, 1);
                 }
                 popPlayerboundResource(level, blockPos, rareFruit, player);

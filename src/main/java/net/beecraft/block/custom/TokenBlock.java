@@ -93,13 +93,13 @@ public class TokenBlock extends BaseEntityBlock {
                 if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
 
                 if (i >= 1) {
-                    ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
+                    ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 2, level.random.nextLong());
                     serverPlayer.connection.send(sound);
                 }
             }
             if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
                 for (int r = 0; r < redstoneTokenBonus; r++) {
-                    ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
+                    ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_SHOOT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 1, level.random.nextLong());
                     serverPlayer.connection.send(overclockedSoundPacket);
 
                     tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
