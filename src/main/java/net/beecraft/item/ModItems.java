@@ -920,7 +920,7 @@ public class ModItems {
                     ))));
 
     public static final Item GRASSLANDS_MOLE_TALISMAN = registerItem("grasslands_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of grasslands moles.",
+                    List.of("§7A dirty talisman with the scent of grasslands moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -936,7 +936,7 @@ public class ModItems {
                     ))));
 
     public static final Item BAMBOO_MOLE_TALISMAN = registerItem("bamboo_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of bamboo moles.",
+                    List.of("§7A dirty talisman with the scent of bamboo moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -954,7 +954,7 @@ public class ModItems {
                     ))));
 
     public static final Item MUSHROOM_MOLE_TALISMAN = registerItem("mushroom_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of mushroom moles.",
+                    List.of("§7A dirty talisman with the scent of mushroom moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -974,7 +974,7 @@ public class ModItems {
                     ))));
 
     public static final Item VOLCANIC_MOLE_TALISMAN = registerItem("volcanic_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of volcanic moles.",
+                    List.of("§7A dirty talisman with the scent of volcanic moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -996,7 +996,7 @@ public class ModItems {
                     ))));
 
     public static final Item HYPHAE_MOLE_TALISMAN = registerItem("hyphae_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of hyphae moles.",
+                    List.of("§7A dirty talisman with the scent of hyphae moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -1018,7 +1018,7 @@ public class ModItems {
                     ))));
 
     public static final Item ICY_MOLE_TALISMAN = registerItem("icy_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of icy moles.",
+                    List.of("§7A dirty talisman with the scent of icy moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -1042,7 +1042,7 @@ public class ModItems {
                     ))));
 
     public static final Item SPIKY_MOLE_TALISMAN = registerItem("spiky_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of spiky moles.",
+                    List.of("§7A dirty talisman with the scent of spiky moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -1066,7 +1066,7 @@ public class ModItems {
                     ))));
 
     public static final Item EQUINOX_MOLE_TALISMAN = registerItem("equinox_mole_talisman", properties -> new DescriptionItem(properties,
-                    List.of("§7A dirty talisman with the stench of yin yang moles.",
+                    List.of("§7A dirty talisman with the scent of yin yang moles.",
                             "§7Grants boosts when inside your inventory.",
                             "§2Boosts stack with other talismans, §cbut not with",
                             "§cother mole talismans",
@@ -1812,7 +1812,11 @@ public class ModItems {
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
     public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new MoleNamedItem(properties,
-            List.of("§7Extracted mole essence.")), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
+            List.of(
+                    "§7Extracted mole essence.",
+                    "It's pointing to the local blackstone structure.",
+                    "(look at its little pointy finger)"
+            )), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
     public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
             List.of("§7He's just a mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
 
