@@ -607,7 +607,7 @@ public class ModItems {
                             "§7Also gives a small 1% chance to double token pickups."
                     )),
             new Item.Properties().stacksTo(1)
-                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.01, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.01, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -620,7 +620,7 @@ public class ModItems {
                             "§7Also gives a small 2% chance to double token pickups."
                     )),
             new Item.Properties().stacksTo(1)
-                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.02, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.02, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -633,7 +633,7 @@ public class ModItems {
                             "§7Also gives a small 3% chance to double token pickups."
                     )),
             new Item.Properties().stacksTo(1)
-                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.03, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.03, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -646,7 +646,7 @@ public class ModItems {
                             "§7Also gives a small 4% chance to double token pickups."
                     )),
             new Item.Properties().stacksTo(1)
-                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.04, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.04, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -659,7 +659,7 @@ public class ModItems {
                             "§7Also gives a small 5% chance to double token pickups."
                     )),
             new Item.Properties().stacksTo(1)
-                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(Beecraft.id("ultimate_talisman")), List.of(
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("well_fed_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.05, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE)
                     ))));
@@ -1739,7 +1739,7 @@ public class ModItems {
             List.of("§2EVENT",
                     "§7Doesn't spawn any tokens, but whenever this bee",
                     "§7collects, it grows the flowers around the collection spot",
-                    "§7in a 5x5 area by quite a lot.",
+                    "§7in a circular area by quite a lot.",
                     "§7This bee collects extremely fast!")));
     public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT",
@@ -1825,8 +1825,8 @@ public class ModItems {
     public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new MoleNamedItem(properties,
             List.of(
                     "§7Extracted mole essence.",
-                    "It's pointing to the local blackstone structure.",
-                    "(look at its little pointy finger)"
+                    "§7It's pointing to the local blackstone structure.",
+                    "§7(look at its little pointy finger)"
             )), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
     public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
                     List.of("§7He's just mole.",
@@ -1850,7 +1850,7 @@ public class ModItems {
                     "§7the Multi-Hyphae, Pale Garden, Tundra and Ice Spikes Fields.")));
     public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
             List.of("§7A durian, a rare fruit that can be obtained in",
-                    "§7the Desert and Red Desert Fields.")));
+                    "§7the Desert, Red Desert, Salt Spikes and Obsidian Spikes Fields.")));
 
     public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some oak apple jam, made from 64 oak apples.")));

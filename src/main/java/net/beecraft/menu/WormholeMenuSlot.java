@@ -13,6 +13,12 @@ public class WormholeMenuSlot extends Slot {
     }
 
     @Override
+    public void set(ItemStack stack) {
+        super.set(stack);
+        menu.saveWormhole();
+    }
+
+    @Override
     public boolean mayPlace(ItemStack itemStack) {
         return this.menu.mayPlace(itemStack);
     }

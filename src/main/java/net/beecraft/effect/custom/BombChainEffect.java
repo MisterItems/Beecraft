@@ -1,5 +1,6 @@
 package net.beecraft.effect.custom;
 
+import net.beecraft.block.BreakSource;
 import net.beecraft.block.TokenType;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.item.custom.CollectorItem;
@@ -78,7 +79,7 @@ public class BombChainEffect extends MobEffect {
                 BlockPos offset = destroyPos.pos();
                 int layers = destroyPos.layers();
                 cursor.setWithOffset(pos, offset);
-                for (int i = 0; i < layers; i++) CollectorItem.breakPollen(serverLevel, player, cursor);
+                for (int i = 0; i < layers; i++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
                 serverLevel.sendParticles(ModParticles.BOOM,
                         pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5,
                         1, 0, 0, 0, 1);

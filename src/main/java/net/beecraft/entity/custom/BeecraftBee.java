@@ -66,13 +66,13 @@ public class BeecraftBee extends Bee implements OwnableEntity {
     }
 
     public static final PollenModification[] MONSOON_PATTERN = PatternUtils.readModificationPattern(new BlockPos(3, 0, 3),
-            " | |3|4|3| | ",
-            " |4|5|6|5|4| ",
-            "3|5|6|7|6|5|3",
-            "4|6|7|7|7|6|4",
-            "3|5|6|7|6|5|3",
-            " |4|5|6|5|4| ",
-            " | |3|4|3| | "
+            " | |50|50|50| | ",
+            " |50|75|75|75|50| ",
+            "50|75|75|100|75|75|50",
+            "50|75|100|100|100|75|50",
+            "50|75|75|100|75|75|50",
+            " |50|75|75|75|50| ",
+            " | |50|50|50| | "
     );
 
     @Override
@@ -149,15 +149,19 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                             } else if (type == BeeType.MONSOON) {
-//                                TokenType.growFlowers(serverLevel, blow);
                                 BlockPos.MutableBlockPos cursor = blow.mutable();
                                 for (PollenModification modification : MONSOON_PATTERN) {
                                     BlockPos offset = modification.pos();
-                                    int layers = modification.layers();
+                                    int percent = modification.layers();
                                     cursor.setWithOffset(blow, offset);
                                     BlockState state = level().getBlockState(cursor);
-                                    if (state.getBlock() instanceof PollenBlock pollenBlock)
-                                        level().setBlock(cursor, state.setValue(pollenBlock.heightProperty, Math.min(state.getValue(pollenBlock.heightProperty) + layers, pollenBlock.heightProperty.max)), 2);
+                                    if (state.getBlock() instanceof PollenBlock pollenBlock) {
+                                        float scaledPercent = percent * 0.01F;
+                                        int height = state.getValue(pollenBlock.heightProperty);
+                                        int maxHeight = pollenBlock.heightProperty.max;
+                                        int newHeight = Math.min(height + (int) (maxHeight * scaledPercent), maxHeight);
+                                        level().setBlock(cursor, state.setValue(pollenBlock.heightProperty, newHeight), 2);
+                                    }
                                 }
                             }
                             if (random.nextFloat() < type.tokenChance) {
