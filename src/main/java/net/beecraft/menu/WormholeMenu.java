@@ -51,6 +51,10 @@ public class WormholeMenu extends ChestMenu {
     @Override
     public void removed(Player player) {
         super.removed(player);
+        saveWormhole();
+    }
+
+    public void saveWormhole() {
         if (itemStack != null) itemStack.set(DataComponents.CONTAINER, ItemContainerContents.fromItems(((SimpleContainer) getContainer()).items));
     }
 
