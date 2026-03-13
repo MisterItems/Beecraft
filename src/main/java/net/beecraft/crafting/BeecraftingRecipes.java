@@ -823,10 +823,13 @@ public class BeecraftingRecipes {
     );
     public static final BeecraftingRecipe OBSIDIAN_KEY = register("obsidian_key", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.OBSIDIAN_KEY))
-            .define('c', ModItems.CAYENNE_PEPPER_JAM, 64)
+            .define('j', ModItems.CAYENNE_PEPPER_JAM, 64)
+            .define('p', ModItems.RED_POWDER, 32)
             .define('k', ModItems.SALTY_KEY, 1)
-            .pattern("c")
-            .pattern("k")
+            .define('r', ModItems.RARIUM_HYPERMIX, 1)
+            .pattern(" pr")
+            .pattern("jkp")
+            .pattern("jj ")
             .build()
     );
     public static final BeecraftingRecipe SALSA = register("salsa", BeecraftingRecipe.builder(

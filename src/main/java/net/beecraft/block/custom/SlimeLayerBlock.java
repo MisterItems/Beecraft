@@ -77,7 +77,8 @@ public class SlimeLayerBlock extends Block {
             ItemStack mainhand = player.getMainHandItem();
 
 
-            slimeNumber = (4 * blockState.getValue(HEIGHT)) * pollenBlock.flowerCount;
+            int height = blockState.getValue(HEIGHT);
+            slimeNumber = (4 * height) * pollenBlock.flowerCount;
             slimeNumber += MathUtils.collapseChance((float) attributeHoneyFromSlime, random);
 
 
@@ -101,7 +102,7 @@ public class SlimeLayerBlock extends Block {
                 boolean trySlime = false;
                 if (mainhand.is(ModItems.COAGO_BALLER)) {
                     trySlime = true;
-                    if (blockState.getValue(HEIGHT) >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
+                    if (height >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
                         slimeNumber = (int) Math.round(slimeNumber * 1.25);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
@@ -111,7 +112,7 @@ public class SlimeLayerBlock extends Block {
                 }
                 if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
                     trySlime = true;
-                    if (blockState.getValue(HEIGHT) >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
+                    if (height >= HEIGHT.max && level.random.nextFloat() <= 0.05F) {
                         slimeNumber = (int) Math.round(slimeNumber * 1.5);
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
@@ -139,6 +140,19 @@ public class SlimeLayerBlock extends Block {
 
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
+
+            float fruitChance = 0.02F;
+            float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+
+            int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
+            addFruitChance += 0.1F * gathererLevel;
+
+            fruitChance += 0.02F * addFruitChance;
+
+            int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
+            float slimeWadChance = fruitChance / 12.0F * (1.0F + 0.1F * coagexchangeLevel) * height;
+            if (MathUtils.collapseChance(slimeWadChance, random) > 0)
+                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
         }
     }
 

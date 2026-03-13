@@ -42,7 +42,12 @@ public class RuneTableMenu extends AbstractContainerMenu {
 
         this.craftSlots = new TransientCraftingContainer(this, 1, 2);
 
-        this.addSlot(new ResultSlot(player, this.craftSlots, this.resultSlots, 0, 123, 42));
+        this.addSlot(new Slot(this.resultSlots, 0, 123, 42) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+        });
 
         this.addSlot(new Slot(this.craftSlots, 0, 65, 19));
         this.addSlot(new Slot(this.craftSlots, 1, 65, 64));

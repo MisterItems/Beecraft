@@ -4,6 +4,7 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import it.unimi.dsi.fastutil.objects.Object2ObjectOpenHashMap;
 import net.beecraft.block.ModBlocks;
+import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.ModCodecs;
@@ -29,7 +30,6 @@ import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
-import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.entity.BlockEntityType;
@@ -160,7 +160,7 @@ public class HoneyConverterBlockEntity extends BlockEntity {
                     MoleType moleType = moleConversion.moleType;
                     if (player != null) {
                         ItemStack residueItem = moleType.createResidueItem();
-                        Block.popResourceFromFace(level, pos, Direction.UP, residueItem);
+                        PollenBlock.popPlayerboundResource(level, pos.relative(Direction.UP), residueItem, player);
 
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BEEHIVE_EXIT), SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.5F, 1.0F, level.random.nextLong());
                         ((ServerPlayer) player).connection.send(soundPacket);

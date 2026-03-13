@@ -73,13 +73,14 @@ public abstract class ServerPlayerMixin extends PlayerMixin {
                         attributes.getInstance(entry.attribute()).removeModifier(entry.modifier().id());
                 modifierMap.clear();
 
+                item:
                 for (ItemStack itemStack : inventory) {
                     InventoryItemAttributes itemAttributes = itemStack.get(ModComponents.INVENTORY_ITEM_ATTRIBUTES);
                     if (itemAttributes != null) {
                         Identifier identifier = itemAttributes.identifier();
                         if (!modifierMap.containsKey(identifier)) {
                             for (Identifier incompatible : itemAttributes.incompatible())
-                                if (modifierMap.containsKey(incompatible)) return;
+                                if (modifierMap.containsKey(incompatible)) continue item;
                             List<InventoryItemAttributes.Entry> modifiers = itemAttributes.modifiers();
                             ArrayList<TrackedInventoryItemAttributeModifier.Entry> entries = new ArrayList<>(modifiers.size());
                             RandomSource random = getRandom();

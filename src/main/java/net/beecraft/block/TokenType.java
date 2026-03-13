@@ -189,6 +189,8 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void quasar(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations, int gunpowderfulIterations) {
+        if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
+            scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos the = findFirstPollenBelow(level, pos, 8);
         if (the != null) {
             BlockPos.MutableBlockPos cursor = the.mutable();

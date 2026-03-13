@@ -285,8 +285,6 @@ public class PollenBlock extends Block {
         if (source == BreakSource.TOKEN) addFruitChance += 0.25F * fruitosLevel;
         int lowHangingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LOW_HANGING), player);
         addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
-        int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
-        addFruitChance -= 0.1F * coagexchangeLevel;
 
         fruitChance += 0.02F * addFruitChance;
         rareFruitChance += 0.0005F * addRareFruitChance;
@@ -361,15 +359,11 @@ public class PollenBlock extends Block {
                     case "7", "8", "9" -> rareFruit = new ItemStack(ModItems.DRAGONFRUIT, 1);
                     case "10", "11", "12" -> rareFruit = new ItemStack(ModItems.STARFRUIT, 1);
                     case "13", "14", "15" -> rareFruit = new ItemStack(ModItems.RAMBUTAN, 1);
-                    case "17", "18" -> rareFruit = new ItemStack(ModItems.DURIAN, 1);
+                    case "17", "18", "19", "20" -> rareFruit = new ItemStack(ModItems.DURIAN, 1);
                 }
                 popPlayerboundResource(level, blockPos, rareFruit, player);
             }
         }
-
-        float slimeWadChance = fruitChance / 2.0F * (1.1F * coagexchangeLevel);
-        if (MathUtils.collapseChance(slimeWadChance, random) > 0)
-            popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
 
         return blockState;
     }

@@ -22,7 +22,7 @@ public class ModEntities {
     );
 
     public static final EntityType<Mole> MOLE = register(
-            "mole", EntityType.Builder.<Mole>of(Mole::new, MobCategory.CREATURE).sized(0.5F, 0.5F).eyeHeight(0.3F).clientTrackingRange(8).noLootTable()
+            "mole", EntityType.Builder.<Mole>of(Mole::new, MobCategory.CREATURE).sized(0.625F, 0.625F).eyeHeight(0.3F).clientTrackingRange(8).noLootTable()
     );
 
     private static <T extends Entity> EntityType<T> register(ResourceKey<EntityType<?>> resourceKey, EntityType.Builder<T> builder) {
