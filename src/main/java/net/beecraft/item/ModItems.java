@@ -1308,6 +1308,7 @@ public class ModItems {
             ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.PLATINUM_HONEY, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 0.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.FRUIT_CHANCE, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
@@ -1616,6 +1617,13 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
 
+    public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
+            List.of("§7rumbumbum",
+                    "§7toombombom")));
+    public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,
+            List.of("§7rumbumbum",
+                    "§7toombombom")));
+
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON",
                     "§7Spawns no tokens. But still collects pollen.")));
@@ -1722,7 +1730,7 @@ public class ModItems {
                     "§7Can spawn either - slimedrop tokens, or oozed tokens.",
                     "§7Oozing tokens can stack to V, and gives you a",
                     "§7small speed reduction, but grants you x1.35 slime per level,",
-                    "up to x2.75 at level V")));
+                    "§7up to x2.75 at level V")));
 
     public static final Item MONSOON_BEE_ICON = registerItem("monsoon_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT",
@@ -1818,7 +1826,9 @@ public class ModItems {
                     "§7(look at its little pointy finger)"
             )), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
     public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
-            List.of("§7He's just a mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
+                    List.of("§7He's just mole.",
+                            "§7And you should stuff him in the converter.")),
+            new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
 
     public static final Item POMEGRANATE = registerItem("pomegranate", properties -> new DescriptionItem(properties,
             List.of("§7A pomegranate, a rare fruit that can be obtained in",
@@ -1834,7 +1844,7 @@ public class ModItems {
                     "§7the Mangrove, Mushroom and Volcano Fields.")));
     public static final Item RAMBUTAN = registerItem("rambutan", properties -> new DescriptionItem(properties,
             List.of("§7A rambutan, a rare fruit that can be obtained in",
-                    "§7the Pale Garden, Tundra and Ice Spikes Fields.")));
+                    "§7the Multi-Hyphae, Pale Garden, Tundra and Ice Spikes Fields.")));
     public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
             List.of("§7A durian, a rare fruit that can be obtained in",
                     "§7the Desert and Red Desert Fields.")));
@@ -1893,7 +1903,7 @@ public class ModItems {
             List.of("§7Some pomegranate jam, you might be able to use this",
                     "§7to make some magical things.")));
     public static final Item PAPAYA_JAM = registerItem("papaya_jam", properties -> new DescriptionItem(properties,
-            List.of("§7Some pomegranate jam, you might be able to use this",
+            List.of("§7Some papaya jam, you might be able to use this",
                     "§7to make some magical things.")));
     public static final Item DRAGONFRUIT_JAM = registerItem("dragonfruit_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some dragonfruit jam, you might be able to use this",

@@ -87,6 +87,8 @@ public class SeedlingBlock extends BaseEntityBlock {
             case 16 -> drops(level, pos, ModItems.BEANS, collapsedBonus);
             case 17 -> drops(level, pos, ModItems.PICKLE, collapsedBonus);
             case 18 -> drops(level, pos, ModItems.AUBERGINE, collapsedBonus);
+            case 19 -> drops(level, pos, ModItems.CAYENNE_PEPPER, collapsedBonus);
+            case 20 -> drops(level, pos, ModItems.HABANERO_PEPPER, collapsedBonus);
         }
 
         float dupeSeedlingChance = (float) attributes.getValue(ModAttributes.SEEDLING_DUPE);
@@ -95,6 +97,10 @@ public class SeedlingBlock extends BaseEntityBlock {
         if (player instanceof ServerPlayer serverPlayer) {
             if (MathUtils.collapseChance(dupeSeedlingChance, random) < 1)
                 level.setBlock(pos, Blocks.AIR.defaultBlockState(), 3);
+            else {
+                ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BELL_RESONATE), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1F, 2, level.random.nextLong());
+                serverPlayer.connection.send(sound);
+            }
             if (chance >= level.getRandom().nextIntBetweenInclusive(1, 10)) {
                 for (int i = 0; i <= 10; i++) {
                     BlockPos newPos = pos.mutable().setX(pos.getX() + level.getRandom().nextIntBetweenInclusive(-2, 2)).setZ(pos.getZ() + level.getRandom().nextIntBetweenInclusive(-2, 2)).below();

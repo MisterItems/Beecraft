@@ -287,7 +287,15 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
         AttributeMap attributes = livingEntity.getAttributes();
         float multiToolChance = (float) attributes.getValue(ModAttributes.MULTI_TOOL_ACTIVATE);
         int times = 1 + MathUtils.collapseChance(multiToolChance, level.getRandom());
-        for (int i = 0; i < times; i++) doMine(itemStack, level, blockState, blockPos, livingEntity);
+        for (int i = 0; i < times; i++) {
+            if (i >= 1 && livingEntity instanceof ServerPlayer serverPlayer) {
+                breakPollenTool(level, serverPlayer, blockPos);
+
+                ClientboundSoundPacket sound = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
+                serverPlayer.connection.send(sound);
+            }
+            doMine(itemStack, level, blockState, blockPos, livingEntity);
+        }
         return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
     }
 

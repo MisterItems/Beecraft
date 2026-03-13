@@ -187,6 +187,9 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SLIMEGROWTH_SLUDGEBELT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.VOLTAIC_ELECTRIBELT, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.JIYGAS_INTELLECTUAL, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.BIOFILM_NUCLEOTIDE, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_ONE_THOUSAND, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY_THOUSAND, ModelTemplates.FLAT_ITEM);

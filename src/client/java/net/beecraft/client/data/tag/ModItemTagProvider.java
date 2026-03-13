@@ -149,6 +149,8 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.INCENDIARY_BOMBSHELL_BELT)
                 .add(ModItems.SLIMEGROWTH_SLUDGEBELT)
                 .add(ModItems.VOLTAIC_ELECTRIBELT)
+                .add(ModItems.JIYGAS_INTELLECTUAL)
+                .add(ModItems.BIOFILM_NUCLEOTIDE)
                 .add(ModItems.MARIO_TOKEN)
                 .add(ModItems.CONDENSED_FIFTY)
                 .add(ModItems.CONDENSED_ONE_THOUSAND)

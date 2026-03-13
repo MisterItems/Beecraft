@@ -234,7 +234,7 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.TREACHEROUS_TONIC))
             .define('d', ModItems.DASTARDLY_DAIQUIRI, 3)
             .define('f', ModItems.FROZEN_FEMUR, 16)
-            .define('r', ModItems.RAINBOW_SMOOTHIE, 8)
+            .define('r', ModItems.RAINBOW_SMOOTHIE, 1)
             .pattern("d")
             .pattern("f")
             .pattern("r")
