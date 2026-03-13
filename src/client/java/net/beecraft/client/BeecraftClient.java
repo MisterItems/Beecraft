@@ -2,6 +2,8 @@ package net.beecraft.client;
 
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
+import net.beecraft.client.command.BeecraftClientCommands;
+import net.beecraft.client.config.BeecraftConfig;
 import net.beecraft.client.particle.*;
 import net.beecraft.client.renderer.ModModelLayers;
 import net.beecraft.client.renderer.ModRenderPipelines;
@@ -20,6 +22,7 @@ import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.ModPackets;
 import net.beecraft.particle.ModParticles;
 import net.fabricmc.api.ClientModInitializer;
+import net.fabricmc.fabric.api.client.command.v2.ClientCommandRegistrationCallback;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleFactoryRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.BlockRenderLayerMap;
@@ -30,9 +33,24 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderers;
 import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
 import net.minecraft.client.renderer.entity.EntityRenderers;
 
+import java.io.File;
+import java.io.FileReader;
+import java.io.IOException;
+
 public class BeecraftClient implements ClientModInitializer {
+    public static BeecraftConfig config = new BeecraftConfig();
+
     @Override
     public void onInitializeClient() {
+        File file = config.defaultPath().toFile();
+        if (file.exists()) {
+            try (FileReader reader = new FileReader(file)) {
+                config.load(reader);
+            } catch (IOException e) {
+                throw new RuntimeException(e);
+            }
+        }
+
         ModRenderPipelines.init();
         ModRenderTypes.init();
         BlockRenderLayerMap.putBlocks(ChunkSectionLayer.TRANSLUCENT,
@@ -76,6 +94,8 @@ public class BeecraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HYPHAE_MOLE, HyphaeMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ICY_MOLE, IcyMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SPIKY_MOLE, SpikyMoleModel::createBodyLayer);
+
+        ClientCommandRegistrationCallback.EVENT.register(BeecraftClientCommands::register);
 
         initNetworking();
     }

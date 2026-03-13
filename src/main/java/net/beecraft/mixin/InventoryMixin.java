@@ -1,12 +1,17 @@
 package net.beecraft.mixin;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import com.llamalad7.mixinextras.sugar.Local;
 import it.unimi.dsi.fastutil.ints.Int2ObjectArrayMap;
 import it.unimi.dsi.fastutil.ints.Int2ObjectMap;
 import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.mixingainsboro.ModInventory;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.tag.ModItemTags;
+import net.minecraft.core.NonNullList;
 import net.minecraft.world.entity.EntityEquipment;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -43,6 +48,11 @@ public abstract class InventoryMixin implements ModInventory {
     @Shadow
     public abstract void setChanged();
 
+    @Shadow
+    @Final
+    private NonNullList<ItemStack> items;
+    @Shadow
+    private int selected;
     @Unique
     private static final Int2ObjectMap<ParaphernaliaSlot> PARAPHERNALIA_SLOT_MAPPING;
     @Unique
@@ -148,6 +158,15 @@ public abstract class InventoryMixin implements ModInventory {
     @ModifyReturnValue(method = "getContainerSize", at = @At("RETURN"))
     private int addParaphernaliaSize(int original) {
         return original + PARAPHERNALIA_SLOT_MAPPING.size();
+    }
+
+    @WrapOperation(method = "addResource(Lnet/minecraft/world/item/ItemStack;)I", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/entity/player/Inventory;getFreeSlot()I"))
+    private int unclogHand(Inventory instance, Operation<Integer> original, @Local(ordinal = 0, argsOnly = true) ItemStack itemStack) {
+        if (itemStack.is(ModItemTags.TELEKINETIC)) {
+            for (int i = 0; i < items.size(); i++) if (i != selected && items.get(i).isEmpty()) return i;
+            return -1;
+        }
+        return original.call(instance);
     }
 
 //    @Inject(method = "save", at = @At("TAIL"))
