@@ -149,7 +149,6 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                                 TokenType.basicBombBreakPollen(level(), player, blow);
                             } else if (type == BeeType.MONSOON) {
-//                                TokenType.growFlowers(serverLevel, blow);
                                 BlockPos.MutableBlockPos cursor = blow.mutable();
                                 for (PollenModification modification : MONSOON_PATTERN) {
                                     BlockPos offset = modification.pos();

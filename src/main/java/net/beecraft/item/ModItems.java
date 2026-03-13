@@ -1736,7 +1736,7 @@ public class ModItems {
             List.of("§2EVENT",
                     "§7Doesn't spawn any tokens, but whenever this bee",
                     "§7collects, it grows the flowers around the collection spot",
-                    "§7in a 5x5 area by quite a lot.",
+                    "§7in a circular area by quite a lot.",
                     "§7This bee collects extremely fast!")));
     public static final Item MISSING_TEXTURE_BEE_ICON = registerItem("missing_texture_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT",
