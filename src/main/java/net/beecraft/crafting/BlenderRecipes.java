@@ -71,7 +71,7 @@ public class BlenderRecipes {
                 .add(getJamEquivalentToRune(runeType), getJamCountFromRune(tier));
 
         if (tier >= 5)
-            builder.add(ModItems.RARIUM_HYPERMIX, 32);
+            builder.add(ModItems.RARIUM_HYPERMIX, 15);
         if (tier > 1)
             builder.add(ModItems.RUNE, 1, itemStack -> {
                 RuneEntry entry = itemStack.get(ModComponents.RUNE_ENTRY);
@@ -94,7 +94,7 @@ public class BlenderRecipes {
                 .add(getJamEquivalentToRune(pair.getSecond()), getJamCountFromRune(tier) / 2);
 
         if (tier >= 5)
-            builder.add(ModItems.RARIUM_HYPERMIX, 32);
+            builder.add(ModItems.RARIUM_HYPERMIX, 15);
         if (tier > 1)
             builder.add(ModItems.RUNE, 1, itemStack -> {
                 RuneEntry entry = itemStack.get(ModComponents.RUNE_ENTRY);
@@ -141,10 +141,10 @@ public class BlenderRecipes {
 
     public static int getJamCountFromRune(int tier) {
         return switch (tier) {
-            case 1 -> 4;
-            case 2 -> 32;
-            case 3 -> 96;
-            default -> 256;
+            case 1 -> 2;
+            case 2 -> 16;
+            case 3 -> 48;
+            default -> 96;
         };
     }
 

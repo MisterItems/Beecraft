@@ -963,14 +963,16 @@ public class ModItems {
                             "§7Also gives you a 9% chance to trigger tool",
                             "§7breaking twice.",
                             "§7Additionally gives 25% more green pollen.",
-                            "§7Additionally gives 25% more purple pollen."
+                            "§7Additionally gives 25% more purple pollen.",
+                            "§7Also gives 50% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("mushroom_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.09, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.5, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item VOLCANIC_MOLE_TALISMAN = registerItem("volcanic_mole_talisman", properties -> new DescriptionItem(properties,
@@ -984,7 +986,8 @@ public class ModItems {
                             "§7breaking twice.",
                             "§7You also get rare fruits 10% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
-                            "§7Additionally gives 25% more purple pollen."
+                            "§7Additionally gives 25% more purple pollen.",
+                            "§7Also gives 50% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("volcanic_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
@@ -992,7 +995,8 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.12, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.1, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.5, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item HYPHAE_MOLE_TALISMAN = registerItem("hyphae_mole_talisman", properties -> new DescriptionItem(properties,
@@ -1006,7 +1010,8 @@ public class ModItems {
                             "§7breaking twice.",
                             "§7You also get rare fruits 17% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
-                            "§7Additionally gives 25% more purple pollen."
+                            "§7Additionally gives 25% more purple pollen.",
+                            "§7Also gives 125% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("hyphae_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
@@ -1014,7 +1019,8 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.15, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.17, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1.25, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item ICY_MOLE_TALISMAN = registerItem("icy_mole_talisman", properties -> new DescriptionItem(properties,
@@ -1029,7 +1035,8 @@ public class ModItems {
                             "§7You also get rare fruits 26% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
                             "§7Additionally gives 25% more purple pollen.",
-                            "§7Additionally gives 25% more blue pollen."
+                            "§7Additionally gives 25% more blue pollen.",
+                            "§7Also gives 125% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("icy_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
@@ -1038,7 +1045,8 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.26, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.25, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1.25, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item SPIKY_MOLE_TALISMAN = registerItem("spiky_mole_talisman", properties -> new DescriptionItem(properties,
@@ -1053,7 +1061,8 @@ public class ModItems {
                             "§7You also get rare fruits 38% more commonly.",
                             "§7Additionally gives 45% more green pollen.",
                             "§7Additionally gives 45% more purple pollen.",
-                            "§7Additionally gives 45% more blue pollen."
+                            "§7Additionally gives 45% more blue pollen.",
+                            "§7Also gives 125% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("spiky_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
@@ -1062,7 +1071,8 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.38, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1.25, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item EQUINOX_MOLE_TALISMAN = registerItem("equinox_mole_talisman", properties -> new DescriptionItem(properties,
@@ -1078,7 +1088,8 @@ public class ModItems {
                             "§7Additionally gives 45% more green pollen.",
                             "§7Additionally gives 45% more purple pollen.",
                             "§7Additionally gives 45% more blue pollen.",
-                            "§7Additionally gives 45% more red pollen."
+                            "§7Additionally gives 45% more red pollen.",
+                            "§7Also gives 200% more honey from slime"
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("equinox_mole_talisman"), List.of(Beecraft.id("mole_talisman")), List.of(
@@ -1088,7 +1099,8 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item CONDENSED_FIFTY = registerItem("condensed_fifty_honey", properties -> new DescriptionItem(properties,
