@@ -94,6 +94,8 @@ public class HoneyConverterBlock extends BaseEntityBlock {
                 if (handItem.is(ModItems.MOLE)) {
                     MoleType moleType = handItem.getOrDefault(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS);
                     if (blockEntity.tryProcessMole(playerReference, 100, moleType)) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BEEHIVE_ENTER), SoundSource.BLOCKS, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 0.5F, 1.0F, level.random.nextLong());
+                        ((ServerPlayer) player).connection.send(soundPacket);
                         handItem.shrink(1);
                         return InteractionResult.SUCCESS_SERVER;
                     } else player.displayClientMessage(Component.literal("He won't fit!"), true);
