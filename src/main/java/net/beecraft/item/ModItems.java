@@ -221,7 +221,7 @@ public class ModItems {
                             "",
                             "§7Collects one layer in a scythe shape pattern very fast.",
                             "§7Grants a massive pollen boost of 400%.",
-                            "§7Any kind of bomb ability is multiplied by x1.5.",
+                            "§7Any kind of bomb ability is multiplied by x2.",
                             "§7For some reason - green flowers are boosted by a further 150%.",
                             "§7All pollen collected has a 15% chance to instantly convert.",
                             "",
@@ -244,7 +244,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties, 4.5F, -2.75F, 2.75F,
                     List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
@@ -1621,6 +1621,9 @@ public class ModItems {
             List.of("§7rumbumbum",
                     "§7toombombom")));
     public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,
+            List.of("§7rumbumbum",
+                    "§7toombombom")));
+    public static final Item STEELCASEMENT_CORE = registerItem("steelcasement_core", properties -> new DescriptionItem(properties,
             List.of("§7rumbumbum",
                     "§7toombombom")));
 

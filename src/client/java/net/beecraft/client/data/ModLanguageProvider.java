@@ -202,6 +202,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModItems.JIYGAS_INTELLECTUAL, "Jiygas Intellectual");
         builder.add(ModItems.BIOFILM_NUCLEOTIDE, "Biofilm Nucleotide");
+        builder.add(ModItems.STEELCASEMENT_CORE, "Steelcasement Core");
 
         builder.add(ModItems.BEE_SLOT_1, "Bee Slot One");
         builder.add(ModItems.BEE_SLOT_2, "Bee Slot Two");

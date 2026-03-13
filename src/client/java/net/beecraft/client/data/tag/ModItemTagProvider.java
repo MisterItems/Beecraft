@@ -151,6 +151,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.VOLTAIC_ELECTRIBELT)
                 .add(ModItems.JIYGAS_INTELLECTUAL)
                 .add(ModItems.BIOFILM_NUCLEOTIDE)
+                .add(ModItems.STEELCASEMENT_CORE)
                 .add(ModItems.MARIO_TOKEN)
                 .add(ModItems.CONDENSED_FIFTY)
                 .add(ModItems.CONDENSED_ONE_THOUSAND)

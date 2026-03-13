@@ -189,6 +189,7 @@ public class ModModelProvider extends FabricModelProvider {
 
         generator.generateFlatItem(ModItems.JIYGAS_INTELLECTUAL, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BIOFILM_NUCLEOTIDE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.STEELCASEMENT_CORE, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_ONE_THOUSAND, ModelTemplates.FLAT_ITEM);
