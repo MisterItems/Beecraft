@@ -26,7 +26,7 @@ public class PatternUtils {
             String[] values = zSlice.split("\\|");
             for (int x = 0; x < values.length; x++) {
                 String value = values[x];
-                if (value.matches("\\d")) {
+                if (value.matches("\\d+")) {
                     int layers = Integer.parseInt(value);
                     PollenModification pos = new PollenModification(new BlockPos(x - center.getX(), 0, z - center.getZ()), layers);
                     positions.add(pos);
