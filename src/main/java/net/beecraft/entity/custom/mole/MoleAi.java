@@ -81,7 +81,7 @@ public class MoleAi {
                 Activity.AVOID,
                 0,
                 ImmutableList.of(
-                        SetWalkTargetAwayFrom.entity(MemoryModuleType.NEAREST_VISIBLE_PLAYER, 2.0F, Integer.MAX_VALUE, true)
+                        SetWalkTargetAwayFrom.entity(MemoryModuleType.NEAREST_VISIBLE_PLAYER, 1.5F, Integer.MAX_VALUE, true)
                 ),
                 MemoryModuleType.NEAREST_VISIBLE_PLAYER
         );

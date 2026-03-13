@@ -200,6 +200,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.SLIMEGROWTH_SLUDGEBELT, "Slimegrowth Sludgebelt");
         builder.add(ModItems.VOLTAIC_ELECTRIBELT, "Voltaic Electribelt");
 
+        builder.add(ModItems.JIYGAS_INTELLECTUAL, "Jiygas Intellectual");
+        builder.add(ModItems.BIOFILM_NUCLEOTIDE, "Biofilm Nucleotide");
+
         builder.add(ModItems.BEE_SLOT_1, "Bee Slot One");
         builder.add(ModItems.BEE_SLOT_2, "Bee Slot Two");
         builder.add(ModItems.BEE_SLOT_3, "Bee Slot Three");

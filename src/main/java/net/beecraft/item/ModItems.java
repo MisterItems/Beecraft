@@ -1617,6 +1617,13 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
 
+    public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
+            List.of("§7rumbumbum",
+                    "§7toombombom")));
+    public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,
+            List.of("§7rumbumbum",
+                    "§7toombombom")));
+
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON",
                     "§7Spawns no tokens. But still collects pollen.")));
@@ -1819,7 +1826,9 @@ public class ModItems {
                     "(look at its little pointy finger)"
             )), new Item.Properties().component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
     public static final Item MOLE = registerItem("mole", properties -> new MoleNamedItem(properties,
-            List.of("§7He's just a mole.")), new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
+                    List.of("§7He's just mole.",
+                            "§7And you should stuff him in the converter.")),
+            new Item.Properties().stacksTo(1).component(ModComponents.MOLE_TYPE, MoleType.GRASSLANDS));
 
     public static final Item POMEGRANATE = registerItem("pomegranate", properties -> new DescriptionItem(properties,
             List.of("§7A pomegranate, a rare fruit that can be obtained in",
