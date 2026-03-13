@@ -1847,7 +1847,7 @@ public class ModItems {
                     "§7the Multi-Hyphae, Pale Garden, Tundra and Ice Spikes Fields.")));
     public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
             List.of("§7A durian, a rare fruit that can be obtained in",
-                    "§7the Desert and Red Desert Fields.")));
+                    "§7the Desert, Red Desert, Salt Spikes and Obsidian Spikes Fields.")));
 
     public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some oak apple jam, made from 64 oak apples.")));
