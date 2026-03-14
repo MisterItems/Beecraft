@@ -44,6 +44,9 @@ public class ModConsumables {
     public static final Consumable FIZZY_DRINK = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.FIZZY_DRINK, 6000, 0), 1F))
             .build();
+    public static final Consumable ASWEKK_BREW = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.ASWEKK_BREW, 6000, 0), 1F))
+            .build();
     public static final Consumable UNSTABLE_SLIME = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.UNSTABLE_SLIME, 12000, 0), 1F))
             .build();

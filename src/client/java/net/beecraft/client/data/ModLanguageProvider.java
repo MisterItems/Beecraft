@@ -135,12 +135,17 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.IRISH_FAMINE_TALISMAN, "Irish Famine Talisman");
         builder.add(ModItems.IRISH_FAMINE_TALISMAN_ALL, "Irish Famine Talisman");
 
+        builder.add(ModItems.ASWEKKISTANIAN_TALISMAN_MK1, "Aswekkistanian Talisman MK1");
+        builder.add(ModItems.ASWEKKISTANIAN_TALISMAN_MK2, "Aswekkistanian Talisman MK2");
+        builder.add(ModItems.ASWEKKISTANIAN_TALISMAN_MK3, "Aswekkistanian Talisman MK3");
+
         builder.add(ModItems.WEST_TALISMAN_MK1, "West Talisman MK1");
         builder.add(ModItems.WEST_TALISMAN_MK2, "West Talisman MK2");
         builder.add(ModItems.WEST_TALISMAN_MK3, "West Talisman MK3");
 
         builder.add(ModItems.ULTIMATE_TALISMAN_MKINF, "Ultimate Talisman MK∞");
         builder.add(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED, "Ultimate Talisman MK∞²");
+        builder.add(ModItems.CRYPTOS_TALISMAN, "Cryptos Talisman");
 
         builder.add(ModItems.COLLECTION_TALISMAN_MK1, "Collection Talisman MK1");
         builder.add(ModItems.COLLECTION_TALISMAN_MK2, "Collection Talisman MK2");
@@ -333,6 +338,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.TREACHEROUS_TONIC, "Treacherous Tonic");
         builder.add(ModItems.COCA_COLA, "Coca-cola");
         builder.add(ModItems.PEPSI, "Pepsi");
+        builder.add(ModItems.ASWEKK_BREW, "Aswekk Brew");
         builder.add(ModItems.VIAL_OF_UNSTABLE_SLIME, "Vial Of Unstable Slime");
         builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
         builder.add(ModItems.JOLO_MIX, "Jolo Mix");

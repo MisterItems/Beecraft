@@ -713,6 +713,59 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
+    public static final Item ASWEKKISTANIAN_TALISMAN_MK1 = registerItem("aswekkistanian_talisman_mk1", properties -> new DescriptionItem(properties,
+                    List.of("§7What??? Is Aswekkistan even a place?",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants 40% more pollen from breaking layers.",
+                            "§7And grants 50% more pink pollen.",
+                            "§7Also grants 80% more honey from slime.",
+                            "§7And finally, grants 0.75% chance to duplicate seedlings"
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("aswekkistanian_talisman"), List.of(Beecraft.id("cryptos_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.4, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 0.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 0.8, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.0075, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+    public static final Item ASWEKKISTANIAN_TALISMAN_MK2 = registerItem("aswekkistanian_talisman_mk2", properties -> new DescriptionItem(properties,
+                    List.of("§7What??? Is Aswekkistan even a place?",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants 85% more pollen from breaking layers.",
+                            "§7And grants 95% more pink pollen.",
+                            "§7Also grants 170% more honey from slime.",
+                            "§7And finally, grants 1.5% chance to duplicate seedlings"
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("aswekkistanian_talisman"), List.of(Beecraft.id("cryptos_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 0.85, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 0.95, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 1.7, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.015, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+    public static final Item ASWEKKISTANIAN_TALISMAN_MK3 = registerItem("aswekkistanian_talisman_mk3", properties -> new DescriptionItem(properties,
+                    List.of("§7What??? Is Aswekkistan even a place?",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants 145% more pollen from breaking layers.",
+                            "§7And grants 175% more pink pollen.",
+                            "§7also grants 130% more red pollen.",
+                            "§7Additionally grants 290% more honey from slime.",
+                            "§7And finally, grants 2.5% chance to duplicate seedlings"
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("aswekkistanian_talisman"), List.of(Beecraft.id("cryptos_talisman")), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 1.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 1.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 2.9, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.025, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
     public static final Item WEST_TALISMAN_MK1 = registerItem("west_talisman_mk1", properties -> new DescriptionItem(properties,
                     List.of("§7Best talisman in the western hemisphere.",
                             "§7Grants boosts when inside your inventory.",
@@ -816,6 +869,40 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, 0.85, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 2.5, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
+    public static final Item CRYPTOS_TALISMAN = registerItem("cryptos_talisman", properties -> new DescriptionItem(properties,
+                    List.of("§7For all things weird and nasty.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants you 550% more overall pollen.",
+                            "§7Also gives you a 30% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 50% more commonly.",
+                            "§7Additionally gives 45% more green pollen.",
+                            "§7Additionally gives 45% more purple pollen.",
+                            "§7Additionally gives 45% more blue pollen.",
+                            "§7Additionally gives 175% more red pollen.",
+                            "§7Additionally gives 175% more pink pollen.",
+                            "§7Also gives 490% more honey from slime",
+                            "§7And grants a 5% chance to trigger a token twice.",
+                            "§7And finally... a 2.5% chance to duplicate seedlings."
+
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("cryptos_talisman"), List.of(), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 5.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.30, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.50, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 1.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 1.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 4.9, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.05, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.025, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
@@ -984,7 +1071,7 @@ public class ModItems {
                             "§7Grants you 105% more overall pollen.",
                             "§7Also gives you a 12% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 10% more commonly.",
+                            "§7You also get rare fruits 6% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
                             "§7Additionally gives 25% more purple pollen.",
                             "§7Also gives 50% more honey from slime"
@@ -1008,7 +1095,7 @@ public class ModItems {
                             "§7Grants you 125% more overall pollen.",
                             "§7Also gives you a 15% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 17% more commonly.",
+                            "§7You also get rare fruits 12% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
                             "§7Additionally gives 25% more purple pollen.",
                             "§7Also gives 125% more honey from slime"
@@ -1032,7 +1119,7 @@ public class ModItems {
                             "§7Grants you 185% more overall pollen.",
                             "§7Also gives you a 18% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 26% more commonly.",
+                            "§7You also get rare fruits 16% more commonly.",
                             "§7Additionally gives 25% more green pollen.",
                             "§7Additionally gives 25% more purple pollen.",
                             "§7Additionally gives 25% more blue pollen.",
@@ -1058,7 +1145,7 @@ public class ModItems {
                             "§7Grants you 245% more overall pollen.",
                             "§7Also gives you a 21% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 38% more commonly.",
+                            "§7You also get rare fruits 20% more commonly.",
                             "§7Additionally gives 45% more green pollen.",
                             "§7Additionally gives 45% more purple pollen.",
                             "§7Additionally gives 45% more blue pollen.",
@@ -1084,7 +1171,7 @@ public class ModItems {
                             "§7Grants you 400% more overall pollen.",
                             "§7Also gives you a 30% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 50% more commonly.",
+                            "§7You also get rare fruits 32% more commonly.",
                             "§7Additionally gives 45% more green pollen.",
                             "§7Additionally gives 45% more purple pollen.",
                             "§7Additionally gives 45% more blue pollen.",
@@ -2011,6 +2098,12 @@ public class ModItems {
                             "§7Also grants 30% more honey from slime.",
                             "§7This effect lasts for 5 minutes.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.FIZZY_DRINK));
+    public static final Item ASWEKK_BREW = registerItem("aswekk_brew", properties -> new DescriptionItem(properties,
+                    List.of("§7An alcoholic drink, doesnt taste the same as pepsi OR coca-cola.",
+                            "§7Grants a -80% instant conversion chance.",
+                            "§7Also grants 250% more pollen.",
+                            "§7This effect lasts for 5 minutes.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.ASWEKK_BREW));
     public static final Item VIAL_OF_UNSTABLE_SLIME = registerItem("vial_of_unstable_slime", properties -> new DescriptionItem(properties,
                     List.of("§7A very unstable substance, which tastes... Sweet?.",
                             "§7Multiplies honey from slime by x1.35.",
