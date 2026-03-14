@@ -1,6 +1,7 @@
 package net.beecraft.client.mixin;
 
 import net.beecraft.Beecraft;
+import net.beecraft.client.BeecraftClient;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.HoneyUtils;
 import net.minecraft.ChatFormatting;
@@ -48,7 +49,8 @@ public abstract class GuiMixin {
             guiGraphics.pose().pushMatrix();
             guiGraphics.pose().translate(bgX - (bgToX * scale / 2.0f), bgY);
             guiGraphics.pose().scale(scale);
-            guiGraphics.blit(RenderPipelines.GUI_TEXTURED, HONEY_RESERVE_BG, 0, 0, bgFromX, bgFromY, bgToX, bgToY, 64, 64);
+            if (!BeecraftClient.config.invisibleHoneyBackdrop.value)
+                guiGraphics.blit(RenderPipelines.GUI_TEXTURED, HONEY_RESERVE_BG, 0, 0, bgFromX, bgFromY, bgToX, bgToY, 64, 64);
             guiGraphics.pose().popMatrix();
 
             Font font = getFont();

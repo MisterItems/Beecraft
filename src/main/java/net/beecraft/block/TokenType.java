@@ -13,6 +13,7 @@ import net.beecraft.item.component.ModComponents;
 import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
+import net.beecraft.particle.type.BoomParticleOptions;
 import net.beecraft.tag.ModBlockTags;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
@@ -511,7 +512,7 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ModParticles.BOOM,
+            serverLevel.sendParticles(new BoomParticleOptions(1.0F),
                     blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
                     1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -559,7 +560,7 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ModParticles.BOOM,
+            serverLevel.sendParticles(new BoomParticleOptions(1.5F),
                     blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
                     1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -587,7 +588,7 @@ public enum TokenType implements StringRepresentable {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         float bombMultiplier = 0;
         if (level instanceof ServerLevel serverLevel) {
-            serverLevel.sendParticles(ModParticles.BOOM,
+            serverLevel.sendParticles(new BoomParticleOptions(2.0F),
                     blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
                     1, 0, 0, 0, 1);
             if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
@@ -658,11 +659,11 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-//    public static void spawnBombParticle(ServerLevel serverLevel, BlockPos above) {
-//        serverLevel.sendParticles(ModParticles.BOMB,
-//                above.getX() + 0.5, above.getY(), above.getZ() + 0.5,
-//                5, 0.25, 0, 0.25, 1);
-//    }
+    public static void spawnBombParticle(ServerLevel serverLevel, BlockPos pos) {
+        serverLevel.sendParticles(ModParticles.BOMB,
+                pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5,
+                5, 0.25, 0, 0.25, 1);
+    }
 
     public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated, boolean sculk) {
         if (!level.isClientSide()) {

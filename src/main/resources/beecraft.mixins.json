@@ -19,6 +19,7 @@
     "ItemMixin",
     "ItemStackMixin",
     "LivingEntityMixin",
+    "MobEffectMixin",
     "PlayerEquipmentFixMixin",
     "PlayerListMixin",
     "PlayerMixin",

@@ -1,18 +1,22 @@
 package net.beecraft.menu;
 
+import it.unimi.dsi.fastutil.objects.Object2IntMap;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.tag.ModItemTags;
+import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Container;
+import net.minecraft.world.entity.SlotAccess;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
@@ -23,12 +27,15 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.item.enchantment.ItemEnchantments;
 import net.minecraft.world.level.Level;
 
+import java.util.Optional;
+
 public class RuneTableMenu extends AbstractContainerMenu {
     public final Player player;
     public final Level level;
     private final ContainerLevelAccess access;
     protected final CraftingContainer craftSlots;
     protected final ResultContainer resultSlots = new ResultContainer();
+    protected final ResultContainer remainderSlots = new ResultContainer();
 
     public RuneTableMenu(int i, Inventory inventory) {
         this(i, inventory, ContainerLevelAccess.NULL);
@@ -42,7 +49,13 @@ public class RuneTableMenu extends AbstractContainerMenu {
 
         this.craftSlots = new TransientCraftingContainer(this, 1, 2);
 
-        this.addSlot(new Slot(this.resultSlots, 0, 123, 42) {
+        this.addSlot(new Slot(this.resultSlots, 0, 123, 19) {
+            @Override
+            public boolean mayPlace(ItemStack stack) {
+                return false;
+            }
+        });
+        this.addSlot(new Slot(this.remainderSlots, 0, 123, 64) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return false;
@@ -52,17 +65,18 @@ public class RuneTableMenu extends AbstractContainerMenu {
         this.addSlot(new Slot(this.craftSlots, 0, 65, 19));
         this.addSlot(new Slot(this.craftSlots, 1, 65, 64));
 
-
         this.addStandardInventorySlots(player.getInventory(), 8, 89);
     }
 
     @Override
     public boolean clickMenuButton(Player player, int id) {
         if (id == 0) {
-            if (craftSlots.getSlot(0).get().is(ModItemTags.COLLECTOR_ITEM)) {
-                ItemStack collector = craftSlots.getSlot(0).get();
-                ItemStack rune = craftSlots.getSlot(1).get();
-                if (craftSlots.getSlot(1).get().is(ModItems.RUNE)) {
+            SlotAccess topSlot = craftSlots.getSlot(0);
+            SlotAccess bottomSlot = craftSlots.getSlot(1);
+            ItemStack collector = topSlot.get();
+            ItemStack rune = bottomSlot.get();
+            if (collector.is(ModItemTags.COLLECTOR_ITEM)) {
+                if (rune.is(ModItems.RUNE)) {
                     RuneEntry runeEntry = rune.get(ModComponents.RUNE_ENTRY);
                     if (runeEntry != null && !EnchantmentHelper.hasAnyEnchantments(collector)) {
                         RuneType type = runeEntry.type();
@@ -82,15 +96,26 @@ public class RuneTableMenu extends AbstractContainerMenu {
                     }
                 } else {
                     craftSlots.setItem(0, ItemStack.EMPTY);
-                    resultSlots.setItem(0, removeNonCursesFrom(collector));
+                    ItemStack remainder = null;
+                    for (Object2IntMap.Entry<Holder<Enchantment>> entry : collector.getEnchantments().entrySet()) {
+                        Optional<ResourceKey<Enchantment>> optionalKey = entry.getKey().unwrapKey();
+                        if (optionalKey.isPresent()) {
+                            RuneType runeType = RuneType.BY_ENCHANT.get(optionalKey.get());
+                            if (runeType != null) {
+                                remainder = new ItemStack(ModItems.RUNE);
+                                remainder.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, entry.getIntValue()));
+                                break;
+                            }
+                        }
+                    }
+                    if (remainder != null) remainderSlots.setItem(0, remainder);
+                    resultSlots.setItem(0, disenchant(collector));
 
                     if (player instanceof ServerPlayer serverPlayer) {
                         ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.GRINDSTONE_USE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                     }
                 }
-
-
             }
             return true;
         }
@@ -98,7 +123,7 @@ public class RuneTableMenu extends AbstractContainerMenu {
         return super.clickMenuButton(player, id);
     }
 
-    private ItemStack removeNonCursesFrom(ItemStack item) {
+    private ItemStack disenchant(ItemStack item) {
         EnchantmentHelper.setEnchantments(item, ItemEnchantments.EMPTY);
         return item;
     }
@@ -115,24 +140,24 @@ public class RuneTableMenu extends AbstractContainerMenu {
         if (slot != null && slot.hasItem()) {
             ItemStack itemStack2 = slot.getItem();
             itemStack = itemStack2.copy();
-            if (index == 0) {
+            if (index >= 0 && index <= 1) {
                 itemStack2.getItem().onCraftedBy(itemStack2, player);
-                if (!this.moveItemStackTo(itemStack2, 3, 39, true)) {
+                if (!this.moveItemStackTo(itemStack2, 4, 39, true)) {
                     return ItemStack.EMPTY;
                 }
 
                 slot.onQuickCraft(itemStack2, itemStack);
-            } else if (index >= 3 && index < 39) {
-                if (!this.moveItemStackTo(itemStack2, 1, 3, false)) {
+            } else if (index >= 4 && index < 39) {
+                if (!this.moveItemStackTo(itemStack2, 1, 4, false)) {
                     if (index < 30) {
                         if (!this.moveItemStackTo(itemStack2, 30, 39, false)) {
                             return ItemStack.EMPTY;
                         }
-                    } else if (!this.moveItemStackTo(itemStack2, 3, 30, false)) {
+                    } else if (!this.moveItemStackTo(itemStack2, 4, 30, false)) {
                         return ItemStack.EMPTY;
                     }
                 }
-            } else if (!this.moveItemStackTo(itemStack2, 3, 39, false)) {
+            } else if (!this.moveItemStackTo(itemStack2, 4, 39, false)) {
                 return ItemStack.EMPTY;
             }
 

@@ -4,7 +4,7 @@ import net.beecraft.block.BreakSource;
 import net.beecraft.block.TokenType;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.item.custom.CollectorItem;
-import net.beecraft.particle.ModParticles;
+import net.beecraft.particle.type.BoomParticleOptions;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
 import net.minecraft.core.BlockPos;
@@ -75,14 +75,14 @@ public class BombChainEffect extends MobEffect {
             BlockPos pos = TokenType.findFirstPollenBelow(serverLevel, livingEntity.blockPosition(), 8);
             if (pos == null) pos = livingEntity.blockPosition();
             BlockPos.MutableBlockPos cursor = pos.mutable();
+            serverLevel.sendParticles(new BoomParticleOptions(1.0F + amplifier * 0.2F),
+                    pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5,
+                    1, 0, 0, 0, 1);
             for (PollenModification destroyPos : positions) {
                 BlockPos offset = destroyPos.pos();
                 int layers = destroyPos.layers();
                 cursor.setWithOffset(pos, offset);
                 for (int i = 0; i < layers; i++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
-                serverLevel.sendParticles(ModParticles.BOOM,
-                        pos.getX() + 0.5, pos.getY() + 1.25, pos.getZ() + 0.5,
-                        1, 0, 0, 0, 1);
 //                TokenType.spawnBombParticle(serverLevel, cursor.above());
             }
         }

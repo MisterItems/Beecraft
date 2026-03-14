@@ -5,7 +5,7 @@ import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import net.beecraft.client.BeecraftClient;
 import net.beecraft.client.config.BeecraftConfig;
-import net.beecraft.client.config.ConfigValue;
+import net.beecraft.client.config.value.ConfigValue;
 import net.fabricmc.fabric.api.client.command.v2.ClientCommandManager;
 import net.fabricmc.fabric.api.client.command.v2.FabricClientCommandSource;
 import net.minecraft.commands.CommandBuildContext;

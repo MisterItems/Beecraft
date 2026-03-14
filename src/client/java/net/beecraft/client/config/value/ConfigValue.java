@@ -1,4 +1,4 @@
-package net.beecraft.client.config;
+package net.beecraft.client.config.value;
 
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;

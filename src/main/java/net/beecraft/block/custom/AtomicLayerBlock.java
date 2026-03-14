@@ -33,11 +33,10 @@ public class AtomicLayerBlock extends TransparentBlock {
 
     @Override
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
-        super.animateTick(state, level, pos, random);
         int x = pos.getX();
         int z = pos.getZ();
         float y = pos.getY() - 0.75F;
-        for (int i = 0; i <= 10; i++) {
+        for (int i = 0; i < 10; i++) {
             double randX = (random.nextFloat() - 0.5);
             double randZ = (random.nextFloat() - 0.5);
             level.addParticle(ModParticles.RADIOACTIVE, x + randX + 0.5, y, z + randZ + 0.5, 0.0, 0.0, 0.0);

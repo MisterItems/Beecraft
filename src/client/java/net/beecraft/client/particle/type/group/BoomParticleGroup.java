@@ -36,7 +36,7 @@ public class BoomParticleGroup extends ParticleGroup<BoomParticle> {
     }
 
     @Environment(EnvType.CLIENT)
-    public record BoomParticleRenderState(RenderType renderType, PoseStack poseStack, float partialTick, float lifetime, float maxLifetime, double x, double y, double z) {
+    public record BoomParticleRenderState(RenderType renderType, PoseStack poseStack, float partialTick, float lifetime, float maxLifetime, double x, double y, double z, float scale) {
         public static BoomParticleRenderState fromParticle(BoomParticle particle, Camera camera, float partialTick) {
             return particle.extractRenderState(camera, partialTick);
         }
@@ -65,12 +65,12 @@ public class BoomParticleGroup extends ParticleGroup<BoomParticle> {
                                 float zOffset = (float) (renderState.z - cameraPos.z());
                                 float fraction = 1.0F - renderState.lifetime / renderState.maxLifetime;
                                 fraction *= 2.0F;
-                                AABB bog = new AABB(-fraction, 0, -fraction, fraction, 0, fraction);
+                                float scale = renderState.scale;
+                                AABB bog = new AABB(-fraction * scale, 0, -fraction * scale, fraction * scale, 0, fraction * scale);
                                 float minX = (float) (bog.minX + xOffset);
                                 float minY = (float) (bog.minY + yOffset);
                                 float minZ = (float) (bog.minZ + zOffset);
                                 float maxX = (float) (bog.maxX + xOffset);
-                                float maxY = (float) (bog.maxY + yOffset);
                                 float maxZ = (float) (bog.maxZ + zOffset);
                                 quad(vertexConsumer, pose, minX, minY, minZ, maxX, minY, minZ, maxX, minY, maxZ, minX, minY, maxZ, Math.min(1.0F, renderState.lifetime * 2.0F / renderState.maxLifetime));
                             }

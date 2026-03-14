@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.effect.custom.BombChainEffect;
 import net.beecraft.effect.custom.HyphaeJamMobEffect;
+import net.beecraft.mixingainsboro.ModMobEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -105,9 +106,9 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> REALLY_DRANK_IT = register("really_drank_it", new HyphaeJamMobEffect(MobEffectCategory.HARMFUL, 0x888888));
 
-    public static final Holder<MobEffect> ZENITH_MIX = register("zenith_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix"), 5.0, AttributeModifier.Operation.ADD_VALUE)
-            .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.zenith_mix"), 0.35, AttributeModifier.Operation.ADD_VALUE));
+    public static final Holder<MobEffect> ZENITH_MIX = register("zenith_mix", (MobEffect) ((ModMobEffect) new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42))
+            .beecraft$addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix_add"), 5.0, AttributeModifier.Operation.ADD_VALUE)
+            .beecraft$addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.zenith_mix_mul"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> TREACHEROUS_TONIC = register("treacherous_tonic", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 0.65, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)

@@ -1,12 +1,18 @@
 package net.beecraft.particle;
 
+import com.mojang.serialization.MapCodec;
 import net.beecraft.Beecraft;
+import net.beecraft.particle.type.BoomParticleOptions;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleOptions;
 import net.minecraft.core.particles.ParticleType;
 import net.minecraft.core.particles.SimpleParticleType;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.RegistryFriendlyByteBuf;
+import net.minecraft.network.codec.StreamCodec;
+
+import java.util.function.Function;
 
 public class ModParticles {
     public static final SimpleParticleType REDSTONE = register("redstone", FabricParticleTypes.simple());
@@ -18,7 +24,10 @@ public class ModParticles {
     public static final SimpleParticleType QUASAR = register("quasar", FabricParticleTypes.simple());
     public static final SimpleParticleType REPEATER = register("repeater", FabricParticleTypes.simple());
     public static final SimpleParticleType ELECTRIC_REPEATER = register("electric_repeater", FabricParticleTypes.simple());
-    public static final SimpleParticleType BOOM = register("boom", FabricParticleTypes.simple());
+    public static final ParticleType<BoomParticleOptions> BOOM = register("boom", false,
+            particleType -> BoomParticleOptions.CODEC,
+            particleType -> BoomParticleOptions.STREAM_CODEC
+    );
 
     public static <T extends ParticleOptions> ParticleType<T> register(String name, ParticleType<T> particleType) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Beecraft.id(name), particleType);
@@ -26,6 +35,20 @@ public class ModParticles {
 
     public static SimpleParticleType register(String name, SimpleParticleType particleType) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Beecraft.id(name), particleType);
+    }
+
+    private static <T extends ParticleOptions> ParticleType<T> register(String name, boolean overrideLimiter, Function<ParticleType<T>, MapCodec<T>> codecGetter, Function<ParticleType<T>, StreamCodec<? super RegistryFriendlyByteBuf, T>> streamCodecGetter) {
+        return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Beecraft.id(name), new ParticleType<T>(overrideLimiter) {
+            @Override
+            public MapCodec<T> codec() {
+                return codecGetter.apply(this);
+            }
+
+            @Override
+            public StreamCodec<? super RegistryFriendlyByteBuf, T> streamCodec() {
+                return streamCodecGetter.apply(this);
+            }
+        });
     }
 
     public static void init() {

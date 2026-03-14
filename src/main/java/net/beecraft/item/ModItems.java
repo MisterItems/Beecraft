@@ -2019,7 +2019,7 @@ public class ModItems {
     public static final Item ZENITH_MIX = registerItem("zenith_mix", properties -> new DescriptionItem(properties,
                     List.of("§7Pure chemistry...",
                             "§7Grants a massive 500% more pollen.",
-                            "§7Also gives a 35% chance to double pollen.",
+                            "§7Also multiplied all of your pollen output by x1.5.",
                             "§7This effect lasts for 25 minutes.",
                             "§7This boost stacks with all other buffs.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.ZENITH_MIX));

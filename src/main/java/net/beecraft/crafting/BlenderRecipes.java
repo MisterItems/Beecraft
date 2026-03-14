@@ -68,7 +68,7 @@ public class BlenderRecipes {
                             itemStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier));
                             return itemStack;
                         })
-                .add(getJamEquivalentToRune(runeType), getJamCountFromRune(tier));
+                .add(runeType.jam.get().left().orElseThrow(), getJamCountFromRune(tier));
 
         if (tier >= 5)
             builder.add(ModItems.RARIUM_HYPERMIX, 1);
@@ -82,7 +82,7 @@ public class BlenderRecipes {
     }
 
     public static BlenderRecipe registerRuneComplex(RuneType runeType, int tier) {
-        Pair<RuneType, RuneType> pair = getRuneTypeDecomposition(runeType);
+        Pair<Item, Item> pair = runeType.jam.get().right().orElseThrow();
 
         BlenderRecipe.Builder builder = BlenderRecipe.builder(
                         () -> {
@@ -90,8 +90,8 @@ public class BlenderRecipes {
                             itemStack.set(ModComponents.RUNE_ENTRY, new RuneEntry(runeType, tier));
                             return itemStack;
                         })
-                .add(getJamEquivalentToRune(pair.getFirst()), getJamCountFromRune(tier) / 2)
-                .add(getJamEquivalentToRune(pair.getSecond()), getJamCountFromRune(tier) / 2);
+                .add(pair.getFirst(), getJamCountFromRune(tier) / 2)
+                .add(pair.getSecond(), getJamCountFromRune(tier) / 2);
 
         if (tier >= 5)
             builder.add(ModItems.RARIUM_HYPERMIX, 1);
@@ -102,41 +102,6 @@ public class BlenderRecipes {
             });
 
         return register(runeType.getSerializedName() + "_" + tier, builder.build());
-    }
-
-    public static Item getJamEquivalentToRune(RuneType runeType) {
-        return switch (runeType) {
-            case TRIGGERING -> ModItems.POMEGRANATE_JAM;
-            case GATHERER -> ModItems.PAPAYA_JAM;
-            case TOKENIZING -> ModItems.DRAGONFRUIT_JAM;
-            case PHOTOSYNTHESIS -> ModItems.STARFRUIT_JAM;
-            case WELL_ROUNDED -> ModItems.RAMBUTAN_JAM;
-            case STANK -> ModItems.DURIAN_JAM;
-
-            default -> ModItems.RARIUM_HYPERMIX; // iono
-        };
-    }
-
-    public static Pair<RuneType, RuneType> getRuneTypeDecomposition(RuneType runeType) {
-        return switch (runeType) {
-            case FRUITSPLOSION -> Pair.of(RuneType.TRIGGERING, RuneType.GATHERER);
-            case TOOLIGHT -> Pair.of(RuneType.TRIGGERING, RuneType.PHOTOSYNTHESIS);
-            case TOOLON -> Pair.of(RuneType.TRIGGERING, RuneType.WELL_ROUNDED);
-            case MITOSIS -> Pair.of(RuneType.TRIGGERING, RuneType.STANK);
-
-            case FRUITOS -> Pair.of(RuneType.GATHERER, RuneType.TOKENIZING);
-            case LOW_HANGING -> Pair.of(RuneType.GATHERER, RuneType.WELL_ROUNDED);
-            case COAGEXCHANGE -> Pair.of(RuneType.GATHERER, RuneType.STANK);
-
-            case WELL_TAKEN -> Pair.of(RuneType.TOKENIZING, RuneType.WELL_ROUNDED);
-            case SLIMEIFICATION -> Pair.of(RuneType.TOKENIZING, RuneType.STANK);
-
-            case HEAVENLY -> Pair.of(RuneType.PHOTOSYNTHESIS, RuneType.WELL_ROUNDED);
-
-            case BLOWTHROUGH -> Pair.of(RuneType.WELL_ROUNDED, RuneType.STANK);
-
-            default -> Pair.of(RuneType.TRIGGERING, RuneType.TRIGGERING);
-        };
     }
 
     public static int getJamCountFromRune(int tier) {
