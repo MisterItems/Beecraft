@@ -116,7 +116,7 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> TREACHEROUS_TONIC = register("treacherous_tonic", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 0.65, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.RARE_FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 1.0, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.RARE_FRUIT_CHANCE, Beecraft.id("effect.treacherous_tonic_fruit_chance"), 0.65, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.treacherous_tonic_seedling_chance"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.treacherous_tonic_seedling_bonus"), 9.0, AttributeModifier.Operation.ADD_VALUE));
 

@@ -2081,7 +2081,7 @@ public class ModItems {
     public static final Item TREACHEROUS_TONIC = registerItem("treacherous_tonic", properties -> new DescriptionItem(properties,
                     List.of("§7An diabolical mix that is mostly hot chocolate.",
                             "§7Grants x1.65 more fruit chance.",
-                            "§7Also grants +70% more rare fruit chance.",
+                            "§7Also grants +65% more rare fruit chance.",
                             "§7Also increases seedling spawn rates by double.",
                             "§7And grants +9 bonus drops from seedlings.",
                             "§7This effect lasts for 15 minutes.")),
