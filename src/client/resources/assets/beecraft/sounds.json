@@ -16,5 +16,17 @@
     "sounds": [
       "beecraft:item/redstone_doohickey/use"
     ]
+  },
+  "item.coago_baller.use": {
+    "subtitle": "subtitle.beecraft.item.coago_baller.use",
+    "sounds": [
+      "beecraft:item/coago_baller/use"
+    ]
+  },
+  "item.oozed_out_coago_baller.use": {
+    "subtitle": "subtitle.beecraft.item.oozed_out_coago_baller.use",
+    "sounds": [
+      "beecraft:item/oozed_out_coago_baller/use"
+    ]
   }
 }

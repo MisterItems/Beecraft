@@ -214,7 +214,10 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                     player.getCooldowns().addCooldown(itemStack, 1200);
 
                     if (player instanceof ServerPlayer serverPlayer) {
-                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.COAGO_BALLER_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                         for (int i = 0; i < 15; i++)
                             TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
@@ -228,7 +231,10 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                     player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 400, 9, false, false, true));
 
                     if (player instanceof ServerPlayer serverPlayer) {
-                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.OOZED_OUT_COAGO_BALLER_USE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(customSound);
+
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1, level.random.nextLong());
                         serverPlayer.connection.send(soundPacket);
                         for (int i = 0; i < 25; i++)
                             TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);

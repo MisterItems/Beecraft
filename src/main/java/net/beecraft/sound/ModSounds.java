@@ -11,6 +11,8 @@ public class ModSounds {
     public static final SoundEvent EXPLOSCYTHE_USE = register("item.exploscythe.use");
     public static final SoundEvent EXPLOSCYTHE_EX_USE = register("item.exploscythe_ex.use");
     public static final SoundEvent REDSTONE_DOOHICKEY_USE = register("item.redstone_doohickey.use");
+    public static final SoundEvent COAGO_BALLER_USE = register("item.coago_baller.use");
+    public static final SoundEvent OOZED_OUT_COAGO_BALLER_USE = register("item.oozed_out_coago_baller.use");
 
     private static Holder<SoundEvent> register(Identifier name, Identifier location, float range) {
         return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, name, SoundEvent.createFixedRangeEvent(location, range));
