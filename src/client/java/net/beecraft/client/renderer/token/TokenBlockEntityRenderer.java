@@ -22,6 +22,8 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.UUID;
+
 @Environment(EnvType.CLIENT)
 public record TokenBlockEntityRenderer(BlockEntityRendererProvider.Context context) implements BlockEntityRenderer<TokenBlockEntity, TokenRenderState> {
     public static final Identifier RING = Beecraft.id("textures/entity/token/ring.png");
@@ -48,7 +50,8 @@ public record TokenBlockEntityRenderer(BlockEntityRendererProvider.Context conte
     public void submit(TokenRenderState renderState, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera) {
         Component displayName = renderState.ownerDisplayName;
         int ringColor = BeecraftClient.config.tokenRingColor.value;
-        if (ARGB.alpha(ringColor) != 0 && !Minecraft.getInstance().player.getUUID().equals(renderState.ownerUUID)) {
+        UUID ownerUUID = renderState.ownerUUID;
+        if (ARGB.alpha(ringColor) != 0 && (ownerUUID == null || ownerUUID.equals(Minecraft.getInstance().player.getUUID()))) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.5F, 0.5F);
             nodeCollector.submitCustomGeometry(
@@ -80,7 +83,7 @@ public record TokenBlockEntityRenderer(BlockEntityRendererProvider.Context conte
             );
             poseStack.popPose();
         }
-        if (displayName != null && (Minecraft.getInstance().player.getUUID().equals(renderState.ownerUUID) || BeecraftClient.config.otherTokenNames.value)) {
+        if (displayName != null && (Minecraft.getInstance().player.getUUID().equals(ownerUUID) || BeecraftClient.config.otherTokenNames.value)) {
             nodeCollector.submitNameTag(
                     poseStack,
                     new Vec3(0.5, 0.5, 0.5),

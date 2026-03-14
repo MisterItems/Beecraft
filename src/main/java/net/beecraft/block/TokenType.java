@@ -219,12 +219,12 @@ public enum TokenType implements StringRepresentable {
     }
 
     @Nullable
-    public static BlockPos findFirstPollenBelow(ServerLevel level, BlockPos pos, int searchDepth) {
+    public static BlockPos findFirstPollenBelow(Level level, BlockPos pos, int searchDepth) {
         return findFirst(level, pos, searchDepth, Direction.DOWN, ModBlockTags.POLLEN_BLOCK);
     }
 
     @Nullable
-    public static BlockPos findFirst(ServerLevel level, BlockPos pos, int searchDepth, Direction direction, Block block) {
+    public static BlockPos findFirst(Level level, BlockPos pos, int searchDepth, Direction direction, Block block) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         BlockPos found = null;
         for (int i = 0; i < searchDepth; i++) {
@@ -239,7 +239,7 @@ public enum TokenType implements StringRepresentable {
     }
 
     @Nullable
-    public static BlockPos findFirst(ServerLevel level, BlockPos pos, int searchDepth, Direction direction, TagKey<Block> block) {
+    public static BlockPos findFirst(Level level, BlockPos pos, int searchDepth, Direction direction, TagKey<Block> block) {
         BlockPos.MutableBlockPos cursor = pos.mutable();
         BlockPos found = null;
         for (int i = 0; i < searchDepth; i++) {

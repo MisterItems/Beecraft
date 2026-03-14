@@ -322,14 +322,18 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.2F, 1.4F, level().random.nextLong());
                             serverPlayer.connection.send(soundPacket);
-                            TokenType.basicBombBreakPollen(level(), serverPlayer, blockPos);
+                            BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
+                            if (boomPos == null) boomPos = blockPos;
+                            TokenType.basicBombBreakPollen(level(), serverPlayer, boomPos);
                         }
                         if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
                             serverPlayer.connection.send(soundPacket);
-                            TokenType.oneBlockBreakPollen(level, serverPlayer, blockPos);
-                            TokenType.oneBlockBreakPollen(level, serverPlayer, blockPos);
-                            TokenType.spawnBombParticle(serverPlayer.level(), blockPos.above());
+                            BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
+                            if (boomPos == null) boomPos = blockPos;
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.spawnBombParticle(serverPlayer.level(), boomPos.above());
                         }
                         i2++;
                     }
