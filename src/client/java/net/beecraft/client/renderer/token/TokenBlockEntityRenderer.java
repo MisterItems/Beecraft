@@ -48,7 +48,7 @@ public record TokenBlockEntityRenderer(BlockEntityRendererProvider.Context conte
     public void submit(TokenRenderState renderState, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera) {
         Component displayName = renderState.ownerDisplayName;
         int ringColor = BeecraftClient.config.tokenRingColor.value;
-        if (ARGB.alpha(ringColor) != 0) {
+        if (ARGB.alpha(ringColor) != 0 && !Minecraft.getInstance().player.getUUID().equals(renderState.ownerUUID)) {
             poseStack.pushPose();
             poseStack.translate(0.5F, 0.5F, 0.5F);
             nodeCollector.submitCustomGeometry(
