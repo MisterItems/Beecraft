@@ -418,6 +418,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("subtitle.beecraft.item.exploscythe.use", "Exploscythe ability used");
         builder.add("subtitle.beecraft.item.exploscythe_ex.use", "Exploscythe Ex ability used");
         builder.add("subtitle.beecraft.item.redstone_doohickey.use", "Doohickey ability used");
+        builder.add("subtitle.beecraft.item.coago_baller.use", "Coago-Baller ability used");
+        builder.add("subtitle.beecraft.item.oozed_out_coago_baller.use", "Oozed-out Coago-Baller ability used");
 
         builder.add("beecraft.item.modifiers.any", "When equipped:");
         builder.add("beecraft.item.modifiers.belt", "When on waist:");
