@@ -47,7 +47,7 @@ public abstract class ServerLevelMixin extends Level {
                 MoleType moleType = entry.getValue();
                 BlockState state = getBlockState(pos);
                 if (state.isAir()) {
-                    if (random.nextFloat() < 0.25F)
+                    if (random.nextFloat() < 0.15F)
                         setBlock(pos, ModBlocks.MOLEHILL.defaultBlockState().setValue(MolehillBlock.TYPE, moleType), 2);
                 } else if (state.is(ModBlocks.MOLEHILL)) {
                     MolehillStage stage = state.getValue(MolehillBlock.STAGE);
