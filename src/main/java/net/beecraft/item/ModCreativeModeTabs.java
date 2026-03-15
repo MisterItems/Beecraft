@@ -152,8 +152,13 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.WEST_TALISMAN_MK2);
                         output.accept(ModItems.WEST_TALISMAN_MK3);
 
+                        output.accept(ModItems.ASWEKKISTANIAN_TALISMAN_MK1);
+                        output.accept(ModItems.ASWEKKISTANIAN_TALISMAN_MK2);
+                        output.accept(ModItems.ASWEKKISTANIAN_TALISMAN_MK3);
+
                         output.accept(ModItems.ULTIMATE_TALISMAN_MKINF);
                         output.accept(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED);
+                        output.accept(ModItems.CRYPTOS_TALISMAN);
 
                         output.accept(ModItems.COLLECTION_TALISMAN_MK1);
                         output.accept(ModItems.COLLECTION_TALISMAN_MK2);
@@ -273,6 +278,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.TREACHEROUS_TONIC);
                         output.accept(ModItems.COCA_COLA);
                         output.accept(ModItems.PEPSI);
+                        output.accept(ModItems.ASWEKK_BREW);
                         output.accept(ModItems.VIAL_OF_UNSTABLE_SLIME);
                         output.accept(ModItems.ZENITH_MIX);
                         output.accept(ModItems.JOLO_MIX);

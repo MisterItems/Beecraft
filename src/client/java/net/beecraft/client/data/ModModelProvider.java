@@ -134,12 +134,17 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.IRISH_FAMINE_TALISMAN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.IRISH_FAMINE_TALISMAN_ALL, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.ASWEKKISTANIAN_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ASWEKKISTANIAN_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ASWEKKISTANIAN_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.WEST_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WEST_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WEST_TALISMAN_MK3, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.ULTIMATE_TALISMAN_MKINF, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CRYPTOS_TALISMAN, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
@@ -330,6 +335,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.TREACHEROUS_TONIC, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.COCA_COLA, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PEPSI, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ASWEKK_BREW, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.VIAL_OF_UNSTABLE_SLIME, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ZENITH_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.JOLO_MIX, ModelTemplates.FLAT_ITEM);

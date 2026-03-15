@@ -844,6 +844,17 @@ public class BeecraftingRecipes {
             .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
             .build()
     );
+    public static final BeecraftingRecipe ASWEKK_BREW = register("aswekk_brew", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.ASWEKK_BREW))
+            .define('r', ModItems.RED_POWDER, 2)
+            .define('p', ModItems.PEPSI, 8)
+            .define('c', ModItems.COCA_COLA, 8)
+            .pattern("r")
+            .pattern("p")
+            .pattern("c")
+            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BREWING_STAND_BREW), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))
+            .build()
+    );
 
 
     // slime hq

@@ -101,6 +101,10 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.fizzy_drink"), 0.25, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.fizzy_drink_slime"), 0.3, AttributeModifier.Operation.ADD_VALUE));
 
+    public static final Holder<MobEffect> ASWEKK_BREW = register("aswekk_brew", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.aswekk_brew_neginstconv"), -0.8, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.aswekk_brew_pollen"), 2.5, AttributeModifier.Operation.ADD_VALUE));
+
     public static final Holder<MobEffect> UNSTABLE_SLIME = register("unstable_slime", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.unstable_slime"), 0.35, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
