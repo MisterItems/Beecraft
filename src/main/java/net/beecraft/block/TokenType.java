@@ -14,6 +14,7 @@ import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.particle.type.BoomParticleOptions;
+import net.beecraft.sound.ModSounds;
 import net.beecraft.tag.ModBlockTags;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
@@ -21,6 +22,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
@@ -126,6 +128,12 @@ public enum TokenType implements StringRepresentable {
             if (newNum >= 20) {
                 BlockPos found = findFirstPollenBelow(level, pos, 8);
                 if (found != null) {
+                    ClientboundSoundEntityPacket customSound = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.SLIMEGROWTH_SLUDGEBELT_ACTIVATE), SoundSource.PLAYERS, player, 1F, 1, level.random.nextLong());
+                    player.connection.send(customSound);
+
+                    ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.15F, 1, level.random.nextLong());
+                    player.connection.send(soundPacket);
+
                     newNum = 0;
                     for (BlockPos cursor : BlockPos.betweenClosed(found.offset(-2, 1, -2), found.offset(2, 1, 2))) {
                         BlockState curState = level.getBlockState(cursor);

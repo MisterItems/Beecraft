@@ -28,5 +28,11 @@
     "sounds": [
       "beecraft:item/oozed_out_coago_baller/use"
     ]
+  },
+  "item.slimegrowth_sludgebelt.activate": {
+    "subtitle": "subtitle.beecraft.item.slimegrowth_sludgebelt.activate",
+    "sounds": [
+      "beecraft:item/slimegrowth_sludgebelt/activate"
+    ]
   }
 }

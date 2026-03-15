@@ -14,6 +14,8 @@ public class ModSounds {
     public static final SoundEvent COAGO_BALLER_USE = register("item.coago_baller.use");
     public static final SoundEvent OOZED_OUT_COAGO_BALLER_USE = register("item.oozed_out_coago_baller.use");
 
+    public static final SoundEvent SLIMEGROWTH_SLUDGEBELT_ACTIVATE = register("item.slimegrowth_sludgebelt.activate");
+
     private static Holder<SoundEvent> register(Identifier name, Identifier location, float range) {
         return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, name, SoundEvent.createFixedRangeEvent(location, range));
     }
