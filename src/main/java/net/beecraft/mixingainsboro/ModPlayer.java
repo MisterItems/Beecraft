@@ -1,5 +1,6 @@
 package net.beecraft.mixingainsboro;
 
+import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
@@ -42,4 +43,8 @@ public interface ModPlayer {
     TradeCommand.PendingTrade beecraft$getSentTrade();
 
     void beecraft$setSentTrade(@Nullable TradeCommand.PendingTrade sentTrade);
+
+    void beecraft$addToGunpowderfulCounter(int ticks);
+
+    void beecraft$useAbility(BeecraftAbilityType<?> abilityType);
 }

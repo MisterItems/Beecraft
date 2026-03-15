@@ -456,13 +456,22 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void createPollen(BlockModelGenerators generator, PollenBlock block) {
         generator.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(PollenBlock.TYPE, block.heightProperty)
-                        .generate((type, height) -> {
-                            TextureMapping textureMapping = new TextureMapping()
-                                    .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_" + type.getSerializedName()))
-                                    .put(TextureSlot.SIDE, Beecraft.id("pollen").withPath((string2) -> "block/" + string2 + (type == PollenType.RED ? "_side_red" : "_side")));
-                            Identifier resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[Mth.floor(Mth.lerp((float) (height - 1) / (float) (block.heightProperty.max - 1), 1.0F, 16.0F)) - 1].createWithSuffix(block, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
-                            return BlockModelGenerators.plainVariant(resourceLocation);
+                MultiVariantGenerator.dispatch(block).with(PropertyDispatch.initial(PollenBlock.TYPE, block.heightProperty, PollenBlock.ENCASED)
+                        .generate((type, height, encased) -> {
+                            if (encased) {
+                                TextureMapping textureMapping = new TextureMapping()
+                                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_" + type.getSerializedName()))
+                                        .put(TextureSlot.SIDE, Beecraft.id("pollen").withPath((string2) -> "block/" + string2 + (type == PollenType.RED ? "_side_red" : "_side")))
+                                        .put(ModTextureMapping.OVERLAY, Beecraft.id("block/pollen_encasement"));
+                                Identifier resourceLocation = ModModelTemplates.OVERLAY_POLLEN_TEMPLATES[Mth.floor(Mth.lerp((float) (height - 1) / (float) (block.heightProperty.max - 1), 1.0F, 16.0F)) - 1].createWithSuffix(block, "_" + type.getSerializedName() + "_" + height + "_encased", textureMapping, generator.modelOutput);
+                                return BlockModelGenerators.plainVariant(resourceLocation);
+                            } else {
+                                TextureMapping textureMapping = new TextureMapping()
+                                        .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_" + type.getSerializedName()))
+                                        .put(TextureSlot.SIDE, Beecraft.id("pollen").withPath((string2) -> "block/" + string2 + (type == PollenType.RED ? "_side_red" : "_side")));
+                                Identifier resourceLocation = ModModelTemplates.POLLEN_TEMPLATES[Mth.floor(Mth.lerp((float) (height - 1) / (float) (block.heightProperty.max - 1), 1.0F, 16.0F)) - 1].createWithSuffix(block, "_" + type.getSerializedName() + "_" + height, textureMapping, generator.modelOutput);
+                                return BlockModelGenerators.plainVariant(resourceLocation);
+                            }
                         })
                 ));
         createPollenItem(generator, block);

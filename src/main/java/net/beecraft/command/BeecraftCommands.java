@@ -5,6 +5,8 @@ import com.mojang.brigadier.arguments.LongArgumentType;
 import com.mojang.brigadier.arguments.StringArgumentType;
 import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.datafixers.util.Either;
+import net.beecraft.ability.BeecraftAbilities;
+import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
@@ -19,6 +21,7 @@ import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 import net.minecraft.commands.SharedSuggestionProvider;
 import net.minecraft.commands.arguments.EntityArgument;
+import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
 import net.minecraft.core.BlockPos;
@@ -37,6 +40,23 @@ public class BeecraftCommands {
     public static final SuggestionProvider<CommandSourceStack> SUGGEST_MOLEHILLS = (context, builder) -> SharedSuggestionProvider.suggest(((ModLevelData) context.getSource().getLevel().getLevelData()).beecraft$molehillPositions().keySet().stream().map(pos -> pos.getX() + " " + pos.getY() + " " + pos.getZ()), builder);
 
     public static void register(CommandDispatcher<CommandSourceStack> dispatcher, CommandBuildContext buildContext) {
+        dispatcher.register(
+                Commands.literal("testability")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("ability", ResourceArgument.resource(buildContext, BeecraftAbilities.REGISTRY_KEY))
+                                .executes(context -> {
+                                    Holder.Reference<BeecraftAbilityType<?>> abilityRef = ResourceArgument.getResource(context, "ability", BeecraftAbilities.REGISTRY_KEY);
+                                    BeecraftAbilityType<?> abilityType = abilityRef.value();
+                                    CommandSourceStack source = context.getSource();
+                                    ServerPlayer player = source.getPlayer();
+                                    if (player != null) {
+                                        ((ModPlayer) player).beecraft$useAbility(abilityType);
+                                        return 1;
+                                    }
+                                    return 0;
+                                })
+                        )
+        );
         dispatcher.register(Commands.literal("stats")
                 .executes(
                         commandContext -> {

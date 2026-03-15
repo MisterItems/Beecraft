@@ -170,7 +170,7 @@ public class ModItems {
                             "",
                             "§7§l[RIGHT CLICK ABILITY]§7 Grants you an effect for 10 seconds,",
                             "§7which sets your instant conversion chance to 0%, but you get",
-                            "§7x1.5 pollen and 1.5x honey from slime for the duration of the effect.",
+                            "§7x1.5 pollen and x1.5 honey from slime for the duration of the effect.",
                             "§7Ability has a cooldown of 35 seconds."
                     )),
             new Item.Properties().useCooldown(35.0F)

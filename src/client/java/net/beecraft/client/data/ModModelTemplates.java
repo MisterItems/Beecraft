@@ -7,40 +7,42 @@ import net.minecraft.client.data.models.model.TextureSlot;
 import java.util.Optional;
 
 public class ModModelTemplates {
-    public static final ModelTemplate POLLEN_1 = create("template_pollen_1", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_2 = create("template_pollen_2", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_3 = create("template_pollen_3", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_4 = create("template_pollen_4", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_5 = create("template_pollen_5", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_6 = create("template_pollen_6", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_7 = create("template_pollen_7", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_8 = create("template_pollen_8", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_9 = create("template_pollen_9", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_10 = create("template_pollen_10", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_11 = create("template_pollen_11", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_12 = create("template_pollen_12", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_13 = create("template_pollen_13", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_14 = create("template_pollen_14", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_15 = create("template_pollen_15", TextureSlot.TOP, TextureSlot.SIDE);
-    public static final ModelTemplate POLLEN_16 = create("template_pollen_16", TextureSlot.TOP, TextureSlot.SIDE);
-
     public static final ModelTemplate[] POLLEN_TEMPLATES = new ModelTemplate[]{
-            POLLEN_1,
-            POLLEN_2,
-            POLLEN_3,
-            POLLEN_4,
-            POLLEN_5,
-            POLLEN_6,
-            POLLEN_7,
-            POLLEN_8,
-            POLLEN_9,
-            POLLEN_10,
-            POLLEN_11,
-            POLLEN_12,
-            POLLEN_13,
-            POLLEN_14,
-            POLLEN_15,
-            POLLEN_16
+            create("template_pollen_1", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_2", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_3", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_4", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_5", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_6", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_7", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_8", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_9", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_10", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_11", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_12", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_13", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_14", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_15", TextureSlot.TOP, TextureSlot.SIDE),
+            create("template_pollen_16", TextureSlot.TOP, TextureSlot.SIDE)
+    };
+
+    public static final ModelTemplate[] OVERLAY_POLLEN_TEMPLATES = new ModelTemplate[]{
+            create("template_pollen_1_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_2_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_3_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_4_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_5_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_6_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_7_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_8_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_9_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_10_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_11_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_12_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_13_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_14_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_15_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_16_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY)
     };
 
     public static final ModelTemplate SLIME_LAYER_1 = create("template_slime_layer_1", TextureSlot.ALL);
