@@ -42,7 +42,8 @@ public class ModMobEffects {
     public static final Holder<MobEffect> BOMB_CHAIN = register("bomb_chain", new BombChainEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> OPTIMISATION = register("optimisation", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> OOZED = register("oozed", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, Identifier.withDefaultNamespace("effect.slowness"), -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)

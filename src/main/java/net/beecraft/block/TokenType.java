@@ -166,9 +166,11 @@ public enum TokenType implements StringRepresentable {
             }
         } else if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
-            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
-            if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
-                aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
+            if (level.getBlockState(above).isAir()) {
+                level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, BOMB), Block.UPDATE_ALL);
+                if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                    aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
+            }
         }
     }
 
@@ -185,15 +187,19 @@ public enum TokenType implements StringRepresentable {
         }
         if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE) && level.getRandom().nextFloat() <= 0.10F) {
             BlockPos above = pos.above();
-            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
-            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
-                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+            if (level.getBlockState(above).isAir()) {
+                level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                    aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+            }
         }
         if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
-            level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
-            if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
-                aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+            if (level.getBlockState(above).isAir()) {
+                level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
+                if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                    aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+            }
         }
     }
 
