@@ -34,5 +34,11 @@
     "sounds": [
       "beecraft:item/slimegrowth_sludgebelt/activate"
     ]
+  },
+  "item.steelcasement_core.activate": {
+    "subtitle": "subtitle.beecraft.item.steelcasement_core.activate",
+    "sounds": [
+      "beecraft:item/steelcasement_core/activate"
+    ]
   }
 }

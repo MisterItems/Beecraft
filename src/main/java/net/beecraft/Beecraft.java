@@ -1,5 +1,6 @@
 package net.beecraft;
 
+import net.beecraft.ability.BeecraftAbilities;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
@@ -54,6 +55,7 @@ public class Beecraft implements ModInitializer {
         ModAttributes.init();
         BeecraftingRecipes.init();
         BlenderRecipes.init();
+        BeecraftAbilities.init();
         FabricDefaultAttributeRegistry.register(ModEntities.BEE, Bee.createAttributes());
         FabricDefaultAttributeRegistry.register(ModEntities.MOLE, Mole.createAttributes());
         CommandRegistrationCallback.EVENT.register((dispatcher, buildContext, selection) -> {

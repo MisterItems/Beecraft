@@ -427,6 +427,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("subtitle.beecraft.item.coago_baller.use", "Coago-Baller ability used");
         builder.add("subtitle.beecraft.item.oozed_out_coago_baller.use", "Oozed-out Coago-Baller ability used");
 
+        builder.add("subtitle.beecraft.item.slimegrowth_sludgebelt.activate", "Slimegrowth Sludgebelt activated");
+        
+        builder.add("subtitle.beecraft.item.steelcasement_core.activate", "Steelcasement Core activated");
+
         builder.add("beecraft.item.modifiers.any", "When equipped:");
         builder.add("beecraft.item.modifiers.belt", "When on Waist:");
         builder.add("beecraft.item.modifiers.gloves", "When on Hands:");

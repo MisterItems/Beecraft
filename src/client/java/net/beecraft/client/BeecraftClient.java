@@ -59,7 +59,12 @@ public class BeecraftClient implements ClientModInitializer {
         );
         BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT,
                 ModBlocks.REDSTONE_LAYER,
-                ModBlocks.BLENDER
+                ModBlocks.BLENDER,
+                ModBlocks.POLLEN_SINGLE,
+                ModBlocks.POLLEN_DOUBLE,
+                ModBlocks.POLLEN_TRIPLE,
+                ModBlocks.POLLEN_QUADRUPLE,
+                ModBlocks.POLLEN_QUINTUPLE
         );
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);

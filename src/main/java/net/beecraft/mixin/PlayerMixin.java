@@ -4,6 +4,9 @@ import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
 import com.mojang.datafixers.util.Pair;
+import net.beecraft.ability.BeecraftAbilities;
+import net.beecraft.ability.BeecraftAbility;
+import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.TokenType;
 import net.beecraft.command.TradeCommand;
@@ -21,6 +24,7 @@ import net.beecraft.item.custom.TalismanItem;
 import net.beecraft.menu.TradeData;
 import net.beecraft.mixingainsboro.ModItemStack;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.mixingainsboro.ModServerLevel;
 import net.beecraft.networking.payload.SetParaphernaliaPayload;
 import net.beecraft.util.ModCodecs;
 import net.minecraft.ChatFormatting;
@@ -103,12 +107,17 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private final Map<ParaphernaliaSlot, ItemStack> lastParaphernaliaItems = Util.makeEnumMap(ParaphernaliaSlot.class, slot -> ItemStack.EMPTY);
     @Unique
     @Nullable
+    private TradeCommand.PendingTrade sentTrade = null;
+    @Unique
+    @Nullable
     private TradeData tickingTradeData = null;
     @Unique
     private long lastMove = Long.MAX_VALUE;
     @Unique
     @Nullable
     private BlockPos oBlockPos = null;
+    @Unique
+    private int gunpowderfulCounter = 0;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -374,6 +383,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         byte[] byteSlots = new byte[slots.length];
         for (int i = 0; i < slots.length; i++) byteSlots[i] = slots[i] ? (byte) 1 : (byte) 0;
         valueOutput.putByteArray("slots", byteSlots);
+        valueOutput.putInt("gunpowderful_counter", gunpowderfulCounter);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -396,6 +406,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             beecraft$setSlots(slots);
             beecraft$respawnBees();
         });
+        valueInput.getInt("gunpowderful_counter").ifPresent(value -> gunpowderfulCounter = value);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
@@ -515,10 +526,6 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         tickingTradeData = tradeData;
     }
 
-    @Unique
-    @Nullable
-    public TradeCommand.PendingTrade sentTrade = null;
-
     @Nullable
     @Override
     public TradeCommand.PendingTrade beecraft$getSentTrade() {
@@ -528,5 +535,24 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Override
     public void beecraft$setSentTrade(@Nullable TradeCommand.PendingTrade sentTrade) {
         this.sentTrade = sentTrade;
+    }
+
+    @Override
+    public void beecraft$addToGunpowderfulCounter(int ticks) {
+        if (getOffhandItem().is(ModItems.STEELCASEMENT_CORE)) {
+            gunpowderfulCounter += ticks;
+            if (gunpowderfulCounter >= 2400) {
+                gunpowderfulCounter = 0;
+                beecraft$useAbility(BeecraftAbilities.STEELCASEMENT_CORE);
+            }
+        }
+    }
+
+    @Override
+    public void beecraft$useAbility(BeecraftAbilityType<?> abilityType) {
+        if ((Object) this instanceof ServerPlayer serverPlayer) {
+            BeecraftAbility ability = abilityType.create().apply(serverPlayer);
+            ((ModServerLevel) level()).beecraft$addTickingAbility(ability);
+        }
     }
 }

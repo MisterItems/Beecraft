@@ -40,6 +40,7 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
@@ -52,6 +53,7 @@ public class PollenBlock extends Block {
     public final int flowerCount;
     public final IntegerProperty heightProperty;
     public static final EnumProperty<PollenType> TYPE = EnumProperty.create("type", PollenType.class);
+    public static final BooleanProperty ENCASED = BooleanProperty.create("encased");
     public final VoxelShape[] shapeByHeight;
 
     public PollenBlock(Properties properties, int maxHeight, int flowerCount) {
@@ -65,7 +67,7 @@ public class PollenBlock extends Block {
         shapeByHeight = new VoxelShape[maxHeight];
         for (int i = 0; i < maxHeight; i++)
             shapeByHeight[i] = Block.box(0, 0, 0, 16, Mth.floor(Mth.lerp((float) i / (float) (maxHeight - 1), 1.0F, 16.0F)), 16);
-        registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE));
+        registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE).setValue(ENCASED, false));
 
         this.flowerCount = flowerCount;
     }
@@ -74,6 +76,7 @@ public class PollenBlock extends Block {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         if (heightProperty != null) builder.add(heightProperty, TYPE);
+        builder.add(ENCASED);
     }
 
     @Override
@@ -98,11 +101,14 @@ public class PollenBlock extends Block {
     }
 
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player, BreakSource source) {
+        RandomSource random = level.getRandom();
+        boolean encased = blockState.getValue(ENCASED);
+        if (encased && random.nextFloat() < 0.5F) return blockState;
+
         PollenType pollenType = blockState.getValue(TYPE);
         PollenBlock pollenBlock = (PollenBlock) blockState.getBlock();
         IntegerProperty heightProperty = pollenBlock.heightProperty;
         AttributeMap attributes = player.getAttributes();
-        RandomSource random = level.getRandom();
         int height = blockState.getValue(heightProperty);
 
         float instConvertChance = 0.0F;
@@ -216,6 +222,7 @@ public class PollenBlock extends Block {
             if (getAndCollapseAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
                 pollenNumber *= 2;
 
+            if (encased) pollenNumber *= 3.0F;
 
             // ABILITY
             if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
@@ -240,7 +247,7 @@ public class PollenBlock extends Block {
 
 
             //THE BING
-            int intNumber = Mth.floor(pollenNumber);
+            int intNumber = MathUtils.collapseChance(pollenNumber, random);
             float chance = pollenNumber - intNumber;
             if (random.nextFloat() < chance) intNumber++;
 

@@ -16,6 +16,8 @@ public class ModSounds {
 
     public static final SoundEvent SLIMEGROWTH_SLUDGEBELT_ACTIVATE = register("item.slimegrowth_sludgebelt.activate");
 
+    public static final SoundEvent STEELCASEMENT_CORE_ACTIVATE = register("item.steelcasement_core.activate");
+
     private static Holder<SoundEvent> register(Identifier name, Identifier location, float range) {
         return Registry.registerForHolder(BuiltInRegistries.SOUND_EVENT, name, SoundEvent.createFixedRangeEvent(location, range));
     }

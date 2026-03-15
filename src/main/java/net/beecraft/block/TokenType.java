@@ -74,7 +74,10 @@ public enum TokenType implements StringRepresentable {
                     true
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
-    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60)),
+    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> {
+        ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
+        durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
+    }),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.HASTE, 300, 4)),
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
     CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
@@ -91,7 +94,7 @@ public enum TokenType implements StringRepresentable {
         slimeLayersSpawn(level, pos, 15, false, true, true);
         incrementSlimeTokens(level, pos, player);
     }),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.25F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 7, 14)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 7, 14)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -189,16 +192,16 @@ public enum TokenType implements StringRepresentable {
             BlockPos above = pos.above();
             if (level.getBlockState(above).isAir()) {
                 level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
-                if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
-                    aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+                if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                    aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
             }
         }
         if (player.getMainHandItem().is(ModItems.EXPLOSCYTHE_EX) && level.getRandom().nextFloat() <= 0.25F) {
             BlockPos above = pos.above();
             if (level.getBlockState(above).isAir()) {
                 level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
-                if (level.getBlockEntity(pos) instanceof TokenBlockEntity blockEntity && level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
-                    aboveBlockEntity.ownerUUID = blockEntity.ownerUUID;
+                if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                    aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
             }
         }
     }
@@ -214,7 +217,7 @@ public enum TokenType implements StringRepresentable {
                 if (!(curState.getBlock() instanceof PollenBlock pollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
                 level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
-                for (int glorp = 0; glorp < pollenBlock.heightProperty.max; glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
+                for (int glorp = 0; glorp < Math.max(curState.getValue(pollenBlock.heightProperty), 3); glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
                 TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
                 for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
                     BlockState scanState = level.getBlockState(scan);
