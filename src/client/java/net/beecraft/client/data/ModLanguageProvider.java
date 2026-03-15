@@ -428,8 +428,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("subtitle.beecraft.item.oozed_out_coago_baller.use", "Oozed-out Coago-Baller ability used");
 
         builder.add("beecraft.item.modifiers.any", "When equipped:");
-        builder.add("beecraft.item.modifiers.belt", "When on waist:");
-        builder.add("beecraft.item.modifiers.gloves", "When on hands:");
+        builder.add("beecraft.item.modifiers.belt", "When on Waist:");
+        builder.add("beecraft.item.modifiers.gloves", "When on Hands:");
 
         builder.add("beecraft.container.beecrafting_recipe_book", "Recipe Book");
         builder.add("beecraft.container.blender", "Blender");
