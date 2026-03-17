@@ -193,6 +193,14 @@ public class ModBlocks {
                     .noOcclusion()
     );
 
+    public static final Block DENSE_SLIME = register("dense_slime",
+            DenseSlimeBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(0.25F)
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .sound(SoundType.TUFF)
+    );
+
     /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

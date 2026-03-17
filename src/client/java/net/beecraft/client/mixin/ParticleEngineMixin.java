@@ -4,9 +4,7 @@ import com.google.common.collect.ImmutableList;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.beecraft.client.particle.type.ModParticleRenderTypes;
-import net.beecraft.client.particle.type.group.BoomParticleGroup;
-import net.beecraft.client.particle.type.group.QuasarParticleGroup;
-import net.beecraft.client.particle.type.group.RepeaterParticleGroup;
+import net.beecraft.client.particle.type.group.*;
 import net.minecraft.client.particle.ParticleEngine;
 import net.minecraft.client.particle.ParticleGroup;
 import net.minecraft.client.particle.ParticleRenderType;
@@ -26,6 +24,9 @@ public abstract class ParticleEngineMixin {
                 .add(ModParticleRenderTypes.QUASAR)
                 .add(ModParticleRenderTypes.REPEATER)
                 .add(ModParticleRenderTypes.BOOM)
+                .add(ModParticleRenderTypes.RING)
+                .add(ModParticleRenderTypes.PISTON)
+                .add(ModParticleRenderTypes.SLIME_SUCK)
                 .build();
     }
 
@@ -37,5 +38,11 @@ public abstract class ParticleEngineMixin {
             cir.setReturnValue(new RepeaterParticleGroup((ParticleEngine) (Object) this));
         else if (renderType == ModParticleRenderTypes.BOOM)
             cir.setReturnValue(new BoomParticleGroup((ParticleEngine) (Object) this));
+        else if (renderType == ModParticleRenderTypes.RING)
+            cir.setReturnValue(new RingParticleGroup((ParticleEngine) (Object) this));
+        else if (renderType == ModParticleRenderTypes.PISTON)
+            cir.setReturnValue(new PistonParticleGroup((ParticleEngine) (Object) this));
+        else if (renderType == ModParticleRenderTypes.SLIME_SUCK)
+            cir.setReturnValue(new SlimeSuckParticleGroup((ParticleEngine) (Object) this));
     }
 }

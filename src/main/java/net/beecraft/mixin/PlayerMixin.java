@@ -118,6 +118,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private BlockPos oBlockPos = null;
     @Unique
     private int gunpowderfulCounter = 0;
+    @Unique
+    private int repeaterCounter = 0;
+    @Unique
+    private int coagulatedCounter = 0;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -384,6 +388,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         for (int i = 0; i < slots.length; i++) byteSlots[i] = slots[i] ? (byte) 1 : (byte) 0;
         valueOutput.putByteArray("slots", byteSlots);
         valueOutput.putInt("gunpowderful_counter", gunpowderfulCounter);
+        valueOutput.putInt("repeater_counter", repeaterCounter);
+        valueOutput.putInt("coagulated_counter", coagulatedCounter);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -407,6 +413,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             beecraft$respawnBees();
         });
         valueInput.getInt("gunpowderful_counter").ifPresent(value -> gunpowderfulCounter = value);
+        valueInput.getInt("repeater_counter").ifPresent(value -> repeaterCounter = value);
+        valueInput.getInt("coagulated_counter").ifPresent(value -> coagulatedCounter = value);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
@@ -544,6 +552,28 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             if (gunpowderfulCounter >= 2400) {
                 gunpowderfulCounter = 0;
                 beecraft$useAbility(BeecraftAbilities.STEELCASEMENT_CORE);
+            }
+        }
+    }
+
+    @Override
+    public void beecraft$addToRepeaterCounter() {
+        if (getOffhandItem().is(ModItems.JIYGAS_INTELLECTUAL)) {
+            repeaterCounter++;
+            if (repeaterCounter >= 64) {
+                repeaterCounter = 0;
+                beecraft$useAbility(BeecraftAbilities.JIYGAS_INTELLECTUAL);
+            }
+        }
+    }
+
+    @Override
+    public void beecraft$addToCoagulatedCounter() {
+        if (getOffhandItem().is(ModItems.BIOFILM_NUCLEOTIDE)) {
+            coagulatedCounter++;
+            if (coagulatedCounter >= 128) {
+                coagulatedCounter = 0;
+                beecraft$useAbility(BeecraftAbilities.BIOFILM_NUCLEOTIDE);
             }
         }
     }

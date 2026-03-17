@@ -68,6 +68,8 @@ public class ModCreativeModeTabs {
                             output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type));
                         for (TokenType type : TokenBlock.TYPE.getPossibleValues())
                             output.accept(TokenBlock.itemStack(new ItemStack(ModItems.TOKEN), type));
+                        
+                        output.accept(ModItems.DENSE_SLIME);
 
                         output.accept(ModItems.SEEDLING);
                         output.accept(ModItems.BEE_FORCE_FIELD);

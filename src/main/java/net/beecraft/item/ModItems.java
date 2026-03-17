@@ -61,7 +61,7 @@ public class ModItems {
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
     public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
     public static final Item MOLEHILL = registerBlock(ModBlocks.MOLEHILL, (block, properties) -> new PropertyDescriptionItem<>(block, properties, MolehillBlock.TYPE));
-
+    public static final Item DENSE_SLIME = registerBlock(ModBlocks.DENSE_SLIME);
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,

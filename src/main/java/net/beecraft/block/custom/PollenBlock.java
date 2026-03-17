@@ -1,10 +1,7 @@
 package net.beecraft.block.custom;
 
 import net.beecraft.attribute.ModAttributes;
-import net.beecraft.block.BreakSource;
-import net.beecraft.block.ModBlocks;
-import net.beecraft.block.PollenType;
-import net.beecraft.block.RedstoneType;
+import net.beecraft.block.*;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.BeeType;
@@ -40,7 +37,6 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
-import net.minecraft.world.level.block.state.properties.BooleanProperty;
 import net.minecraft.world.level.block.state.properties.EnumProperty;
 import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
@@ -53,7 +49,7 @@ public class PollenBlock extends Block {
     public final int flowerCount;
     public final IntegerProperty heightProperty;
     public static final EnumProperty<PollenType> TYPE = EnumProperty.create("type", PollenType.class);
-    public static final BooleanProperty ENCASED = BooleanProperty.create("encased");
+    public static final EnumProperty<PollenModifier> MODIFIER = EnumProperty.create("modifier", PollenModifier.class);
     public final VoxelShape[] shapeByHeight;
 
     public PollenBlock(Properties properties, int maxHeight, int flowerCount) {
@@ -67,7 +63,7 @@ public class PollenBlock extends Block {
         shapeByHeight = new VoxelShape[maxHeight];
         for (int i = 0; i < maxHeight; i++)
             shapeByHeight[i] = Block.box(0, 0, 0, 16, Mth.floor(Mth.lerp((float) i / (float) (maxHeight - 1), 1.0F, 16.0F)), 16);
-        registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE).setValue(ENCASED, false));
+        registerDefaultState(stateDefinition.any().setValue(heightProperty, maxHeight).setValue(TYPE, PollenType.WHITE).setValue(MODIFIER, PollenModifier.NONE));
 
         this.flowerCount = flowerCount;
     }
@@ -76,7 +72,7 @@ public class PollenBlock extends Block {
     protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
         super.createBlockStateDefinition(builder);
         if (heightProperty != null) builder.add(heightProperty, TYPE);
-        builder.add(ENCASED);
+        builder.add(MODIFIER);
     }
 
     @Override
@@ -102,8 +98,8 @@ public class PollenBlock extends Block {
 
     public static BlockState dropAndSetHeight(Level level, BlockPos blockPos, BlockState blockState, Player player, BreakSource source) {
         RandomSource random = level.getRandom();
-        boolean encased = blockState.getValue(ENCASED);
-        if (encased && random.nextFloat() < 0.5F) return blockState;
+        PollenModifier modifier = blockState.getValue(MODIFIER);
+        if (modifier == PollenModifier.ENCASED && random.nextFloat() < 0.5F) return blockState;
 
         PollenType pollenType = blockState.getValue(TYPE);
         PollenBlock pollenBlock = (PollenBlock) blockState.getBlock();
@@ -222,7 +218,14 @@ public class PollenBlock extends Block {
             if (getAndCollapseAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
                 pollenNumber *= 2;
 
-            if (encased) pollenNumber *= 3.0F;
+            switch (modifier) {
+                case ENCASED -> {
+                    if (source == BreakSource.BOMB) pollenNumber *= 3.0F;
+                }
+                case CONCENTRATED -> {
+                    if (source == BreakSource.REPEATER) pollenNumber *= 10.0F;
+                }
+            }
 
             // ABILITY
             if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
@@ -274,9 +277,11 @@ public class PollenBlock extends Block {
 
             level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
 
-            blockState = blockState.setValue(heightProperty, Math.max(height - 1, heightProperty.min));
-            if (pollenType == PollenType.BLUE)
-                blockState = dropAndSetHeight(level, blockPos, blockState, player);
+            if (modifier != PollenModifier.CONCENTRATED) {
+                blockState = blockState.setValue(heightProperty, Math.max(height - 1, heightProperty.min));
+                if (pollenType == PollenType.BLUE)
+                    blockState = dropAndSetHeight(level, blockPos, blockState, player);
+            }
         }
 
         //THE FRUITS
@@ -440,6 +445,14 @@ public class PollenBlock extends Block {
             double randX = x + (random.nextFloat() - 0.5);
             double randZ = z + (random.nextFloat() - 0.5);
             level.addParticle(ParticleTypes.CLOUD, randX, y, randZ, 0.0, 0.0, 0.0);
+        }
+
+        if (state.getValue(MODIFIER) == PollenModifier.CONCENTRATED) {
+            float x = pos.getX() + 0.5F;
+            float z = pos.getZ() + 0.5F;
+            float y = pos.getY() + 0.5F;
+
+            level.addParticle(ModParticles.RING, x, y, z, 0.0, 0.0, 0.0);
         }
     }
 

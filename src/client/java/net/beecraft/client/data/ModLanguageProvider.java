@@ -49,6 +49,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.RUNE_TABLE, "Rune Table");
         builder.add(ModBlocks.BLENDER, "Blender");
         builder.add(ModBlocks.MOLEHILL, "Molehill");
+        builder.add(ModBlocks.DENSE_SLIME, "Dense Slime");
 
         builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
         builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");
@@ -428,8 +429,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add("subtitle.beecraft.item.oozed_out_coago_baller.use", "Oozed-out Coago-Baller ability used");
 
         builder.add("subtitle.beecraft.item.slimegrowth_sludgebelt.activate", "Slimegrowth Sludgebelt activated");
-        
+
         builder.add("subtitle.beecraft.item.steelcasement_core.activate", "Steelcasement Core activated");
+        builder.add("subtitle.beecraft.item.jiygas_intellectual.activate", "Jiygas Intellectual activated");
+        builder.add("subtitle.beecraft.item.biofilm_nucleotide.activate", "Biofilm Nucleotide activated");
 
         builder.add("beecraft.item.modifiers.any", "When equipped:");
         builder.add("beecraft.item.modifiers.belt", "When on Waist:");
