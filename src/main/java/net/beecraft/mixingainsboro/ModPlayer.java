@@ -48,7 +48,7 @@ public interface ModPlayer {
 
     void beecraft$addToRepeaterCounter();
 
-    void beecraft$addToCoagulatedCounter();
+    void beecraft$addToCoagulatedCounter(int height);
 
     void beecraft$useAbility(BeecraftAbilityType<?> abilityType);
 }
