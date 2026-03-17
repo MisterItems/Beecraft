@@ -139,6 +139,7 @@ public class BiofilmAbility extends BeecraftAbility {
                 if (level.getBlockEntity(cursor) instanceof DenseSlimeBlockEntity blockEntity) {
                     blockEntity.stored.honey = MathUtils.collapseChance(splitHoney, level.random);
                     blockEntity.stored.wads = MathUtils.collapseChance(splitWads, level.random);
+                    blockEntity.owner = playerRef;
                 }
             }
         }

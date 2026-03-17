@@ -61,6 +61,8 @@ public class SlimeLayerBlock extends Block {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level instanceof ServerLevel serverLevel) {
+            int height = blockState.getValue(HEIGHT);
+            ((ModPlayer) player).beecraft$addToCoagulatedCounter(height);
             HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + drops.honey);
             if (drops.wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
