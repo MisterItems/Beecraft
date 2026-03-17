@@ -1737,9 +1737,9 @@ public class ModItems {
                             "§7triggering twice.",
                             "",
                             "§7§l[ABILITY] §7Every 64th repeater token summons pistons which",
-                            "§7compress some blocks around the field you are in.",
-                            "§7Compressed pollen blocks produce x10 pollen from repeaters",
-                            "§7and are always at max height."
+                            "§7concentrate some blocks around the field you are in.",
+                            "§7Concentrated pollen blocks produce x10 pollen from repeaters",
+                            "§7and always stay at max height."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
