@@ -1655,8 +1655,6 @@ public class ModItems {
                             "§7Additionally, grants a 30% chance to double token pickups.",
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
-                            "§7Bomb abilities are also further multiplied by x1.75.",
-                            "",
                             "§7§l[ABILITY] §7Each collected bomb token grants you one stack of",
                             "§7bomb stack, which stacks to level 100 in total.",
                             "§7Every level of the effect grants you + x1.03 pollen, up to a",
@@ -1668,8 +1666,7 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.POLLEN, 14.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.75, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
@@ -1750,11 +1747,49 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,
-            List.of("§7rumbumbum",
-                    "§7toombombom")));
+                    List.of("§7Look at it spin! Its like, spinning and stuff...",
+                            "",
+                            "§7Grants 315% more pollen.",
+                            "§7Also grants 565% more purple pollen.",
+                            "§7Also grants 805% more honey from slime.",
+                            "",
+                            "§7Purple flowers boost slime by x3 instead of x2.",
+                            "",
+                            "§7§l[ABILITY] §7After breaking 320 coagulated slime layers",
+                            "§7the ability activates which sucks up all the slime on the field",
+                            "§7and condenses it into a giant 2x2x2 square of sludge.",
+                            "§7The sludge's value is worth ALL of the slime collected,",
+                            "§7multiplied by x<TEMP>."
+                    )),
+            new Item.Properties()
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 3.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 8.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
+                    ))));
     public static final Item STEELCASEMENT_CORE = registerItem("steelcasement_core", properties -> new DescriptionItem(properties,
-            List.of("§7rumbumbum",
-                    "§7toombombom")));
+                    List.of("§7Careful, don't clo-, well that does it.",
+                            "",
+                            "§7Grants 1295% more pollen.",
+                            "§7Also grants 425% more green pollen.",
+                            "§7Also grants 405% more blue pollen.",
+                            "§7Also grants 380% more red pollen.",
+                            "",
+                            "§7Also guarantees that your tool breaks pollen twice.",
+                            "",
+                            "§7§l[ABILITY] §7Every cumulative 120 seconds of gunpowderful",
+                            "§7gained engulfs the entire field in steel, which reduces",
+                            "§7the amount of pollen broken by all sources by 50%, but",
+                            "§7multiplies bomb abilities by x3."
+                    )),
+            new Item.Properties()
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 12.95, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 4.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 4.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.RED_POLLEN, 3.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
+                    ))));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§8COMMON",

@@ -12,7 +12,6 @@ import net.beecraft.block.TokenType;
 import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.particle.type.BoomParticleOptions;
-import net.beecraft.sound.ModSounds;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -63,7 +62,7 @@ public class JiygasAbility extends BeecraftAbility {
     @Override
     public void start(ServerLevel level) {
         Player player = playerRef.getEntity(level, Player.class);
-        if (player != null) level.playSeededSound(null, player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.STEELCASEMENT_CORE_ACTIVATE), SoundSource.PLAYERS, 1.0F, 1.0F, level.random.nextLong());
+//        if (player != null) level.playSeededSound(null, player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.STEELCASEMENT_CORE_ACTIVATE), SoundSource.PLAYERS, 1.0F, 1.0F, level.random.nextLong());
 
         BlockPos found = TokenType.findFirstPollenBelow(level, startPos, 8);
         if (found == null) for (BlockPos cursor : BlockPos.betweenClosed(startPos.offset(-1, -8, -1), startPos.offset(1, 2, 1))) {
@@ -100,7 +99,8 @@ public class JiygasAbility extends BeecraftAbility {
                                 level.sendParticles(ModParticles.PISTON, false, false, offsetPos.getX() + 0.5, offsetPos.getY() + 1.5, offsetPos.getZ() + 0.5, 1, 0, 0, 0, 0);
                                 level.sendParticles(new BoomParticleOptions(0.75F), false, false, offsetPos.getX() + 0.5, offsetPos.getY() + 1.1, offsetPos.getZ() + 0.5, 1, 0, 0, 0, 0);
                                 level.setBlock(offsetPos, relState.setValue(PollenBlock.MODIFIER, PollenModifier.CONCENTRATED), 2);
-                                if (player != null) level.playSeededSound(null, player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PISTON_EXTEND), SoundSource.PLAYERS, 0.5F, 2.0F, level.random.nextLong());
+                                if (player != null)
+                                    level.playSeededSound(null, player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PISTON_EXTEND), SoundSource.PLAYERS, 0.5F, 2.0F, level.random.nextLong());
                             }
                         }
                         next.add(relPos);

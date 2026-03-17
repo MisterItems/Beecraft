@@ -82,6 +82,7 @@ public class SlimeLayerBlock extends Block {
             RandomSource random = level.getRandom();
             AttributeMap attributes = player.getAttributes();
             ItemStack mainhand = player.getMainHandItem();
+            ItemStack offhand = player.getOffhandItem();
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
 
 
@@ -96,7 +97,10 @@ public class SlimeLayerBlock extends Block {
 
 
             // MULTIPLICATIVE OTHER/S
-            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeNumber *= 2F;
+            if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) {
+                if (offhand.is(ModItems.BIOFILM_NUCLEOTIDE)) slimeNumber *= 3F;
+                else slimeNumber *= 2F;
+            }
 
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED) {
@@ -151,7 +155,8 @@ public class SlimeLayerBlock extends Block {
 
             if (activateSideEffects) {
                 int blowthroughLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.BLOWTHROUGH), player);
-                if (blowthroughLevel > 0) for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
+                if (blowthroughLevel > 0)
+                    for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
             }
             // THE BING
 
@@ -165,7 +170,7 @@ public class SlimeLayerBlock extends Block {
             fruitChance += 0.02F * addFruitChance;
 
             int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
-            float slimeWadChance = fruitChance / 12.0F * (1.0F + 0.1F * coagexchangeLevel) * height;
+            float slimeWadChance = fruitChance / 3.0F * (1.0F + 0.1F * coagexchangeLevel) * height;
 
             int intNumber = MathUtils.collapseChance(slimeNumber, random);
             int slimeWads = MathUtils.collapseChance(slimeWadChance, random);
