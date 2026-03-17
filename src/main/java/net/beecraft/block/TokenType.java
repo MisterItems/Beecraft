@@ -94,7 +94,7 @@ public enum TokenType implements StringRepresentable {
         slimeLayersSpawn(level, pos, 15, false, true, true);
         incrementSlimeTokens(level, pos, player);
     }),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 7, 14)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 4, 8)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -217,16 +217,16 @@ public enum TokenType implements StringRepresentable {
                 if (!(curState.getBlock() instanceof PollenBlock pollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
                 level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
-                for (int glorp = 0; glorp < Math.max(curState.getValue(pollenBlock.heightProperty), 3); glorp++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
-                TreeMap<Integer, ArrayList<BlockPos>> zeep = new TreeMap<>();
+                for (int j = 0; j < 10; j++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
+                TreeMap<Integer, ArrayList<BlockPos>> candidateMap = new TreeMap<>();
                 for (BlockPos scan : BlockPos.betweenClosed(cursor.offset(-1, -1, -1), cursor.offset(1, 1, 1))) {
                     BlockState scanState = level.getBlockState(scan);
                     if (!(scanState.getBlock() instanceof PollenBlock scanBlock) || scanState.getValue(PollenBlock.TYPE) == PollenType.YELLOW) continue;
                     int height = scanState.getValue(scanBlock.heightProperty);
-                    if (!zeep.containsKey(height)) zeep.put(height, new ArrayList<>(9));
-                    zeep.get(height).add(scan.immutable());
+                    if (!candidateMap.containsKey(height)) candidateMap.put(height, new ArrayList<>(9));
+                    candidateMap.get(height).add(scan.immutable());
                 }
-                Map.Entry<Integer, ArrayList<BlockPos>> lastEntry = zeep.lastEntry();
+                Map.Entry<Integer, ArrayList<BlockPos>> lastEntry = candidateMap.lastEntry();
                 if (lastEntry != null) {
                     ArrayList<BlockPos> highest = lastEntry.getValue();
                     cursor.set(highest.get(level.random.nextInt(highest.size())));
