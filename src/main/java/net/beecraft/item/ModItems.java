@@ -205,7 +205,8 @@ public class ModItems {
                             "",
                             "§7§l[RIGHT CLICK ABILITY] §7Gives an effect which lasts for 15 seconds,",
                             "§7redstone tokens collected while the effect is active are activated",
-                            "§7twice. The ability can be activated every 60 seconds."
+                            "§7twice, and redstone layers are 200% more effective. ",
+                            "§7The ability can be activated every 60 seconds."
                     )),
             new Item.Properties().useCooldown(60.0F)
                     .component(DataComponents.CAN_BREAK, new AdventureModePredicate(List.of(BlockPredicate.Builder.block().of(BuiltInRegistries.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK), ModBlocks.REDSTONE_LAYER).build())))
@@ -255,7 +256,7 @@ public class ModItems {
                             "§7purple flowers also get a boost of 150%.",
                             "",
                             "§7Due to the coago-baller's dense slime, slime engulfed",
-                            "§7by it has a 300% boost, and gets multiplied by x1.75",
+                            "§7by it has a 300% boost, and gets multiplied by x2",
                             "§7at the end.",
                             "",
                             "§7§l[ABILITY] §7Automatically converts drops into compressed pollen.",
@@ -278,7 +279,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.75, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
                     ))));
 
     public static final Item OOZED_OUT_COAGO_BALLER = registerItem("oozed_out_coago_baller", properties -> new CollectorItem(properties, 2F, -3F, 2.75F,
@@ -294,7 +295,7 @@ public class ModItems {
                             "",
                             "§7Slime that has been mined by these three ferocious",
                             "§7balls also boost the slime picked up by a",
-                            "§7whopping 700%, and get multiplied by x2.5 afterwards.",
+                            "§7whopping 700%, and get multiplied by x3 afterwards.",
                             "",
                             "§7§l[ABILITY] §7Automatically converts drops into compressed pollen.",
                             "",
@@ -327,7 +328,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
                     ))));
 
     public static final Item EXPLOSCYTHE_EX = registerItem("exploscythe_ex", properties -> new CollectorItem(properties, 15F, -1.25F, 2.75F,
@@ -336,7 +337,7 @@ public class ModItems {
                             "§7Every swing of this scythe collects multiple layers",
                             "§7of pollen in an extremely cool sprout pattern.",
                             "§7Grants a insane pollen boost of 700%.",
-                            "§7Any kind of bomb ability is multiplied by x2.5.",
+                            "§7Any kind of bomb ability is multiplied by x2.25.",
                             "§7For some reason - green flowers are boosted by a further 400%.",
                             "§7All pollen collected also has a 25% chance to instantly convert.",
                             "§7the pollen which has just been collected.",
@@ -370,7 +371,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item REDSTONE_THINGAMAJIG = registerItem("redstone_thingamajig", properties -> new CollectorItem(properties, 9F, -3F, 2.75F,
@@ -1654,6 +1655,8 @@ public class ModItems {
                             "§7Additionally, grants a 30% chance to double token pickups.",
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
+                            "§7Bomb abilities are also further multiplied by x1.75.",
+                            "",
                             "§7§l[ABILITY] §7Each collected bomb token grants you one stack of",
                             "§7bomb stack, which stacks to level 100 in total.",
                             "§7Every level of the effect grants you + x1.03 pollen, up to a",
@@ -1665,23 +1668,25 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.POLLEN, 14.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.3, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.75, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
                     ))));
     public static final Item SLIMEGROWTH_SLUDGEBELT = registerItem("slimegrowth_sludgebelt", properties -> new ParaphernaliaItem(
                     ParaphernaliaSlot.BELT, SoundEvents.ARMOR_EQUIP_WOLF, ModEquipmentAssets.SLIMEGROWTH_SLUDGEBELT, properties,
                     List.of("§7Are your pants wet? No... they are slimy.",
                             "",
                             "§7Grants 765% more pollen when in your belt slot.",
-                            "§7Collecting honey from slime is boosted by a further 400%.",
+                            "§7Collecting honey from slime is boosted by a further 765%.",
                             "§7Also grants 5% chance to instantly convert pollen to honey.",
                             "§7Additionally, grants a 35% chance to double token pickups.",
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
-                            "§7§l[ABILITY] §7Collecting twenty slime-type tokens will transform",
-                            "§7the slime around you into coagulated slime in a 5x5 area.",
-                            "§7The slime around you in a 5x5 area also gets sculkified",
-                            "§7And finally, the slime around you in a 5x5 area also",
-                            "§7grows by three layers each."
+                            "§7Breaking coagulated layers further multiplies the honey",
+                            "§7from slime by x1.5.",
+                            "",
+                            "§7§l[ABILITY] §7Collecting twenty slime-type tokens will",
+                            "§7grow the slime around you in a 5x5 area by three layers,",
+                            "§7and will further coagulate and sculkify the slime."
                     )),
             new Item.Properties().component(ModComponents.SLIME_TOKENS, 0)
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1700,6 +1705,9 @@ public class ModItems {
                             "§7Additionally, grants a 25% chance to double token pickups.",
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
+                            "§7Also further enhances redstone layers by increasing their",
+                            "§7effectiveness by a further x2.5.",
+                            "",
                             "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
                             "§7Redstolocation! Mine a pollen block to generate a redstone",
                             "§7layer above it, mining another block with a redstone layer",
@@ -1713,12 +1721,34 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.POLLEN, 13.9, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
+                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
-            List.of("§7rumbumbum",
-                    "§7toombombom")));
+                    List.of("§7Holding this makes you feel like a real piece of redstone.",
+                            "",
+                            "§7Grants 1345% more pollen.",
+                            "§7Also grants 455% more yellow pollen.",
+                            "§7Also grants 375% more blue pollen.",
+                            "§7Also grants 380% more red pollen.",
+                            "",
+                            "§7Additionally, there is a 20% chance of redstone tokens",
+                            "§7triggering twice.",
+                            "",
+                            "§7§l[ABILITY] §7Every 64th repeater token summons pistons which",
+                            "§7compress some blocks around the field you are in.",
+                            "§7Compressed pollen blocks produce x10 pollen from repeaters",
+                            "§7and are always at max height."
+                    )),
+            new Item.Properties()
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 13.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 4.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 3.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.RED_POLLEN, 3.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
+                    ))));
     public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,
             List.of("§7rumbumbum",
                     "§7toombombom")));
@@ -1859,7 +1889,7 @@ public class ModItems {
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Spawn sculk tokens, which covers nearby slime",
                     "§7with sculk. When slime with sculk is collected, the",
-                    "§7honey dropped is doubled.")));
+                    "§7honey dropped is tripled.")));
     public static final Item BOTE_BLOOST_BEE_ICON = registerItem("bote_bloost_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Can spawn two different tokens, boost",

@@ -30,7 +30,7 @@ public class ModAttributes {
     public static final Holder<Attribute> MULTI_TOOL_ACTIVATE = attribute("multi_tool_activate");
 
     public static final Holder<Attribute> REPEATER_ABILITY_BONUS = attribute("repeater_ability_bonus");
-    public static final Holder<Attribute> REDSTONE_LAYER_EFFECTIVE_BONUS = attribute("redstone_layer_effective_bonus", 1.0);
+    public static final Holder<Attribute> REDSTONE_LAYER_EFFECTIVE_BONUS = attribute("redstone_layer_effective_bonus");
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus", 1.0);
 
     private static Holder<Attribute> attribute(String name, double defaultValue) {

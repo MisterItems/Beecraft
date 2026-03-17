@@ -9,6 +9,7 @@ import net.beecraft.block.SlimeType;
 import net.beecraft.block.TokenType;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.custom.Sprout;
+import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
@@ -81,6 +82,7 @@ public class SlimeLayerBlock extends Block {
             RandomSource random = level.getRandom();
             AttributeMap attributes = player.getAttributes();
             ItemStack mainhand = player.getMainHandItem();
+            ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
 
 
             int height = blockState.getValue(HEIGHT);
@@ -97,8 +99,13 @@ public class SlimeLayerBlock extends Block {
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) slimeNumber *= 2F;
 
             SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED) slimeNumber *= 5.0F;
-            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
+            if (type == SlimeType.COAGULATED) {
+                slimeNumber *= 5.0F;
+
+                if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
+                    slimeNumber *= 1.5F;
+            }
+            if (blockState.getValue(SCULK)) slimeNumber *= 3.0F;
 
             int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
             slimeNumber *= 1.0F + 0.02F * mitosisLevel;
