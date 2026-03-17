@@ -198,7 +198,7 @@ public class ModBlocks {
             BlockBehaviour.Properties.of()
                     .strength(0.25F)
                     .mapColor(MapColor.COLOR_ORANGE)
-                    .sound(SoundType.TUFF)
+                    .sound(SoundType.CORAL_BLOCK)
     );
 
     /// ////////////////////////////////////////////

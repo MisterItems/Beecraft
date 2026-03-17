@@ -1783,7 +1783,7 @@ public class ModItems {
                     "§7Can spawn redstone tokens, which spawns a cloud of redstone",
                     "§7layers, which makes pollen grow twice as fast.",
                     "",
-                    "§7The layers also makes the pollen below it drop 150% more pollen.",
+                    "§7The layers also makes the pollen below it drop x1.5 more pollen.",
                     "",
                     "§7Redstone tokens used beneath a layer are also boosted.")));
     public static final Item DEMO_BEE_ICON = registerItem("demo_bee_icon", properties -> new DescriptionItem(properties,

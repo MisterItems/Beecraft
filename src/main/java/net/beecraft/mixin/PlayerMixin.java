@@ -3,11 +3,13 @@ package net.beecraft.mixin;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 import net.beecraft.ability.BeecraftAbilities;
 import net.beecraft.ability.BeecraftAbility;
 import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.attribute.ModAttributes;
+import net.beecraft.block.ModBlocks;
 import net.beecraft.block.TokenType;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.effect.ModMobEffects;
@@ -59,6 +61,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -584,5 +587,12 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             BeecraftAbility ability = abilityType.create().apply(serverPlayer);
             ((ModServerLevel) level()).beecraft$addTickingAbility(ability);
         }
+    }
+
+    @ModifyReturnValue(method = "blockActionRestricted", at = @At(value = "RETURN:LAST"))
+    private boolean youCanBreakMolehills(boolean original, @Local(ordinal = 0, argsOnly = true) Level level, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
+        if (!original) return false;
+        BlockState state = level.getBlockState(pos);
+        return !state.is(ModBlocks.MOLEHILL);
     }
 }
