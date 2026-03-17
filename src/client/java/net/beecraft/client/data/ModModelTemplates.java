@@ -44,6 +44,25 @@ public class ModModelTemplates {
             create("template_pollen_15_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
             create("template_pollen_16_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY)
     };
+    
+    public static final ModelTemplate[] OVERLAY_POLLEN_TEMPLATES_EMISSIVE = new ModelTemplate[]{
+            create("template_pollen_1_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_2_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_3_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_4_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_5_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_6_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_7_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_8_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_9_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_10_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_11_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_12_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_13_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_14_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_15_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
+            create("template_pollen_16_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY)
+    };
 
     public static final ModelTemplate SLIME_LAYER_1 = create("template_slime_layer_1", TextureSlot.ALL);
     public static final ModelTemplate SLIME_LAYER_2 = create("template_slime_layer_2", TextureSlot.ALL);

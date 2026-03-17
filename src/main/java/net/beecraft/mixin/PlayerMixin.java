@@ -3,11 +3,13 @@ package net.beecraft.mixin;
 import com.google.common.collect.Lists;
 import com.google.common.collect.Maps;
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.datafixers.util.Pair;
 import net.beecraft.ability.BeecraftAbilities;
 import net.beecraft.ability.BeecraftAbility;
 import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.attribute.ModAttributes;
+import net.beecraft.block.ModBlocks;
 import net.beecraft.block.TokenType;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.effect.ModMobEffects;
@@ -59,6 +61,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.minecraft.world.phys.Vec3;
@@ -118,6 +121,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private BlockPos oBlockPos = null;
     @Unique
     private int gunpowderfulCounter = 0;
+    @Unique
+    private int repeaterCounter = 0;
+    @Unique
+    private int coagulatedCounter = 0;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -384,6 +391,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         for (int i = 0; i < slots.length; i++) byteSlots[i] = slots[i] ? (byte) 1 : (byte) 0;
         valueOutput.putByteArray("slots", byteSlots);
         valueOutput.putInt("gunpowderful_counter", gunpowderfulCounter);
+        valueOutput.putInt("repeater_counter", repeaterCounter);
+        valueOutput.putInt("coagulated_counter", coagulatedCounter);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -407,6 +416,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             beecraft$respawnBees();
         });
         valueInput.getInt("gunpowderful_counter").ifPresent(value -> gunpowderfulCounter = value);
+        valueInput.getInt("repeater_counter").ifPresent(value -> repeaterCounter = value);
+        valueInput.getInt("coagulated_counter").ifPresent(value -> coagulatedCounter = value);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
@@ -549,10 +560,39 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     }
 
     @Override
+    public void beecraft$addToRepeaterCounter() {
+        if (getOffhandItem().is(ModItems.JIYGAS_INTELLECTUAL)) {
+            repeaterCounter++;
+            if (repeaterCounter >= 64) {
+                repeaterCounter = 0;
+                beecraft$useAbility(BeecraftAbilities.JIYGAS_INTELLECTUAL);
+            }
+        }
+    }
+
+    @Override
+    public void beecraft$addToCoagulatedCounter() {
+        if (getOffhandItem().is(ModItems.BIOFILM_NUCLEOTIDE)) {
+            coagulatedCounter++;
+            if (coagulatedCounter >= 128) {
+                coagulatedCounter = 0;
+                beecraft$useAbility(BeecraftAbilities.BIOFILM_NUCLEOTIDE);
+            }
+        }
+    }
+
+    @Override
     public void beecraft$useAbility(BeecraftAbilityType<?> abilityType) {
         if ((Object) this instanceof ServerPlayer serverPlayer) {
             BeecraftAbility ability = abilityType.create().apply(serverPlayer);
             ((ModServerLevel) level()).beecraft$addTickingAbility(ability);
         }
+    }
+
+    @ModifyReturnValue(method = "blockActionRestricted", at = @At(value = "RETURN:LAST"))
+    private boolean youCanBreakMolehills(boolean original, @Local(ordinal = 0, argsOnly = true) Level level, @Local(ordinal = 0, argsOnly = true) BlockPos pos) {
+        if (!original) return false;
+        BlockState state = level.getBlockState(pos);
+        return !state.is(ModBlocks.MOLEHILL);
     }
 }

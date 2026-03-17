@@ -24,6 +24,7 @@ public class ModBlockEntities {
     public static final BlockEntityType<HoneyConverterBlockEntity> HONEY_CONVERTER = register("honey_converter", HoneyConverterBlockEntity::new, ModBlocks.HONEY_CONVERTER);
     public static final BlockEntityType<BeecraftingTableBlockEntity> BEECRAFTING_TABLE = register("beecrafting_table", BeecraftingTableBlockEntity::new, ModBlocks.BEECRAFTING_TABLE);
     public static final BlockEntityType<BeecraftingRecipeBookBlockEntity> BEECRAFTING_RECIPE_BOOK = register("beecrafting_recipe_book", BeecraftingRecipeBookBlockEntity::new, ModBlocks.BEECRAFTING_RECIPE_BOOK);
+    public static final BlockEntityType<DenseSlimeBlockEntity> DENSE_SLIME = register("dense_slime", DenseSlimeBlockEntity::new, ModBlocks.DENSE_SLIME);
 
     private static <T extends BlockEntity> BlockEntityType<T> register(
             String name, BlockEntityType.BlockEntitySupplier<? extends T> blockEntitySupplier, Block... blocks

@@ -3,6 +3,7 @@ package net.beecraft.particle;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.Beecraft;
 import net.beecraft.particle.type.BoomParticleOptions;
+import net.beecraft.particle.type.SlimeSuckParticleOptions;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
 import net.minecraft.core.particles.ParticleOptions;
@@ -24,9 +25,15 @@ public class ModParticles {
     public static final SimpleParticleType QUASAR = register("quasar", FabricParticleTypes.simple());
     public static final SimpleParticleType REPEATER = register("repeater", FabricParticleTypes.simple());
     public static final SimpleParticleType ELECTRIC_REPEATER = register("electric_repeater", FabricParticleTypes.simple());
+    public static final SimpleParticleType RING = register("ring", FabricParticleTypes.simple());
     public static final ParticleType<BoomParticleOptions> BOOM = register("boom", false,
             particleType -> BoomParticleOptions.CODEC,
             particleType -> BoomParticleOptions.STREAM_CODEC
+    );
+    public static final SimpleParticleType PISTON = register("piston", FabricParticleTypes.simple());
+    public static final ParticleType<SlimeSuckParticleOptions> SLIME_SUCK = register("slime_suck", false,
+            particleType -> SlimeSuckParticleOptions.CODEC,
+            particleType -> SlimeSuckParticleOptions.STREAM_CODEC
     );
 
     public static <T extends ParticleOptions> ParticleType<T> register(String name, ParticleType<T> particleType) {

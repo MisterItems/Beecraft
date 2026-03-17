@@ -46,5 +46,9 @@ public interface ModPlayer {
 
     void beecraft$addToGunpowderfulCounter(int ticks);
 
+    void beecraft$addToRepeaterCounter();
+
+    void beecraft$addToCoagulatedCounter();
+
     void beecraft$useAbility(BeecraftAbilityType<?> abilityType);
 }

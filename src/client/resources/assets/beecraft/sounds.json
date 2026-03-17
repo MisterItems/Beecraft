@@ -40,5 +40,17 @@
     "sounds": [
       "beecraft:item/steelcasement_core/activate"
     ]
+  },
+  "item.jiygas_intellectual.activate": {
+    "subtitle": "subtitle.beecraft.item.jiygas_intellectual.activate",
+    "sounds": [
+      "beecraft:item/jiygas_intellectual/activate"
+    ]
+  },
+  "item.biofilm_nucleotide.activate": {
+    "subtitle": "subtitle.beecraft.item.biofilm_nucleotide.activate",
+    "sounds": [
+      "beecraft:item/biofilm_nucleotide/activate"
+    ]
   }
 }

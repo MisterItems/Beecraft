@@ -169,7 +169,8 @@ public class BeecraftBee extends Bee implements OwnableEntity {
                                 if (optionalType.isPresent()) {
                                     BlockState tokenState = ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, optionalType.get());
                                     BlockPos tokenPos = blow.above();
-                                    if (!level().getBlockState(tokenPos).is(ModBlocks.SEEDLING)) {
+                                    BlockState oldState = level().getBlockState(tokenPos);
+                                    if (!oldState.is(ModBlocks.SEEDLING) && !oldState.is(ModBlocks.DENSE_SLIME)) {
                                         level().setBlock(tokenPos, tokenState, 3);
                                         if (level().getBlockEntity(tokenPos) instanceof TokenBlockEntity blockEntity)
                                             blockEntity.ownerUUID = Optional.ofNullable(getOwnerReference());

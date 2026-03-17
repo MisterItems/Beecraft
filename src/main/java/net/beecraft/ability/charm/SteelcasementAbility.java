@@ -6,6 +6,7 @@ import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.beecraft.ability.BeecraftAbilities;
 import net.beecraft.ability.BeecraftAbility;
 import net.beecraft.ability.BeecraftAbilityType;
+import net.beecraft.block.PollenModifier;
 import net.beecraft.block.TokenType;
 import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.sound.ModSounds;
@@ -56,10 +57,18 @@ public class SteelcasementAbility extends BeecraftAbility {
         Player player = playerRef.getEntity(level, Player.class);
         if (player != null) level.playSeededSound(null, player, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(ModSounds.STEELCASEMENT_CORE_ACTIVATE), SoundSource.PLAYERS, 1.0F, 1.0F, level.random.nextLong());
 
-        startPos = TokenType.findFirstPollenBelow(level, startPos, 8);
+        BlockPos found = TokenType.findFirstPollenBelow(level, startPos, 8);
+        if (found == null) for (BlockPos cursor : BlockPos.betweenClosed(startPos.offset(-1, -8, -1), startPos.offset(1, 2, 1))) {
+            if (level.getBlockState(cursor).getBlock() instanceof PollenBlock) {
+                found = cursor;
+                break;
+            }
+        }
+
+        startPos = found;
         if (startPos != null) {
             BlockState state = level.getBlockState(startPos);
-            level.setBlock(startPos, state.setValue(PollenBlock.ENCASED, true), 2);
+            level.setBlock(startPos, state.setValue(PollenBlock.MODIFIER, PollenModifier.ENCASED), 2);
             flood.addFirst(startPos);
         } else time = duration;
     }
@@ -77,8 +86,8 @@ public class SteelcasementAbility extends BeecraftAbility {
                     for (Direction direction : Direction.Plane.HORIZONTAL) {
                         BlockPos relPos = cursor.relative(direction);
                         BlockState relState = level.getBlockState(relPos);
-                        if (relState.getBlock() instanceof PollenBlock && !relState.getValue(PollenBlock.ENCASED)) {
-                            level.setBlock(relPos, relState.setValue(PollenBlock.ENCASED, true), 2);
+                        if (relState.getBlock() instanceof PollenBlock && relState.getValue(PollenBlock.MODIFIER) == PollenModifier.NONE) {
+                            level.setBlock(relPos, relState.setValue(PollenBlock.MODIFIER, PollenModifier.ENCASED), 2);
                             next.add(relPos);
                         }
                     }
@@ -99,7 +108,7 @@ public class SteelcasementAbility extends BeecraftAbility {
             BlockPos firstPos = TokenType.findFirstPollenBelow(level, startPos, 8);
             if (firstPos != null) {
                 BlockState state = level.getBlockState(firstPos);
-                level.setBlock(firstPos, state.setValue(PollenBlock.ENCASED, false), 2);
+                level.setBlock(firstPos, state.setValue(PollenBlock.MODIFIER, PollenModifier.NONE), 2);
                 flood.addFirst(firstPos);
             }
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, Blocks.ANVIL.defaultBlockState());
@@ -109,8 +118,8 @@ public class SteelcasementAbility extends BeecraftAbility {
                 for (Direction direction : Direction.Plane.HORIZONTAL) {
                     BlockPos relPos = cursor.relative(direction);
                     BlockState relState = level.getBlockState(relPos);
-                    if (relState.getBlock() instanceof PollenBlock && relState.getValue(PollenBlock.ENCASED)) {
-                        level.setBlock(relPos, relState.setValue(PollenBlock.ENCASED, false), 2);
+                    if (relState.getBlock() instanceof PollenBlock && relState.getValue(PollenBlock.MODIFIER) == PollenModifier.ENCASED) {
+                        level.setBlock(relPos, relState.setValue(PollenBlock.MODIFIER, PollenModifier.NONE), 2);
                         level.sendParticles(particle, false, false, relPos.getX() + 0.5, relPos.getY() + 1.0, relPos.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
                         flood.addFirst(relPos);
                     }

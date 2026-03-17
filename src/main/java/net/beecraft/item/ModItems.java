@@ -61,7 +61,7 @@ public class ModItems {
     public static final Item RUNE_TABLE = registerBlock(ModBlocks.RUNE_TABLE);
     public static final Item BLENDER = registerBlock(ModBlocks.BLENDER, (block, properties) -> new PropertyDescriptionItem<>(block, properties, BlenderBlock.PART));
     public static final Item MOLEHILL = registerBlock(ModBlocks.MOLEHILL, (block, properties) -> new PropertyDescriptionItem<>(block, properties, MolehillBlock.TYPE));
-
+    public static final Item DENSE_SLIME = registerBlock(ModBlocks.DENSE_SLIME);
 
     //TOOLS
     public static final Item SCOOPER = registerItem("scooper", properties -> new CollectorItem(properties, 2.0F, -3F, 1.0F,
@@ -1737,9 +1737,9 @@ public class ModItems {
                             "§7triggering twice.",
                             "",
                             "§7§l[ABILITY] §7Every 64th repeater token summons pistons which",
-                            "§7compress some blocks around the field you are in.",
-                            "§7Compressed pollen blocks produce x10 pollen from repeaters",
-                            "§7and are always at max height."
+                            "§7concentrate some blocks around the field you are in.",
+                            "§7Concentrated pollen blocks produce x10 pollen from repeaters",
+                            "§7and always stay at max height."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1783,7 +1783,7 @@ public class ModItems {
                     "§7Can spawn redstone tokens, which spawns a cloud of redstone",
                     "§7layers, which makes pollen grow twice as fast.",
                     "",
-                    "§7The layers also makes the pollen below it drop 150% more pollen.",
+                    "§7The layers also makes the pollen below it drop x1.5 more pollen.",
                     "",
                     "§7Redstone tokens used beneath a layer are also boosted.")));
     public static final Item DEMO_BEE_ICON = registerItem("demo_bee_icon", properties -> new DescriptionItem(properties,

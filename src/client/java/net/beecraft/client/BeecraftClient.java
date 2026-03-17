@@ -12,6 +12,7 @@ import net.beecraft.client.renderer.bee.BeecraftBeeRenderer;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRenderer;
 import net.beecraft.client.renderer.mole.MoleRenderer;
 import net.beecraft.client.renderer.mole.model.*;
+import net.beecraft.client.renderer.piston.PistonParticleModel;
 import net.beecraft.client.renderer.sprout.SproutModel;
 import net.beecraft.client.renderer.sprout.SproutRenderer;
 import net.beecraft.client.renderer.token.TokenBlockEntityRenderer;
@@ -55,7 +56,8 @@ public class BeecraftClient implements ClientModInitializer {
         ModRenderTypes.init();
         BlockRenderLayerMap.putBlocks(ChunkSectionLayer.TRANSLUCENT,
                 ModBlocks.SLIME_LAYER,
-                ModBlocks.ATOMIC_LAYER
+                ModBlocks.ATOMIC_LAYER,
+                ModBlocks.DENSE_SLIME
         );
         BlockRenderLayerMap.putBlocks(ChunkSectionLayer.CUTOUT,
                 ModBlocks.REDSTONE_LAYER,
@@ -84,6 +86,9 @@ public class BeecraftClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.REPEATER, new RepeaterParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC_REPEATER, new ElectricRepeaterParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOOM, new BoomParticle.Provider());
+        ParticleFactoryRegistry.getInstance().register(ModParticles.RING, new RingParticle.Provider());
+        ParticleFactoryRegistry.getInstance().register(ModParticles.PISTON, new PistonParticle.Provider());
+        ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME_SUCK, new SlimeSuckParticle.Provider());
         EntityRenderers.register(ModEntities.BEE, BeecraftBeeRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer.HoneyConverterModel::createBodyLayer);
@@ -99,6 +104,8 @@ public class BeecraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HYPHAE_MOLE, HyphaeMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ICY_MOLE, IcyMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SPIKY_MOLE, SpikyMoleModel::createBodyLayer);
+
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PISTON_PARTICLE, PistonParticleModel::createBodyLayer);
 
         ClientCommandRegistrationCallback.EVENT.register(BeecraftClientCommands::register);
 

@@ -1,5 +1,7 @@
 package net.beecraft.block.custom;
 
+import com.mojang.serialization.Codec;
+import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.BreakSource;
 import net.beecraft.block.PollenType;
@@ -38,6 +40,8 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
+import java.util.Objects;
+
 public class SlimeLayerBlock extends Block {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 8);
     public static final EnumProperty<SlimeType> TYPE = EnumProperty.create("type", SlimeType.class);
@@ -56,7 +60,11 @@ public class SlimeLayerBlock extends Block {
 
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
-        if (level instanceof ServerLevel serverLevel) drops(serverLevel, blockPos, blockState, player);
+        if (level instanceof ServerLevel serverLevel) {
+            HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
+            ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + drops.honey);
+            if (drops.wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
+        }
         return super.playerWillDestroy(level, blockPos, blockState, player);
     }
 
@@ -68,20 +76,18 @@ public class SlimeLayerBlock extends Block {
         builder.add(SCULK);
     }
 
-    public static void drops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player) {
+    public static HoneyAndWads getDrops(ServerLevel level, BlockPos blockPos, BlockState blockState, Player player, boolean activateSideEffects) {
         if (level.getBlockState(blockPos.below()).getBlock() instanceof PollenBlock pollenBlock) {
             float slimeNumber;
             RandomSource random = level.getRandom();
-
             AttributeMap attributes = player.getAttributes();
-            double attributeHoneyFromSlime = attributes.getValue(ModAttributes.HONEY_FROM_SLIME);
             ItemStack mainhand = player.getMainHandItem();
             ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
 
 
             int height = blockState.getValue(HEIGHT);
             slimeNumber = (4 * height) * pollenBlock.flowerCount;
-            slimeNumber += MathUtils.collapseChance((float) attributeHoneyFromSlime, random);
+            slimeNumber += (float) attributes.getValue(ModAttributes.HONEY_FROM_SLIME);
 
 
             // ADDITIVE OTHER/S
@@ -112,7 +118,7 @@ public class SlimeLayerBlock extends Block {
                     if (height >= HEIGHT.max) {
                         slimeNumber *= 1.5F;
 
-                        if (level.random.nextFloat() <= 0.10F) {
+                        if (activateSideEffects) if (level.random.nextFloat() <= 0.10F) {
                             TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.8F, 0.6F, level.random.nextLong());
@@ -125,7 +131,7 @@ public class SlimeLayerBlock extends Block {
                     if (height >= HEIGHT.max) {
                         slimeNumber *= 1.85F;
 
-                        if (level.random.nextFloat() <= 0.10F) {
+                        if (activateSideEffects) if (level.random.nextFloat() <= 0.10F) {
                             TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_DIDGERIDOO, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.8F, 0.6F, level.random.nextLong());
@@ -133,7 +139,7 @@ public class SlimeLayerBlock extends Block {
                         }
                     }
                 }
-                if (trySlime) {
+                if (activateSideEffects) if (trySlime) {
                     if (random.nextFloat() <= 0.01F && type == SlimeType.COAGULATED) {
                         TokenType.slimeLayersSpawn(level, serverPlayer.blockPosition(), 25, false, false, false);
 
@@ -143,16 +149,12 @@ public class SlimeLayerBlock extends Block {
                 }
             }
 
-            int blowthroughLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.BLOWTHROUGH), player);
-            if (blowthroughLevel > 0) for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
-
+            if (activateSideEffects) {
+                int blowthroughLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.BLOWTHROUGH), player);
+                if (blowthroughLevel > 0) for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
+            }
             // THE BING
 
-            int intNumber = MathUtils.collapseChance(slimeNumber, random);
-            ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + intNumber);
-
-            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
-                sprout.setHealth(sprout.getHealth() - intNumber);
 
             float fruitChance = 0.02F;
             float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
@@ -164,8 +166,47 @@ public class SlimeLayerBlock extends Block {
 
             int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
             float slimeWadChance = fruitChance / 12.0F * (1.0F + 0.1F * coagexchangeLevel) * height;
-            if (MathUtils.collapseChance(slimeWadChance, random) > 0)
-                PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
+
+            int intNumber = MathUtils.collapseChance(slimeNumber, random);
+            int slimeWads = MathUtils.collapseChance(slimeWadChance, random);
+
+            if (activateSideEffects) for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
+                sprout.setHealth(sprout.getHealth() - intNumber);
+
+            return new HoneyAndWads(intNumber, slimeWads);
+        }
+        return new HoneyAndWads();
+    }
+
+    public static final class HoneyAndWads {
+        public static final Codec<HoneyAndWads> CODEC = RecordCodecBuilder.create(instance -> instance.group(
+                Codec.INT.fieldOf("honey").forGetter(ability -> ability.honey),
+                Codec.INT.fieldOf("wads").forGetter(ability -> ability.wads)
+        ).apply(instance, HoneyAndWads::new));
+        public int honey;
+        public int wads;
+
+        public HoneyAndWads(int honey, int wads) {
+            this.honey = honey;
+            this.wads = wads;
+        }
+
+        public HoneyAndWads() {
+            this(0, 0);
+        }
+
+        @Override
+        public boolean equals(Object obj) {
+            if (obj == this) return true;
+            if (obj == null || obj.getClass() != this.getClass()) return false;
+            var that = (HoneyAndWads) obj;
+            return this.honey == that.honey &&
+                    this.wads == that.wads;
+        }
+
+        @Override
+        public int hashCode() {
+            return Objects.hash(honey, wads);
         }
     }
 
