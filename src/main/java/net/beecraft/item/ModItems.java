@@ -2008,13 +2008,13 @@ public class ModItems {
                     "§7the Jungle, Cherry and Bamboo Fields.")));
     public static final Item STARFRUIT = registerItem("starfruit", properties -> new DescriptionItem(properties,
             List.of("§7A starfruit, a rare fruit that can be obtained in",
-                    "§7the Mangrove, Mushroom and Volcano Fields.")));
+                    "§7the Mangrove, Mushroom, Volcano and Multi-Hyphae Fields.")));
     public static final Item RAMBUTAN = registerItem("rambutan", properties -> new DescriptionItem(properties,
             List.of("§7A rambutan, a rare fruit that can be obtained in",
-                    "§7the Multi-Hyphae, Pale Garden, Tundra and Ice Spikes Fields.")));
+                    "§7the Tundra, Ice Spikes Fields, Desert and Red Desert Fields.")));
     public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
             List.of("§7A durian, a rare fruit that can be obtained in",
-                    "§7the Desert, Red Desert, Salt Spikes and Obsidian Spikes Fields.")));
+                    "§7the Pale Garden, Salt Spikes and Obsidian Spikes Fields.")));
 
     public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some oak apple jam, made from 64 oak apples.")));
