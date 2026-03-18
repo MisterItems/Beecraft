@@ -85,9 +85,9 @@ public class BiofilmAbility extends BeecraftAbility {
 
     @Override
     public void tick(ServerLevel level) {
+        BlockPos aboveStart = startPos.above();
         if (!flood.isEmpty()) {
             if (level.getGameTime() % 2 == 0) {
-                BlockPos aboveStart = startPos.above();
                 Player player = playerRef.getEntity(level, Player.class);
                 ArrayList<BlockPos> next = new ArrayList<>();
                 while (true) {
@@ -118,6 +118,8 @@ public class BiofilmAbility extends BeecraftAbility {
                 flood.addAll(next);
             }
         } else time++;
+
+        level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.DENSE_SLIME.defaultBlockState()), false, false, aboveStart.getX() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, aboveStart.getY() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, aboveStart.getZ() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, 25, 0.25, 0.25, 0.25, 0);
     }
 
     @Override
