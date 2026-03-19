@@ -5,6 +5,7 @@ import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.block.custom.RedstoneLayerBlock;
 import net.beecraft.block.custom.SlimeLayerBlock;
 import net.beecraft.block.custom.TokenBlock;
+import net.beecraft.block.entity.custom.DenseSlimeBlockEntity;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
@@ -21,6 +22,8 @@ import net.beecraft.util.PollenModification;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -40,6 +43,7 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
@@ -98,6 +102,7 @@ public enum TokenType implements StringRepresentable {
         incrementSlimeTokens(level, pos, player);
     }),
     QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 4, 8)),
+    SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 2)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -205,6 +210,36 @@ public enum TokenType implements StringRepresentable {
                 level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, MEGA_BOMB), Block.UPDATE_ALL);
                 if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
                     aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
+            }
+        }
+    }
+
+    public static void sludge(ServerLevel level, BlockPos pos, ServerPlayer player, int radius) {
+        SlimeLayerBlock.HoneyAndWads totalDrops = new SlimeLayerBlock.HoneyAndWads();
+        SlimeLayerBlock.HoneyAndWads condensedTotal = new SlimeLayerBlock.HoneyAndWads();
+        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
+            BlockState curState = level.getBlockState(cursor);
+            if (curState.is(ModBlocks.SLIME_LAYER)) {
+                SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, cursor, curState, player, false);
+                totalDrops.honey += drops.honey;
+                totalDrops.wads += drops.wads;
+                level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
+            } else if (level.getBlockEntity(cursor) instanceof DenseSlimeBlockEntity blockEntity) {
+                condensedTotal.honey += blockEntity.stored.honey;
+                condensedTotal.wads += blockEntity.stored.wads;
+                level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
+            }
+        }
+        float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
+        float wads = totalDrops.wads + condensedTotal.wads;
+        if (honey > 0 || wads > 0) {
+            level.setBlock(pos, ModBlocks.DENSE_SLIME.defaultBlockState(), 2);
+            if (level.getBlockEntity(pos) instanceof DenseSlimeBlockEntity blockEntity) {
+                blockEntity.stored.honey = honey;
+                blockEntity.stored.wads = wads;
+                blockEntity.owner = EntityReference.of(player);
             }
         }
     }

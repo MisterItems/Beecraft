@@ -45,6 +45,7 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
     private static final Identifier BOTE_BLOOST = Beecraft.id("textures/entity/bee/bote_bloost_bee.png");
     private static final Identifier POWER_ROD = Beecraft.id("textures/entity/bee/power_rod_bee.png");
     private static final Identifier QUASAR = Beecraft.id("textures/entity/bee/quasar_bee.png");
+    private static final Identifier SLUDGE = Beecraft.id("textures/entity/bee/sludge_bee.png");
 
     public BeecraftBeeRenderer(EntityRendererProvider.Context context) {
         super(context, new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE)), new BeecraftBeeModel(context.bakeLayer(ModelLayers.BEE_BABY)), 0.4F);
@@ -82,6 +83,7 @@ public class BeecraftBeeRenderer extends AgeableMobRenderer<BeecraftBee, Beecraf
             case BOTE_BLOOST -> BOTE_BLOOST;
             case POWER_ROD -> POWER_ROD;
             case QUASAR -> QUASAR;
+            case SLUDGE -> SLUDGE;
         };
     }
 

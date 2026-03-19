@@ -65,7 +65,7 @@ public class SlimeLayerBlock extends Block {
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED) ((ModPlayer) player).beecraft$addToCoagulatedCounter(height);
             HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
-            ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + drops.honey);
+            ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + MathUtils.collapseChance(drops.honey, level.random));
             if (drops.wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
         }
         return super.playerWillDestroy(level, blockPos, blockState, player);
@@ -188,13 +188,13 @@ public class SlimeLayerBlock extends Block {
 
     public static final class HoneyAndWads {
         public static final Codec<HoneyAndWads> CODEC = RecordCodecBuilder.create(instance -> instance.group(
-                Codec.INT.fieldOf("honey").forGetter(ability -> ability.honey),
-                Codec.INT.fieldOf("wads").forGetter(ability -> ability.wads)
+                Codec.FLOAT.fieldOf("honey").forGetter(ability -> ability.honey),
+                Codec.FLOAT.fieldOf("wads").forGetter(ability -> ability.wads)
         ).apply(instance, HoneyAndWads::new));
-        public int honey;
-        public int wads;
+        public float honey;
+        public float wads;
 
-        public HoneyAndWads(int honey, int wads) {
+        public HoneyAndWads(float honey, float wads) {
             this.honey = honey;
             this.wads = wads;
         }

@@ -574,7 +574,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     public void beecraft$addToCoagulatedCounter(int height) {
         if (getOffhandItem().is(ModItems.BIOFILM_NUCLEOTIDE)) {
             coagulatedCounter += height;
-            if (coagulatedCounter >= 320) {
+            if (coagulatedCounter >= 512) {
                 coagulatedCounter = 0;
                 beecraft$useAbility(BeecraftAbilities.BIOFILM_NUCLEOTIDE);
             }
@@ -585,7 +585,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     public void beecraft$useAbility(BeecraftAbilityType<?> abilityType) {
         if ((Object) this instanceof ServerPlayer serverPlayer) {
             BeecraftAbility ability = abilityType.create().apply(serverPlayer);
-            ((ModServerLevel) level()).beecraft$addTickingAbility(ability);
+            ((ModServerLevel) level()).beecraft$addInitTickingAbility(ability);
         }
     }
 

@@ -89,7 +89,10 @@ public enum BeeType implements StringRepresentable {
     POWER_ROD("power_rod", UniformInt.of(150, 250), 1F, WeightedList.<TokenType>builder().add(TokenType.ELECTRIC, 85).add(TokenType.ATOMIC, 15).build(),
             () -> new ItemStack(ModItems.POWER_ROD_BEE_ICON), false),
     QUASAR("quasar", UniformInt.of(150, 250), 1F, WeightedList.of(TokenType.QUASAR),
-            () -> new ItemStack(ModItems.QUASAR_BEE_ICON), false);
+            () -> new ItemStack(ModItems.QUASAR_BEE_ICON), false),
+    SLUDGE("sludge", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.SLIME, 50).add(TokenType.SLUDGE, 50).build(),
+            () -> new ItemStack(ModItems.SLUDGE_BEE_ICON), false),
+    ;
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {
         @Override
@@ -149,7 +152,7 @@ public enum BeeType implements StringRepresentable {
             .build();
 
     public static final WeightedList<BeeType> evolvedJellyRNG = WeightedList.<BeeType>builder()
-            .add(SCULK, 25)
+            .add(SLUDGE, 25)
             .add(BOTE_BLOOST, 25)
             .add(POWER_ROD, 25)
             .add(QUASAR, 25)

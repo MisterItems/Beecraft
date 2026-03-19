@@ -5,6 +5,7 @@ import net.beecraft.block.entity.custom.DenseSlimeBlockEntity;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.item.ModItems;
 import net.beecraft.mixingainsboro.ModPlayer;
+import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.entity.player.Player;
@@ -39,13 +40,15 @@ public class DenseSlimeBlock extends BaseEntityBlock {
         Player player = blockEntity.owner.getEntity(level, Player.class);
         if (player == null) return;
 
-        ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + blockEntity.stored.honey);
+        int honey = MathUtils.collapseChance(blockEntity.stored.honey, level.random);
+
+        ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + honey);
 
         for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
-            sprout.setHealth(sprout.getHealth() - blockEntity.stored.honey);
+            sprout.setHealth(sprout.getHealth() - honey);
 
-        if (blockEntity.stored.wads > 0)
-            PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
+        int wads = MathUtils.collapseChance(blockEntity.stored.wads, level.random);
+        if (wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, wads), player);
     }
 
     public static SlimeLayerBlock.HoneyAndWads getDrops(ServerLevel level, BlockPos blockPos, DenseSlimeBlockEntity blockEntity) {

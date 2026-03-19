@@ -199,6 +199,7 @@ public class ModBlocks {
                     .strength(0.25F)
                     .mapColor(MapColor.COLOR_ORANGE)
                     .sound(SoundType.CORAL_BLOCK)
+                    .noCollision()
     );
 
     /// ////////////////////////////////////////////

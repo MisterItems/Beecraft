@@ -262,6 +262,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.BOTE_BLOOST_BEE_ICON, "Bote Bloost Bee");
         builder.add(ModItems.POWER_ROD_BEE_ICON, "Power Rod Bee");
         builder.add(ModItems.QUASAR_BEE_ICON, "Quasar Bee");
+        builder.add(ModItems.SLUDGE_BEE_ICON, "Sludge Bee");
 
         builder.add(ModItems.OAK_APPLE, "Oak Apple");
         builder.add(ModItems.APRICOT, "Apricot");

@@ -78,7 +78,7 @@ public abstract class ServerLevelMixin extends Level implements ModServerLevel {
     }
 
     @Override
-    public void beecraft$addTickingAbility(BeecraftAbility ability) {
+    public void beecraft$addInitTickingAbility(BeecraftAbility ability) {
         ((ModLevelData) levelData).beecraft$tickingAbilities().computeIfAbsent(dimension(), key -> new ArrayList<>()).add(ability);
         ability.start(((ServerLevel) (Object) this));
     }

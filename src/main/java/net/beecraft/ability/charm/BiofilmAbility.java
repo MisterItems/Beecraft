@@ -99,17 +99,7 @@ public class BiofilmAbility extends BeecraftAbility {
                         if (relState.getBlock() instanceof PollenBlock && !visited.contains(relPos)) {
                             BlockPos above = relPos.above();
                             BlockState aboveState = level.getBlockState(above);
-                            if (aboveState.is(ModBlocks.SLIME_LAYER)) {
-                                if (player != null) {
-                                    SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, above, aboveState, player, false);
-                                    totalDrops.honey += drops.honey;
-                                    totalDrops.wads += drops.wads;
-                                    level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
-                                    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, aboveState), false, false, relPos.getX() + 0.5, relPos.getY() + 1.0, relPos.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
-                                }
-                                level.sendParticles(new SlimeSuckParticleOptions(new Vec3(aboveStart.getX() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5, aboveStart.getY() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5, aboveStart.getZ() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5), duration, aboveState), false, false, above.getX() + 0.5, above.getY() + 0.5, above.getZ() + 0.5, 1, 0, 0, 0, 0);
-                            }
-
+                            checkAndAdd(level, above, aboveState, player, aboveStart, true);
                             next.add(relPos);
                             visited.add(relPos);
                         }
@@ -117,16 +107,52 @@ public class BiofilmAbility extends BeecraftAbility {
                 }
                 flood.addAll(next);
             }
-        } else time++;
+        } else {
+            if (level.getGameTime() % 2 == 0) {
+                Player player = playerRef.getEntity(level, Player.class);
+                if (player != null) level.playSeededSound(null, player, SoundEvents.NOTE_BLOCK_BASS, SoundSource.PLAYERS, 1.0F, 1.0F, level.random.nextLong());
+            }
+            time++;
+        }
 
         level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.DENSE_SLIME.defaultBlockState()), false, false, aboveStart.getX() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, aboveStart.getY() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, aboveStart.getZ() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.1, 25, 0.25, 0.25, 0.25, 0);
+    }
+
+    private void checkAndAdd(ServerLevel level, BlockPos above, BlockState aboveState, Player player, BlockPos aboveStart, boolean checkIfDoubleHeight) {
+        if (aboveState.is(ModBlocks.SLIME_LAYER)) {
+            if (player != null) {
+                SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, above, aboveState, player, false);
+                totalDrops.honey += drops.honey * 6.0F;
+                totalDrops.wads += drops.wads;
+                level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
+                level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, aboveState), false, false, above.getX() + 0.5, above.getY(), above.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
+            }
+            suckParticle(level, aboveStart, above, aboveState);
+        } else if (aboveState.is(ModBlocks.DENSE_SLIME)) {
+            if (level.getBlockEntity(above) instanceof DenseSlimeBlockEntity blockEntity) {
+                if (blockEntity.owner == null || blockEntity.owner.equals(playerRef)) {
+                    totalDrops.honey += blockEntity.stored.honey;
+                    totalDrops.wads += blockEntity.stored.wads;
+                    level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
+                    level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, aboveState), false, false, above.getX() + 0.5, above.getY(), above.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
+                }
+            }
+            suckParticle(level, aboveStart, above, aboveState);
+            if (checkIfDoubleHeight) {
+                BlockPos aboveTwo = above.above();
+                checkAndAdd(level, aboveTwo, level.getBlockState(aboveTwo), player, aboveStart, false);
+            }
+        }
+    }
+
+    public void suckParticle(ServerLevel level, BlockPos destination, BlockPos pos, BlockState blockPos) {
+        level.sendParticles(new SlimeSuckParticleOptions(new Vec3(destination.getX() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5, destination.getY() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5, destination.getZ() + 1.0 + MathUtils.randomNegPos1Float(level.random) * 0.5), duration, blockPos), false, false, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5, 1, 0, 0, 0, 0);
     }
 
     @Override
     public void end(ServerLevel level) {
         if (startPos != null && (totalDrops.honey > 0 || totalDrops.wads > 0)) {
-            float multiplier = 1.0F;
-            float frac = multiplier / 8.0F;
+            float frac = 1.0F / 8.0F;
             float splitHoney = totalDrops.honey * frac;
             float splitWads = totalDrops.wads * frac;
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.DENSE_SLIME.defaultBlockState());

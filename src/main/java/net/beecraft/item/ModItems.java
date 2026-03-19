@@ -1755,7 +1755,7 @@ public class ModItems {
                             "",
                             "§7Purple flowers boost slime by x3 instead of x2.",
                             "",
-                            "§7§l[ABILITY] §7After breaking 320 coagulated slime layers",
+                            "§7§l[ABILITY] §7After breaking 512 coagulated slime layers",
                             "§7the ability activates which sucks up all the slime on the field",
                             "§7and condenses it into a giant 2x2x2 square of sludge.",
                             "§7The sludge's value is worth ALL of the slime collected,",
@@ -1936,6 +1936,14 @@ public class ModItems {
                     "§7and atomic. This bee can also collect faster",
                     "§7than other bees.")));
     public static final Item QUASAR_BEE_ICON = registerItem("quasar_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§aE§bV§aO§bL§aV§bE§aD",
+                    "§7Can only spawn quasar tokens.",
+                    "§7Quasar tokens search for the pollen blocks",
+                    "§7with the most pollen on them, and break all",
+                    "§7of their layers. Having gunpowderful",
+                    "§7causes the quasar effeect to happen to",
+                    "§7more blocks.")));
+    public static final Item SLUDGE_BEE_ICON = registerItem("sludge_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Can only spawn quasar tokens.",
                     "§7Quasar tokens search for the pollen blocks",
