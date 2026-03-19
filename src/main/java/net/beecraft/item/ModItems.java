@@ -1945,12 +1945,20 @@ public class ModItems {
                     "§7more blocks.")));
     public static final Item SLUDGE_BEE_ICON = registerItem("sludge_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",
-                    "§7Can only spawn quasar tokens.",
-                    "§7Quasar tokens search for the pollen blocks",
-                    "§7with the most pollen on them, and break all",
-                    "§7of their layers. Having gunpowderful",
-                    "§7causes the quasar effeect to happen to",
-                    "§7more blocks.")));
+                    "§7Can spawn slime and sludge tokens.",
+                    "§7Sludge tokens take the slime in a 5x5 area around",
+                    "§7it and compact it into a single dense sludge block.",
+                    "§7",
+                    "§7Slime absorbed by the sludge is multiplied by x6.",
+                    "§7",
+                    "§7You can absorb other sludge blocks to combine them",
+                    "§7together to create sludge blocks with a higher value.",
+                    "§7",
+                    "§7The value of the sludge block is dependant on the value",
+                    "§7of the slime WHEN you compacted it, not when you mined ",
+                    "§7the sludge. (E.g.: having Oozed V when you absorb is more",
+                    "§7important rather than when you break the sludge."
+            )));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,
             List.of("§7An oak apple, gotten in the Plains Field.")));

@@ -146,6 +146,9 @@ public class BeecraftingRecipes {
         registerPowder(ModItems.BEANS_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
         registerPowder(ModItems.PLUM_JAM, ModItems.BLUE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
 
+        registerPowder(ModItems.PICKLE_JAM, ModItems.YELLOW_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.AUBERGINE_JAM, ModItems.YELLOW_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+
         registerPowder(ModItems.CAYENNE_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
         registerPowder(ModItems.HABANERO_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
     }
