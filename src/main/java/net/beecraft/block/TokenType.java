@@ -102,7 +102,7 @@ public enum TokenType implements StringRepresentable {
         incrementSlimeTokens(level, pos, player);
     }),
     QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 4, 8)),
-    SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 2)),
+    SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 3)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -232,7 +232,7 @@ public enum TokenType implements StringRepresentable {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             }
         }
-        float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
+        float honey = totalDrops.honey * 10.0F + condensedTotal.honey;
         float wads = totalDrops.wads + condensedTotal.wads;
         if (honey > 0 || wads > 0) {
             level.setBlock(pos, ModBlocks.DENSE_SLIME.defaultBlockState(), 2);
