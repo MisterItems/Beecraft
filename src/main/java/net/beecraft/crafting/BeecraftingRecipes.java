@@ -160,7 +160,7 @@ public class BeecraftingRecipes {
             .build()
     );
     public static final BeecraftingRecipe SLIME_DROPS = register("slime_drops", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.SLIME_DROPS, 20))
+                    () -> new ItemStack(ModItems.SLIME_DROPS, 10))
             .define('X', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 1)
             .pattern("X")
             .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.HONEY_BLOCK_STEP), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1F, 1, context.seed()))

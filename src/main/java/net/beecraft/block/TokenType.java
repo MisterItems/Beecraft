@@ -232,7 +232,7 @@ public enum TokenType implements StringRepresentable {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             }
         }
-        float honey = totalDrops.honey * 10.0F + condensedTotal.honey;
+        float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
         float wads = totalDrops.wads + condensedTotal.wads;
         if (honey > 0 || wads > 0) {
             level.setBlock(pos, ModBlocks.DENSE_SLIME.defaultBlockState(), 2);

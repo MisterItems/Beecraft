@@ -173,7 +173,7 @@ public class SlimeLayerBlock extends Block {
             fruitChance += 0.02F * addFruitChance;
 
             int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
-            float slimeWadChance = fruitChance / 3.0F * (1.0F + 0.1F * coagexchangeLevel) * height;
+            float slimeWadChance = fruitChance * (1.0F + 0.1F * coagexchangeLevel) * height;
 
             int intNumber = MathUtils.collapseChance(slimeNumber, random);
             int slimeWads = MathUtils.collapseChance(slimeWadChance, random);
