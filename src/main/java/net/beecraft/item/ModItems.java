@@ -341,6 +341,7 @@ public class ModItems {
                             "§7For some reason - green flowers are boosted by a further 400%.",
                             "§7All pollen collected also has a 25% chance to instantly convert.",
                             "§7the pollen which has just been collected.",
+                            "§7Grants 35% rare fruit chance.",
                             "§7When collecting a token while using this",
                             "§7collector makes a 10% chance to trigger the token",
                             "§7two times.",
@@ -370,6 +371,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
@@ -382,6 +384,7 @@ public class ModItems {
                             "§7Somehow, this thingamabob also boosts yellow flowers by 350%.",
                             "§7The pollen collected also has a 25% chance to instantly",
                             "§7convert the pollen collected.",
+                            "§7Grants 35% rare fruit chance.",
                             "§7Repeater ability collects 900% more pollen.",
                             "§7When collecting a token while using this",
                             "§7collector makes a 10% chance to trigger the token",
@@ -421,6 +424,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 7.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
