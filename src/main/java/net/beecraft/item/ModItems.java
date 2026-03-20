@@ -222,7 +222,7 @@ public class ModItems {
                             "",
                             "§7Collects one layer in a scythe shape pattern very fast.",
                             "§7Grants a massive pollen boost of 400%.",
-                            "§7Any kind of bomb ability is multiplied by x1.5.",
+                            "§7Any kind of bomb ability is multiplied by x1.3.",
                             "§7For some reason - green flowers are boosted by a further 150%.",
                             "§7All pollen collected has a 15% chance to instantly convert.",
                             "",
@@ -245,7 +245,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 1.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.3, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
     public static final Item COAGO_BALLER = registerItem("coago_baller", properties -> new CollectorItem(properties, 4.5F, -2.75F, 2.75F,
                     List.of("§7Made out of the densest slime ever made by the slimiest hives ever.",
@@ -1763,7 +1763,7 @@ public class ModItems {
                             "§7the ability activates which sucks up all the slime on the field",
                             "§7and condenses it into a giant 2x2x2 square of sludge.",
                             "§7The sludge's value is worth ALL of the slime collected,",
-                            "§7multiplied by x<TEMP>."
+                            "§7multiplied by x6."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1950,10 +1950,10 @@ public class ModItems {
     public static final Item SLUDGE_BEE_ICON = registerItem("sludge_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Can spawn slime and sludge tokens.",
-                    "§7Sludge tokens take the slime in a 5x5 area around",
+                    "§7Sludge tokens take the slime in a 7x7 area around",
                     "§7it and compact it into a single dense sludge block.",
                     "§7",
-                    "§7Slime absorbed by the sludge is multiplied by x6.",
+                    "§7Slime absorbed by the sludge is multiplied by x10.",
                     "§7",
                     "§7You can absorb other sludge blocks to combine them",
                     "§7together to create sludge blocks with a higher value.",
