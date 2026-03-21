@@ -84,9 +84,8 @@ public enum TokenType implements StringRepresentable {
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
     GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> {
         int retrigger = 0;
-        if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
+        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
             retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
-        }
         for (int i = 0; i < retrigger + 1; i++) {
             ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
             durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
@@ -108,7 +107,14 @@ public enum TokenType implements StringRepresentable {
         slimeLayersSpawn(level, pos, 15, false, true, true);
         incrementSlimeTokens(level, pos, player);
     }),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 4, 8)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> {
+        int retrigger = 0;
+        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
+            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
+        for (int i = 0; i < retrigger + 1; i++) {
+            quasar(level, pos, player, 4, 8);
+        }
+    }),
     SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 3)),
     ;
     public final String name;
