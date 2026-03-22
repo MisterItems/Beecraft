@@ -292,6 +292,7 @@ public class ModItems {
                             "§7When collecting a token while using this",
                             "§7collector makes a 10% chance to trigger the token",
                             "§7two times.",
+                            "§7Also grants 35% rare fruit chance.",
                             "",
                             "§7Slime that has been mined by these three ferocious",
                             "§7balls also boost the slime picked up by a",
@@ -328,7 +329,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult")
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult"),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item EXPLOSCYTHE_EX = registerItem("exploscythe_ex", properties -> new CollectorItem(properties, 15F, -1.25F, 2.75F,
@@ -696,8 +698,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("irish_famine"), List.of(), List.of(
-                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
+//                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
                     ))));
     public static final Item IRISH_FAMINE_TALISMAN_ALL = registerItem("irish_famine_talisman_all", properties -> new FamineItem(properties,
                     List.of("§7I can feel the hunger growing...",
@@ -1663,7 +1665,10 @@ public class ModItems {
                             "§7bomb stack, which stacks to level 100 in total.",
                             "§7Every level of the effect grants you + x1.03 pollen, up to a",
                             "§7whopping x3.00 pollen. The stack effect lasts for a minute",
-                            "§7when refreshed."
+                            "§7when refreshed.",
+                            "",
+                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
+                            "§750% chance to drop a rare fruit every stage."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1687,7 +1692,10 @@ public class ModItems {
                             "",
                             "§7§l[ABILITY] §7Collecting twenty slime-type tokens will",
                             "§7grow the slime around you in a 5x5 area by three layers,",
-                            "§7and will further coagulate and sculkify the slime."
+                            "§7and will further coagulate and sculkify the slime.",
+                            "",
+                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
+                            "§750% chance to drop a rare fruit every stage."
                     )),
             new Item.Properties().component(ModComponents.SLIME_TOKENS, 0)
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1715,7 +1723,10 @@ public class ModItems {
                             "§7already above it will cause the layer to go up a tier.",
                             "§7For example: redstone to electric, electric to crystal redstone.",
                             "§7Having the overclocked effect will cause you to place/level up",
-                            "§7redstone layers in a plus shape instead."
+                            "§7redstone layers in a plus shape instead.",
+                            "",
+                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
+                            "§750% chance to drop a rare fruit every stage."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1730,9 +1741,10 @@ public class ModItems {
                     List.of("§7Holding this makes you feel like a real piece of redstone.",
                             "",
                             "§7Grants 1345% more pollen.",
-                            "§7Also grants 455% more yellow pollen.",
-                            "§7Also grants 375% more blue pollen.",
-                            "§7Also grants 380% more red pollen.",
+                            "§7Grants 455% more yellow pollen.",
+                            "§7Grants 375% more blue pollen.",
+                            "§7Grants 380% more red pollen.",
+                            "§7Also grants +25% more rare fruit chance.",
                             "§7Increases redstone layer effectiveness by 400%.",
                             "§7Gives a x2 repeater ability bonus.",
                             "",
@@ -1751,6 +1763,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.BLUE_POLLEN, 3.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.RED_POLLEN, 3.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 4.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
@@ -1760,6 +1773,7 @@ public class ModItems {
                             "§7Grants 315% more pollen.",
                             "§7Also grants 565% more purple pollen.",
                             "§7Also grants 805% more honey from slime.",
+                            "§7Also grants +25% more rare fruit chance.",
                             "",
                             "§7Purple flowers boost slime by x3 instead of x2.",
                             "",
@@ -1773,7 +1787,8 @@ public class ModItems {
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 3.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 8.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 8.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item STEELCASEMENT_CORE = registerItem("steelcasement_core", properties -> new DescriptionItem(properties,
                     List.of("§7Careful, don't clo-, well that does it.",
@@ -1782,6 +1797,7 @@ public class ModItems {
                             "§7Also grants 425% more green pollen.",
                             "§7Also grants 405% more blue pollen.",
                             "§7Also grants 380% more red pollen.",
+                            "§7Also grants +25% more rare fruit chance.",
                             "",
                             "§7Also guarantees that your tool breaks pollen twice.",
                             "",
@@ -1796,7 +1812,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.BLUE_POLLEN, 4.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.RED_POLLEN, 3.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
-                            equipmentAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
+                            equipmentAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
 
     public static final Item BASIC_BEE_ICON = registerItem("basic_bee_icon", properties -> new DescriptionItem(properties,
