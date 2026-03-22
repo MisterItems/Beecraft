@@ -886,7 +886,7 @@ public class ModItems {
                             "§7Grants you 550% more overall pollen.",
                             "§7Also gives you a 30% chance to trigger tool",
                             "§7breaking twice.",
-                            "§7You also get rare fruits 50% more commonly.",
+                            "§7You also get rare fruits 32% more commonly.",
                             "§7Additionally gives 45% more green pollen.",
                             "§7Additionally gives 45% more purple pollen.",
                             "§7Additionally gives 45% more blue pollen.",
@@ -901,7 +901,7 @@ public class ModItems {
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("cryptos_talisman"), List.of(), List.of(
                             inventoryItemAttribute(ModAttributes.POLLEN, 5.5, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.30, AttributeModifier.Operation.ADD_VALUE),
-                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.50, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.32, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
                             inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.45, AttributeModifier.Operation.ADD_VALUE),
