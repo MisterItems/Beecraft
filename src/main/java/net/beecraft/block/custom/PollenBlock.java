@@ -122,9 +122,9 @@ public class PollenBlock extends Block {
         if (pollenType == PollenType.PINK) instConvertChance += 0.5F;
 
         int photosynthesisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.PHOTOSYNTHESIS), player);
-        instConvertChance += 0.02F * photosynthesisLevel;
+        instConvertChance += 0.05F * photosynthesisLevel;
         int toolightLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLIGHT), player);
-        if (source == BreakSource.TOOL) instConvertChance += 0.10F * toolightLevel;
+        if (source == BreakSource.TOOL) instConvertChance += 0.20F * toolightLevel;
 
         if (MathUtils.collapseChance(instConvertChance, random) > 0 || player.hasEffect(ModMobEffects.INSTANT_CONVERSION)) instantConvert = true;
         if (player.hasEffect(ModMobEffects.OPTIMISATION) || pollenType == PollenType.RED) instantConvert = false;
@@ -159,7 +159,7 @@ public class PollenBlock extends Block {
             int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
             pollenNumber += 0.10F * wellRoundedLevel;
             int toolonLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLON), player);
-            if (source == BreakSource.TOOL) pollenNumber += 0.25F * toolonLevel;
+            if (source == BreakSource.TOOL) pollenNumber += 1.25F * toolonLevel;
             int wellTakenLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_TAKEN), player);
             if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
 

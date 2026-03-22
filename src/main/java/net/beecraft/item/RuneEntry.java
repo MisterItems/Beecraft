@@ -32,24 +32,24 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltip, TooltipFlag flag, DataComponentGetter componentGetter) {
         switch (type) {
             case TRIGGERING -> {
-                tooltip.accept(Component.literal("§7Grants a +" + (5 * tier) + "% to break pollen broken"));
-                tooltip.accept(Component.literal("§7by tools twice"));
+                tooltip.accept(Component.literal("§7Grants a +" + (15 * tier) + "% chance for tools"));
+                tooltip.accept(Component.literal("§7to break pollen twice"));
             }
             case GATHERER -> tooltip.accept(Component.literal("§7Grants +" + (10 * tier) + "% fruit chance"));
-            case TOKENIZING -> tooltip.accept(Component.literal("§7Grants a +" + (2 * tier) + "% to trigger tokens twice"));
-            case PHOTOSYNTHESIS -> tooltip.accept(Component.literal("§7Grants +" + (2 * tier) + "% instant conversion"));
-            case WELL_ROUNDED -> tooltip.accept(Component.literal("§7Grants +" + (10 * tier) + "% overall pollen"));
-            case STANK -> tooltip.accept(Component.literal("§7Grants +" + (20 * tier) + "% honey from slime"));
+            case TOKENIZING -> tooltip.accept(Component.literal("§7Grants a +" + (4 * tier) + "% to trigger tokens twice"));
+            case PHOTOSYNTHESIS -> tooltip.accept(Component.literal("§7Grants +" + (5 * tier) + "% instant conversion"));
+            case WELL_ROUNDED -> tooltip.accept(Component.literal("§7Grants +" + (50 * tier) + "% overall pollen"));
+            case STANK -> tooltip.accept(Component.literal("§7Grants +" + (65 * tier) + "% honey from slime"));
             case FRUITSPLOSION -> {
                 tooltip.accept(Component.literal("§7Every time you get a fruit from your tools"));
                 tooltip.accept(Component.literal("§7it break pollen beneath it. Higher rune tiers"));
                 tooltip.accept(Component.literal("§7breaks more pollen beneath."));
             }
             case TOOLIGHT -> {
-                tooltip.accept(Component.literal("§7Grants +" + (10 * tier) + "% instant conversion"));
+                tooltip.accept(Component.literal("§7Grants +" + (20 * tier) + "% instant conversion"));
                 tooltip.accept(Component.literal("§7for tools"));
             }
-            case TOOLON -> tooltip.accept(Component.literal("§7Grants +" + (25 * tier) + "% pollen from tools"));
+            case TOOLON -> tooltip.accept(Component.literal("§7Grants +" + (125 * tier) + "% pollen from tools"));
             case MITOSIS -> tooltip.accept(Component.literal("§7Grants x" + (1 + 0.02F * tier) + " honey from slime"));
             case FRUITOS -> tooltip.accept(Component.literal("§7Grants +" + (15 * tier) + "% fruit chance for tokens"));
             case LOW_HANGING -> {
@@ -66,7 +66,7 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7a slimedrop"));
             }
             case WELL_TAKEN -> {
-                tooltip.accept(Component.literal("§7Grants +" + (15 * tier) + "% more pollen from"));
+                tooltip.accept(Component.literal("§7Grants +" + (65 * tier) + "% more pollen from"));
                 tooltip.accept(Component.literal("§7tokens"));
             }
             case HEAVENLY -> {
@@ -74,10 +74,8 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7pollen thats instantly converted"));
             }
             case BLOWTHROUGH -> {
-                tooltip.accept(Component.literal("§7Grants a " + (50 * tier) + "% chance to break pollen"));
-                tooltip.accept(Component.literal("§7beneath a slime layer after breaking it."));
-                tooltip.accept(Component.literal("§7Having over 100% gurantees one layer broken and"));
-                tooltip.accept(Component.literal("§7gives a chance of breaking an additional one."));
+                tooltip.accept(Component.literal("§7Any slime layer you break will mine " + tier + " pollen"));
+                tooltip.accept(Component.literal("§7layers underneath it."));
             }
         }
 

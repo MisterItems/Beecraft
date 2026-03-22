@@ -80,7 +80,7 @@ public class TokenBlock extends BaseEntityBlock {
             float tokenDoMultiplier = 1 + (float) attributes.getValue(ModAttributes.MULTI_TOKEN_ACTIVATE);
 
             int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
-            tokenDoMultiplier += 0.02F * tokenizingLevel;
+            tokenDoMultiplier += 0.04F * tokenizingLevel;
             int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
 
 

@@ -357,7 +357,7 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
             int toolBreakMultiplier = 1;
 
             int triggeringLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TRIGGERING), livingEntity);
-            if (level.getRandom().nextFloat() <= 0.05F * triggeringLevel)
+            if (level.getRandom().nextFloat() <= 0.15F * triggeringLevel)
                 toolBreakMultiplier++;
 
             Direction up = livingEntity.getDirection();

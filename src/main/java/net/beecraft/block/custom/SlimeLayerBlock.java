@@ -96,7 +96,7 @@ public class SlimeLayerBlock extends Block {
 
             // ADDITIVE OTHER/S
             int stankLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.STANK), player);
-            slimeNumber += 0.2F * stankLevel;
+            slimeNumber += 0.65F * stankLevel;
 
 
             // MULTIPLICATIVE OTHER/S
@@ -159,7 +159,7 @@ public class SlimeLayerBlock extends Block {
             if (activateSideEffects) {
                 int blowthroughLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.BLOWTHROUGH), player);
                 if (blowthroughLevel > 0)
-                    for (int i = 0; i < MathUtils.collapseChance(0.5F * blowthroughLevel, random); i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
+                    for (int i = 0; i < blowthroughLevel; i++) CollectorItem.breakPollen(level, player, blockPos.below(), BreakSource.SLIME);
             }
             // THE BING
 
