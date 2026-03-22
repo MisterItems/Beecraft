@@ -55,6 +55,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
+import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.Item;
@@ -125,6 +126,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private int repeaterCounter = 0;
     @Unique
     private int coagulatedCounter = 0;
+    @Unique
+    private int pollenRemainder = 0;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -373,6 +376,11 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         }
     }
 
+    @Override
+    public void onItemPickup(ItemEntity itemEntity) {
+        super.onItemPickup(itemEntity);
+    }
+
     @Inject(method = "defineSynchedData", at = @At("TAIL"))
     private void defineData(SynchedEntityData.Builder builder, CallbackInfo ci) {
         builder.define(DATA_BEES, new SimpleContainer(13));
@@ -393,6 +401,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueOutput.putInt("gunpowderful_counter", gunpowderfulCounter);
         valueOutput.putInt("repeater_counter", repeaterCounter);
         valueOutput.putInt("coagulated_counter", coagulatedCounter);
+        valueOutput.putInt("pollen_remainder", pollenRemainder);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -418,6 +427,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueInput.getInt("gunpowderful_counter").ifPresent(value -> gunpowderfulCounter = value);
         valueInput.getInt("repeater_counter").ifPresent(value -> repeaterCounter = value);
         valueInput.getInt("coagulated_counter").ifPresent(value -> coagulatedCounter = value);
+        valueInput.getInt("pollen_remainder").ifPresent(value -> pollenRemainder = value);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
@@ -594,5 +604,15 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         if (!original) return false;
         BlockState state = level.getBlockState(pos);
         return !state.is(ModBlocks.MOLEHILL);
+    }
+
+    @Override
+    public int beecraft$getPollenRemainder() {
+        return pollenRemainder;
+    }
+
+    @Override
+    public void beecraft$setPollenRemainder(int remainder) {
+        pollenRemainder = remainder;
     }
 }

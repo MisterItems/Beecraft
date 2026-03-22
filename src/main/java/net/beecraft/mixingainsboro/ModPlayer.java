@@ -51,4 +51,8 @@ public interface ModPlayer {
     void beecraft$addToCoagulatedCounter(int height);
 
     void beecraft$useAbility(BeecraftAbilityType<?> abilityType);
+
+    void beecraft$setPollenRemainder(int remainder);
+
+    int beecraft$getPollenRemainder();
 }
