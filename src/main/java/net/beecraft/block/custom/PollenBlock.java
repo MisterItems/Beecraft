@@ -109,13 +109,13 @@ public class PollenBlock extends Block {
 
         float instConvertChance = 0.0F;
         boolean autoCompact = false;
-        ItemStack mainhand = player.getMainHandItem();
+        ItemStack mainHand = player.getMainHandItem();
 
         boolean instantConvert = false;
 
         // (this is done first now cus of an enchant)
         // INSTA CONVERT CHANCES
-        if (mainhand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
+        if (mainHand.is(ModItemTags.AUTO_COMPACTING)) autoCompact = true;
 
         instConvertChance += (float) attributes.getValue(ModAttributes.INSTANT_CONVERT_CHANCE);
 
@@ -205,14 +205,14 @@ public class PollenBlock extends Block {
                 else pollenNumber *= 3F;
             }
 
-            if ((mainhand.is(ModItems.REDSTONE_DOOHICKEY) || mainhand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
+            if ((mainHand.is(ModItems.REDSTONE_DOOHICKEY) || mainHand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 pollenNumber *= (switch (type) {
                     case REDSTONE -> 1.3F;
                     case ELECTRIC -> 1.6F;
                     case CRYSTAL_REDSTONE -> 1.9F;
                     case CRYSTALLIZED_ELECTRIC -> 2.2F;
-                } + (mainhand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
+                } + (mainHand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
             }
 
             if (getAndCollapseAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
@@ -228,9 +228,9 @@ public class PollenBlock extends Block {
             }
 
             // ABILITY
-            if (mainhand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
-            if (mainhand.is(ModItems.EXPLOSCYTHE)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
-            if (mainhand.is(ModItems.EXPLOSCYTHE_EX)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
+            if (mainHand.is(ModItems.OOZED_OUT_COAGO_BALLER)) player.addEffect(new MobEffectInstance(ModMobEffects.OOZED, 300, 1, false, false, true));
+            if (mainHand.is(ModItems.EXPLOSCYTHE)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
+            if (mainHand.is(ModItems.EXPLOSCYTHE_EX)) player.addEffect(new MobEffectInstance(ModMobEffects.BOMB_BOOST, 300, 1, false, false, true));
 
 
             for (EquipmentSlot equipmentSlot : EquipmentSlot.VALUES) {
@@ -251,26 +251,29 @@ public class PollenBlock extends Block {
 
             //THE BING
             int intNumber = MathUtils.collapseChance(pollenNumber, random);
-            float chance = pollenNumber - intNumber;
-            if (random.nextFloat() < chance) intNumber++;
-
+            intNumber += ((ModPlayer) player).beecraft$getPollenRemainder();
+            ((ModPlayer) player).beecraft$setPollenRemainder(0);
             if (instantConvert) {
                 ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + intNumber);
             } else {
-                Item item = ModItems.POLLEN;
+                Item pollenItem = ModItems.POLLEN;
                 if (autoCompact) {
                     Item compressedItem = ModItems.COMPRESSED_POLLEN;
-                    int hintNumber = Mth.floorDiv(intNumber, 16);
-                    if (hintNumber > 0) {
-                        spliterate(level, blockPos, player, compressedItem, hintNumber);
-                        popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 16), player);
-                    } else popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber), player);
-                } else {
-                    int sixtyFours = Mth.floorDiv(intNumber, 64);
-                    for (int i = 0; i < sixtyFours; i++)
-                        popPlayerboundResource(level, blockPos, new ItemStack(item, 64), player);
-                    popPlayerboundResource(level, blockPos, new ItemStack(item, intNumber % 64), player);
-                }
+                    int compressedCount = Mth.floorDiv(intNumber, 16);
+                    if (compressedCount > 0) {
+                        if (compressedCount >= 16 && (mainHand.is(ModItems.EXPLOSCYTHE_EX) || mainHand.is(ModItems.REDSTONE_THINGAMAJIG) || mainHand.is(ModItems.OOZED_OUT_COAGO_BALLER))) {
+                            Item superCompressedItem = ModItems.SUPER_COMPRESSED_POLLEN;
+                            int superCompressedCount = Mth.floorDiv(compressedCount, 16);
+                            popPlayerboundResource(level, blockPos, new ItemStack(superCompressedItem, superCompressedCount), player);
+                            int remainder = intNumber % 256;
+                            ((ModPlayer) player).beecraft$setPollenRemainder(remainder);
+                        } else {
+                            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, compressedCount), player);
+                            int remainder = intNumber % 16;
+                            ((ModPlayer) player).beecraft$setPollenRemainder(remainder);
+                        }
+                    } else popPlayerboundResource(level, blockPos, new ItemStack(pollenItem, intNumber), player);
+                } else popPlayerboundResource(level, blockPos, new ItemStack(pollenItem, intNumber), player);
             }
             for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
                 sprout.setHealth(sprout.getHealth() - intNumber);
@@ -380,12 +383,13 @@ public class PollenBlock extends Block {
         return blockState;
     }
 
-    private static void spliterate(Level level, BlockPos blockPos, Player player, Item compressedItem, int hintNumber) {
+    private static void spliterize(Level level, BlockPos blockPos, Player player, Item compressedItem, int hintNumber) {
         if (hintNumber >= 64) {
-            int hsixtyFours = Mth.floorDiv(hintNumber, 64);
-            for (int i = 0; i < hsixtyFours; i++)
-                popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, 64), player);
-            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber % 64), player);
+//            int hsixtyFours = Mth.floorDiv(hintNumber, 64);
+//            for (int i = 0; i < hsixtyFours; i++)
+//                popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, 64), player);
+//            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber % 64), player);
+            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber), player);
         } else popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber), player);
     }
 
