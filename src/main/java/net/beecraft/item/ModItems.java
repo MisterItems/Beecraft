@@ -2190,7 +2190,8 @@ public class ModItems {
                             "§7Also grants +65% more rare fruit chance.",
                             "§7Also increases seedling spawn rates by double.",
                             "§7And grants +9 bonus drops from seedlings.",
-                            "§7This effect lasts for 15 minutes.")),
+                            "§7This effect lasts for 15 minutes.",
+                            "§cEffect does not stack with the Dastardly Daiquiri effect.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TREACHEROUS_TONIC));
     public static final Item COCA_COLA = registerItem("coca_cola", properties -> new DescriptionItem(properties,
                     List.of("§7A fizzy drink, quite literary tastes the same as pepsi.",
