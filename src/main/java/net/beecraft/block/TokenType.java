@@ -17,6 +17,7 @@ import net.beecraft.particle.ModParticles;
 import net.beecraft.particle.type.BoomParticleOptions;
 import net.beecraft.sound.ModSounds;
 import net.beecraft.tag.ModBlockTags;
+import net.beecraft.util.MathUtils;
 import net.beecraft.util.PatternUtils;
 import net.beecraft.util.PollenModification;
 import net.minecraft.core.BlockPos;
@@ -82,8 +83,13 @@ public enum TokenType implements StringRepresentable {
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
     GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> {
-        ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
-        durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
+        int retrigger = 0;
+        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
+            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
+        for (int i = 0; i < retrigger + 1; i++) {
+            ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
+            durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
+        }
     }),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.HASTE, 300, 4)),
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
@@ -101,7 +107,14 @@ public enum TokenType implements StringRepresentable {
         slimeLayersSpawn(level, pos, 15, false, true, true);
         incrementSlimeTokens(level, pos, player);
     }),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> quasar(level, pos, player, 4, 8)),
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> {
+        int retrigger = 0;
+        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
+            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
+        for (int i = 0; i < retrigger + 1; i++) {
+            quasar(level, pos, player, 4, 8);
+        }
+    }),
     SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 3)),
     ;
     public final String name;
@@ -252,7 +265,7 @@ public enum TokenType implements StringRepresentable {
             BlockPos.MutableBlockPos cursor = the.mutable();
             for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
                 BlockState curState = level.getBlockState(cursor);
-                if (!(curState.getBlock() instanceof PollenBlock pollenBlock)) return;
+                if (!(curState.getBlock() instanceof PollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
                 level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
                 for (int j = 0; j < 10; j++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
