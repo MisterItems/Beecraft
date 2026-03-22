@@ -1260,27 +1260,25 @@ public class ModItems {
             List.of(List.of(
                     new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
                     new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
-                    new EffectBonus(ModMobEffects.COMPARING, 0),
+                    new EffectBonus(ModMobEffects.OOZED, 0),
                     new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             3));
     public static final Item EMERALD_TALISMAN = registerItem("emerald_talisman", properties -> new TalismanItem(properties,
             List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
             List.of(List.of(
-                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
-                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
-                    new EffectBonus(ModMobEffects.COMPARING, 0),
-                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
+                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 2),
+                    new EffectBonus(ModMobEffects.POLLEN_HOUR, 0),
+                    new EffectBonus(ModMobEffects.OOZED, 1),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 1))),
             4));
     public static final Item NETHERITE_TALISMAN = registerItem("netherite_talisman", properties -> new TalismanItem(properties,
             List.of(BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.POLLEN, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER, BonusTypeGroup.OTHER),
             List.of(List.of(
-                    new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
-                    new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.POLLEN_BOOST_PLUS, 0),
-                    new EffectBonus(ModMobEffects.COMPARING, 0),
-                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
+                    new EffectBonus(ModMobEffects.BOMB_CHAIN, 0),
+                    new EffectBonus(ModMobEffects.OOZED, 3),
+                    new EffectBonus(ModMobEffects.BOMB_BOOST, 3),
+                    new EffectBonus(ModMobEffects.COMPARING, 3),
+                    new EffectBonus(ModMobEffects.CRIT_CHANCE, 3))),
             5));
 
 
