@@ -75,7 +75,7 @@ public class RuneTableMenu extends AbstractContainerMenu {
             SlotAccess bottomSlot = craftSlots.getSlot(1);
             ItemStack collector = topSlot.get();
             ItemStack rune = bottomSlot.get();
-            if (collector.is(ModItemTags.COLLECTOR_ITEM)) {
+            if (collector.is(ModItemTags.COLLECTOR_ITEM) && resultSlots.isEmpty()) {
                 if (rune.is(ModItems.RUNE)) {
                     RuneEntry runeEntry = rune.get(ModComponents.RUNE_ENTRY);
                     if (runeEntry != null && !EnchantmentHelper.hasAnyEnchantments(collector)) {

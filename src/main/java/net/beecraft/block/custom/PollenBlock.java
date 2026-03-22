@@ -223,7 +223,7 @@ public class PollenBlock extends Block {
                     if (source == BreakSource.BOMB) pollenNumber *= 3.0F;
                 }
                 case CONCENTRATED -> {
-                    if (source == BreakSource.REPEATER) pollenNumber *= 10.0F;
+                    if (source == BreakSource.REPEATER) pollenNumber *= 20.0F;
                 }
             }
 

@@ -1733,13 +1733,15 @@ public class ModItems {
                             "§7Also grants 455% more yellow pollen.",
                             "§7Also grants 375% more blue pollen.",
                             "§7Also grants 380% more red pollen.",
+                            "§7Increases redstone layer effectiveness by 400%.",
+                            "§7Gives a x2 repeater ability bonus.",
                             "",
                             "§7Additionally, there is a 20% chance of redstone tokens",
                             "§7triggering twice.",
                             "",
                             "§7§l[ABILITY] §7Every 64th repeater token summons pistons which",
                             "§7concentrate some blocks around the field you are in.",
-                            "§7Concentrated pollen blocks produce x10 pollen from repeaters",
+                            "§7Concentrated pollen blocks produce x20 pollen from repeaters",
                             "§7and always stay at max height."
                     )),
             new Item.Properties()
@@ -1748,6 +1750,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 4.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.BLUE_POLLEN, 3.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.RED_POLLEN, 3.80, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.OFFHAND),
+                            equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 4.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, 0.2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND)
                     ))));
     public static final Item BIOFILM_NUCLEOTIDE = registerItem("biofilm_nucleotide", properties -> new DescriptionItem(properties,

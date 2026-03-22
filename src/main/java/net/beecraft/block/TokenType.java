@@ -265,7 +265,7 @@ public enum TokenType implements StringRepresentable {
             BlockPos.MutableBlockPos cursor = the.mutable();
             for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
                 BlockState curState = level.getBlockState(cursor);
-                if (!(curState.getBlock() instanceof PollenBlock pollenBlock)) return;
+                if (!(curState.getBlock() instanceof PollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
                 level.sendParticles(ModParticles.QUASAR, true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
                 for (int j = 0; j < 10; j++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
