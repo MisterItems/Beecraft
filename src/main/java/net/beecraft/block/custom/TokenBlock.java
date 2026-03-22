@@ -2,6 +2,7 @@ package net.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.beecraft.attribute.ModAttributes;
+import net.beecraft.block.PollenType;
 import net.beecraft.block.TokenType;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.TokenBlockEntity;
@@ -65,48 +66,54 @@ public class TokenBlock extends BaseEntityBlock {
     }
 
     @Override
-    protected void entityInside(BlockState blockState, Level l, BlockPos blockPos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
-        if (entity instanceof ServerPlayer serverPlayer && l.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.getOwner() == null || serverPlayer.equals(blockEntity.getOwner()))) {
-            ServerLevel level = (ServerLevel) l;
-            AttributeMap attributes = serverPlayer.getAttributes();
-            RandomSource random = level.getRandom();
+    protected void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
+        if (entity instanceof ServerPlayer serverPlayer && level.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.getOwner() == null || serverPlayer.equals(blockEntity.getOwner()))) {
+            trigger(blockState, (ServerLevel) level, blockPos, entity, serverPlayer);
+            BlockState belowState = level.getBlockState(blockPos.below());
+            if (belowState.getBlock() instanceof PollenBlock && belowState.getValue(PollenBlock.TYPE) == PollenType.ORANGE)
+                trigger(blockState, (ServerLevel) level, blockPos, entity, serverPlayer);
             level.removeBlock(blockPos, false);
+        }
+        super.entityInside(blockState, level, blockPos, entity, applier, intersects);
+    }
 
-            TokenType tokenType = blockState.getValue(TYPE);
+    private void trigger(BlockState blockState, ServerLevel level, BlockPos blockPos, Entity entity, ServerPlayer serverPlayer) {
+        AttributeMap attributes = serverPlayer.getAttributes();
+        RandomSource random = level.getRandom();
 
-            ClientboundSoundPacket soundPacket = tokenType.constructSoundPacket(entity.getX(), entity.getY(), entity.getZ(), level.random.nextLong());
-            serverPlayer.connection.send(soundPacket);
+        TokenType tokenType = blockState.getValue(TYPE);
 
-            float tokenDoMultiplier = 1 + (float) attributes.getValue(ModAttributes.MULTI_TOKEN_ACTIVATE);
+        ClientboundSoundPacket soundPacket = tokenType.constructSoundPacket(entity.getX(), entity.getY(), entity.getZ(), level.random.nextLong());
+        serverPlayer.connection.send(soundPacket);
 
-            int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
-            tokenDoMultiplier += 0.04F * tokenizingLevel;
-            int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
+        float tokenDoMultiplier = 1 + (float) attributes.getValue(ModAttributes.MULTI_TOKEN_ACTIVATE);
+
+        int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
+        tokenDoMultiplier += 0.04F * tokenizingLevel;
+        int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
 
 
-            // REDSTONE TOKEN DUPE
-            int redstoneTokenBonus = PollenBlock.getAndCollapseAttribute(attributes, random, ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE);
+        // REDSTONE TOKEN DUPE
+        int redstoneTokenBonus = PollenBlock.getAndCollapseAttribute(attributes, random, ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE);
 
-            //RUN TOKENS
-            for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
+        //RUN TOKENS
+        for (int i = 0; i < MathUtils.collapseChance(tokenDoMultiplier, random); i++) {
+            tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
+            if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
+
+            if (i >= 1) {
+                ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 2, level.random.nextLong());
+                serverPlayer.connection.send(sound);
+            }
+        }
+        if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
+            for (int r = 0; r < redstoneTokenBonus; r++) {
+                ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_SHOOT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 1, level.random.nextLong());
+                serverPlayer.connection.send(overclockedSoundPacket);
+
                 tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
                 if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
-
-                if (i >= 1) {
-                    ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.PLAYER_ATTACK_CRIT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 2, level.random.nextLong());
-                    serverPlayer.connection.send(sound);
-                }
             }
-            if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
-                for (int r = 0; r < redstoneTokenBonus; r++) {
-                    ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_SHOOT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 1, level.random.nextLong());
-                    serverPlayer.connection.send(overclockedSoundPacket);
-
-                    tokenType.onPickup.pickup(level, blockPos, blockState, serverPlayer);
-                    if (slimeificationLevel > 0 && MathUtils.collapseChance(0.2F * slimeificationLevel, random) > 0) TokenType.slimeLayersSpawn(level, blockPos, 15, true, false, false);
-                }
-        }
-        super.entityInside(blockState, l, blockPos, entity, applier, intersects);
     }
 
     @Override
