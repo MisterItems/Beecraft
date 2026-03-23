@@ -10,6 +10,7 @@ public enum PollenType implements StringRepresentable {
     PURPLE("purple"),
     BLUE("blue"),
     RED("red"),
+    ORANGE("orange"),
     ;
 
     public final String name;
