@@ -68,7 +68,7 @@ public class ModCreativeModeTabs {
                             output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type));
                         for (TokenType type : TokenBlock.TYPE.getPossibleValues())
                             output.accept(TokenBlock.itemStack(new ItemStack(ModItems.TOKEN), type));
-                        
+
                         output.accept(ModItems.DENSE_SLIME);
 
                         output.accept(ModItems.SEEDLING);
@@ -161,6 +161,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ULTIMATE_TALISMAN_MKINF);
                         output.accept(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED);
                         output.accept(ModItems.CRYPTOS_TALISMAN);
+                        output.accept(ModItems.CRYPTOS_TALISMAN_MKINF);
 
                         output.accept(ModItems.COLLECTION_TALISMAN_MK1);
                         output.accept(ModItems.COLLECTION_TALISMAN_MK2);

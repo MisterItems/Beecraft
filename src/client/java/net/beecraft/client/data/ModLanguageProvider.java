@@ -147,6 +147,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.ULTIMATE_TALISMAN_MKINF, "Ultimate Talisman MK∞");
         builder.add(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED, "Ultimate Talisman MK∞²");
         builder.add(ModItems.CRYPTOS_TALISMAN, "Cryptos Talisman");
+        builder.add(ModItems.CRYPTOS_TALISMAN_MKINF, "Cryptos Talisman Mk∞");
 
         builder.add(ModItems.COLLECTION_TALISMAN_MK1, "Collection Talisman MK1");
         builder.add(ModItems.COLLECTION_TALISMAN_MK2, "Collection Talisman MK2");

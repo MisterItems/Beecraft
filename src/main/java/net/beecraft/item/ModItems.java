@@ -912,6 +912,40 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.025, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
+    public static final Item CRYPTOS_TALISMAN_MKINF = registerItem("cryptos_talisman_mkinf", properties -> new DescriptionItem(properties,
+                    List.of("§7For all things weird and nasty.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants you 700% more overall pollen.",
+                            "§7Also gives you a 35% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 40% more commonly.",
+                            "§7Additionally gives 75% more green pollen.",
+                            "§7Additionally gives 75% more purple pollen.",
+                            "§7Additionally gives 75% more blue pollen.",
+                            "§7Additionally gives 250% more red pollen.",
+                            "§7Additionally gives 250% more pink pollen.",
+                            "§7Also gives 600% more honey from slime",
+                            "§7And grants a 7% chance to trigger a token twice.",
+                            "§7And finally... a 3% chance to duplicate seedlings."
+
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("cryptos_talisman"), List.of(), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 7, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.4, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 6, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.07, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
                     List.of("§7Powered by the determination to collect.",
                             "§7Grants boosts when inside your inventory.",
