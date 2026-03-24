@@ -20,6 +20,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attribute;
@@ -275,8 +276,10 @@ public class PollenBlock extends Block {
                     } else popPlayerboundResource(level, blockPos, new ItemStack(pollenItem, intNumber), player);
                 } else popPlayerboundResource(level, blockPos, new ItemStack(pollenItem, intNumber), player);
             }
-            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
+            for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8))) {
                 sprout.setHealth(sprout.getHealth() - intNumber);
+                sprout.contributors.add(EntityReference.of(player));
+            }
 
             level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
 

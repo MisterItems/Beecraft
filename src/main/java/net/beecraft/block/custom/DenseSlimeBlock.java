@@ -8,6 +8,7 @@ import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
@@ -44,8 +45,10 @@ public class DenseSlimeBlock extends BaseEntityBlock {
 
         ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + honey);
 
-        for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
+        for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8))) {
             sprout.setHealth(sprout.getHealth() - honey);
+            sprout.contributors.add(EntityReference.of(player));
+        }
 
         int wads = MathUtils.collapseChance(blockEntity.stored.wads, level.random);
         if (wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, wads), player);

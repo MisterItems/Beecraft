@@ -4,10 +4,17 @@ import com.mojang.blaze3d.pipeline.BlendFunction;
 import com.mojang.blaze3d.pipeline.RenderPipeline;
 import com.mojang.blaze3d.vertex.DefaultVertexFormat;
 import com.mojang.blaze3d.vertex.VertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormatElement;
 import net.beecraft.Beecraft;
 import net.minecraft.client.renderer.RenderPipelines;
 
 public class ModRenderPipelines {
+    public static final VertexFormat POSITION_NORMAL = VertexFormat.builder()
+            .add("Position", VertexFormatElement.POSITION)
+            .add("UV0", VertexFormatElement.UV0)
+            .add("Normal", VertexFormatElement.NORMAL)
+            .build();
+
     public static final RenderPipeline BOOM = RenderPipelines.register(
             RenderPipeline.builder(RenderPipelines.MATRICES_PROJECTION_SNIPPET)
                     .withLocation(Beecraft.id("pipeline/boom"))
@@ -44,6 +51,18 @@ public class ModRenderPipelines {
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
                     .withDepthBias(-1.0F, -10.0F)
+                    .build()
+    );
+
+    public static final RenderPipeline CELESTIAL = RenderPipelines.register(
+            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_LIGHT_DIR_SNIPPET)
+                    .withLocation(Beecraft.id("pipeline/celestial"))
+                    .withVertexShader(Beecraft.id("celestial"))
+                    .withFragmentShader(Beecraft.id("celestial"))
+                    .withSampler("Sampler0")
+                    .withSampler("Sampler1")
+                    .withCull(false)
+                    .withVertexFormat(POSITION_NORMAL, VertexFormat.Mode.QUADS)
                     .build()
     );
 

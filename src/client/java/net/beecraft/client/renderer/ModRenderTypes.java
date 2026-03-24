@@ -5,6 +5,7 @@ import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
 import net.minecraft.util.Util;
 
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class ModRenderTypes {
@@ -36,6 +37,17 @@ public class ModRenderTypes {
                         .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                         .createRenderSetup();
                 return RenderType.create("beecraft:sprout_border", renderSetup);
+            }
+    );
+    public static final BiFunction<Identifier, Identifier, RenderType> CELESTIAL = Util.memoize(
+            (tex0, tex1) -> {
+                RenderSetup renderSetup = RenderSetup.builder(ModRenderPipelines.CELESTIAL)
+                        .withTexture("Sampler0", tex0)
+                        .withTexture("Sampler1", tex1)
+                        .sortOnUpload()
+                        .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
+                        .createRenderSetup();
+                return RenderType.create("beecraft:celestial", renderSetup);
             }
     );
 

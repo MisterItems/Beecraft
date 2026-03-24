@@ -22,6 +22,7 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
@@ -178,8 +179,10 @@ public class SlimeLayerBlock extends Block {
             int intNumber = MathUtils.collapseChance(slimeNumber, random);
             int slimeWads = MathUtils.collapseChance(slimeWadChance, random);
 
-            if (activateSideEffects) for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8)))
+            if (activateSideEffects) for (Sprout sprout : level.getEntitiesOfClass(Sprout.class, new AABB(blockPos).inflate(8))) {
                 sprout.setHealth(sprout.getHealth() - intNumber);
+                sprout.contributors.add(EntityReference.of(player));
+            }
 
             return new HoneyAndWads(intNumber, slimeWads);
         }

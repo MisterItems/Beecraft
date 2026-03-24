@@ -123,7 +123,9 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_SUPREME)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_SUPREME)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_SUPREME)
-            .build(), 20.0F);
+            .build(), 20.0F),
+
+    ZENITH("zenith", ImmutableMap.of(), 100.0F);
 
     public static final StreamCodec<ByteBuf, SproutRarity> STREAM_CODEC = new StreamCodec<>() {
         @Override
