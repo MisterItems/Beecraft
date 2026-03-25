@@ -61,6 +61,7 @@ public class ModRenderPipelines {
                     .withFragmentShader(Beecraft.id("celestial"))
                     .withSampler("Sampler0")
                     .withSampler("Sampler1")
+                    .withSampler("Sampler2")
                     .withCull(false)
                     .withVertexFormat(POSITION_NORMAL, VertexFormat.Mode.QUADS)
                     .build()

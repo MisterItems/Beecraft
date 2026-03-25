@@ -150,6 +150,7 @@ public class PollenBlock extends Block {
             case RED -> pollenNumber += (float) attributes.getValue(ModAttributes.RED_POLLEN);
         }
 
+        BlockState layerState = level.getBlockState(blockPos.above(3));
 
         if (height > heightProperty.min) {
 
@@ -165,7 +166,6 @@ public class PollenBlock extends Block {
             if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
 
 
-            BlockState layerState = level.getBlockState(blockPos.above(3));
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 float redstoneMult =
@@ -305,6 +305,18 @@ public class PollenBlock extends Block {
         if (source == BreakSource.TOKEN) addFruitChance += 0.25F * fruitosLevel;
         int lowHangingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LOW_HANGING), player);
         addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
+
+        if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
+            RedstoneType redstoneType = layerState.getValue(RedstoneLayerBlock.TYPE);
+            float fruitMul = switch (redstoneType) {
+                case REDSTONE -> 1.15F;
+                case ELECTRIC -> 1.3F;
+                case CRYSTAL_REDSTONE -> 1.45F;
+                case CRYSTALLIZED_ELECTRIC -> 1.6F;
+            };
+            addFruitChance *= fruitMul;
+            addRareFruitChance *= fruitMul;
+        }
 
         fruitChance += 0.02F * addFruitChance;
         rareFruitChance += 0.0005F * addRareFruitChance;
