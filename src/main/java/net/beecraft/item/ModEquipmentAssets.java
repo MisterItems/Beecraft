@@ -10,7 +10,7 @@ public interface ModEquipmentAssets {
     ResourceKey<EquipmentAsset> GOLDEN_HONEY = createId("golden_honey");
     ResourceKey<EquipmentAsset> PLATINUM_HONEY = createId("platinum_honey");
     ResourceKey<EquipmentAsset> PRISMATIC_WAX = createId("prismatic_wax");
-    ResourceKey<EquipmentAsset> CELESTIAL_NECTARINE = createId("celestial_nectarine");
+    ResourceKey<EquipmentAsset> CELESTIAL_NECTARITE = createId("celestial_nectarite");
 
     ResourceKey<EquipmentAsset> POLLEN_BELT = createId("pollen_belt");
     ResourceKey<EquipmentAsset> POLLEN_GLOVES = createId("pollen_gloves");

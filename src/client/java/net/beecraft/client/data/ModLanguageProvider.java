@@ -194,6 +194,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PRISMATIC_WAX_CHESTPLATE, "Prismatic Wax Chestplate");
         builder.add(ModItems.PRISMATIC_WAX_LEGGINGS, "Prismatic Wax Leggings");
         builder.add(ModItems.PRISMATIC_WAX_BOOTS, "Prismatic Wax Boots");
+        builder.add(ModItems.CELESTIAL_NECTARITE_HELMET, "Celestial Nectarite Helmet");
+        builder.add(ModItems.CELESTIAL_NECTARITE_CHESTPLATE, "Celestial Nectarite Chestplate");
+        builder.add(ModItems.CELESTIAL_NECTARITE_LEGGINGS, "Celestial Nectarite Leggings");
+        builder.add(ModItems.CELESTIAL_NECTARITE_BOOTS, "Celestial Nectarite Boots");
 
         builder.add(ModItems.POLLEN_BELT, "Pollen Belt");
         builder.add(ModItems.POLLEN_GLOVES, "Pollen Gloves");
@@ -383,6 +387,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
         builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
         builder.add(ModMobEffects.SALSA.value(), "Salsa");
+//        builder.add(ModMobEffects.RIFT_PHASING.value(), "Rift Phasing");
 
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
 
