@@ -28,6 +28,7 @@ public class ModEquipmentAssetProvider extends EquipmentAssetProvider {
         biConsumer.accept(ModEquipmentAssets.GOLDEN_HONEY, onlyHumanoid("golden_honey"));
         biConsumer.accept(ModEquipmentAssets.PLATINUM_HONEY, onlyHumanoid("platinum_honey"));
         biConsumer.accept(ModEquipmentAssets.PRISMATIC_WAX, onlyHumanoid("prismatic_wax"));
+        biConsumer.accept(ModEquipmentAssets.CELESTIAL_NECTARITE, onlyHumanoid("celestial_nectarite"));
 
         biConsumer.accept(ModEquipmentAssets.POLLEN_BELT, paraphernalia("pollen_belt"));
         biConsumer.accept(ModEquipmentAssets.POLLEN_GLOVES, paraphernalia("pollen_gloves"));

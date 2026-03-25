@@ -128,6 +128,37 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.salsa_red_pollen"), 3.5, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.salsa_overall_pollen"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+//    public static final Holder<MobEffect> RIFT_PHASING = register("rift_phasing",
+//            new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+//
+//                    .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rift_phasing_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.rift_phasing_double_pollen_chance"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//
+//                    .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.rift_phasing_white_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.rift_phasing_yellow_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.GREEN_POLLEN, Beecraft.id("effect.rift_phasing_green_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.rift_phasing_pink_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.PURPLE_POLLEN, Beecraft.id("effect.rift_phasing_purple_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.BLUE_POLLEN, Beecraft.id("effect.rift_phasing_blue_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.rift_phasing_red_pollen"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//
+//                    .addAttributeModifier(ModAttributes.INSTANT_CONVERT_CHANCE, Beecraft.id("effect.rift_phasing_instant_convert"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.rift_phasing_honey_from_slime"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.rift_phasing_fruit_chance"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.RARE_FRUIT_CHANCE, Beecraft.id("effect.rift_phasing_rare_fruit"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.rift_phasing_seedling_chance"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.rift_phasing_seedling_bonus"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.SEEDLING_DUPE, Beecraft.id("effect.rift_phasing_seedling_dupe"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//
+//                    .addAttributeModifier(ModAttributes.MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.rift_phasing_multi_token"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.rift_phasing_redstone_multi_token"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.MULTI_TOOL_ACTIVATE, Beecraft.id("effect.rift_phasing_multi_tool"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//
+//                    .addAttributeModifier(ModAttributes.REPEATER_ABILITY_BONUS, Beecraft.id("effect.rift_phasing_repeater_bonus"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, Beecraft.id("effect.rift_phasing_redstone_layer_bonus"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//                    .addAttributeModifier(ModAttributes.BOMB_ABILITY_BONUS, Beecraft.id("effect.rift_phasing_bomb_bonus"), 1.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
+//    );
+
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Beecraft.id(string), mobEffect);

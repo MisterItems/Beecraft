@@ -147,6 +147,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.ULTIMATE_TALISMAN_MKINF, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ULTIMATE_TALISMAN_MKINFSQUARED, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CRYPTOS_TALISMAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CRYPTOS_TALISMAN_MKINF, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK1, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.COLLECTION_TALISMAN_MK2, ModelTemplates.FLAT_ITEM);
@@ -181,6 +182,10 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_CHESTPLATE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_LEGGINGS, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.PRISMATIC_WAX_BOOTS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CELESTIAL_NECTARITE_HELMET, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CELESTIAL_NECTARITE_CHESTPLATE, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CELESTIAL_NECTARITE_LEGGINGS, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CELESTIAL_NECTARITE_BOOTS, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POLLEN_BELT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POLLEN_GLOVES, ModelTemplates.FLAT_ITEM);

@@ -238,7 +238,7 @@ public class PollenBlock extends Block {
                 if (!equipmentSlot.isArmor()) continue;
                 ItemStack itemStack = player.getItemBySlot(equipmentSlot);
 
-                if (itemStack.is(ModItems.POLLEN_CHESTPLATE) || itemStack.is(ModItems.GOLDEN_HONEY_CHESTPLATE) || itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE) || itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE))
+                if (itemStack.is(ModItems.POLLEN_CHESTPLATE) || itemStack.is(ModItems.GOLDEN_HONEY_CHESTPLATE) || itemStack.is(ModItems.PLATINUM_HONEY_CHESTPLATE) || itemStack.is(ModItems.PRISMATIC_WAX_CHESTPLATE) || itemStack.is(ModItems.CELESTIAL_NECTARITE_CHESTPLATE))
                     player.addEffect(new MobEffectInstance(MobEffects.RESISTANCE, 72000, 0, false, false, true));
 
                 if (itemStack.is(ModItems.GOLDEN_HONEY_BOOTS))
@@ -247,6 +247,8 @@ public class PollenBlock extends Block {
                     player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 1, false, false, true));
                 else if (itemStack.is(ModItems.PRISMATIC_WAX_BOOTS))
                     player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 2, false, false, true));
+                else if (itemStack.is(ModItems.CELESTIAL_NECTARITE_BOOTS))
+                    player.addEffect(new MobEffectInstance(MobEffects.SPEED, 72000, 3, false, false, true));
             }
 
 

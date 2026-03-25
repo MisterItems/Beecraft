@@ -912,6 +912,40 @@ public class ModItems {
                             inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.025, AttributeModifier.Operation.ADD_VALUE)
                     ))));
 
+    public static final Item CRYPTOS_TALISMAN_MKINF = registerItem("cryptos_talisman_mkinf", properties -> new DescriptionItem(properties,
+                    List.of("§7For all things weird and nasty.",
+                            "§7Grants boosts when inside your inventory.",
+                            "§2Boosts stack with other talismans.",
+                            "",
+                            "§7Grants you 700% more overall pollen.",
+                            "§7Also gives you a 35% chance to trigger tool",
+                            "§7breaking twice.",
+                            "§7You also get rare fruits 40% more commonly.",
+                            "§7Additionally gives 75% more green pollen.",
+                            "§7Additionally gives 75% more purple pollen.",
+                            "§7Additionally gives 75% more blue pollen.",
+                            "§7Additionally gives 250% more red pollen.",
+                            "§7Additionally gives 250% more pink pollen.",
+                            "§7Also gives 600% more honey from slime",
+                            "§7And grants a 7% chance to trigger a token twice.",
+                            "§7And finally... a 3% chance to duplicate seedlings."
+
+                    )),
+            new Item.Properties().stacksTo(1)
+                    .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("cryptos_talisman"), List.of(), List.of(
+                            inventoryItemAttribute(ModAttributes.POLLEN, 7, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOOL_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.4, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.GREEN_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PURPLE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.BLUE_POLLEN, 0.75, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.RED_POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.PINK_POLLEN, 2.5, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.HONEY_FROM_SLIME, 6, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.07, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE)
+                    ))));
+
     public static final Item COLLECTION_TALISMAN_MK1 = registerItem("collection_talisman_mk1", properties -> new DescriptionItem(properties,
                     List.of("§7Powered by the determination to collect.",
                             "§7Grants boosts when inside your inventory.",
@@ -1518,6 +1552,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 5.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.PINK_POLLEN, 2, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.SEEDLING_BONUS, 20, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
@@ -1535,6 +1570,125 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 2.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 5.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
+                    ))));
+
+    public static final Item CELESTIAL_NECTARITE_HELMET = registerItem("celestial_nectarite_helmet", properties -> new DescriptionItem(
+                    properties,
+                    List.of("§7Something ungraspable, something unspeakable, you sense the end is near.",
+                            "",
+                            "§7Grants a 1325% pollen bonus.",
+                            "§7Also grants 745% more honey from slime.",
+                            "§7Also grants 450% more pollen from white flowers.",
+                            "§7Wearing this also grants a 505% yellow pollen bonus.",
+                            "§7This helmet was forged with football helmet technology,",
+                            "§7Making it have extra high defence.",
+                            "§7On top of that, you find fruits, and spawn seedlings",
+                            "§7400% faster when using this helmet.",
+                            "§7",
+                            "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
+                            "§7a field. Standing near the rift will grant you the effect",
+                            "§7Rift Phasing, which can level up when your duration",
+                            "§7reaches 10 seconds.",
+                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7stats by x1.05.",
+                            "§7Having more celestial nectarite armor pieces makes the rifts",
+                            "§7have a higher radius, give the effect faster and allows you to",
+                            "§7get a higher max level of Rift Phasing."
+                    )),
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.HELMET), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 13.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 4.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.YELLOW_POLLEN, 5.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.FRUIT_CHANCE, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
+                    ))));
+    public static final Item CELESTIAL_NECTARITE_CHESTPLATE = registerItem("celestial_nectarite_chestplate", properties -> new DescriptionItem(
+                    properties,
+                    List.of("§7Something ungraspable, something unspeakable, you sense the end is near.",
+                            "",
+                            "§7Grants 1475% extra pollen",
+                            "§7Also grants 730% more honey from slime.",
+                            "§7Also grants 450% more green pollen",
+                            "§7And grants 270% more red pollen",
+                            "§7As a bonus, grants infinite resistance II, (mine a pollen block",
+                            "§7to activate the effect).",
+                            "§7",
+                            "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
+                            "§7a field. Standing near the rift will grant you the effect",
+                            "§7Rift Phasing, which can level up when your duration",
+                            "§7reaches 10 seconds.",
+                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7stats by x1.05.",
+                            "§7Having more celestial nectarite armor pieces makes the rifts",
+                            "§7have a higher radius, give the effect faster and allows you to",
+                            "§7get a higher max level of Rift Phasing."
+                    )),
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.CHESTPLATE), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 14.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.GREEN_POLLEN, 4.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.RED_POLLEN, 2.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
+                    ))));
+    public static final Item CELESTIAL_NECTARITE_LEGGINGS = registerItem("celestial_nectarite_leggings", properties -> new DescriptionItem(
+                    properties,
+                    List.of("§7Something ungraspable, something unspeakable, you sense the end is near.",
+                            "",
+                            "§7Grants 1495% extra pollen",
+                            "§7Also grants 890% more honey from slime.",
+                            "§7Grants a 50% for bee tokens to trigger twice.",
+                            "§7Also grants 415% more pollen from pink flowers.",
+                            "§7Also grants 300% more pollen from blue flowers.",
+                            "§7Also grants a +30 bonus drops from seedlings.",
+                            "§7Also grants a 22% chance to instantly convert pollen to honey.",
+                            "§7",
+                            "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
+                            "§7a field. Standing near the rift will grant you the effect",
+                            "§7Rift Phasing, which can level up when your duration",
+                            "§7reaches 10 seconds.",
+                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7stats by x1.05.",
+                            "§7Having more celestial nectarite armor pieces makes the rifts",
+                            "§7have a higher radius, give the effect faster and allows you to",
+                            "§7get a higher max level of Rift Phasing."
+                    )),
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.LEGGINGS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 14.95, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 8.9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.PINK_POLLEN, 4.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.BLUE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.SEEDLING_BONUS, 30, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.22, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
+                    ))));
+    public static final Item CELESTIAL_NECTARITE_BOOTS = registerItem("celestial_nectarite_boots", properties -> new DescriptionItem(
+                    properties,
+                    List.of("§7Something ungraspable, something unspeakable, you sense the end is near.",
+                            "",
+                            "§7Grants 1385% more pollen overall.",
+                            "§7Also grants 1015% more honey from slime.",
+                            "§7Pollen from purple flowers are also boosted by 650%.",
+                            "§7Also grants infinite speed IIII, (mine a pollen block to",
+                            "§7activate the effect).",
+                            "§7",
+                            "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
+                            "§7a field. Standing near the rift will grant you the effect",
+                            "§7Rift Phasing, which can level up when your duration",
+                            "§7reaches 10 seconds.",
+                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7stats by x1.05.",
+                            "§7Having more celestial nectarite armor pieces makes the rifts",
+                            "§7have a higher radius, give the effect faster and allows you to",
+                            "§7get a higher max level of Rift Phasing."
+                    )),
+            ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.BOOTS), properties ->
+                    ItemUtils.addAttributes(properties, List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 13.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.PURPLE_POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 10.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
