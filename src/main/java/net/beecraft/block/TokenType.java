@@ -250,7 +250,7 @@ public enum TokenType implements StringRepresentable {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             }
         }
-        float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
+        float honey = totalDrops.honey * 3.0F + condensedTotal.honey;
         float wads = totalDrops.wads + condensedTotal.wads;
         float fruit = totalDrops.fruit + condensedTotal.fruit;
         float rareFruit = totalDrops.rareFruit + condensedTotal.rareFruit;
