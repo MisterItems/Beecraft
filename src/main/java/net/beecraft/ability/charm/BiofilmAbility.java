@@ -56,7 +56,7 @@ public class BiofilmAbility extends BeecraftAbility {
     public int time;
     private final ArrayDeque<BlockPos> flood = new ArrayDeque<>();
     private final Set<BlockPos> visited = new ObjectOpenHashSet<>();
-    public SlimeLayerBlock.HoneyAndWads totalDrops = new SlimeLayerBlock.HoneyAndWads();
+    public SlimeLayerBlock.HoneyAndWads totalDrops = new SlimeLayerBlock.HoneyAndWads(0, 0, 0, 0);
 
     public BiofilmAbility(EntityReference<Player> playerRef, BlockPos playerPos, int duration) {
         this.playerRef = playerRef;
@@ -124,6 +124,8 @@ public class BiofilmAbility extends BeecraftAbility {
                 SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, above, aboveState, player, false);
                 totalDrops.honey += drops.honey * 6.0F;
                 totalDrops.wads += drops.wads;
+                totalDrops.fruit += drops.fruit;
+                totalDrops.rareFruit += drops.rareFruit;
                 level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, aboveState), false, false, above.getX() + 0.5, above.getY(), above.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
             }
@@ -131,8 +133,11 @@ public class BiofilmAbility extends BeecraftAbility {
         } else if (aboveState.is(ModBlocks.DENSE_SLIME)) {
             if (level.getBlockEntity(above) instanceof DenseSlimeBlockEntity blockEntity) {
                 if (blockEntity.owner == null || blockEntity.owner.equals(playerRef)) {
-                    totalDrops.honey += blockEntity.stored.honey;
-                    totalDrops.wads += blockEntity.stored.wads;
+                    SlimeLayerBlock.HoneyAndWads drops = blockEntity.stored;
+                    totalDrops.honey += drops.honey;
+                    totalDrops.wads += drops.wads;
+                    totalDrops.fruit += drops.fruit;
+                    totalDrops.rareFruit += drops.rareFruit;
                     level.setBlock(above, Blocks.AIR.defaultBlockState(), 2);
                     level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, aboveState), false, false, above.getX() + 0.5, above.getY(), above.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
                 }
@@ -155,6 +160,8 @@ public class BiofilmAbility extends BeecraftAbility {
             float frac = 1.0F / 8.0F;
             float splitHoney = totalDrops.honey * frac;
             float splitWads = totalDrops.wads * frac;
+            float splitFruit = totalDrops.fruit * frac;
+            float splitRareFruit = totalDrops.rareFruit * frac;
             BlockParticleOption particle = new BlockParticleOption(ParticleTypes.BLOCK, ModBlocks.DENSE_SLIME.defaultBlockState());
             Player player = playerRef.getEntity(level, Player.class);
             if (player != null) {
@@ -165,8 +172,10 @@ public class BiofilmAbility extends BeecraftAbility {
                 level.setBlock(cursor, ModBlocks.DENSE_SLIME.defaultBlockState(), 2);
                 level.sendParticles(particle, false, false, cursor.getX() + 0.5, cursor.getY() + 0.6, cursor.getZ() + 0.5, 25, 0.5, 0.5, 0.5, 1.0);
                 if (level.getBlockEntity(cursor) instanceof DenseSlimeBlockEntity blockEntity) {
-                    blockEntity.stored.honey = MathUtils.collapseChance(splitHoney, level.random);
-                    blockEntity.stored.wads = MathUtils.collapseChance(splitWads, level.random);
+                    blockEntity.stored.honey = splitHoney;
+                    blockEntity.stored.wads = splitWads;
+                    blockEntity.stored.fruit = splitFruit;
+                    blockEntity.stored.rareFruit = splitRareFruit;
                     blockEntity.owner = playerRef;
                 }
             }

@@ -68,11 +68,11 @@ public class TokenBlock extends BaseEntityBlock {
     @Override
     protected void entityInside(BlockState blockState, Level level, BlockPos blockPos, Entity entity, InsideBlockEffectApplier applier, boolean intersects) {
         if (entity instanceof ServerPlayer serverPlayer && level.getBlockEntity(blockPos) instanceof TokenBlockEntity blockEntity && (blockEntity.getOwner() == null || serverPlayer.equals(blockEntity.getOwner()))) {
+            level.removeBlock(blockPos, false);
             trigger(blockState, (ServerLevel) level, blockPos, entity, serverPlayer);
             BlockState belowState = level.getBlockState(blockPos.below());
             if (belowState.getBlock() instanceof PollenBlock && belowState.getValue(PollenBlock.TYPE) == PollenType.ORANGE)
                 trigger(blockState, (ServerLevel) level, blockPos, entity, serverPlayer);
-            level.removeBlock(blockPos, false);
         }
         super.entityInside(blockState, level, blockPos, entity, applier, intersects);
     }

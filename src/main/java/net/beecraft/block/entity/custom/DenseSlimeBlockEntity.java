@@ -15,7 +15,7 @@ import org.jetbrains.annotations.Nullable;
 public class DenseSlimeBlockEntity extends BlockEntity {
     @Nullable
     public EntityReference<Player> owner = null;
-    public final SlimeLayerBlock.HoneyAndWads stored = new SlimeLayerBlock.HoneyAndWads(0, 0);
+    public final SlimeLayerBlock.HoneyAndWads stored = new SlimeLayerBlock.HoneyAndWads(0, 0, 0, 0);
 
     public DenseSlimeBlockEntity(BlockPos pos, BlockState blockState) {
         this(ModBlockEntities.DENSE_SLIME, pos, blockState);
@@ -38,6 +38,8 @@ public class DenseSlimeBlockEntity extends BlockEntity {
         input.read("stored", SlimeLayerBlock.HoneyAndWads.CODEC).ifPresent(value -> {
             stored.honey = value.honey;
             stored.wads = value.wads;
+            stored.fruit = value.fruit;
+            stored.rareFruit = value.rareFruit;
         });
         input.read("owner", EntityReference.<Player>codec()).ifPresent(value -> owner = value);
     }

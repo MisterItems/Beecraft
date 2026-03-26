@@ -228,30 +228,39 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void sludge(ServerLevel level, BlockPos pos, ServerPlayer player, int radius) {
-        SlimeLayerBlock.HoneyAndWads totalDrops = new SlimeLayerBlock.HoneyAndWads();
-        SlimeLayerBlock.HoneyAndWads condensedTotal = new SlimeLayerBlock.HoneyAndWads();
+        SlimeLayerBlock.HoneyAndWads totalDrops = new SlimeLayerBlock.HoneyAndWads(0, 0, 0, 0);
+        SlimeLayerBlock.HoneyAndWads condensedTotal = new SlimeLayerBlock.HoneyAndWads(0, 0, 0, 0);
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-radius, -radius, -radius), pos.offset(radius, radius, radius))) {
             BlockState curState = level.getBlockState(cursor);
             if (curState.is(ModBlocks.SLIME_LAYER)) {
                 SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, cursor, curState, player, false);
                 totalDrops.honey += drops.honey;
                 totalDrops.wads += drops.wads;
+                totalDrops.fruit += drops.fruit;
+                totalDrops.rareFruit += drops.rareFruit;
                 level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             } else if (level.getBlockEntity(cursor) instanceof DenseSlimeBlockEntity blockEntity) {
-                condensedTotal.honey += blockEntity.stored.honey;
-                condensedTotal.wads += blockEntity.stored.wads;
+                SlimeLayerBlock.HoneyAndWads drops = blockEntity.stored;
+                condensedTotal.honey += drops.honey;
+                condensedTotal.wads += drops.wads;
+                totalDrops.fruit += drops.fruit;
+                totalDrops.rareFruit += drops.rareFruit;
                 level.setBlock(cursor, Blocks.AIR.defaultBlockState(), 2);
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             }
         }
         float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
         float wads = totalDrops.wads + condensedTotal.wads;
+        float fruit = totalDrops.fruit + condensedTotal.fruit;
+        float rareFruit = totalDrops.rareFruit + condensedTotal.rareFruit;
         if (honey > 0 || wads > 0) {
             level.setBlock(pos, ModBlocks.DENSE_SLIME.defaultBlockState(), 2);
             if (level.getBlockEntity(pos) instanceof DenseSlimeBlockEntity blockEntity) {
                 blockEntity.stored.honey = honey;
                 blockEntity.stored.wads = wads;
+                blockEntity.stored.fruit = fruit;
+                blockEntity.stored.rareFruit = rareFruit;
                 blockEntity.owner = EntityReference.of(player);
             }
         }

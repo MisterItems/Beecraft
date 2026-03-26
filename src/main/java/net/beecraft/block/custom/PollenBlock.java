@@ -43,6 +43,7 @@ import net.minecraft.world.level.block.state.properties.IntegerProperty;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.Set;
 
@@ -298,7 +299,6 @@ public class PollenBlock extends Block {
         float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
         float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
-
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
         addFruitChance += 0.1F * gathererLevel;
         int fruitosLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITOS), player);
@@ -333,42 +333,31 @@ public class PollenBlock extends Block {
         }
 
         // normal fruits
-        if (MathUtils.collapseChance(fruitChance, random) > 0) {
-            ItemStack fruit = ItemStack.EMPTY;
-
+        int finalFruitCount = MathUtils.collapseChance(fruitChance, random);
+        if (finalFruitCount > 0) {
             if (selectedTag != null) {
-                switch (selectedTag) {
-                    case "1" -> fruit = new ItemStack(ModItems.OAK_APPLE, 1);
-                    case "2" -> fruit = new ItemStack(ModItems.APRICOT, 1);
-                    case "3" -> fruit = new ItemStack(ModItems.ELDERBERRIES, 1);
-                    case "4" -> fruit = new ItemStack(ModItems.GRAPES, 1);
-                    case "5" -> fruit = new ItemStack(ModItems.OLIVE, 1);
-                    case "6" -> fruit = new ItemStack(ModItems.FIG, 1);
-                    case "7" -> fruit = new ItemStack(ModItems.BANANA, 1);
-                    case "8" -> fruit = new ItemStack(ModItems.CHERRIES, 1);
-                    case "9" -> fruit = new ItemStack(ModItems.AVOCADO, 1);
-                    case "10" -> fruit = new ItemStack(ModItems.RAISINS, 1);
-                    case "11" -> fruit = new ItemStack(ModItems.SQUASH, 1);
-                    case "12" -> fruit = new ItemStack(ModItems.GUAVA, 1);
-                    case "13" -> fruit = new ItemStack(ModItems.MULTI_HYPHAE, 1);
-                    case "14" -> fruit = new ItemStack(ModItems.PEAR, 1);
-                    case "15" -> fruit = new ItemStack(ModItems.PLUM, 1);
-                    case "16" -> fruit = new ItemStack(ModItems.BEANS, 1);
-                    case "17" -> fruit = new ItemStack(ModItems.PICKLE, 1);
-                    case "18" -> fruit = new ItemStack(ModItems.AUBERGINE, 1);
-                    case "19" -> fruit = new ItemStack(ModItems.CAYENNE_PEPPER, 1);
-                    case "20" -> fruit = new ItemStack(ModItems.HABANERO_PEPPER, 1);
-                }
-                popPlayerboundResource(level, blockPos, fruit, player);
+                Item item = fruitFromTag(selectedTag);
+                if (item != null) {
+                    ItemStack fruit = new ItemStack(item, finalFruitCount);
+                    popPlayerboundResource(level, blockPos, fruit, player);
 
-                int fruitsplosionLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITSPLOSION), player);
-                if (source == BreakSource.TOOL && fruitsplosionLevel > 0) {
-                    switch (fruitsplosionLevel) {
-                        case 1 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
-                        case 2 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
-                        case 3 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
-                        case 4 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
-                        case 5 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                    int fruitsplosionLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITSPLOSION), player);
+                    if (source == BreakSource.TOOL && fruitsplosionLevel > 0) {
+                        switch (fruitsplosionLevel) {
+                            case 1 -> blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                            case 2 -> {
+                                for (int i = 0; i < 2; i++) blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                            }
+                            case 3 -> {
+                                for (int i = 0; i < 3; i++) blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                            }
+                            case 4 -> {
+                                for (int i = 0; i < 4; i++) blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                            }
+                            case 5 -> {
+                                for (int i = 0; i < 5; i++) blockState = PollenBlock.dropAndSetHeight(level, blockPos, blockState, player, BreakSource.DEFAULT);
+                            }
+                        }
                     }
                 }
             }
@@ -381,23 +370,58 @@ public class PollenBlock extends Block {
             if (type != null && !type.ignoreCount) playerBeeCount++;
         }
 
-        if (playerBeeCount >= 9 && MathUtils.collapseChance(rareFruitChance, random) > 0) {
-            ItemStack rareFruit = ItemStack.EMPTY;
-
+        int finalRareFruitCount = MathUtils.collapseChance(rareFruitChance, random);
+        if (playerBeeCount >= 9 && finalRareFruitCount > 0) {
             if (selectedTag != null) {
-                switch (selectedTag) {
-                    case "1", "2", "3" -> rareFruit = new ItemStack(ModItems.POMEGRANATE, 1);
-                    case "4", "5", "6" -> rareFruit = new ItemStack(ModItems.PAPAYA, 1);
-                    case "7", "8", "9" -> rareFruit = new ItemStack(ModItems.DRAGONFRUIT, 1);
-                    case "10", "11", "12", "13" -> rareFruit = new ItemStack(ModItems.STARFRUIT, 1);
-                    case "15", "16", "17", "18" -> rareFruit = new ItemStack(ModItems.RAMBUTAN, 1);
-                    case "14", "19", "20" -> rareFruit = new ItemStack(ModItems.DURIAN, 1);
+                Item item = rareFruitFromTag(selectedTag);
+                if (item != null) {
+                    ItemStack rareFruit = new ItemStack(item, finalRareFruitCount);
+                    popPlayerboundResource(level, blockPos, rareFruit, player);
                 }
-                popPlayerboundResource(level, blockPos, rareFruit, player);
             }
         }
 
         return blockState;
+    }
+
+    @Nullable
+    public static Item rareFruitFromTag(String selectedTag) {
+        return switch (selectedTag) {
+            case "1", "2", "3" -> ModItems.POMEGRANATE;
+            case "4", "5", "6" -> ModItems.PAPAYA;
+            case "7", "8", "9" -> ModItems.DRAGONFRUIT;
+            case "10", "11", "12", "13" -> ModItems.STARFRUIT;
+            case "15", "16", "17", "18" -> ModItems.RAMBUTAN;
+            case "14", "19", "20" -> ModItems.DURIAN;
+            default -> null;
+        };
+    }
+
+    @Nullable
+    public static Item fruitFromTag(String selectedTag) {
+        return switch (selectedTag) {
+            case "1" -> ModItems.OAK_APPLE;
+            case "2" -> ModItems.APRICOT;
+            case "3" -> ModItems.ELDERBERRIES;
+            case "4" -> ModItems.GRAPES;
+            case "5" -> ModItems.OLIVE;
+            case "6" -> ModItems.FIG;
+            case "7" -> ModItems.BANANA;
+            case "8" -> ModItems.CHERRIES;
+            case "9" -> ModItems.AVOCADO;
+            case "10" -> ModItems.RAISINS;
+            case "11" -> ModItems.SQUASH;
+            case "12" -> ModItems.GUAVA;
+            case "13" -> ModItems.MULTI_HYPHAE;
+            case "14" -> ModItems.PEAR;
+            case "15" -> ModItems.PLUM;
+            case "16" -> ModItems.BEANS;
+            case "17" -> ModItems.PICKLE;
+            case "18" -> ModItems.AUBERGINE;
+            case "19" -> ModItems.CAYENNE_PEPPER;
+            case "20" -> ModItems.HABANERO_PEPPER;
+            default -> null;
+        };
     }
 
     private static void spliterize(Level level, BlockPos blockPos, Player player, Item compressedItem, int hintNumber) {

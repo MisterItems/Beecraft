@@ -25,6 +25,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.component.BlockItemStateProperties;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -42,6 +43,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 
 import java.util.Objects;
+import java.util.Set;
 
 public class SlimeLayerBlock extends Block {
     public static final IntegerProperty HEIGHT = IntegerProperty.create("height", 1, 8);
@@ -67,7 +69,33 @@ public class SlimeLayerBlock extends Block {
             if (type == SlimeType.COAGULATED) ((ModPlayer) player).beecraft$addToCoagulatedCounter(height);
             HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + MathUtils.collapseChance(drops.honey, level.random));
-            if (drops.wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, 1), player);
+
+            int wads = MathUtils.collapseChance(drops.wads, level.random);
+            if (wads > 0) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(ModItems.SLIME_WAD, wads), player);
+
+            int fruitCount = MathUtils.collapseChance(drops.fruit, level.random);
+            int rareFruitCount = MathUtils.collapseChance(drops.rareFruit, level.random);
+            boolean anyFruits = fruitCount > 0;
+            boolean anyRareFruits = rareFruitCount > 0;
+            if (anyFruits || anyRareFruits) {
+                Set<String> tags = player.getTags();
+                String selectedTag = null;
+                for (int i = 1; i <= 20; i++) {
+                    String tag = String.valueOf(i);
+                    if (tags.contains(tag)) {
+                        selectedTag = tag;
+                        break;
+                    }
+                }
+                if (selectedTag != null && anyFruits) {
+                    Item item = PollenBlock.fruitFromTag(selectedTag);
+                    if (item != null) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(item, fruitCount), player);
+                }
+                if (selectedTag != null && anyRareFruits) {
+                    Item item = PollenBlock.rareFruitFromTag(selectedTag);
+                    if (item != null) PollenBlock.popPlayerboundResource(level, blockPos, new ItemStack(item, rareFruitCount), player);
+                }
+            }
         }
         return super.playerWillDestroy(level, blockPos, blockState, player);
     }
@@ -166,15 +194,20 @@ public class SlimeLayerBlock extends Block {
 
 
             float fruitChance = 0.02F;
+            float rareFruitChance = 0.0005F;
             float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+            float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
 
             int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
             addFruitChance += 0.1F * gathererLevel;
+            int lowHangingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LOW_HANGING), player);
+            addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
 
             fruitChance += 0.02F * addFruitChance;
+            rareFruitChance += 0.0005F * addRareFruitChance;
 
             int coagexchangeLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.COAGEXCHANGE), player);
-            float slimeWadChance = fruitChance * (1.0F + 0.1F * coagexchangeLevel) * height;
+            float slimeWadChance = fruitChance * (1.0F + 0.1F * coagexchangeLevel);
 
             int intNumber = MathUtils.collapseChance(slimeNumber, random);
             int slimeWads = MathUtils.collapseChance(slimeWadChance, random);
@@ -184,26 +217,28 @@ public class SlimeLayerBlock extends Block {
                 sprout.contributors.add(EntityReference.of(player));
             }
 
-            return new HoneyAndWads(intNumber, slimeWads);
+            return new HoneyAndWads(intNumber, slimeWads * height, fruitChance * 2 * height, rareFruitChance * 2 * height);
         }
-        return new HoneyAndWads();
+        return new HoneyAndWads(0, 0, 0, 0);
     }
 
     public static final class HoneyAndWads {
         public static final Codec<HoneyAndWads> CODEC = RecordCodecBuilder.create(instance -> instance.group(
                 Codec.FLOAT.fieldOf("honey").forGetter(ability -> ability.honey),
-                Codec.FLOAT.fieldOf("wads").forGetter(ability -> ability.wads)
+                Codec.FLOAT.fieldOf("wads").forGetter(ability -> ability.wads),
+                Codec.FLOAT.fieldOf("fruit").forGetter(ability -> ability.fruit),
+                Codec.FLOAT.fieldOf("rareFruit").forGetter(ability -> ability.rareFruit)
         ).apply(instance, HoneyAndWads::new));
         public float honey;
         public float wads;
+        public float fruit;
+        public float rareFruit;
 
-        public HoneyAndWads(float honey, float wads) {
+        public HoneyAndWads(float honey, float wads, float fruit, float rareFruit) {
             this.honey = honey;
             this.wads = wads;
-        }
-
-        public HoneyAndWads() {
-            this(0, 0);
+            this.fruit = fruit;
+            this.rareFruit = rareFruit;
         }
 
         @Override
