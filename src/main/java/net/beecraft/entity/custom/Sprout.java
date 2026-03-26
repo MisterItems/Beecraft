@@ -35,6 +35,8 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
 import net.minecraft.world.phys.Vec3;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Set;
 import java.util.function.Consumer;
 import java.util.function.Supplier;
@@ -97,18 +99,22 @@ public class Sprout extends Entity {
                             BeeType type = BeeType.BY_ICON.get(item.getItem());
                             if (type != null && !type.ignoreCount) beeCount++;
                         }
-                        //TODO: YOUR BEE COUNT DOES NOT GO UP TO 20 SO JUST DONT DO THIS EXACTLY IDK DO SOME MAGIC
-                        Pair<Item, Item> fruitItemPair = getFruitItems(serverLevel.random.nextInt(beeCount + 1));
-                        float fruits = 0.0F;
-                        float matter = 0.0F;
-                        float rareFruits = 0.0F;
-                        float wads = 0.0F;
-                        popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
-                            itemEntity.setTarget(entityRef.getUUID());
-                        }, new ItemStack(fruitItemPair.getFirst(), MathUtils.collapseChance(fruits, serverLevel.random)));
-                        popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
-                            itemEntity.setTarget(entityRef.getUUID());
-                        }, new ItemStack(fruitItemPair.getSecond(), MathUtils.collapseChance(rareFruits, serverLevel.random)));
+                        float fruits = getFruitAmount(beeCount, 64.0F);
+                        float matter = getMatterAmount(beeCount);
+                        float rareFruits = getFruitAmount(beeCount, 2.0F);
+                        float wads = getFruitAmount(beeCount, 20.0F);
+
+
+                        Pair<Item, Item> fruitItemPair;
+                        for (int i = 0; i < 3; i++) {
+                            fruitItemPair = getFruitItems(beeCount, serverLevel);
+                            popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
+                                itemEntity.setTarget(entityRef.getUUID());
+                            }, new ItemStack(fruitItemPair.getFirst(), MathUtils.collapseChance(fruits, serverLevel.random)));
+                            popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
+                                itemEntity.setTarget(entityRef.getUUID());
+                            }, new ItemStack(fruitItemPair.getSecond(), MathUtils.collapseChance(rareFruits, serverLevel.random)));
+                        }
                         popResource(serverLevel, pos.add(0, 1, 0), itemEntity -> {
                             itemEntity.setTarget(entityRef.getUUID());
                         }, new ItemStack(ModItems.SPROUT_MATTER, MathUtils.collapseChance(matter, serverLevel.random)));
@@ -133,29 +139,37 @@ public class Sprout extends Entity {
         }
     }
 
-    private Pair<Item, Item> getFruitItems(int field) {
-        return switch (field) {
-            case 2 -> Pair.of(ModItems.APRICOT, ModItems.POMEGRANATE);
-            case 3 -> Pair.of(ModItems.ELDERBERRIES, ModItems.POMEGRANATE);
-            case 4 -> Pair.of(ModItems.GRAPES, ModItems.PAPAYA);
-            case 5 -> Pair.of(ModItems.OLIVE, ModItems.PAPAYA);
-            case 6 -> Pair.of(ModItems.FIG, ModItems.PAPAYA);
-            case 7 -> Pair.of(ModItems.BANANA, ModItems.DRAGONFRUIT);
-            case 8 -> Pair.of(ModItems.CHERRIES, ModItems.DRAGONFRUIT);
-            case 9 -> Pair.of(ModItems.AVOCADO, ModItems.DRAGONFRUIT);
-            case 10 -> Pair.of(ModItems.RAISINS, ModItems.STARFRUIT);
-            case 11 -> Pair.of(ModItems.SQUASH, ModItems.STARFRUIT);
-            case 12 -> Pair.of(ModItems.GUAVA, ModItems.STARFRUIT);
-            case 13 -> Pair.of(ModItems.MULTI_HYPHAE, ModItems.STARFRUIT);
-            case 14 -> Pair.of(ModItems.PEAR, ModItems.DURIAN);
-            case 15 -> Pair.of(ModItems.PLUM, ModItems.RAMBUTAN);
-            case 16 -> Pair.of(ModItems.BEANS, ModItems.RAMBUTAN);
-            case 17 -> Pair.of(ModItems.PICKLE, ModItems.RAMBUTAN);
-            case 18 -> Pair.of(ModItems.AUBERGINE, ModItems.RAMBUTAN);
-            case 19 -> Pair.of(ModItems.CAYENNE_PEPPER, ModItems.DURIAN);
-            case 20 -> Pair.of(ModItems.HABANERO_PEPPER, ModItems.DURIAN);
-            default -> Pair.of(ModItems.OAK_APPLE, ModItems.POMEGRANATE);
-        };
+    private float getFruitAmount(int beeCount, float base) {
+        return (base * (float) Math.pow(1.35F, beeCount));
+    }
+
+    private float getMatterAmount(int beeCount) {
+        return (3.0F * ((float) Math.pow(1.35F, beeCount) / 8));
+    }
+
+    private Pair<Item, Item> getFruitItems(int beeCount, ServerLevel serverLevel) {
+        List<Pair<Item, Item>> valid = new ArrayList<>();
+
+        if (beeCount >= 0) valid.add(Pair.of(ModItems.APRICOT, ModItems.POMEGRANATE));
+        if (beeCount >= 1) valid.add(Pair.of(ModItems.ELDERBERRIES, ModItems.POMEGRANATE));
+        if (beeCount >= 2) valid.add(Pair.of(ModItems.GRAPES, ModItems.PAPAYA));
+        if (beeCount >= 3) valid.add(Pair.of(ModItems.OLIVE, ModItems.PAPAYA));
+        if (beeCount >= 3) valid.add(Pair.of(ModItems.FIG, ModItems.PAPAYA));
+        if (beeCount >= 4) valid.add(Pair.of(ModItems.BANANA, ModItems.DRAGONFRUIT));
+        if (beeCount >= 5) valid.add(Pair.of(ModItems.CHERRIES, ModItems.DRAGONFRUIT));
+        if (beeCount >= 6) valid.add(Pair.of(ModItems.AVOCADO, ModItems.DRAGONFRUIT));
+        if (beeCount >= 7) valid.add(Pair.of(ModItems.RAISINS, ModItems.STARFRUIT));
+        if (beeCount >= 8) valid.add(Pair.of(ModItems.SQUASH, ModItems.STARFRUIT));
+        if (beeCount >= 9) valid.add(Pair.of(ModItems.GUAVA, ModItems.STARFRUIT));
+        if (beeCount >= 9) valid.add(Pair.of(ModItems.MULTI_HYPHAE, ModItems.STARFRUIT));
+        if (beeCount >= 10) valid.add(Pair.of(ModItems.PEAR, ModItems.DURIAN));
+        if (beeCount >= 11) valid.add(Pair.of(ModItems.PLUM, ModItems.RAMBUTAN));
+        if (beeCount >= 12) valid.add(Pair.of(ModItems.BEANS, ModItems.RAMBUTAN));
+
+        Pair<Item, Item> returnPair = valid.get(serverLevel.random.nextInt(valid.size()));
+        if (valid.isEmpty()) return Pair.of(ModItems.OAK_APPLE, ModItems.POMEGRANATE);
+        if (beeCount < 9) return Pair.of(returnPair.getFirst(), ItemStack.EMPTY.getItem());
+        return returnPair;
     }
 
     public static void popResource(Level level, Vec3 pos, Consumer<ItemEntity> itemEntityConsumer, ItemStack stack) {
