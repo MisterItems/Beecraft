@@ -56,8 +56,10 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.bomb_stack"), 0.03, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> HONEY_DAY = register("honey_day", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.honey_day"), 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.honey_day_slime"), 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.honey_day"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.honey_day_slime"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.honey_day_fruit_chance"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.RARE_FRUIT_CHANCE, Beecraft.id("effect.honey_day_rare_fruit_chance"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> WHITE_POWDER = register("white_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.white_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
