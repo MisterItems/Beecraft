@@ -2067,7 +2067,7 @@ public class ModItems {
     public static final Item CRYSTAL_BEE_ICON = registerItem("crystal_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING",
                     "§7Spawns crystal tokens, which convert the redstone",
-                    "§7and electric layers above the token in a 3x3 area",
+                    "§7and electric layers above the token in a 5x5 area",
                     "§7into crystal layers, which give an increased pollen drops.")));
     public static final Item OOZED_BEE_ICON = registerItem("oozed_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§bOUTSTANDING",
