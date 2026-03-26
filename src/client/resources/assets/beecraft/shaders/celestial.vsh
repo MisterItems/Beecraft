@@ -32,11 +32,9 @@ out vec2 texCoord0;
 out vec3 objPos;
 out vec3 normal;
 
-const float TEXTURE_SCALE = 0.125;
-
 void main() {
     gl_Position = ProjMat * ModelViewMat * vec4(Position, 1.0);
-    texCoord0 = UV0 * TEXTURE_SCALE;
+    texCoord0 = UV0;
     objPos = Position;
     normal = Normal;
 }
