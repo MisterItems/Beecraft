@@ -74,6 +74,7 @@ public enum TokenType implements StringRepresentable {
     COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> {
         slimeLayersSpawn(level, pos, 25, false, true, false);
         incrementSlimeTokens(level, pos, player);
+        ((ModPlayer) player).beecraft$addToCoagulatedCounter();
     }),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 2F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->

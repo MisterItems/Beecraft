@@ -64,9 +64,6 @@ public class SlimeLayerBlock extends Block {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level instanceof ServerLevel serverLevel) {
-            int height = blockState.getValue(HEIGHT);
-            SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED) ((ModPlayer) player).beecraft$addToCoagulatedCounter(height);
             HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + MathUtils.collapseChance(drops.honey, level.random));
 
