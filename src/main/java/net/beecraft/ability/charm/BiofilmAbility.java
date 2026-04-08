@@ -122,7 +122,7 @@ public class BiofilmAbility extends BeecraftAbility {
         if (aboveState.is(ModBlocks.SLIME_LAYER)) {
             if (player != null) {
                 SlimeLayerBlock.HoneyAndWads drops = SlimeLayerBlock.getDrops(level, above, aboveState, player, false);
-                totalDrops.honey += drops.honey * 6.0F;
+                totalDrops.honey += drops.honey * 3.0F;
                 totalDrops.wads += drops.wads;
                 totalDrops.fruit += drops.fruit;
                 totalDrops.rareFruit += drops.rareFruit;

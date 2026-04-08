@@ -74,6 +74,7 @@ public enum TokenType implements StringRepresentable {
     COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> {
         slimeLayersSpawn(level, pos, 25, false, true, false);
         incrementSlimeTokens(level, pos, player);
+        ((ModPlayer) player).beecraft$addToCoagulatedCounter();
     }),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 2F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
@@ -250,7 +251,7 @@ public enum TokenType implements StringRepresentable {
                 level.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, curState), false, false, cursor.getX() + 0.5, cursor.getY() + 0.5, cursor.getZ() + 0.5, 25, 0.25, 0.25, 0.25, 0.0);
             }
         }
-        float honey = totalDrops.honey * 6.0F + condensedTotal.honey;
+        float honey = totalDrops.honey * 3.0F + condensedTotal.honey;
         float wads = totalDrops.wads + condensedTotal.wads;
         float fruit = totalDrops.fruit + condensedTotal.fruit;
         float rareFruit = totalDrops.rareFruit + condensedTotal.rareFruit;

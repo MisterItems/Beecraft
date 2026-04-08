@@ -1294,7 +1294,7 @@ public class ModItems {
             List.of(List.of(
                     new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 0),
                     new EffectBonus(ModMobEffects.POLLEN_BOOST, 0),
-                    new EffectBonus(ModMobEffects.OOZED, 0),
+                    new EffectBonus(ModMobEffects.OOZED, 1),
                     new EffectBonus(ModMobEffects.CRIT_CHANCE, 0))),
             3));
     public static final Item EMERALD_TALISMAN = registerItem("emerald_talisman", properties -> new TalismanItem(properties,
@@ -1302,7 +1302,7 @@ public class ModItems {
             List.of(List.of(
                     new EffectBonus(ModMobEffects.LESSER_INSTANT_CONVERSION, 2),
                     new EffectBonus(ModMobEffects.POLLEN_HOUR, 0),
-                    new EffectBonus(ModMobEffects.OOZED, 1),
+                    new EffectBonus(ModMobEffects.OOZED, 2),
                     new EffectBonus(ModMobEffects.CRIT_CHANCE, 1))),
             4));
     public static final Item NETHERITE_TALISMAN = registerItem("netherite_talisman", properties -> new TalismanItem(properties,
@@ -1929,7 +1929,7 @@ public class ModItems {
                             "",
                             "§7Purple flowers boost slime by x3 instead of x2.",
                             "",
-                            "§7§l[ABILITY] §7After breaking 512 coagulated slime layers",
+                            "§7§l[ABILITY] §7After picking up 64 coagulated slime tokens",
                             "§7the ability activates which sucks up all the slime on the field",
                             "§7and condenses it into a giant 2x2x2 square of sludge.",
                             "§7The sludge's value is worth ALL of the slime collected,",

@@ -64,9 +64,6 @@ public class SlimeLayerBlock extends Block {
     @Override
     public BlockState playerWillDestroy(Level level, BlockPos blockPos, BlockState blockState, Player player) {
         if (level instanceof ServerLevel serverLevel) {
-            int height = blockState.getValue(HEIGHT);
-            SlimeType type = blockState.getValue(TYPE);
-            if (type == SlimeType.COAGULATED) ((ModPlayer) player).beecraft$addToCoagulatedCounter(height);
             HoneyAndWads drops = getDrops(serverLevel, blockPos, blockState, player, true);
             ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() + MathUtils.collapseChance(drops.honey, level.random));
 
@@ -119,7 +116,7 @@ public class SlimeLayerBlock extends Block {
 
 
             int height = blockState.getValue(HEIGHT);
-            slimeNumber = (4 * height) * pollenBlock.flowerCount;
+            slimeNumber = 4 * pollenBlock.flowerCount;
             slimeNumber += (float) attributes.getValue(ModAttributes.HONEY_FROM_SLIME);
 
 
@@ -136,7 +133,7 @@ public class SlimeLayerBlock extends Block {
 
             SlimeType type = blockState.getValue(TYPE);
             if (type == SlimeType.COAGULATED) {
-                slimeNumber *= 5.0F;
+                slimeNumber *= 2.0F;
 
                 if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
                     slimeNumber *= 1.5F;
@@ -217,7 +214,7 @@ public class SlimeLayerBlock extends Block {
                 sprout.contributors.add(EntityReference.of(player));
             }
 
-            return new HoneyAndWads(intNumber, slimeWads * height, fruitChance * 2 * height, rareFruitChance * 2 * height);
+            return new HoneyAndWads(intNumber * height, slimeWads * height, fruitChance * 2 * height, rareFruitChance * 2 * height);
         }
         return new HoneyAndWads(0, 0, 0, 0);
     }
