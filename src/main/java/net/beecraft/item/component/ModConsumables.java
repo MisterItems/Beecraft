@@ -59,11 +59,14 @@ public class ModConsumables {
     public static final Consumable TREACHEROUS_TONIC = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.TREACHEROUS_TONIC, 18000, 0), 1F))
             .build();
+    public static final Consumable SALSA = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.SALSA, 18000, 0), 1F))
+            .build();
     public static final Consumable JOLO_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.JOLO_MIX, 12000, 0), 1F))
             .build();
-    public static final Consumable SALSA = defaultDrink()
-            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.SALSA, 18000, 0), 1F))
+    public static final Consumable TRUE_MIX = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.TRUE_MIX, 12000, 0), 1F))
             .build();
 
     public static Consumable.Builder defaultFood() {

@@ -349,6 +349,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.VIAL_OF_UNSTABLE_SLIME, "Vial Of Unstable Slime");
         builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
         builder.add(ModItems.JOLO_MIX, "Jolo Mix");
+        builder.add(ModItems.TRUE_MIX, "True Mix");
         builder.add(ModItems.SALSA, "Salsa");
 
         builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");
@@ -386,6 +387,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.UNSTABLE_SLIME.value(), "Unstable Slime");
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
         builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
+        builder.add(ModMobEffects.TRUE_MIX.value(), "True Mix");
         builder.add(ModMobEffects.SALSA.value(), "Salsa");
         builder.add(ModMobEffects.RIFT_PHASING.value(), "Rift Phasing");
 

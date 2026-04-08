@@ -2379,6 +2379,13 @@ public class ModItems {
                     List.of("§7Im joloing it",
                             "§7Grants -100% pollen for 10 minutes.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.JOLO_MIX));
+    public static final Item TRUE_MIX = registerItem("true_mix", properties -> new TrueMixItem(properties,
+                    List.of("§7So true...",
+                            "§7Grants 6% yellow pollen.",
+                            "§7Grants 7% pink pollen.",
+                            "§7These effects last for 10 minutes.",
+                            "§7Also uhh, spawns a salmon.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TRUE_MIX));
     public static final Item SALSA = registerItem("salsa", properties -> new DescriptionItem(properties,
                     List.of("§7Hot hot!",
                             "§7Grants +350% red pollen.",

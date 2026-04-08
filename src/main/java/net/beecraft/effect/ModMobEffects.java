@@ -123,8 +123,6 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.treacherous_tonic_seedling_chance"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.treacherous_tonic_seedling_bonus"), 9.0, AttributeModifier.Operation.ADD_VALUE));
 
-    public static final Holder<MobEffect> JOLO_MIX = register("jolo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.jolo_mix"), -1, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> SALSA = register("salsa", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.salsa_red_pollen"), 3.5, AttributeModifier.Operation.ADD_VALUE)
@@ -160,6 +158,13 @@ public class ModMobEffects {
                     .addAttributeModifier(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, Beecraft.id("effect.rift_phasing_redstone_layer_bonus"), 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                     .addAttributeModifier(ModAttributes.BOMB_ABILITY_BONUS, Beecraft.id("effect.rift_phasing_bomb_bonus"), 0.05, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
     );
+
+    public static final Holder<MobEffect> JOLO_MIX = register("jolo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.jolo_mix"), -1, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> TRUE_MIX = register("true_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.true_mix_yellow"), 0.06, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.true_mix_pink"), 0.07, AttributeModifier.Operation.ADD_VALUE));
 
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
