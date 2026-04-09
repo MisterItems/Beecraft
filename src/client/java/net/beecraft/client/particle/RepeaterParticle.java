@@ -22,7 +22,6 @@ import net.minecraft.util.RandomSource;
 public class RepeaterParticle extends Particle {
     public static final Identifier REDSTONE = Beecraft.id("textures/particle/repeater.png");
     public static final Identifier ELECTRIC = Beecraft.id("textures/particle/electric_repeater.png");
-    public static final Identifier PLASMA = Beecraft.id("textures/particle/plasma_repeater.png");
     public int maxLifetime = 30;
     protected int lifetimeO;
     public final RedstoneType redstoneType;
@@ -42,7 +41,6 @@ public class RepeaterParticle extends Particle {
         return new RepeaterParticleGroup.RepeaterParticleRenderState(ModRenderTypes.QUASAR.apply(switch (redstoneType) {
             case REDSTONE -> REDSTONE;
             case ELECTRIC -> ELECTRIC;
-            case PLASMA -> PLASMA;
         }), poseStack, partialTick, Mth.lerp(partialTick, lifetimeO, lifetime), maxLifetime, Mth.lerp(partialTick, xo, x), Mth.lerp(partialTick, yo, y), Mth.lerp(partialTick, zo, z));
     }
 

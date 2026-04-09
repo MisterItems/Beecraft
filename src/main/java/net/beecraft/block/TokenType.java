@@ -600,7 +600,6 @@ public enum TokenType implements StringRepresentable {
                 ArrayList<BlockPos> positions = switch (type) {
                     case REDSTONE -> ionized ? jump2 : jump1;
                     case ELECTRIC -> ionized ? jump3 : jump2;
-                    case PLASMA -> ionized ? jump4 : jump3;
                 };
                 int order = level.random.nextInt(positions.size());
                 int count = 0;

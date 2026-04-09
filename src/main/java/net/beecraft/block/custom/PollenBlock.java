@@ -174,7 +174,6 @@ public class PollenBlock extends Block {
                 float redstoneMult = switch (type) {
                     case REDSTONE -> 1.5F;
                     case ELECTRIC -> 3.0F;
-                    case PLASMA -> 4.5F;
                 };
                 if (crystallized) redstoneMult += 3.0F;
                 if (player.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneMult += 3.0F;
@@ -214,7 +213,6 @@ public class PollenBlock extends Block {
                 float redstoneToolMult = (switch (type) {
                     case REDSTONE -> 1.3F;
                     case ELECTRIC -> 1.6F;
-                    case PLASMA -> 1.9F;
                 });
                 if (crystallized) redstoneToolMult += 0.6F;
                 pollenNumber *= redstoneToolMult;
@@ -317,7 +315,6 @@ public class PollenBlock extends Block {
             float fruitMul = (switch (type) {
                 case REDSTONE -> 1.15F;
                 case ELECTRIC -> 1.3F;
-                case PLASMA -> 1.45F;
             });
             if (crystallized) fruitMul += 0.3F;
 
