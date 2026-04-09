@@ -16,6 +16,7 @@ public class ModAttributes {
     public static final Holder<Attribute> PURPLE_POLLEN = attribute("purple_pollen");
     public static final Holder<Attribute> BLUE_POLLEN = attribute("blue_pollen");
     public static final Holder<Attribute> RED_POLLEN = attribute("red_pollen");
+    public static final Holder<Attribute> ORANGE_POLLEN = attribute("orange_pollen");
 
     public static final Holder<Attribute> INSTANT_CONVERT_CHANCE = attribute("instant_convert_chance");
     public static final Holder<Attribute> HONEY_FROM_SLIME = attribute("honey_from_slime");

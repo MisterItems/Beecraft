@@ -149,6 +149,7 @@ public class PollenBlock extends Block {
             case PURPLE -> pollenNumber += (float) attributes.getValue(ModAttributes.PURPLE_POLLEN);
             case BLUE -> pollenNumber += (float) attributes.getValue(ModAttributes.BLUE_POLLEN);
             case RED -> pollenNumber += (float) attributes.getValue(ModAttributes.RED_POLLEN);
+            case ORANGE -> pollenNumber += (float) attributes.getValue(ModAttributes.ORANGE_POLLEN);
         }
 
         BlockState layerState = level.getBlockState(blockPos.above(3));
@@ -169,13 +170,13 @@ public class PollenBlock extends Block {
 
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-                float redstoneMult =
-                        switch (type) {
-                            case REDSTONE -> 1.5F;
-                            case ELECTRIC -> 3.0F;
-                            case CRYSTAL_REDSTONE -> 4.5F;
-                            case CRYSTALLIZED_ELECTRIC -> 6.0F;
-                        };
+                boolean crystallized = layerState.getValue(RedstoneLayerBlock.CRYSTALLIZED);
+                float redstoneMult = switch (type) {
+                    case REDSTONE -> 1.5F;
+                    case ELECTRIC -> 3.0F;
+                    case PLASMA -> 4.5F;
+                };
+                if (crystallized) redstoneMult += 3.0F;
                 if (player.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneMult += 3.0F;
                 redstoneMult *= (float) attributes.getValue(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS);
 
@@ -209,12 +210,16 @@ public class PollenBlock extends Block {
 
             if ((mainHand.is(ModItems.REDSTONE_DOOHICKEY) || mainHand.is(ModItems.REDSTONE_THINGAMAJIG)) && layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
-                pollenNumber *= (switch (type) {
+                boolean crystallized = layerState.getValue(RedstoneLayerBlock.CRYSTALLIZED);
+                float redstoneToolMult = (switch (type) {
                     case REDSTONE -> 1.3F;
                     case ELECTRIC -> 1.6F;
-                    case CRYSTAL_REDSTONE -> 1.9F;
-                    case CRYSTALLIZED_ELECTRIC -> 2.2F;
-                } + (mainHand.is(ModItems.REDSTONE_THINGAMAJIG) ? 1 : 0));
+                    case PLASMA -> 1.9F;
+                });
+                if (crystallized) redstoneToolMult += 0.6F;
+                pollenNumber *= redstoneToolMult;
+                if (mainHand.is(ModItems.REDSTONE_THINGAMAJIG))
+                    pollenNumber++;
             }
 
             if (getAndCollapseAttribute(attributes, random, ModAttributes.DOUBLE_POLLEN_CHANCE) > 0)
@@ -307,13 +312,15 @@ public class PollenBlock extends Block {
         addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
 
         if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
-            RedstoneType redstoneType = layerState.getValue(RedstoneLayerBlock.TYPE);
-            float fruitMul = switch (redstoneType) {
+            RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
+            boolean crystallized = layerState.getValue(RedstoneLayerBlock.CRYSTALLIZED);
+            float fruitMul = (switch (type) {
                 case REDSTONE -> 1.15F;
                 case ELECTRIC -> 1.3F;
-                case CRYSTAL_REDSTONE -> 1.45F;
-                case CRYSTALLIZED_ELECTRIC -> 1.6F;
-            };
+                case PLASMA -> 1.45F;
+            });
+            if (crystallized) fruitMul += 0.3F;
+
             addFruitChance *= fruitMul;
             addRareFruitChance *= fruitMul;
         }

@@ -11,6 +11,7 @@ public class ModItemTags {
     public static final TagKey<Item> TELEKINETIC = create("telekinetic");
     public static final TagKey<Item> AUTO_COMPACTING = create("auto_compacting");
     public static final TagKey<Item> TRANSLUCENT_ARMOR = create("translucent_armor");
+    public static final TagKey<Item> CELESTIAL_ARMOR = create("celestial_armor");
 
     public static final TagKey<Item> COLLECTOR_ITEM = create("collector_item");
 

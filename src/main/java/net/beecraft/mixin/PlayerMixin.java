@@ -32,6 +32,7 @@ import net.beecraft.util.ModCodecs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
@@ -328,6 +329,13 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
 
             if (tickCount % 5 == 0) {
                 if ((Object) this instanceof ServerPlayer serverPlayer) {
+                    BlockPos blockPos = blockPosition();
+                    if (serverPlayer.hasEffect(ModMobEffects.SCULK)) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_BLOCK_BREAK), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 1.0F, 2.0F, level().random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                        TokenType.slimeLayersSpawn(serverPlayer.level(), blockPos, 1, false, true, true, 1);
+                    }
+
                     int bombMultiplier = 0;
                     if (serverPlayer.hasEffect(ModMobEffects.BOMB_BOOST)) {
                         if (level().getRandom().nextFloat() <= (0.1F * (serverPlayer.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
@@ -337,7 +345,6 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     }
                     int i2 = 1;
                     while (i2 <= (1 + bombMultiplier)) {
-                        BlockPos blockPos = blockPosition();
                         if (serverPlayer.hasEffect(ModMobEffects.EXPLOSIVE)) {
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.GENERIC_EXPLODE, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.2F, 1.4F, level().random.nextLong());
                             serverPlayer.connection.send(soundPacket);
@@ -345,7 +352,17 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             if (boomPos == null) boomPos = blockPos;
                             TokenType.basicBombBreakPollen(level(), serverPlayer, boomPos);
                         }
-                        if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
+                        if (serverPlayer.hasEffect(ModMobEffects.COMBUSTIBLE)) {
+                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
+                            serverPlayer.connection.send(soundPacket);
+                            BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
+                            if (boomPos == null) boomPos = blockPos;
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
+                            TokenType.spawnBombParticle(serverPlayer.level(), boomPos.above());
+                        } else if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
                             ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
                             serverPlayer.connection.send(soundPacket);
                             BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
@@ -442,6 +459,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 .add(ModAttributes.PURPLE_POLLEN)
                 .add(ModAttributes.BLUE_POLLEN)
                 .add(ModAttributes.RED_POLLEN)
+                .add(ModAttributes.ORANGE_POLLEN)
 
                 .add(ModAttributes.INSTANT_CONVERT_CHANCE)
                 .add(ModAttributes.HONEY_FROM_SLIME)

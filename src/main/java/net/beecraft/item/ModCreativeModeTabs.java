@@ -65,7 +65,8 @@ public class ModCreativeModeTabs {
                             for (boolean sculk : SlimeLayerBlock.SCULK.getPossibleValues())
                                 output.accept(SlimeLayerBlock.itemStack(new ItemStack(ModItems.SLIME_LAYER), type, !sculk));
                         for (RedstoneType type : RedstoneLayerBlock.TYPE.getPossibleValues())
-                            output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type));
+                            for (boolean crystallized : RedstoneLayerBlock.CRYSTALLIZED.getPossibleValues())
+                                output.accept(RedstoneLayerBlock.itemStack(new ItemStack(ModItems.REDSTONE_LAYER), type, !crystallized));
                         for (TokenType type : TokenBlock.TYPE.getPossibleValues())
                             output.accept(TokenBlock.itemStack(new ItemStack(ModItems.TOKEN), type));
 
@@ -115,6 +116,9 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.BLASPHEMOUS_JELLY);
                         output.accept(ModItems.EVENTS_JELLY);
                         output.accept(ModItems.EVOLVED_JELLY);
+                        output.accept(ModItems.MUTATED_JELLY);
+                        output.accept(ModItems.TRANSMOGRIFIED_JELLY);
+                        output.accept(ModItems.PHANTASMAGORIC_JELLY);
 
                         output.accept(ModItems.MARIO_TOKEN);
 

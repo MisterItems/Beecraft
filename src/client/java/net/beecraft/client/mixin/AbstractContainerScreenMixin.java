@@ -20,11 +20,6 @@ public abstract class AbstractContainerScreenMixin extends Screen {
         super(title);
     }
 
-//    @Inject(method = "mouseReleased", at = @At("HEAD"))
-//    private void fixWidgetMouseReleased(double mouseX, double mouseY, int button, CallbackInfoReturnable<Boolean> cir) {
-//        if (((Object) this) instanceof HoneyPackScreen) super.mouseReleased(mouseX, mouseY, button);
-//    }
-
     @Inject(method = "renderSlot", slice = @Slice(
             from = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/screens/inventory/AbstractContainerScreen;recalculateQuickCraftRemaining()V", ordinal = 0),
             to = @At(value = "INVOKE", target = "Lnet/minecraft/client/gui/GuiGraphics;fill(IIIII)V", ordinal = 0)

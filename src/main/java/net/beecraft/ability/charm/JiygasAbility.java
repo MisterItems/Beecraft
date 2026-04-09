@@ -132,7 +132,7 @@ public class JiygasAbility extends BeecraftAbility {
                     BlockPos relPos = cursor.relative(direction);
                     BlockState relState = level.getBlockState(relPos);
                     if (relState.getBlock() instanceof PollenBlock && visited.contains(relPos)) {
-                        if (relState.getValue(PollenBlock.MODIFIER) == PollenModifier.CONCENTRATED) {
+                        if (relState.getValue(PollenBlock.MODIFIER) != PollenModifier.NONE) {
                             level.setBlock(relPos, relState.setValue(PollenBlock.MODIFIER, PollenModifier.NONE), 2);
                             level.sendParticles(ModParticles.RING, false, false, relPos.getX() + 0.5, relPos.getY() + 1.0, relPos.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 1.0);
                         }

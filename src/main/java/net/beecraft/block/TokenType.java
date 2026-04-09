@@ -15,6 +15,7 @@ import net.beecraft.item.custom.CollectorItem;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.particle.type.BoomParticleOptions;
+import net.beecraft.particle.type.RepeaterParticleOptions;
 import net.beecraft.sound.ModSounds;
 import net.beecraft.tag.ModBlockTags;
 import net.beecraft.util.MathUtils;
@@ -34,6 +35,7 @@ import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.tags.TagKey;
+import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.util.StringRepresentable;
 import net.minecraft.world.effect.MobEffect;
@@ -42,12 +44,15 @@ import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.Vec3;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.util.*;
 
@@ -68,7 +73,7 @@ public enum TokenType implements StringRepresentable {
     LESSER_CONVERSION("lesser_conversion", SoundEvents.NOTE_BLOCK_COW_BELL, 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.LESSER_INSTANT_CONVERSION, 300, 4)),
     REPEATER("repeater", SoundEvents.NOTE_BLOCK_HARP, 0.5F, 1.0F, (level, pos, state, player) -> {
         ((ModPlayer) player).beecraft$addToRepeaterCounter();
-        repeater(level, pos, player, 24);
+        repeater(level, pos, player, 24, false);
     }),
     BOMB_BOOST("bomb_boost", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRECHARGE_USE), 0.5F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BOMB_BOOST, 300, 4)),
     COAGULATED_SLIME("coagulated_slime", SoundEvents.NOTE_BLOCK_HAT, 0.35F, 1F, (level, pos, state, player) -> {
@@ -83,15 +88,10 @@ public enum TokenType implements StringRepresentable {
                     true
             )),
     COMPARATOR("comparator", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SOUL_SAND_BREAK), 0.5F, 0.65F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.COMPARING, 300, 4)),
-    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.4F, 1F, (level, pos, state, player) -> {
-        int retrigger = 0;
-        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
-            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
-        for (int i = 0; i < retrigger + 1; i++) {
-            ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
-            durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
-        }
-    }),
+    GUNPOWDERFUL("gunpowderful", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.5F, 1F, (level, pos, state, player) -> applyBombBoost(level, player, () -> {
+        ((ModPlayer) player).beecraft$addToGunpowderfulCounter(60);
+        durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
+    })),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.HASTE, 300, 4)),
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
     CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
@@ -105,18 +105,28 @@ public enum TokenType implements StringRepresentable {
         incrementSlimeTokens(level, pos, player);
     }),
     SCULK("sculk", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SCULK_CATALYST_BREAK), 0.8F, 1.0F, (level, pos, state, player) -> {
-        slimeLayersSpawn(level, pos, 15, false, true, true);
+        durationIncreasingEffect(player, ModMobEffects.SCULK, 40, 40);
         incrementSlimeTokens(level, pos, player);
     }),
-    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> {
-        int retrigger = 0;
-        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
-            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
-        for (int i = 0; i < retrigger + 1; i++) {
-            quasar(level, pos, player, 4, 8);
-        }
+    QUASAR("quasar", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.WITHER_SPAWN), 0.1F, 2F, (level, pos, state, player) -> applyBombBoost(level, player, () -> quasar(level, pos, player))),
+    SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> {
+        sludge(level, pos, player, 3);
+        incrementSlimeTokens(level, pos, player);
     }),
-    SLUDGE("sludge", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.CORAL_BLOCK_BREAK), 0.5F, 1.0F, (level, pos, state, player) -> sludge(level, pos, player, 3)),
+    SPLITBLAST("splitblast", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.IRON_GOLEM_HURT), 0.5F, 2.0F, (level, pos, state, player) -> applyBombBoost(level, player, () -> splitblast(level, pos, player))),
+    IONIZER("ionizer", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.GUARDIAN_DEATH), 0.5F, 2.0F, (level, pos, state, player) -> {
+        ((ModPlayer) player).beecraft$addToRepeaterCounter();
+        repeater(level, pos, player, 32, true);
+    }),
+    COMBUSTIBLE("combustible", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.5F, 0.5F, (level, pos, state, player) -> applyBombBoost(level, player, () -> {
+        MobEffectInstance instance = player.getEffect(ModMobEffects.GUNPOWDERFUL);
+        if (instance != null) {
+            int duration = instance.getDuration();
+            player.removeEffect(ModMobEffects.GUNPOWDERFUL);
+            durationIncreasingEffect(player, ModMobEffects.COMBUSTIBLE, duration, duration);
+        }
+    })),
+    UNIFORM("uniform", SoundEvents.NOTE_BLOCK_BIT, 0.75F, 0.6F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.UNIFORM, 300, 4)),
     ;
     public final String name;
     public final Holder<SoundEvent> pickupSound;
@@ -144,6 +154,13 @@ public enum TokenType implements StringRepresentable {
     @FunctionalInterface
     public interface TokenPickup {
         void pickup(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player);
+    }
+
+    public static void applyBombBoost(Level level, Player player, Runnable original) {
+        int retrigger = 0;
+        if (player.hasEffect(ModMobEffects.BOMB_BOOST))
+            retrigger = MathUtils.collapseChance(0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1), level.random);
+        for (int i = 0; i < retrigger + 1; i++) original.run();
     }
 
     public static void incrementSlimeTokens(ServerLevel level, BlockPos pos, ServerPlayer player) {
@@ -178,7 +195,9 @@ public enum TokenType implements StringRepresentable {
             scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) {
-            if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))
+            if (player.hasEffect(ModMobEffects.COMBUSTIBLE))
+                ultimateBombBreakPollen(level, player, found);
+            else if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))
                 advancedBombBreakPollen(level, player, found);
             else basicBombBreakPollen(level, player, found);
         }
@@ -206,7 +225,9 @@ public enum TokenType implements StringRepresentable {
             scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) {
-            if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))
+            if (player.hasEffect(ModMobEffects.COMBUSTIBLE))
+                ultraBombBreakPollen(level, player, found);
+            else if (player.hasEffect(ModMobEffects.GUNPOWDERFUL))
                 ultimateBombBreakPollen(level, player, found);
             else advancedBombBreakPollen(level, player, found);
         }
@@ -226,6 +247,40 @@ public enum TokenType implements StringRepresentable {
                     aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(player.getUUID()));
             }
         }
+    }
+
+    public static void splitblast(ServerLevel level, BlockPos pos, ServerPlayer player) {
+        pos = findFirstPollenBelow(level, pos, 8);
+        if (pos != null) {
+            float rotation = level.random.nextFloat() * Mth.PI * 2.0F;
+            Matrix4f mat = new Matrix4f().rotate(rotation, 0, 1, 0);
+            int length;
+            if (player.hasEffect(ModMobEffects.COMBUSTIBLE)) length = 12;
+            else if (player.hasEffect(ModMobEffects.GUNPOWDERFUL)) length = 8;
+            else length = 4;
+            Vector3f nX = mat.transformPosition(new Vector3f(-length, 0, 0)).add(pos.getX(), pos.getY(), pos.getZ());
+            Vector3f nZ = mat.transformPosition(new Vector3f(length, 0, 0)).add(pos.getX(), pos.getY(), pos.getZ());
+            Vector3f pX = mat.transformPosition(new Vector3f(0, 0, -length)).add(pos.getX(), pos.getY(), pos.getZ());
+            Vector3f pZ = mat.transformPosition(new Vector3f(0, 0, length)).add(pos.getX(), pos.getY(), pos.getZ());
+            traverseSplit(level, pos, player, nX);
+            traverseSplit(level, pos, player, nZ);
+            traverseSplit(level, pos, player, pX);
+            traverseSplit(level, pos, player, pZ);
+        }
+    }
+
+    public static void traverseSplit(ServerLevel level, BlockPos pos, ServerPlayer player, Vector3f direction) {
+        Vec3 destination = new Vec3(direction.x + 0.5, direction.y + 0.5, direction.z + 0.5);
+        BlockPos.MutableBlockPos last = pos.mutable();
+        BlockGetter.traverseBlocks(Vec3.atCenterOf(pos), destination, level, (serverLevel, cursor) -> split(serverLevel, player, cursor, last), l -> BlockPos.containing(destination));
+    }
+
+    private static @Nullable BlockPos split(ServerLevel level, ServerPlayer player, BlockPos cursor, BlockPos.MutableBlockPos last) {
+        if (!(level.getBlockState(cursor).getBlock() instanceof PollenBlock)) return last.immutable();
+        last.set(cursor);
+        for (int i = 0; i < 3; i++) CollectorItem.breakPollen(level, player, cursor, BreakSource.BOMB);
+        level.sendParticles(ModParticles.BOMB, true, true, cursor.getX() + 0.5, cursor.getY() + 1.0, cursor.getZ() + 0.5, 10, 0.25, 0.25, 0.25, 0);
+        return null;
     }
 
     public static void sludge(ServerLevel level, BlockPos pos, ServerPlayer player, int radius) {
@@ -267,13 +322,17 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static void quasar(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations, int gunpowderfulIterations) {
+    public static void quasar(ServerLevel level, BlockPos pos, ServerPlayer player) {
         if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
             scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos the = findFirstPollenBelow(level, pos, 8);
         if (the != null) {
             BlockPos.MutableBlockPos cursor = the.mutable();
-            for (int i = 0; i < (player.hasEffect(ModMobEffects.GUNPOWDERFUL) ? gunpowderfulIterations : iterations); i++) {
+            int count;
+            if (player.hasEffect(ModMobEffects.COMBUSTIBLE)) count = 12;
+            else if (player.hasEffect(ModMobEffects.GUNPOWDERFUL)) count = 8;
+            else count = 4;
+            for (int i = 0; i < count; i++) {
                 BlockState curState = level.getBlockState(cursor);
                 if (!(curState.getBlock() instanceof PollenBlock)) return;
                 Vec3 particlePos = Vec3.atBottomCenterOf(cursor);
@@ -508,7 +567,7 @@ public enum TokenType implements StringRepresentable {
         }
     }
 
-    public static void repeater(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations) {
+    public static void repeater(ServerLevel level, BlockPos pos, ServerPlayer player, int iterations, boolean ionized) {
         BlockPos redstoneLayerStart = null;
         for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-1, 0, -1), pos.offset(1, 8, 1))) {
             if (level.getBlockState(cursor).is(ModBlocks.REDSTONE_LAYER) && level.getBlockState(cursor.below(3)).getBlock() instanceof PollenBlock) {
@@ -520,8 +579,10 @@ public enum TokenType implements StringRepresentable {
             BlockPos.MutableBlockPos cursor = redstoneLayerStart.mutable();
             Set<BlockPos> visited = new ObjectOpenHashSet<>();
             int i = 0;
-            ArrayList<BlockPos> electricPositions = BlockPos.betweenClosedStream(-2, 0, -2, 2, 0, 2).collect(() -> new ArrayList<>(25), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
-            ArrayList<BlockPos> redstonePositions = BlockPos.betweenClosedStream(-1, 0, -1, 1, 0, 1).collect(() -> new ArrayList<>(9), (blockPos, e) -> blockPos.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> jump1 = BlockPos.betweenClosedStream(-1, 0, -1, 1, 0, 1).collect(() -> new ArrayList<>(9), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> jump2 = BlockPos.betweenClosedStream(-2, 0, -2, 2, 0, 2).collect(() -> new ArrayList<>(25), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> jump3 = BlockPos.betweenClosedStream(-3, 0, -3, 3, 0, 3).collect(() -> new ArrayList<>(49), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
+            ArrayList<BlockPos> jump4 = BlockPos.betweenClosedStream(-4, 0, -4, 4, 0, 4).collect(() -> new ArrayList<>(81), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
             ArrayDeque<BlockPos> fallback = new ArrayDeque<>();
             while (i < iterations) {
                 BlockState curState = level.getBlockState(cursor);
@@ -529,17 +590,18 @@ public enum TokenType implements StringRepresentable {
                 if (!visited.contains(cursor)) {
                     BlockPos pollenPos = cursor.offset(0, -3, 0);
                     if (level.getBlockState(pollenPos).getBlock() instanceof PollenBlock) {
-                        for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, pollenPos, BreakSource.REPEATER);
+                        for (int i1 = 0; i1 < (ionized ? 4 : 3); i1++) CollectorItem.breakPollen(level, player, pollenPos, BreakSource.REPEATER);
                         Vec3 particlePos = Vec3.atBottomCenterOf(pollenPos);
-                        level.sendParticles((switch (type) {
-                            case REDSTONE, CRYSTAL_REDSTONE -> ModParticles.REPEATER;
-                            case ELECTRIC, CRYSTALLIZED_ELECTRIC -> ModParticles.ELECTRIC_REPEATER;
-                        }), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
+                        level.sendParticles(new RepeaterParticleOptions(type), true, true, particlePos.x, particlePos.y, particlePos.z, 1, 0, 0, 0, 0);
                         i++;
                         visited.add(cursor.immutable());
                     }
                 }
-                ArrayList<BlockPos> positions = type == RedstoneType.ELECTRIC || type == RedstoneType.CRYSTALLIZED_ELECTRIC ? electricPositions : redstonePositions;
+                ArrayList<BlockPos> positions = switch (type) {
+                    case REDSTONE -> ionized ? jump2 : jump1;
+                    case ELECTRIC -> ionized ? jump3 : jump2;
+                    case PLASMA -> ionized ? jump4 : jump3;
+                };
                 int order = level.random.nextInt(positions.size());
                 int count = 0;
                 for (int k = 0; k < positions.size(); k++) {
@@ -553,6 +615,22 @@ public enum TokenType implements StringRepresentable {
                                 else if (count > 1) break;
                                 count++;
                                 fallback.addFirst(cursor.immutable());
+                                if (ionized) {
+                                    RedstoneType nextType = relState.getValue(RedstoneLayerBlock.TYPE);
+                                    if (type != nextType) {
+                                        for (BlockPos sparkCursor : BlockPos.randomBetweenClosed(level.random, 5,
+                                                pollenPos.getX() - 2,
+                                                pollenPos.getY(),
+                                                pollenPos.getZ() - 2,
+                                                pollenPos.getX() + 2,
+                                                pollenPos.getY(),
+                                                pollenPos.getZ() + 2
+                                        )) {
+                                            for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, sparkCursor, BreakSource.REPEATER);
+                                            level.sendParticles(ModParticles.SPARK, true, true, sparkCursor.getX() + 0.5, sparkCursor.getY() + 1.0, sparkCursor.getZ() + 0.5, 5, 0, 0, 0, 0);
+                                        }
+                                    }
+                                }
                             }
                         }
                     }
@@ -584,6 +662,15 @@ public enum TokenType implements StringRepresentable {
             "3|3|3|3|3",
             "2|3|3|3|2",
             "2|2|3|2|2"
+    );
+    public static final PollenModification[] ULTRABOMB_PATTERN = PatternUtils.readModificationPattern(new BlockPos(3, 0, 3),
+            "1|1|2|2|2|1|1",
+            "1|2|2|3|2|2|1",
+            "2|2|3|4|3|2|2",
+            "2|3|4|5|4|3|2",
+            "2|2|3|4|3|2|2",
+            "1|2|2|3|2|2|1",
+            "1|1|2|2|2|1|1"
     );
 
     public static void basicBombBreakPollen(Level level, Player player, BlockPos blockPos) {
@@ -682,7 +769,33 @@ public enum TokenType implements StringRepresentable {
                     int layers = destroyPos.layers();
                     cursor.setWithOffset(blockPos, offset);
                     for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
-//                    spawnBombParticle(serverLevel, cursor.above());
+                }
+                cursor.set(blockPos);
+                i++;
+            }
+        }
+    }
+
+    public static void ultraBombBreakPollen(Level level, Player player, BlockPos blockPos) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        float bombMultiplier = 0;
+        if (level instanceof ServerLevel serverLevel) {
+            serverLevel.sendParticles(new BoomParticleOptions(2.0F),
+                    blockPos.getX() + 0.5, blockPos.getY() + 1.25, blockPos.getZ() + 0.5,
+                    1, 0, 0, 0, 1);
+            if (player.hasEffect(ModMobEffects.BOMB_BOOST)) {
+                if (level.getRandom().nextFloat() <= (0.1F * (player.getEffect(ModMobEffects.BOMB_BOOST).getAmplifier() + 1)))
+                    bombMultiplier = 0F;
+                else
+                    bombMultiplier = 1F;
+            }
+            int i = 1;
+            while (i <= (1 + bombMultiplier)) {
+                for (PollenModification destroyPos : ULTRABOMB_PATTERN) {
+                    BlockPos offset = destroyPos.pos();
+                    int layers = destroyPos.layers();
+                    cursor.setWithOffset(blockPos, offset);
+                    for (int b = 0; b < layers; b++) CollectorItem.breakPollen(serverLevel, player, cursor, BreakSource.BOMB);
                 }
                 cursor.set(blockPos);
                 i++;
@@ -744,11 +857,15 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated, boolean sculk) {
+        slimeLayersSpawn(level, pos, count, particles, coagulated, sculk, 3);
+    }
+
+    public static void slimeLayersSpawn(ServerLevel level, BlockPos pos, int count, boolean particles, boolean coagulated, boolean sculk, int radius) {
         if (!level.isClientSide()) {
             BlockPos.MutableBlockPos cursor = pos.mutable();
             RandomSource random = level.getRandom();
             for (int i = 0; i <= count; i++) {
-                cursor.setWithOffset(pos, random.nextIntBetweenInclusive(-3, 3), 0, random.nextIntBetweenInclusive(-3, 3));
+                cursor.setWithOffset(pos, random.nextIntBetweenInclusive(-radius, radius), 0, random.nextIntBetweenInclusive(-radius, radius));
                 BlockState cursorState = level.getBlockState(cursor);
                 boolean spawn = false;
                 if (cursorState.is(ModBlocks.SLIME_LAYER)) spawn = true;
@@ -799,17 +916,9 @@ public enum TokenType implements StringRepresentable {
     }
 
     private static void turnToCrystal(ServerLevel level, BlockPos pos) {
-        for (int x = -2; x <= 2; x++) {
-            for (int z = -2; z <= 2; z++) {
-                BlockPos newPos = pos.mutable().setX(pos.getX() + x).setZ(pos.getZ() + z);
-                BlockState state = level.getBlockState(newPos);
-                if (state.is(ModBlocks.REDSTONE_LAYER)) {
-                    if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.REDSTONE)
-                        level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTAL_REDSTONE), Block.UPDATE_ALL);
-                    if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.ELECTRIC)
-                        level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTALLIZED_ELECTRIC), Block.UPDATE_ALL);
-                }
-            }
+        for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-2, 0, -2), pos.offset(2, 0, 2))) {
+            BlockState state = level.getBlockState(cursor);
+            if (state.is(ModBlocks.REDSTONE_LAYER)) level.setBlock(cursor, state.setValue(RedstoneLayerBlock.CRYSTALLIZED, true), 2);
         }
     }
 }

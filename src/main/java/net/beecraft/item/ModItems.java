@@ -512,8 +512,17 @@ public class ModItems {
     public static final Item EVENTS_JELLY = registerItem("events_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Use in the event bee slot, which contains a variety of special bees.")));
     public static final Item EVOLVED_JELLY = registerItem("evolved_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Can only be used in the first three bee slots!",
+            List.of("§7Can only be used in the first three hive slots!",
                     "§7Hatches into very proficient bees, who take heavy pride in their work.")));
+    public static final Item MUTATED_JELLY = registerItem("mutated_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Can only be used in the first six hive slots!",
+                    "§7Hatches into odd, but powerful bees that never miss a day of work.")));
+    public static final Item TRANSMOGRIFIED_JELLY = registerItem("transmogrified_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Can only be used in the first nine hive slots!",
+                    "§7Hatches into some freaks, but damn are they good at what they do.")));
+    public static final Item PHANTASMAGORIC_JELLY = registerItem("phantasmagoric_jelly", properties -> new DescriptionItem(properties,
+            List.of("§7Can only be used in the first twelve hive slots!",
+                    "§7Hatches into something uncomprehensible, these bees are probably four dimensional.")));
 
     public static final Item MARIO_TOKEN = registerItem("mario_token", properties -> new DescriptionItem(properties,
             List.of("§7Use at the vending machine next to mario to exchange",
@@ -2097,11 +2106,6 @@ public class ModItems {
                     "§7Spawns boost and speed tokens, at higher rates",
                     "§7than any other bee. Collects relatively fast.")));
 
-    public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§aE§bV§aO§bL§aV§bE§aD",
-                    "§7Spawn sculk tokens, which covers nearby slime",
-                    "§7with sculk. When slime with sculk is collected, the",
-                    "§7honey dropped is tripled.")));
     public static final Item BOTE_BLOOST_BEE_ICON = registerItem("bote_bloost_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",
                     "§7Can spawn two different tokens, boost",
@@ -2135,6 +2139,57 @@ public class ModItems {
                     "§7of the slime WHEN you compacted it, not when you mined ",
                     "§7the sludge. (E.g.: having Oozed V when you absorb is more",
                     "§7important rather than when you break the sludge."
+            )));
+
+    public static final Item DETONATOR_BEE_ICON = registerItem("detonator_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dM§cU§dT§cA§dT§cE§dD"
+
+            )));
+    public static final Item IONIZED_BEE_ICON = registerItem("ionized_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dM§cU§dT§cA§dT§cE§dD"
+
+            )));
+    public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dM§cU§dT§cA§dT§cE§dD"
+
+            )));
+    public static final Item UNIFORM_BEE_ICON = registerItem("uniform_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§dM§cU§dT§cA§dT§cE§dD"
+
+            )));
+
+    public static final Item SPLITBLAST_BEE_ICON = registerItem("splitblast_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
+
+            )));
+    public static final Item ELECTROMETEOR_BEE_ICON = registerItem("electrometeor_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
+
+            )));
+    public static final Item MAGMATIC_BEE_ICON = registerItem("magmatic_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
+
+            )));
+    public static final Item CUBIC_BEE_ICON = registerItem("cubic_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
+
+            )));
+
+    public static final Item MAGNITUDE_BEE_ICON = registerItem("magnitude_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
+
+            )));
+    public static final Item PLASMAFUSE_BEE_ICON = registerItem("plasmafuse_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
+
+            )));
+    public static final Item CRYOSTASIS_BEE_ICON = registerItem("cryostasis_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
+
+            )));
+    public static final Item ABSTRACT_BEE_ICON = registerItem("abstract_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
+
             )));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,

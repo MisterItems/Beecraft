@@ -99,6 +99,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.BLASPHEMOUS_JELLY, "Blasphemous Jelly");
         builder.add(ModItems.EVENTS_JELLY, "Events Jelly");
         builder.add(ModItems.EVOLVED_JELLY, "Evolved Jelly");
+        builder.add(ModItems.MUTATED_JELLY, "Mutated Jelly");
+        builder.add(ModItems.TRANSMOGRIFIED_JELLY, "Transmogrified Jelly");
+        builder.add(ModItems.PHANTASMAGORIC_JELLY, "Phantasmagoric Jelly");
 
         builder.add(ModItems.MARIO_TOKEN, "Mario Token");
 
@@ -263,11 +266,17 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CLOCKWORK_BEE_ICON, "Clockwork Bee");
         builder.add(ModItems.MICROWAVED_BEE_ICON, "Microwaved Bee");
 
-        builder.add(ModItems.SCULK_BEE_ICON, "Sculk Bee");
         builder.add(ModItems.BOTE_BLOOST_BEE_ICON, "Bote Bloost Bee");
         builder.add(ModItems.POWER_ROD_BEE_ICON, "Power Rod Bee");
         builder.add(ModItems.QUASAR_BEE_ICON, "Quasar Bee");
         builder.add(ModItems.SLUDGE_BEE_ICON, "Sludge Bee");
+
+        builder.add(ModItems.DETONATOR_BEE_ICON, "Detonator Bee");
+        builder.add(ModItems.IONIZED_BEE_ICON, "Ionized Bee");
+        builder.add(ModItems.SCULK_BEE_ICON, "Sculk Bee");
+        builder.add(ModItems.UNIFORM_BEE_ICON, "Uniform Bee");
+
+        builder.add(ModItems.SPLITBLAST_BEE_ICON, "Splitblast Bee");
 
         builder.add(ModItems.OAK_APPLE, "Oak Apple");
         builder.add(ModItems.APRICOT, "Apricot");
@@ -363,6 +372,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.OVERCLOCKED.value(), "Overclocked");
         builder.add(ModMobEffects.EXPLOSIVE.value(), "Explosive");
         builder.add(ModMobEffects.GUNPOWDERFUL.value(), "Gunpowderful");
+        builder.add(ModMobEffects.COMBUSTIBLE.value(), "Combustible");
+        builder.add(ModMobEffects.SCULK.value(), "Sculk");
         builder.add(ModMobEffects.CRIT_CHANCE.value(), "Crit Chance");
         builder.add(ModMobEffects.BOMB_CHAIN.value(), "Bomb Chain");
         builder.add(ModMobEffects.OPTIMISATION.value(), "Optimisation");
@@ -389,6 +400,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
         builder.add(ModMobEffects.TRUE_MIX.value(), "True Mix");
         builder.add(ModMobEffects.SALSA.value(), "Salsa");
+        builder.add(ModMobEffects.UNIFORM.value(), "Uniform");
         builder.add(ModMobEffects.RIFT_PHASING.value(), "Rift Phasing");
 
         builder.add(ModMobEffects.REALLY_DRANK_IT.value(), "You Really Drank It");
@@ -459,6 +471,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModAttributes.PURPLE_POLLEN, "Purple Pollen");
         builder.add(ModAttributes.BLUE_POLLEN, "Blue Pollen");
         builder.add(ModAttributes.RED_POLLEN, "Red Pollen");
+        builder.add(ModAttributes.ORANGE_POLLEN, "Orange Pollen");
 
         builder.add(ModAttributes.INSTANT_CONVERT_CHANCE, "Instant Conversion Chance");
         builder.add(ModAttributes.HONEY_FROM_SLIME, "Honey From Slime");

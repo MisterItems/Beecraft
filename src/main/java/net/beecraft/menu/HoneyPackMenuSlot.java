@@ -86,6 +86,24 @@ public class HoneyPackMenuSlot extends Slot {
                     stack = type.get().icon.get();
                     bees.setItem(beeSlot, stack);
                 }
+            } else if (stack.is(ModItems.MUTATED_JELLY)) {
+                type = BeeType.mutatedJellyRNG.getRandom(menu.player.level().random);
+                if (type.isPresent()) {
+                    stack = type.get().icon.get();
+                    bees.setItem(beeSlot, stack);
+                }
+            } else if (stack.is(ModItems.TRANSMOGRIFIED_JELLY)) {
+                type = BeeType.transmogrifiedJellyRNG.getRandom(menu.player.level().random);
+                if (type.isPresent()) {
+                    stack = type.get().icon.get();
+                    bees.setItem(beeSlot, stack);
+                }
+            } else if (stack.is(ModItems.PHANTASMAGORIC_JELLY)) {
+                type = BeeType.abstractJellyRNG.getRandom(menu.player.level().random);
+                if (type.isPresent()) {
+                    stack = type.get().icon.get();
+                    bees.setItem(beeSlot, stack);
+                }
             }
             ((ModPlayer) menu.player).beecraft$setBees(bees);
             ((ModPlayer) menu.player).beecraft$respawnBees();
