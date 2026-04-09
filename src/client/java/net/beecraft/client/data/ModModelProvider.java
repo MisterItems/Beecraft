@@ -99,6 +99,9 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.BLASPHEMOUS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVENTS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVOLVED_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.MUTATED_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TRANSMOGRIFIED_JELLY, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PHANTASMAGORIC_JELLY, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MARIO_TOKEN, ModelTemplates.FLAT_ITEM);
 
@@ -263,11 +266,17 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.CLOCKWORK_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MICROWAVED_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
-        generator.generateFlatItem(ModItems.SCULK_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BOTE_BLOOST_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.POWER_ROD_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.QUASAR_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLUDGE_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.DETONATOR_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.IONIZED_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.SCULK_BEE_ICON, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.UNIFORM_BEE_ICON, ModelTemplates.FLAT_ITEM);
+
+        generator.generateFlatItem(ModItems.SPLITBLAST_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.APRICOT, ModelTemplates.FLAT_ITEM);
@@ -599,10 +608,11 @@ public class ModModelProvider extends FabricModelProvider {
 
     private void createRedstoneLayer(BlockModelGenerators generator) {
         generator.blockStateOutput.accept(
-                MultiVariantGenerator.dispatch(ModBlocks.REDSTONE_LAYER).with(PropertyDispatch.initial(RedstoneLayerBlock.TYPE)
-                        .generate((type) -> {
-                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName()));
-                            Identifier resourceLocation = ModModelTemplates.REDSTONE_LAYER.createWithSuffix(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName(), textureMapping, generator.modelOutput);
+                MultiVariantGenerator.dispatch(ModBlocks.REDSTONE_LAYER).with(PropertyDispatch.initial(RedstoneLayerBlock.TYPE, RedstoneLayerBlock.CRYSTALLIZED)
+                        .generate((type, crystallized) -> {
+                            String suffix = "_" + type.getSerializedName() + (crystallized ? "_crystallized" : "");
+                            TextureMapping textureMapping = TextureMapping.cube(TextureMapping.getBlockTexture(ModBlocks.REDSTONE_LAYER, suffix));
+                            Identifier resourceLocation = ModModelTemplates.REDSTONE_LAYER.createWithSuffix(ModBlocks.REDSTONE_LAYER, suffix, textureMapping, generator.modelOutput);
                             return BlockModelGenerators.plainVariant(resourceLocation);
                         })
                 ));
@@ -613,10 +623,19 @@ public class ModModelProvider extends FabricModelProvider {
         ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(ModBlocks.REDSTONE_LAYER, "_" + RedstoneType.REDSTONE.getSerializedName()));
         List<SelectItemModel.SwitchCase<String>> typeSwitch = new ArrayList<>();
         for (RedstoneType type : RedstoneLayerBlock.TYPE.getPossibleValues()) {
-            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
-                    ModelLocationUtils.getModelLocation(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName())
+            List<SelectItemModel.SwitchCase<String>> crystallizedSwitch = new ArrayList<>();
+            for (boolean crystallized : RedstoneLayerBlock.CRYSTALLIZED.getPossibleValues()) {
+                ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(
+                        ModelLocationUtils.getModelLocation(ModBlocks.REDSTONE_LAYER, "_" + type.getSerializedName() + (crystallized ? "_crystallized" : ""))
+                );
+                crystallizedSwitch.add(new SelectItemModel.SwitchCase<>(List.of(RedstoneLayerBlock.CRYSTALLIZED.getName(crystallized)), unbaked));
+            }
+            typeSwitch.add(
+                    new SelectItemModel.SwitchCase<>(
+                            List.of(RedstoneLayerBlock.TYPE.getName(type)),
+                            ItemModelUtils.select(new ItemBlockState(RedstoneLayerBlock.CRYSTALLIZED.getName()), defaultModel, crystallizedSwitch)
+                    )
             );
-            typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(RedstoneLayerBlock.TYPE.getName(type)), unbaked));
         }
         generator.itemModelOutput.accept(ModItems.REDSTONE_LAYER, ItemModelUtils.select(new ItemBlockState(RedstoneLayerBlock.TYPE.getName()), defaultModel, typeSwitch));
     }

@@ -3,6 +3,7 @@ package net.beecraft.particle;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.Beecraft;
 import net.beecraft.particle.type.BoomParticleOptions;
+import net.beecraft.particle.type.RepeaterParticleOptions;
 import net.beecraft.particle.type.SlimeSuckParticleOptions;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.minecraft.core.Registry;
@@ -18,13 +19,17 @@ import java.util.function.Function;
 public class ModParticles {
     public static final SimpleParticleType REDSTONE = register("redstone", FabricParticleTypes.simple());
     public static final SimpleParticleType ELECTRIC = register("electric", FabricParticleTypes.simple());
+    public static final SimpleParticleType PLASMA = register("plasma", FabricParticleTypes.simple());
+    public static final SimpleParticleType SPARK = register("spark", FabricParticleTypes.simple());
     public static final SimpleParticleType BOMB = register("bomb", FabricParticleTypes.simple());
     public static final SimpleParticleType RADIOACTIVE = register("radioactive", FabricParticleTypes.simple());
     public static final SimpleParticleType SLIME = register("slime", FabricParticleTypes.simple());
     public static final SimpleParticleType EXCLAMATION = register("exclamation", FabricParticleTypes.simple());
     public static final SimpleParticleType QUASAR = register("quasar", FabricParticleTypes.simple());
-    public static final SimpleParticleType REPEATER = register("repeater", FabricParticleTypes.simple());
-    public static final SimpleParticleType ELECTRIC_REPEATER = register("electric_repeater", FabricParticleTypes.simple());
+    public static final ParticleType<RepeaterParticleOptions> REPEATER = register("repeater", false,
+            particleType -> RepeaterParticleOptions.CODEC,
+            particleType -> RepeaterParticleOptions.STREAM_CODEC
+    );
     public static final SimpleParticleType RING = register("ring", FabricParticleTypes.simple());
     public static final ParticleType<BoomParticleOptions> BOOM = register("boom", false,
             particleType -> BoomParticleOptions.CODEC,

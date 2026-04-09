@@ -208,6 +208,12 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.PRISMATIC_WAX_LEGGINGS)
                 .add(ModItems.PRISMATIC_WAX_BOOTS)
         ;
+        valueLookupBuilder(ModItemTags.CELESTIAL_ARMOR)
+                .add(ModItems.CELESTIAL_NECTARITE_HELMET)
+                .add(ModItems.CELESTIAL_NECTARITE_CHESTPLATE)
+                .add(ModItems.CELESTIAL_NECTARITE_LEGGINGS)
+                .add(ModItems.CELESTIAL_NECTARITE_BOOTS)
+        ;
 
         valueLookupBuilder(ModItemTags.COLLECTOR_ITEM)
                 .add(ModItems.SCOOPER)

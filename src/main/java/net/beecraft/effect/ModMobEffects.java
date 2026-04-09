@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.effect.custom.BombChainEffect;
 import net.beecraft.effect.custom.HyphaeJamMobEffect;
+import net.beecraft.effect.custom.UniformMobEffect;
 import net.beecraft.mixingainsboro.ModMobEffect;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
@@ -36,6 +37,10 @@ public class ModMobEffects {
     public static final Holder<MobEffect> EXPLOSIVE = register("explosive", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> GUNPOWDERFUL = register("gunpowderful", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+
+    public static final Holder<MobEffect> COMBUSTIBLE = register("combustible", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
+   
+    public static final Holder<MobEffect> SCULK = register("sculk", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> CRIT_CHANCE = register("crit", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
@@ -129,6 +134,8 @@ public class ModMobEffects {
     public static final Holder<MobEffect> SALSA = register("salsa", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.salsa_red_pollen"), 3.5, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.salsa_overall_pollen"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    public static final Holder<MobEffect> UNIFORM = register("uniform", new UniformMobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
     public static final Holder<MobEffect> RIFT_PHASING = register("rift_phasing",
             new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)

@@ -106,7 +106,7 @@ public class TokenBlock extends BaseEntityBlock {
                 serverPlayer.connection.send(sound);
             }
         }
-        if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR)
+        if (tokenType == TokenType.REDSTONE || tokenType == TokenType.ELECTRIC || tokenType == TokenType.REPEATER || tokenType == TokenType.COMPARATOR || tokenType == TokenType.IONIZER)
             for (int r = 0; r < redstoneTokenBonus; r++) {
                 ClientboundSoundPacket overclockedSoundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ARROW_SHOOT), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.75F, 1, level.random.nextLong());
                 serverPlayer.connection.send(overclockedSoundPacket);

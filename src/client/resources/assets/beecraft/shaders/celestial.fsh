@@ -1,29 +1,20 @@
 #version 330
 
-//#moj_import <minecraft:dynamictransforms.glsl>
-layout (std140) uniform DynamicTransforms {
-    mat4 ModelViewMat;
-    vec4 ColorModulator;
-    vec3 ModelOffset;
-    mat4 TextureMat;
-};
+#moj_import <minecraft:fog.glsl>
+#moj_import <minecraft:dynamictransforms.glsl>
+#moj_import <minecraft:globals.glsl>
 
-//#moj_import <minecraft:globals.glsl>
-layout (std140) uniform Globals {
-    ivec3 CameraBlockPos;
-    vec3 CameraOffset;
-    vec2 ScreenSize;
-    float GlintAlpha;
-    float GameTime;
-    int MenuBlurRadius;
-    int UseRgss;
-};
+in float sphericalVertexDistance;
+in float cylindricalVertexDistance;
 
-const float TEXTURE_SCALE = 0.125;
+in vec4 vertexPerFaceColorBack;
+in vec4 vertexPerFaceColorFront;
+
+in vec4 lightMapColor;
+in vec4 overlayColor;
 
 uniform sampler2D Sampler0;
 uniform sampler2D Sampler1;
-uniform sampler2D Sampler2;
 
 in vec2 texCoord0;
 in vec3 objPos;
@@ -31,22 +22,37 @@ in vec3 normal;
 
 out vec4 fragColor;
 
+const float TEXTURE_SCALE = 0.25;
+
+const int LAYER_COUNT = 8;
+const float LAYER_DEPTH_STEP = 0.1;
+
+const vec3[] COLORS = vec3[](
+vec3(0.895, 0.543, 0.920),
+vec3(0.543, 0.782, 0.920),
+vec3(0.819, 0.543, 0.920),
+vec3(0.543, 0.574, 0.920),
+vec3(0.920, 0.543, 0.769),
+vec3(0.599, 0.543, 0.920),
+vec3(0.543, 0.920, 0.876),
+vec3(0.725, 0.543, 0.920),
+vec3(0.562, 0.543, 0.920)
+);
+
 vec2 parallax(float depth) {
-    vec3 N = normal;
+    vec3 N = normalize(normal);
 
     vec3 dp1 = dFdx(objPos);
     vec3 dp2 = dFdy(objPos);
-    vec2 duv1 = dFdx(texCoord0 * TEXTURE_SCALE);
-    vec2 duv2 = dFdy(texCoord0 * TEXTURE_SCALE);
+    vec2 duv1 = dFdx(texCoord0);
+    vec2 duv2 = dFdy(texCoord0);
 
-    vec3 T = normalize(dp1 * duv2.y - dp2 * duv1.y);
-    T = normalize(T - N * dot(N, T));
-    vec3 B = normalize(cross(N, T));
+    float det = duv1.x * duv2.y - duv1.y * duv2.x;
 
-    vec3 cameraPos = vec3(CameraBlockPos) + CameraOffset;
-    vec3 scenePos = objPos + cameraPos;
+    vec3 T = normalize((dp1 * duv2.y - dp2 * duv1.y) / det);
+    vec3 B = normalize((-dp1 * duv2.x + dp2 * duv1.x) / det);
 
-    vec3 I = normalize(cameraPos - scenePos);
+    vec3 I = normalize(-objPos);
 
     vec3 Its = vec3(
     dot(I, T),
@@ -54,19 +60,12 @@ vec2 parallax(float depth) {
     dot(I, N)
     );
 
-    float z = max(Its.z, 0.01);
-
-    vec2 baseUV = texCoord0 * TEXTURE_SCALE;
+    float z = max(Its.z, 0.1);
 
     vec2 offset = -(Its.xy / z) * depth;
 
-    vec2 finalUV = baseUV + offset;
-
-    return finalUV;
+    return texCoord0 + offset;
 }
-
-const int LAYER_COUNT = 8;
-const float LAYER_DEPTH_STEP = 0.1;
 
 vec3 p3(float p) {
     vec3 p3 = fract(vec3(p) * vec3(0.1031, 0.1030, 0.0973));
@@ -85,18 +84,19 @@ vec3 hash31(float p) {
 }
 
 void main() {
-    vec4 color = texture(Sampler2, texCoord0);
+    vec4 color = texture(Sampler1, texCoord0);
+    if (color.a < 0.1) discard;
     if (color.r >= 1.0 && color.g >= 1.0 && color.b <= 0.0 && color.a >= 1.0) {
-        color = texture(Sampler0, parallax((LAYER_COUNT + 1) * LAYER_DEPTH_STEP)) * 0.0625;
+        color = texture(Sampler0, parallax((LAYER_COUNT + 1) * LAYER_DEPTH_STEP) * TEXTURE_SCALE) * 0.0625;
         for (int i = 1; i <= LAYER_COUNT; i++) {
             float layerIndex = float(i);
             vec2 randomOffset = (hash21(layerIndex) - 0.5) * 2.0;
-            vec2 uv = parallax(layerIndex * LAYER_DEPTH_STEP) + randomOffset;
-            color += texture(Sampler1, uv) * vec4(0.25, 0.25, 0.25, 1.0);
+            vec2 uv = parallax(layerIndex * layerIndex * LAYER_DEPTH_STEP) * TEXTURE_SCALE + randomOffset;
+            uv += normalize(randomOffset) * (GameTime * 0.5 / (layerIndex * LAYER_DEPTH_STEP));
+            color += texture(Sampler0, uv) * vec4(COLORS[i] / (layerIndex * 0.5 + 1), 1.0);
         }
+    } else {
+        color *= (gl_FrontFacing ? vertexPerFaceColorFront : vertexPerFaceColorBack) * ColorModulator;
     }
-    if (color.a < 0.1) {
-        discard;
-    }
-    fragColor = color * ColorModulator;
+    fragColor = apply_fog(color, sphericalVertexDistance, cylindricalVertexDistance, FogEnvironmentalStart, FogEnvironmentalEnd, FogRenderDistanceStart, FogRenderDistanceEnd, FogColor);
 }

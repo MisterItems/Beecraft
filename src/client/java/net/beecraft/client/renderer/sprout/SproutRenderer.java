@@ -69,47 +69,6 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
             renderNameTag(renderState, new Vec3(healthPos.x, scale * 0.75F, healthPos.z), Component.literal("Health: §c" + renderState.health), poseStack, nodeCollector, camera, 1.0F);
         }
 
-//        if (needsRebuild) buildBuffer(renderState, poseStack);
-//        TextureManager textureManager = Minecraft.getInstance().getTextureManager();
-//        AbstractTexture abstractTexture = textureManager.getTexture(BORDER);
-//        RenderPipeline renderPipeline = ModRenderPipelines.SPROUT_BORDER;
-//        RenderTarget mainTarget = Minecraft.getInstance().getMainRenderTarget();
-//        RenderTarget weatherTarget = Minecraft.getInstance().levelRenderer.getWeatherTarget();
-//        GpuTextureView gpuTextureView;
-//        GpuTextureView gpuTextureView2;
-//        if (weatherTarget != null) {
-//            gpuTextureView = weatherTarget.getColorTextureView();
-//            gpuTextureView2 = weatherTarget.getDepthTextureView();
-//        } else {
-//            gpuTextureView = mainTarget.getColorTextureView();
-//            gpuTextureView2 = mainTarget.getDepthTextureView();
-//        }
-//
-//        GpuBuffer gpuBuffer = indices.getBuffer(6);
-//        Vec3 cameraPos = camera.pos;
-//        GpuBufferSlice gpuBufferSlice = RenderSystem.getDynamicUniforms()
-//                .writeTransform(
-//                        RenderSystem.getModelViewMatrix(),
-//                        new Vector4f(1.0F),
-//                        new Vector3f((float) (renderState.x - cameraPos.x), (float) (renderState.y - cameraPos.y), (float) (renderState.z - cameraPos.z)),
-//                        new Matrix4f()
-//                );
-//
-//        try (RenderPass renderPass = RenderSystem.getDevice()
-//                .createCommandEncoder()
-//                .createRenderPass(() -> "Sprout border", gpuTextureView, OptionalInt.empty(), gpuTextureView2, OptionalDouble.empty())) {
-//            renderPass.setPipeline(renderPipeline);
-//            RenderSystem.bindDefaultUniforms(renderPass);
-//            renderPass.setUniform("DynamicTransforms", gpuBufferSlice);
-//            renderPass.setIndexBuffer(gpuBuffer, this.indices.type());
-//            renderPass.bindTexture("Sampler0", abstractTexture.getTextureView(), abstractTexture.getSampler());
-//            renderPass.setVertexBuffer(0, sproutBorderBuffer);
-//            ArrayList<RenderPass.Draw<SproutRenderer<T>>> arrayList = new ArrayList<>();
-//
-//            arrayList.add(new RenderPass.Draw<>(0, sproutBorderBuffer, gpuBuffer, this.indices.type(), 6 * 4, 6));
-//
-//            renderPass.drawMultipleIndexed(arrayList, null, null, Collections.emptyList(), this);
-//        }
         poseStack.translate(-0.5F, 0.0F, -0.5F);
         nodeCollector.submitCustomGeometry(poseStack, ModRenderTypes.SPROUT_BORDER.apply(BORDER), (pose, vertexConsumer) -> {
             float minX = (float) (BOUNDS.minX);
@@ -128,6 +87,61 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
             quad(vertexConsumer, pose, maxX, maxY2, minZ, maxX, maxY2, maxZ, maxX, minY, maxZ, maxX, minY, minZ, 1, 0, 0);
             quad(vertexConsumer, pose, minX, maxY2, minZ, minX, maxY2, maxZ, minX, minY, maxZ, minX, minY, minZ, -1, 0, 0);
         });
+
+//        poseStack.pushPose();
+//        poseStack.translate(0, 10, 0);
+//        poseStack.mulPose(new Matrix4f()
+//                .rotateX(renderState.ageInTicks * 0.01F)
+//                .rotateY(renderState.ageInTicks * 0.01F)
+//                .rotateZ(renderState.ageInTicks * 0.01F)
+//        );
+//        nodeCollector.submitCustomGeometry(poseStack, ModRenderTypes.CELESTIAL.apply(CELESTIAL, CELESTIAL_MASK), (pose, vertexConsumer) -> {
+//            quad(vertexConsumer, pose,
+//                    2, -2, -2,
+//                    2, -2, 2,
+//                    2, 2, 2,
+//                    2, 2, -2,
+//                    1, 0, 0
+//            );
+//            quad(vertexConsumer, pose,
+//                    -2, 2, -2,
+//                    -2, 2, 2,
+//                    -2, -2, 2,
+//                    -2, -2, -2,
+//                    -1, 0, 0
+//            );
+//
+//            quad(vertexConsumer, pose,
+//                    -2, 2, -2,
+//                    -2, 2, 2,
+//                    2, 2, 2,
+//                    2, 2, -2,
+//                    0, 1, 0
+//            );
+//            quad(vertexConsumer, pose,
+//                    2, -2, -2,
+//                    2, -2, 2,
+//                    -2, -2, 2,
+//                    -2, -2, -2,
+//                    0, -1, 0
+//            );
+//
+//            quad(vertexConsumer, pose,
+//                    -2, -2, 2,
+//                    -2, 2, 2,
+//                    2, 2, 2,
+//                    2, -2, 2,
+//                    0, 0, 1
+//            );
+//            quad(vertexConsumer, pose,
+//                    2, -2, -2,
+//                    2, 2, -2,
+//                    -2, 2, -2,
+//                    -2, -2, -2,
+//                    0, 0, -1
+//            );
+//        });
+//        poseStack.popPose();
     }
 
 //    private final GpuBuffer sproutBorderBuffer = RenderSystem.getDevice()

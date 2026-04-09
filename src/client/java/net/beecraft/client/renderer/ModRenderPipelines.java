@@ -55,15 +55,14 @@ public class ModRenderPipelines {
     );
 
     public static final RenderPipeline CELESTIAL = RenderPipelines.register(
-            RenderPipeline.builder(RenderPipelines.MATRICES_FOG_LIGHT_DIR_SNIPPET)
+            RenderPipeline.builder(RenderPipelines.ENTITY_SNIPPET)
                     .withLocation(Beecraft.id("pipeline/celestial"))
                     .withVertexShader(Beecraft.id("celestial"))
                     .withFragmentShader(Beecraft.id("celestial"))
                     .withSampler("Sampler0")
                     .withSampler("Sampler1")
-                    .withSampler("Sampler2")
                     .withCull(false)
-                    .withVertexFormat(POSITION_NORMAL, VertexFormat.Mode.QUADS)
+//                    .withVertexFormat(POSITION_NORMAL, VertexFormat.Mode.QUADS)
                     .build()
     );
 

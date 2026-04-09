@@ -118,7 +118,7 @@ public class SteelcasementAbility extends BeecraftAbility {
                 for (Direction direction : Direction.Plane.HORIZONTAL) {
                     BlockPos relPos = cursor.relative(direction);
                     BlockState relState = level.getBlockState(relPos);
-                    if (relState.getBlock() instanceof PollenBlock && relState.getValue(PollenBlock.MODIFIER) == PollenModifier.ENCASED) {
+                    if (relState.getBlock() instanceof PollenBlock && relState.getValue(PollenBlock.MODIFIER) != PollenModifier.NONE) {
                         level.setBlock(relPos, relState.setValue(PollenBlock.MODIFIER, PollenModifier.NONE), 2);
                         level.sendParticles(particle, false, false, relPos.getX() + 0.5, relPos.getY() + 1.0, relPos.getZ() + 0.5, 5, 0.25, 0.25, 0.25, 1.0);
                         flood.addFirst(relPos);

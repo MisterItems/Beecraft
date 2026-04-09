@@ -159,17 +159,10 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                     player.addEffect(new MobEffectInstance(ModMobEffects.OVERCLOCKED, 300, 0, false, false, true));
 
                     BlockPos pos = p.blockPosition().above(3);
-                    for (int x = -3; x <= 3; x++) {
-                        for (int z = -3; z <= 3; z++) {
-                            BlockPos newPos = pos.mutable().setX(pos.getX() + x).setZ(pos.getZ() + z);
-                            BlockState state = level.getBlockState(newPos);
-                            if (state.is(ModBlocks.REDSTONE_LAYER)) {
-                                if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.REDSTONE)
-                                    level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTAL_REDSTONE), Block.UPDATE_ALL);
-                                if (state.getValue(RedstoneLayerBlock.TYPE) == RedstoneType.ELECTRIC)
-                                    level.setBlock(newPos, ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.CRYSTALLIZED_ELECTRIC), Block.UPDATE_ALL);
-                            }
-                        }
+
+                    for (BlockPos cursor : BlockPos.betweenClosed(pos.offset(-3, 0, -3), pos.offset(3, 0, 3))) {
+                        BlockState state = level.getBlockState(cursor);
+                        if (state.is(ModBlocks.REDSTONE_LAYER)) level.setBlock(cursor, state.setValue(RedstoneLayerBlock.CRYSTALLIZED, true), 2);
                     }
 
                     if (player instanceof ServerPlayer serverPlayer) {

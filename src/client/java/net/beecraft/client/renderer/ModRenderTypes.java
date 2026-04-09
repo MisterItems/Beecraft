@@ -1,5 +1,6 @@
 package net.beecraft.client.renderer;
 
+import net.minecraft.client.renderer.rendertype.LayeringTransform;
 import net.minecraft.client.renderer.rendertype.RenderSetup;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.resources.Identifier;
@@ -9,6 +10,7 @@ import org.apache.commons.lang3.tuple.Triple;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class ModRenderTypes {
@@ -42,13 +44,16 @@ public class ModRenderTypes {
                 return RenderType.create("beecraft:sprout_border", renderSetup);
             }
     );
-    public static final TriFunction<Identifier, Identifier, Identifier, RenderType> CELESTIAL = memoize(
-            (tex0, tex1, tex2) -> {
+    public static final BiFunction<Identifier, Identifier, RenderType> CELESTIAL = Util.memoize(
+            (tex0, tex1) -> {
                 RenderSetup renderSetup = RenderSetup.builder(ModRenderPipelines.CELESTIAL)
                         .withTexture("Sampler0", tex0)
                         .withTexture("Sampler1", tex1)
-                        .withTexture("Sampler2", tex2)
-                        .sortOnUpload()
+                        .useLightmap()
+                        .useOverlay()
+                        .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
+                        .affectsCrumbling()
+//                        .sortOnUpload()
                         .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                         .createRenderSetup();
                 return RenderType.create("beecraft:celestial", renderSetup);

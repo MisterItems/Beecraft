@@ -77,14 +77,15 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.BEECRAFTING, BeecraftingScreen::new);
         MenuScreens.register(ModMenuType.BEECRAFTING_RECIPE_BOOK, BeecraftingRecipeBookScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
-        ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, ElectricParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, RedstoneParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.PLASMA, RedstoneParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.SPARK, SparkParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.RADIOACTIVE, RadioactiveParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME, SlimeParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.EXCLAMATION, ExclamationParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.QUASAR, new QuasarParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.REPEATER, new RepeaterParticle.Provider());
-        ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC_REPEATER, new ElectricRepeaterParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOOM, new BoomParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.RING, new RingParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.PISTON, new PistonParticle.Provider());

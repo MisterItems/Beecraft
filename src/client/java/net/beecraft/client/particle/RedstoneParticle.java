@@ -24,7 +24,7 @@ public class RedstoneParticle extends SingleQuadParticle {
     }
 
     @Override
-    public Layer getLayer() {
+    protected Layer getLayer() {
         return Layer.OPAQUE;
     }
 
