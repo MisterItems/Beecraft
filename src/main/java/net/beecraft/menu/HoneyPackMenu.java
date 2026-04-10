@@ -19,11 +19,10 @@ public class HoneyPackMenu extends AbstractContainerMenu {
             return false;
         return switch (i) {
             case 0, 1, 2 ->
-                    itemStack.is(ModItems.ROYAL_JELLY) || itemStack.is(ModItems.MAJESTIC_JELLY) || itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.EVOLVED_JELLY) || itemStack.is(ModItems.MUTATED_JELLY) || itemStack.is(ModItems.TRANSMOGRIFIED_JELLY) || itemStack.is(ModItems.PHANTASMAGORIC_JELLY);
-            case 3, 4, 5 ->
-                    itemStack.is(ModItems.MAJESTIC_JELLY) || itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.MUTATED_JELLY) || itemStack.is(ModItems.TRANSMOGRIFIED_JELLY) || itemStack.is(ModItems.PHANTASMAGORIC_JELLY);
-            case 6, 7, 8 -> itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.TRANSMOGRIFIED_JELLY) || itemStack.is(ModItems.PHANTASMAGORIC_JELLY);
-            case 9, 10, 11 -> itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.PHANTASMAGORIC_JELLY);
+                    itemStack.is(ModItems.ROYAL_JELLY) || itemStack.is(ModItems.MAJESTIC_JELLY) || itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.EVOLVED_JELLY) || itemStack.is(ModItems.MUTATED_JELLY);
+            case 3, 4, 5 -> itemStack.is(ModItems.MAJESTIC_JELLY) || itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY) || itemStack.is(ModItems.MUTATED_JELLY);
+            case 6, 7, 8 -> itemStack.is(ModItems.SACRILEGIOUS_JELLY) || itemStack.is(ModItems.BLASPHEMOUS_JELLY);
+            case 9, 10, 11 -> itemStack.is(ModItems.BLASPHEMOUS_JELLY);
             default -> itemStack.is(ModItems.EVENTS_JELLY);
         };
     }

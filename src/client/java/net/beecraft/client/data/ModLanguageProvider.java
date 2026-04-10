@@ -33,6 +33,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModEntities.BEE, "Bee");
         builder.add(ModEntities.SPROUT, "Sprout");
         builder.add(ModEntities.MOLE, "Mole");
+        builder.add(ModEntities.CELESTIAL_RIFT, "Celestial Rift");
 
         builder.add(ModCreativeModeTabs.BEECRAFT_KEY, "Beecraft");
         builder.add(ModCreativeModeTabs.BEECRAFT_RUNES_KEY, "Beecraft Runes");
@@ -100,8 +101,6 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.EVENTS_JELLY, "Events Jelly");
         builder.add(ModItems.EVOLVED_JELLY, "Evolved Jelly");
         builder.add(ModItems.MUTATED_JELLY, "Mutated Jelly");
-        builder.add(ModItems.TRANSMOGRIFIED_JELLY, "Transmogrified Jelly");
-        builder.add(ModItems.PHANTASMAGORIC_JELLY, "Phantasmagoric Jelly");
 
         builder.add(ModItems.MARIO_TOKEN, "Mario Token");
 
@@ -275,8 +274,6 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.IONIZED_BEE_ICON, "Ionized Bee");
         builder.add(ModItems.SCULK_BEE_ICON, "Sculk Bee");
         builder.add(ModItems.UNIFORM_BEE_ICON, "Uniform Bee");
-
-        builder.add(ModItems.SPLITBLAST_BEE_ICON, "Splitblast Bee");
 
         builder.add(ModItems.OAK_APPLE, "Oak Apple");
         builder.add(ModItems.APRICOT, "Apricot");

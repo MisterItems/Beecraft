@@ -10,7 +10,9 @@ import net.beecraft.ability.BeecraftAbility;
 import net.beecraft.ability.BeecraftAbilityType;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
+import net.beecraft.block.PollenModifier;
 import net.beecraft.block.TokenType;
+import net.beecraft.block.custom.PollenBlock;
 import net.beecraft.command.TradeCommand;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.entity.BeeType;
@@ -28,9 +30,11 @@ import net.beecraft.mixingainsboro.ModItemStack;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.mixingainsboro.ModServerLevel;
 import net.beecraft.networking.payload.SetParaphernaliaPayload;
+import net.beecraft.tag.ModBlockTags;
 import net.beecraft.util.ModCodecs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
@@ -129,6 +133,11 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     private int coagulatedCounter = 0;
     @Unique
     private int pollenRemainder = 0;
+    @Unique
+    private float distanceWalkedInPollen = 0;
+    @Unique
+    @Nullable
+    private Vec3 oWalkPos = null;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -375,6 +384,34 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     }
                 }
             }
+
+            if (tickCount % 5 == 0) {
+                BlockPos firstPollen = TokenType.findFirst(level, blockPosition(), 2, Direction.DOWN, ModBlockTags.POLLEN_BLOCK);
+                if (firstPollen != null) {
+                    Vec3 position = position();
+                    if (oWalkPos != null) distanceWalkedInPollen += (float) position.distanceTo(oWalkPos);
+                    oWalkPos = position;
+                }
+            }
+
+            if (distanceWalkedInPollen >= 200.0F) {
+                distanceWalkedInPollen = 0.0F;
+                ItemStack belt = beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+                if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT) || belt.is(ModItems.VOLTAIC_ELECTRIBELT) || belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {
+                    ArrayList<BlockPos> possibilities = new ArrayList<>(125);
+                    BlockPos blockPos = blockPosition();
+                    for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-3, -2, -3), blockPos.offset(3, 2, 3))) {
+                        BlockState curState = level.getBlockState(cursor);
+                        if (curState.getBlock() instanceof PollenBlock && curState.getValue(PollenBlock.MODIFIER) == PollenModifier.NONE)
+                            possibilities.add(cursor.immutable());
+                    }
+                    if (!possibilities.isEmpty()) {
+                        BlockPos ranPos = possibilities.get(random.nextInt(possibilities.size()));
+                        BlockState ranState = level.getBlockState(ranPos);
+                        level.setBlock(ranPos, ranState.setValue(PollenBlock.MODIFIER, PollenModifier.BLOSSOMING), 2);
+                    }
+                }
+            }
         }
     }
 
@@ -419,6 +456,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueOutput.putInt("repeater_counter", repeaterCounter);
         valueOutput.putInt("coagulated_counter", coagulatedCounter);
         valueOutput.putInt("pollen_remainder", pollenRemainder);
+        valueOutput.putFloat("distance_walked_in_pollen", distanceWalkedInPollen);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -445,6 +483,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueInput.getInt("repeater_counter").ifPresent(value -> repeaterCounter = value);
         valueInput.getInt("coagulated_counter").ifPresent(value -> coagulatedCounter = value);
         valueInput.getInt("pollen_remainder").ifPresent(value -> pollenRemainder = value);
+        distanceWalkedInPollen = valueInput.getFloatOr("distance_walked_in_pollen", 0.0F);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))

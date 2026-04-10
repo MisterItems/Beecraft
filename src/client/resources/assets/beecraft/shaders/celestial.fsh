@@ -60,7 +60,7 @@ vec2 parallax(float depth) {
     dot(I, N)
     );
 
-    float z = max(Its.z, 0.1);
+    float z = max(Its.z, 0.01);
 
     vec2 offset = -(Its.xy / z) * depth;
 

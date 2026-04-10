@@ -109,6 +109,9 @@ public class PollenBlock extends Block {
         AttributeMap attributes = player.getAttributes();
         int height = blockState.getValue(heightProperty);
 
+        float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
+        float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
+
         float instConvertChance = 0.0F;
         boolean autoCompact = false;
         ItemStack mainHand = player.getMainHandItem();
@@ -296,12 +299,6 @@ public class PollenBlock extends Block {
             }
         }
 
-        //THE FRUITS
-        float fruitChance = 0.02F;
-        float rareFruitChance = 0.0005F;
-        float addFruitChance = (float) attributes.getValue(ModAttributes.FRUIT_CHANCE);
-        float addRareFruitChance = (float) attributes.getValue(ModAttributes.RARE_FRUIT_CHANCE);
-
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
         addFruitChance += 0.1F * gathererLevel;
         int fruitosLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FRUITOS), player);
@@ -322,8 +319,17 @@ public class PollenBlock extends Block {
             addRareFruitChance *= fruitMul;
         }
 
+        float fruitChance = 0.02F;
+        float rareFruitChance = 0.0005F;
         fruitChance += 0.02F * addFruitChance;
         rareFruitChance += 0.0005F * addRareFruitChance;
+
+        if (modifier == PollenModifier.BLOSSOMING) {
+            if (source == BreakSource.TOOL || source == BreakSource.TOOL_CAN_BREAK_YELLOW) {
+                rareFruitChance = 5.0F;
+                blockState = blockState.setValue(MODIFIER, PollenModifier.NONE);
+            }
+        }
 
         // tags
         Set<String> tags = player.getTags();

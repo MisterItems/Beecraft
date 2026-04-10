@@ -100,8 +100,6 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.EVENTS_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVOLVED_JELLY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MUTATED_JELLY, ModelTemplates.FLAT_ITEM);
-        generator.generateFlatItem(ModItems.TRANSMOGRIFIED_JELLY, ModelTemplates.FLAT_ITEM);
-        generator.generateFlatItem(ModItems.PHANTASMAGORIC_JELLY, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.MARIO_TOKEN, ModelTemplates.FLAT_ITEM);
 
@@ -275,8 +273,6 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.IONIZED_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SCULK_BEE_ICON, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNIFORM_BEE_ICON, ModelTemplates.FLAT_ITEM);
-
-        generator.generateFlatItem(ModItems.SPLITBLAST_BEE_ICON, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.APRICOT, ModelTemplates.FLAT_ITEM);
@@ -480,17 +476,15 @@ public class ModModelProvider extends FabricModelProvider {
                                     TextureMapping textureMapping = new TextureMapping()
                                             .put(TextureSlot.TOP, TextureMapping.getBlockTexture(block, "_" + type.getSerializedName()))
                                             .put(TextureSlot.SIDE, Beecraft.id("pollen").withPath(path -> "block/" + path + (type == PollenType.RED ? "_side_red" : "_side")));
-                                    Identifier overlay = switch (modifier) {
-                                        case NONE -> null;
-                                        case ENCASED -> Beecraft.id("block/pollen_encasement");
-                                        case CONCENTRATED -> Beecraft.id("block/pollen_concentrated_overlay");
-                                    };
+                                    Identifier overlay = modifier == PollenModifier.NONE
+                                            ? null
+                                            : Beecraft.id("block/pollen_" + modifier.getSerializedName() + "_overlay");
                                     if (overlay != null) textureMapping.put(ModTextureMapping.OVERLAY, overlay);
                                     int index = Mth.floor(Mth.lerp((float) (height - 1) / (float) (block.heightProperty.max - 1), 1.0F, 16.0F)) - 1;
                                     ModelTemplate[] templateArray = switch (modifier) {
                                         case NONE -> ModModelTemplates.POLLEN_TEMPLATES;
                                         case ENCASED -> ModModelTemplates.OVERLAY_POLLEN_TEMPLATES;
-                                        case CONCENTRATED -> ModModelTemplates.OVERLAY_POLLEN_TEMPLATES_EMISSIVE;
+                                        case CONCENTRATED, BLOSSOMING -> ModModelTemplates.OVERLAY_POLLEN_TEMPLATES_EMISSIVE;
                                     };
                                     Identifier resourceLocation = templateArray[index].createWithSuffix(block, "_" + type.getSerializedName() + "_" + height + "_" + modifier.getSerializedName(), textureMapping, generator.modelOutput);
                                     return BlockModelGenerators.plainVariant(resourceLocation);

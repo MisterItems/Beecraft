@@ -517,12 +517,6 @@ public class ModItems {
     public static final Item MUTATED_JELLY = registerItem("mutated_jelly", properties -> new DescriptionItem(properties,
             List.of("§7Can only be used in the first six hive slots!",
                     "§7Hatches into odd, but powerful bees that never miss a day of work.")));
-    public static final Item TRANSMOGRIFIED_JELLY = registerItem("transmogrified_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Can only be used in the first nine hive slots!",
-                    "§7Hatches into some freaks, but damn are they good at what they do.")));
-    public static final Item PHANTASMAGORIC_JELLY = registerItem("phantasmagoric_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Can only be used in the first twelve hive slots!",
-                    "§7Hatches into something uncomprehensible, these bees are probably four dimensional.")));
 
     public static final Item MARIO_TOKEN = registerItem("mario_token", properties -> new DescriptionItem(properties,
             List.of("§7Use at the vending machine next to mario to exchange",
@@ -707,8 +701,8 @@ public class ModItems {
                     )),
             new Item.Properties().stacksTo(1)
                     .component(ModComponents.INVENTORY_ITEM_ATTRIBUTES, new InventoryItemAttributes(Beecraft.id("irish_famine"), List.of(), List.of(
-                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
-//                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
+                            inventoryItemAttribute(ModAttributes.FRUIT_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE),
+                            inventoryItemAttribute(ModAttributes.SEEDLING_CHANCE, -9999, AttributeModifier.Operation.ADD_VALUE)
                     ))));
     public static final Item IRISH_FAMINE_TALISMAN_ALL = registerItem("irish_famine_talisman_all", properties -> new FamineItem(properties,
                     List.of("§7I can feel the hunger growing...",
@@ -1598,7 +1592,7 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7Each level of Rift Phasing multiplies ALL of your",
                             "§7stats by x1.05.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
@@ -1628,7 +1622,7 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7Each level of Rift Phasing multiplies ALL of your",
                             "§7stats by x1.05.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
@@ -1657,7 +1651,7 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7Each level of Rift Phasing multiplies ALL of your",
                             "§7stats by x1.05.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
@@ -1687,7 +1681,7 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplied ALL of your",
+                            "§7Each level of Rift Phasing multiplies ALL of your",
                             "§7stats by x1.05.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
@@ -1828,8 +1822,9 @@ public class ModItems {
                             "§7whopping x3.00 pollen. The stack effect lasts for a minute",
                             "§7when refreshed.",
                             "",
-                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
-                            "§750% chance to drop a rare fruit every stage."
+                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
+                            "§7to drop the next time it is broken by a tool."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1855,8 +1850,9 @@ public class ModItems {
                             "§7grow the slime around you in a 5x5 area by three layers,",
                             "§7and will further coagulate and sculkify the slime.",
                             "",
-                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
-                            "§750% chance to drop a rare fruit every stage."
+                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
+                            "§7to drop the next time it is broken by a tool."
                     )),
             new Item.Properties().component(ModComponents.SLIME_TOKENS, 0)
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -1879,15 +1875,16 @@ public class ModItems {
                             "§7effectiveness by a further x2.5.",
                             "",
                             "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
-                            "§7Redstolocation! Mine a pollen block to generate a redstone",
-                            "§7layer above it, mining another block with a redstone layer",
-                            "§7already above it will cause the layer to go up a tier.",
-                            "§7For example: redstone to electric, electric to crystal redstone.",
-                            "§7Having the overclocked effect will cause you to place/level up",
-                            "§7redstone layers in a plus shape instead.",
+                            "§7Redstolocation! Mine a pollen block to upgrade the redstone",
+                            "§7layers above it in a plus shape.",
+                            "§7Layers that are not crystallized become crystallized,",
+                            "§7otherwise the redstone type moves up a tier.",
+                            "§7Having the overclocked effect will cause you to level up",
+                            "§7redstone layers in a 3x3 area instead.",
                             "",
-                            "§7§l[ABILITY] §7Seedlings broken by you can now have a",
-                            "§750% chance to drop a rare fruit every stage."
+                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
+                            "§7to drop the next time it is broken by a tool."
                     )),
             new Item.Properties()
                     .attributes(new ItemAttributeModifiers(List.of(
@@ -2155,40 +2152,6 @@ public class ModItems {
             )));
     public static final Item UNIFORM_BEE_ICON = registerItem("uniform_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§dM§cU§dT§cA§dT§cE§dD"
-
-            )));
-
-    public static final Item SPLITBLAST_BEE_ICON = registerItem("splitblast_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
-
-            )));
-    public static final Item ELECTROMETEOR_BEE_ICON = registerItem("electrometeor_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
-
-            )));
-    public static final Item MAGMATIC_BEE_ICON = registerItem("magmatic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
-
-            )));
-    public static final Item CUBIC_BEE_ICON = registerItem("cubic_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§eT§fR§eA§fN§eS§fM§eO§fG§eR§fI§eF§fI§eE§fD"
-
-            )));
-
-    public static final Item MAGNITUDE_BEE_ICON = registerItem("magnitude_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
-
-            )));
-    public static final Item PLASMAFUSE_BEE_ICON = registerItem("plasmafuse_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
-
-            )));
-    public static final Item CRYOSTASIS_BEE_ICON = registerItem("cryostasis_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
-
-            )));
-    public static final Item ABSTRACT_BEE_ICON = registerItem("abstract_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§3P§dH§3A§dN§3§3T§dA§3S§dM§3A§dG§3O§dR§3I§dC"
 
             )));
 

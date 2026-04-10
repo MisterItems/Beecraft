@@ -184,14 +184,6 @@ public enum BeeType implements StringRepresentable {
             .add(UNIFORM, 25)
             .build();
 
-    public static final WeightedList<BeeType> transmogrifiedJellyRNG = WeightedList.<BeeType>builder()
-
-            .build();
-
-    public static final WeightedList<BeeType> abstractJellyRNG = WeightedList.<BeeType>builder()
-
-            .build();
-
     public final boolean ignoreCount;
 
     BeeType(String name, IntProvider collectionInterval, float tokenChance, WeightedList<TokenType> whatever, Supplier<ItemStack> icon, boolean ignoreCount) {

@@ -5,9 +5,7 @@ import net.beecraft.attribute.ModAttributes;
 import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.block.entity.custom.SeedlingBlockEntity;
-import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.ModItems;
-import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.util.MathUtils;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -132,9 +130,6 @@ public class SeedlingBlock extends BaseEntityBlock {
             popResource(level, pos, new ItemStack(ModItems.SLIME_WAD, (int) (3 + (bonus * 0.5))));
             popResource(level, pos, new ItemStack(fruit, 6 + bonus));
         }
-        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
-        if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT) || belt.is(ModItems.VOLTAIC_ELECTRIBELT) || belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
-            if (level.random.nextFloat() < 0.5F) popResource(level, pos, new ItemStack(rareFruit, 1));
     }
 
     private static boolean sproutMatterDrop(Level level) {

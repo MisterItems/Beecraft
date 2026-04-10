@@ -339,10 +339,15 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
             ItemStack belt = ((ModPlayer) livingEntity).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
             if (belt.is(ModItems.VOLTAIC_ELECTRIBELT)) {
                 for (BlockPos offset : (player.hasEffect(ModMobEffects.OVERCLOCKED) ? _3X3 : PLUS)) {
-                    BlockPos found = TokenType.findFirst(((ServerLevel) level), blockPos.offset(offset), 4, Direction.UP, ModBlocks.REDSTONE_LAYER);
+                    BlockPos found = TokenType.findFirst(level, blockPos.offset(offset), 4, Direction.UP, ModBlocks.REDSTONE_LAYER);
                     if (found != null) {
                         BlockState foundState = level.getBlockState(found);
-                        level.setBlock(found, foundState.setValue(RedstoneLayerBlock.TYPE, RedstoneType.values()[Math.min(foundState.getValue(RedstoneLayerBlock.TYPE).ordinal() + 1, RedstoneType.values().length - 1)]), 3);
+                        int ordinal = foundState.getValue(RedstoneLayerBlock.TYPE).ordinal();
+                        int typeCount = RedstoneType.values().length;
+                        if (foundState.getValue(RedstoneLayerBlock.CRYSTALLIZED))
+                            foundState = foundState.setValue(RedstoneLayerBlock.TYPE, RedstoneType.values()[Math.min(ordinal + 1, typeCount - 1)]);
+                        else foundState = foundState.setValue(RedstoneLayerBlock.CRYSTALLIZED, true);
+                        level.setBlock(found, foundState, 3);
                     }
                 }
             }
