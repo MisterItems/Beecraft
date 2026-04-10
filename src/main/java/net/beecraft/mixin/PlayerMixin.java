@@ -394,7 +394,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 }
             }
 
-            if (distanceWalkedInPollen >= 200.0F) {
+            if (distanceWalkedInPollen >= 350.0F) {
                 distanceWalkedInPollen = 0.0F;
                 ItemStack belt = beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
                 if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT) || belt.is(ModItems.VOLTAIC_ELECTRIBELT) || belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT)) {

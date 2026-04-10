@@ -1822,7 +1822,7 @@ public class ModItems {
                             "§7whopping x3.00 pollen. The stack effect lasts for a minute",
                             "§7when refreshed.",
                             "",
-                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7§l[ABILITY] §7After walking a distance of 350 blocks through pollen,",
                             "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
                             "§7to drop the next time it is broken by a tool."
                     )),
@@ -1850,7 +1850,7 @@ public class ModItems {
                             "§7grow the slime around you in a 5x5 area by three layers,",
                             "§7and will further coagulate and sculkify the slime.",
                             "",
-                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7§l[ABILITY] §7After walking a distance of 350 blocks through pollen,",
                             "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
                             "§7to drop the next time it is broken by a tool."
                     )),
@@ -1882,7 +1882,7 @@ public class ModItems {
                             "§7Having the overclocked effect will cause you to level up",
                             "§7redstone layers in a 3x3 area instead.",
                             "",
-                            "§7§l[ABILITY] §7After walking a distance of 200 blocks while in pollen,",
+                            "§7§l[ABILITY] §7After walking a distance of 350 blocks through pollen,",
                             "§7a random pollen block around you blossoms, guaranteeing 5 rare fruits",
                             "§7to drop the next time it is broken by a tool."
                     )),
