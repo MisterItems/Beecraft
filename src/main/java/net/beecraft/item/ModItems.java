@@ -495,7 +495,7 @@ public class ModItems {
     //    public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
 //            List.of("§7Yummy honey, if you have this, the command is still processing.")));
 //    public static final Item HONEY_JAR = registerItem("honey_jar", properties -> new DescriptionItem(properties,
-//            List.of("§7Condensed honey, if you have this, the command is still processing.")));
+//            List.of("§7Condensed honey, if yopropu have this, the command is still processing.")));
 //    public static final Item HONEY_CANISTER = registerItem("honey_canister", properties -> new DescriptionItem(properties,
 //            List.of("§7Very condensed honey, if you have this, the command is still processing.")));
     public static final Item SLIME_DROPS = registerItem("slime_drops", properties -> new SlimeDropItem(properties,
