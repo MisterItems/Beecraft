@@ -43,7 +43,9 @@ public class CelestialRiftRenderer<T extends CelestialRift> extends EntityRender
                 .rotateX(renderState.pitch * Mth.DEG_TO_RAD)
                 .rotateY(renderState.yaw * Mth.DEG_TO_RAD)
         );
-        poseStack.scale(-1, -1, 1);
+        float fraction = renderState.timeLeft / renderState.duration;
+        float scale = 0.1F + fraction * 0.9F;
+        poseStack.scale(-scale, -scale, scale);
         model.setupAnim(renderState);
         RenderType renderType = ModRenderTypes.CELESTIAL.apply(CELESTIAL, TEXTURE, true);
         poseStack.mulPose(new Matrix4f()

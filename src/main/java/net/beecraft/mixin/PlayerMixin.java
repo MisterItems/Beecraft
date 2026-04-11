@@ -20,6 +20,7 @@ import net.beecraft.entity.EntityParaphernalia;
 import net.beecraft.entity.ModEntities;
 import net.beecraft.entity.ModEntityDataSerializers;
 import net.beecraft.entity.custom.BeecraftBee;
+import net.beecraft.entity.custom.CelestialRift;
 import net.beecraft.entity.equipment.ParaphernaliaSlot;
 import net.beecraft.item.EffectBonus;
 import net.beecraft.item.ModItems;
@@ -386,12 +387,13 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             }
 
             if (tickCount % 5 == 0) {
-                BlockPos firstPollen = TokenType.findFirst(level, blockPosition(), 2, Direction.DOWN, ModBlockTags.POLLEN_BLOCK);
-                if (firstPollen != null) {
-                    Vec3 position = position();
-                    if (oWalkPos != null) distanceWalkedInPollen += (float) position.distanceTo(oWalkPos);
-                    oWalkPos = position;
+                Vec3 position = position();
+                if (oWalkPos != null) {
+                    BlockPos firstPollen = TokenType.findFirst(level, blockPosition(), 2, Direction.DOWN, ModBlockTags.POLLEN_BLOCK);
+                    if (firstPollen != null)
+                        distanceWalkedInPollen += (float) position.distanceTo(oWalkPos);
                 }
+                oWalkPos = position;
             }
 
             if (distanceWalkedInPollen >= 350.0F) {
@@ -410,6 +412,35 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         BlockState ranState = level.getBlockState(ranPos);
                         level.setBlock(ranPos, ranState.setValue(PollenBlock.MODIFIER, PollenModifier.BLOSSOMING), 2);
                     }
+                }
+            }
+
+            int celestialTier = (int) getAttributeValue(ModAttributes.CELESTIAL_TIER);
+
+            if (celestialTier > 0) {
+                if (tickCount % (800 / celestialTier) == 0) {
+                    ArrayList<BlockPos> possibilities = new ArrayList<>();
+                    BlockPos blockPos = blockPosition();
+                    for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-10, -2, -10), blockPos.offset(10, 2, 10))) {
+                        BlockState curState = level.getBlockState(cursor);
+                        if (curState.getBlock() instanceof PollenBlock)
+                            possibilities.add(cursor.immutable());
+                    }
+                    if (!possibilities.isEmpty()) {
+                        BlockPos ranPos = possibilities.get(random.nextInt(possibilities.size()));
+                        int duration = celestialTier * 200;
+                        CelestialRift rift = new CelestialRift(level);
+                        rift.setPos(Vec3.atCenterOf(ranPos).add(0, 1.5, 0));
+                        rift.setYRot(random.nextFloat() * Mth.TWO_PI);
+                        rift.setDuration(duration);
+                        level.addFreshEntity(rift);
+                    }
+                }
+                if (tickCount % 5 == 0) {
+                    double inflation = 3 + celestialTier * 0.25;
+                    List<CelestialRift> rifts = level.getEntitiesOfClass(CelestialRift.class, getBoundingBox().inflate(inflation));
+                    for (int i = 0; i < rifts.size(); i++)
+                        TokenType.durationIncreasingEffect((Player) (Object) this, ModMobEffects.RIFT_PHASING, 10, (celestialTier) + 2);
                 }
             }
         }
@@ -515,6 +546,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 .add(ModAttributes.REPEATER_ABILITY_BONUS)
                 .add(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS)
                 .add(ModAttributes.BOMB_ABILITY_BONUS)
+
+                .add(ModAttributes.CELESTIAL_TIER)
                 ;
     }
 

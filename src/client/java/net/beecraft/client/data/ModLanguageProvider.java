@@ -432,7 +432,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(runeType(RuneType.MITOSIS), "Mitosis");
         builder.add(runeType(RuneType.FRUITOS), "Fruitos");
         builder.add(runeType(RuneType.LOW_HANGING), "Low Hanging");
-        builder.add(runeType(RuneType.COAGEXCHANGE), "Low Hanging");
+        builder.add(runeType(RuneType.COAGEXCHANGE), "Coagexchange");
         builder.add(runeType(RuneType.WELL_TAKEN), "Well Taken");
         builder.add(runeType(RuneType.SLIMEIFICATION), "Slimeification");
         builder.add(runeType(RuneType.HEAVENLY), "Heavenly");
@@ -485,6 +485,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModAttributes.REPEATER_ABILITY_BONUS, "Repeater Ability Bonus");
         builder.add(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, "Redstone Layer Effectivity Bonus");
         builder.add(ModAttributes.BOMB_ABILITY_BONUS, "Bomb Ability Bonus");
+
+        builder.add(ModAttributes.CELESTIAL_TIER, "Celestial Tier");
 
         builder.add(moleType(MoleType.GRASSLANDS), "Grasslands");
         builder.add(moleType(MoleType.BAMBOO), "Bamboo");

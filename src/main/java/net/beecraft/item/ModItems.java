@@ -1593,7 +1593,7 @@ public class ModItems {
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
                             "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.05.",
+                            "§7stats by x1.01.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
                             "§7get a higher max level of Rift Phasing."
@@ -1605,7 +1605,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.WHITE_POLLEN, 4.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 5.05, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
                             equipmentAttribute(ModAttributes.FRUIT_CHANCE, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
-                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, 4, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD),
+                            equipmentAttribute(ModAttributes.CELESTIAL_TIER, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.HEAD)
                     ))));
     public static final Item CELESTIAL_NECTARITE_CHESTPLATE = registerItem("celestial_nectarite_chestplate", properties -> new DescriptionItem(
                     properties,
@@ -1623,7 +1624,7 @@ public class ModItems {
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
                             "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.05.",
+                            "§7stats by x1.01.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
                             "§7get a higher max level of Rift Phasing."
@@ -1633,7 +1634,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.POLLEN, 14.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
-                            equipmentAttribute(ModAttributes.RED_POLLEN, 2.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
+                            equipmentAttribute(ModAttributes.RED_POLLEN, 2.7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST),
+                            equipmentAttribute(ModAttributes.CELESTIAL_TIER, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.CHEST)
                     ))));
     public static final Item CELESTIAL_NECTARITE_LEGGINGS = registerItem("celestial_nectarite_leggings", properties -> new DescriptionItem(
                     properties,
@@ -1652,7 +1654,7 @@ public class ModItems {
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
                             "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.05.",
+                            "§7stats by x1.01.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
                             "§7get a higher max level of Rift Phasing."
@@ -1665,7 +1667,8 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.PINK_POLLEN, 4.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.BLUE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
                             equipmentAttribute(ModAttributes.SEEDLING_BONUS, 30, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
-                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.22, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.22, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS),
+                            equipmentAttribute(ModAttributes.CELESTIAL_TIER, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.LEGS)
                     ))));
     public static final Item CELESTIAL_NECTARITE_BOOTS = registerItem("celestial_nectarite_boots", properties -> new DescriptionItem(
                     properties,
@@ -1674,7 +1677,7 @@ public class ModItems {
                             "§7Grants 1385% more pollen overall.",
                             "§7Also grants 1015% more honey from slime.",
                             "§7Pollen from purple flowers are also boosted by 650%.",
-                            "§7Also grants infinite speed IIII, (mine a pollen block to",
+                            "§7Also grants infinite speed IV, (mine a pollen block to",
                             "§7activate the effect).",
                             "§7",
                             "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
@@ -1682,7 +1685,7 @@ public class ModItems {
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
                             "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.05.",
+                            "§7stats by x1.01.",
                             "§7Having more celestial nectarite armor pieces makes the rifts",
                             "§7have a higher radius, give the effect faster and allows you to",
                             "§7get a higher max level of Rift Phasing."
@@ -1691,7 +1694,8 @@ public class ModItems {
                     ItemUtils.addAttributes(properties, List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 13.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 6.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 10.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 10.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET),
+                            equipmentAttribute(ModAttributes.CELESTIAL_TIER, 1.0, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.FEET)
                     ))));
 
     public static final Item POLLEN_BELT = registerItem("pollen_belt", properties -> new ParaphernaliaItem(
@@ -1892,7 +1896,7 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
