@@ -50,7 +50,8 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
         poseStack.translate(0.0F, -1.501F, 0.0F);
         poseStack.mulPose(Axis.YP.rotationDegrees(renderState.rotation));
         model.setupAnim(renderState);
-        nodeCollector.submitModel(model,
+        nodeCollector.submitModel(
+                model,
                 renderState,
                 poseStack,
                 model.renderType(texture),
@@ -144,59 +145,12 @@ public class SproutRenderer<T extends Sprout> extends EntityRenderer<T, SproutRe
 //        poseStack.popPose();
     }
 
-//    private final GpuBuffer sproutBorderBuffer = RenderSystem.getDevice()
-//            .createBuffer(() -> "Sprout border vertex buffer", 40, 32L * DefaultVertexFormat.POSITION_TEX.getVertexSize());
-//    private final RenderSystem.AutoStorageIndexBuffer indices = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
-//
-//    private void buildBuffer(SproutRenderState renderState, PoseStack poseStack) {
-//        try (ByteBufferBuilder byteBufferBuilder = ByteBufferBuilder.exactlySized(DefaultVertexFormat.POSITION_TEX.getVertexSize() * 4 * 8)) {
-//            BufferBuilder builder = new BufferBuilder(byteBufferBuilder, VertexFormat.Mode.QUADS, DefaultVertexFormat.POSITION_TEX);
-//
-//            AABB bog = new AABB(new BlockPos(Mth.floor(renderState.x), Mth.floor(renderState.y), Mth.floor(renderState.z))).inflate(8);
-//            PoseStack.Pose pose = poseStack.last();
-//            float minX = (float) (bog.minX - renderState.x);
-//            float minY = 0.0F;
-//            float minZ = (float) (bog.minZ - renderState.z);
-//            float maxX = (float) (bog.maxX - renderState.x);
-//            float maxY1 = 50.0F;
-//            float maxY2 = -25.0F;
-//            float maxZ = (float) (bog.maxZ - renderState.z);
-//            quad(builder, pose, minX, maxY1, maxZ, maxX, maxY1, maxZ, maxX, minY, maxZ, minX, minY, maxZ);
-//            quad(builder, pose, minX, maxY1, minZ, maxX, maxY1, minZ, maxX, minY, minZ, minX, minY, minZ);
-//            quad(builder, pose, maxX, maxY1, minZ, maxX, maxY1, maxZ, maxX, minY, maxZ, maxX, minY, minZ);
-//            quad(builder, pose, minX, maxY1, minZ, minX, maxY1, maxZ, minX, minY, maxZ, minX, minY, minZ);
-//            quad(builder, pose, minX, maxY2, maxZ, maxX, maxY2, maxZ, maxX, minY, maxZ, minX, minY, maxZ);
-//            quad(builder, pose, minX, maxY2, minZ, maxX, maxY2, minZ, maxX, minY, minZ, minX, minY, minZ);
-//            quad(builder, pose, maxX, maxY2, minZ, maxX, maxY2, maxZ, maxX, minY, maxZ, maxX, minY, minZ);
-//            quad(builder, pose, minX, maxY2, minZ, minX, maxY2, maxZ, minX, minY, maxZ, minX, minY, minZ);
-//
-//            try (MeshData meshData = builder.buildOrThrow()) {
-//                RenderSystem.getDevice().createCommandEncoder().writeToBuffer(sproutBorderBuffer.slice(), meshData.vertexBuffer());
-//            }
-//
-//            needsRebuild = false;
-//        }
-//    }
-//
-//    private boolean needsRebuild = true;
-
     private void renderNameTag(SproutRenderState renderState, Vec3 pos, Component component, PoseStack poseStack, SubmitNodeCollector nodeCollector, CameraRenderState camera, float scale) {
         poseStack.pushPose();
         poseStack.scale(scale, scale, scale);
         nodeCollector.submitNameTag(poseStack, pos, 0, component, true, renderState.lightCoords, renderState.distanceToCameraSq, camera);
         poseStack.popPose();
     }
-
-    //    public static void quad(VertexConsumer consumer, PoseStack.Pose pose, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3, float x4, float y4, float z4) {
-//        vertex(consumer, pose, x1, y1, z1, 0.0F, 0.0F);
-//        vertex(consumer, pose, x2, y2, z2, 1.0F, 0.0F);
-//        vertex(consumer, pose, x3, y3, z3, 1.0F, 1.0F);
-//        vertex(consumer, pose, x4, y4, z4, 0.0F, 1.0F);
-//    }
-//
-//    private static void vertex(VertexConsumer consumer, PoseStack.Pose pose, float x, float y, float z, float u, float v) {
-//        consumer.addVertex(pose, x, y, z).setUv(u, v);
-//    }
 
     public static void quad(VertexConsumer consumer, PoseStack.Pose pose, float x1, float y1, float z1, float x2, float y2, float z2, float x3, float y3, float z3, float x4, float y4, float z4, float normalX, float normalY, float normalZ) {
         vertex(consumer, pose, x1, y1, z1, 0.0F, 0.0F, normalX, normalY, normalZ);

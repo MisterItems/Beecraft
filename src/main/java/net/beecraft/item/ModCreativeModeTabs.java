@@ -117,8 +117,6 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.EVENTS_JELLY);
                         output.accept(ModItems.EVOLVED_JELLY);
                         output.accept(ModItems.MUTATED_JELLY);
-                        output.accept(ModItems.TRANSMOGRIFIED_JELLY);
-                        output.accept(ModItems.PHANTASMAGORIC_JELLY);
 
                         output.accept(ModItems.MARIO_TOKEN);
 

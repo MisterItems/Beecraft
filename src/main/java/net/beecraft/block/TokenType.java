@@ -390,25 +390,26 @@ public enum TokenType implements StringRepresentable {
         return found;
     }
 
-    public static void effect(ServerPlayer player, Holder<MobEffect> effect, int duration, int amplifier) {
+    public static void effect(Player player, Holder<MobEffect> effect, int duration, int amplifier) {
         player.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, true));
     }
 
-    public static void scalingEffect(ServerPlayer player, Holder<MobEffect> effect, int duration, int maxLevel) {
+    public static void scalingEffect(Player player, Holder<MobEffect> effect, int duration, int maxLevel) {
         if (player.hasEffect(effect))
             player.addEffect(new MobEffectInstance(effect, duration, Math.min(player.getEffect(effect).getAmplifier() + 1, maxLevel), false, false, true));
         else
             player.addEffect(new MobEffectInstance(effect, duration, 0, false, false, true));
     }
 
-    public static void durationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int initialDuration, int amount) {
-        if (player.hasEffect(effect))
-            player.addEffect(new MobEffectInstance(effect, (player.getEffect(effect).getDuration() + amount), 0, false, false, true));
-        else
+    public static void durationIncreasingEffect(Player player, Holder<MobEffect> effect, int initialDuration, int amount) {
+        if (player.hasEffect(effect)) {
+            MobEffectInstance instance = player.getEffect(effect);
+            player.addEffect(new MobEffectInstance(effect, (instance.getDuration() + amount), instance.getAmplifier(), false, false, true));
+        } else
             player.addEffect(new MobEffectInstance(effect, initialDuration, 0, false, false, true));
     }
 
-    public static void scalingDurationIncreasingEffect(ServerPlayer player, Holder<MobEffect> effect, int initialDuration, int amount, int maxLevel) {
+    public static void scalingDurationIncreasingEffect(Player player, Holder<MobEffect> effect, int initialDuration, int amount, int maxLevel) {
         if (player.hasEffect(effect))
             player.addEffect(new MobEffectInstance(effect, (player.getEffect(effect).getDuration() + amount), Math.min(player.getEffect(effect).getAmplifier() + 1, maxLevel), false, false, true));
         else
@@ -600,7 +601,6 @@ public enum TokenType implements StringRepresentable {
                 ArrayList<BlockPos> positions = switch (type) {
                     case REDSTONE -> ionized ? jump2 : jump1;
                     case ELECTRIC -> ionized ? jump3 : jump2;
-                    case PLASMA -> ionized ? jump4 : jump3;
                 };
                 int order = level.random.nextInt(positions.size());
                 int count = 0;

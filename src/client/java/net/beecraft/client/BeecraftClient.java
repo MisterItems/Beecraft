@@ -9,6 +9,8 @@ import net.beecraft.client.renderer.ModModelLayers;
 import net.beecraft.client.renderer.ModRenderPipelines;
 import net.beecraft.client.renderer.ModRenderTypes;
 import net.beecraft.client.renderer.bee.BeecraftBeeRenderer;
+import net.beecraft.client.renderer.celestialrift.CelestialRiftModel;
+import net.beecraft.client.renderer.celestialrift.CelestialRiftRenderer;
 import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRenderer;
 import net.beecraft.client.renderer.mole.MoleRenderer;
 import net.beecraft.client.renderer.mole.model.*;
@@ -93,8 +95,10 @@ public class BeecraftClient implements ClientModInitializer {
         EntityRenderers.register(ModEntities.BEE, BeecraftBeeRenderer::new);
         EntityModelLayerRegistry.registerModelLayer(SproutModel.LAYER_LOCATION, SproutModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer.HoneyConverterModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(CelestialRiftModel.LAYER_LOCATION, CelestialRiftModel::createBodyLayer);
         EntityRenderers.register(ModEntities.SPROUT, SproutRenderer::new);
         EntityRenderers.register(ModEntities.MOLE, MoleRenderer::new);
+        EntityRenderers.register(ModEntities.CELESTIAL_RIFT, CelestialRiftRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.TOKEN, TokenBlockEntityRenderer::new);
         BlockEntityRenderers.register(ModBlockEntities.HONEY_CONVERTER, HoneyConverterBlockEntityRenderer::new);
 

@@ -34,6 +34,8 @@ public class ModAttributes {
     public static final Holder<Attribute> REDSTONE_LAYER_EFFECTIVE_BONUS = attribute("redstone_layer_effective_bonus");
     public static final Holder<Attribute> BOMB_ABILITY_BONUS = attribute("bomb_ability_bonus", 1.0);
 
+    public static final Holder<Attribute> CELESTIAL_TIER = attribute("celestial_tier");
+
     private static Holder<Attribute> attribute(String name, double defaultValue) {
         return register(name, new Attribute("attribute.beecraft.name." + name, defaultValue).setSyncable(true));
     }

@@ -42,7 +42,6 @@ public class RedstoneLayerBlock extends TransparentBlock {
             int count = switch (type) {
                 case REDSTONE -> 1;
                 case ELECTRIC -> 2;
-                case PLASMA -> 3;
             };
             for (int i = 0; i < count; i++) TokenType.redstoneLayerBreakPollenDoohickey(level, player, pos);
         } else if (handItem.is(ModItems.REDSTONE_THINGAMAJIG)) {
@@ -50,7 +49,6 @@ public class RedstoneLayerBlock extends TransparentBlock {
             int count = switch (type) {
                 case REDSTONE -> 1;
                 case ELECTRIC -> 2;
-                case PLASMA -> 3;
             };
             for (int i = 0; i < count; i++) TokenType.redstoneLayerBreakPollenThingamajig(level, player, pos);
         }
@@ -70,7 +68,6 @@ public class RedstoneLayerBlock extends TransparentBlock {
         level.addParticle(switch (type) {
             case REDSTONE -> ModParticles.REDSTONE;
             case ELECTRIC -> ModParticles.ELECTRIC;
-            case PLASMA -> ModParticles.PLASMA;
         }, pos.getX() + 0.5, pos.getY() - 2, pos.getZ() + 0.5, 0.0, 0.0, 0.0);
     }
 

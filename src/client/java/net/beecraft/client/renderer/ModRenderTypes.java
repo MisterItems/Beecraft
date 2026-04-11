@@ -10,7 +10,6 @@ import org.apache.commons.lang3.tuple.Triple;
 
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
-import java.util.function.BiFunction;
 import java.util.function.Function;
 
 public class ModRenderTypes {
@@ -44,16 +43,15 @@ public class ModRenderTypes {
                 return RenderType.create("beecraft:sprout_border", renderSetup);
             }
     );
-    public static final BiFunction<Identifier, Identifier, RenderType> CELESTIAL = Util.memoize(
-            (tex0, tex1) -> {
-                RenderSetup renderSetup = RenderSetup.builder(ModRenderPipelines.CELESTIAL)
+    public static final TriFunction<Identifier, Identifier, Boolean, RenderType> CELESTIAL = memoize(
+            (tex0, tex1, cull) -> {
+                RenderSetup renderSetup = RenderSetup.builder(cull ? ModRenderPipelines.CELESTIAL_CULL : ModRenderPipelines.CELESTIAL)
                         .withTexture("Sampler0", tex0)
                         .withTexture("Sampler1", tex1)
                         .useLightmap()
                         .useOverlay()
                         .setLayeringTransform(LayeringTransform.VIEW_OFFSET_Z_LAYERING)
                         .affectsCrumbling()
-//                        .sortOnUpload()
                         .setOutline(RenderSetup.OutlineProperty.AFFECTS_OUTLINE)
                         .createRenderSetup();
                 return RenderType.create("beecraft:celestial", renderSetup);

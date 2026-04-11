@@ -111,52 +111,6 @@ public enum BeeType implements StringRepresentable {
     // applies an effect that averages all of your stats based on level (maybe 2% -> 10%)
     UNIFORM("uniform", UniformInt.of(250, 350), 1.0F, WeightedList.of(TokenType.UNIFORM),
             () -> new ItemStack(ModItems.UNIFORM_BEE_ICON), false),
-
-
-    // the roaring knight cross cut
-    SPLITBLAST("splitblast", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.BOMB, 1).add(TokenType.GUNPOWDERFUL, 1).add(TokenType.SPLITBLAST, 1).build(),
-            () -> new ItemStack(ModItems.SPLITBLAST_BEE_ICON), false),
-
-    // creates a ball of lightning that rolls over the field, bouncing off the edges
-    // breaks a plus shape on every block it rolls over and leaves a lasting
-    // effect on the broken pollen that gives it a 2x multiplier for a few extra seconds
-    ELECTROMETEOR("electrometeor", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.ELECTROMETEOR_BEE_ICON), false),
-
-    // makes slime layers in a small radius magmatic, spreading the magma over time and then hardening after a few seconds
-    // hardened layers drop 3x honey, but non-hardened magma layers drop 0x
-    MAGMATIC("magmatic", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.MAGMATIC_BEE_ICON), false),
-
-    // greatly boosts the regrowth of pollen in a 3x3 cube (square really) for some time
-    // perhaps adds a small bonus as well maybe perchance it depends
-    // maybe allow these to overlap
-    CUBIC("cubic", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.CUBIC_BEE_ICON), false),
-
-
-    // builds up seconds like gunpowderful, over time the effect increases in level until 10
-    // when it runs out, make a big boom in a cross shape, thicker depending on level
-    MAGNITUDE("magnitude", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.MAGNITUDE_BEE_ICON), false),
-
-    // converts redstone/electric layers to plasma layers using a snake path
-    // plasma layers grant a 7.5x bonus and 9x when crystallized and have +1 jump distance above electric
-    // every repeater that crosses over them activates another 4 block repeater ability (this cannot trigger itself)
-    PLASMAFUSE("plasmafuse", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.PLASMAFUSE_BEE_ICON), false),
-
-    // freezes slime layers around it and applies a 5x bonus, but those layers can no longer be instamined
-    // if frozen layers are melted by magma, or magma is frozen solid, it multiplies
-    // the 3x and 5x bonuses together and instantly breaks all affected layers
-    CRYOSTASIS("cryostasis", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.CRYOSTASIS_BEE_ICON), false),
-
-    // creates a bubbling black liquid layer on top of random pollen in a radius
-    // this temporarily randomizes the type, petals and fruit of the pollen
-    // it also multiplies the pollen yield by 4x
-    ABSTRACT("abstract", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().build(),
-            () -> new ItemStack(ModItems.ABSTRACT_BEE_ICON), false),
     ;
 
     public static final StreamCodec<ByteBuf, BeeType> STREAM_CODEC = new StreamCodec<>() {
@@ -228,14 +182,6 @@ public enum BeeType implements StringRepresentable {
             .add(IONIZED, 25)
             .add(SCULK, 25)
             .add(UNIFORM, 25)
-            .build();
-
-    public static final WeightedList<BeeType> transmogrifiedJellyRNG = WeightedList.<BeeType>builder()
-
-            .build();
-
-    public static final WeightedList<BeeType> abstractJellyRNG = WeightedList.<BeeType>builder()
-
             .build();
 
     public final boolean ignoreCount;

@@ -6,6 +6,7 @@ public enum PollenModifier implements StringRepresentable {
     NONE("none"),
     ENCASED("encased"),
     CONCENTRATED("concentrated"),
+    BLOSSOMING("blossoming"),
     ;
 
     public final String name;
