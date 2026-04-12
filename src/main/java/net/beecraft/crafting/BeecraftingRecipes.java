@@ -1078,6 +1078,28 @@ public class BeecraftingRecipes {
             .build()
     );
 
+
+    // mega shop idk
+    public static final BeecraftingRecipe MUTATED_JELLY = register("mutated_jelly", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.MUTATED_JELLY))
+            .define('h', ModItems.CONDENSED_ONE_MILLION, 32)
+            .define('r', ModItems.RARIUM_HYPERMIX, 1)
+            .define('m', ModItems.MAJESTIC_JELLY, 16)
+            .pattern("mrm")
+            .pattern("mhm")
+            .build()
+    );
+//    public static final BeecraftingRecipe CELESTIAL_NECTARINE_HELMET = register("celestial_nectarine_helmet", BeecraftingRecipe.builder(
+//                    () -> new ItemStack(ModItems.MUTATED_JELLY))
+//            .define('h', ModItems.CONDENSED_ONE_MILLION, 32)
+//            .define('r', ModItems.RARIUM_HYPERMIX, 1)
+//            .define('m', ModItems.MAJESTIC_JELLY, 64)
+//            .pattern("mrm")
+//            .pattern("mhm")
+//            .build()
+//    );
+
+
     private static Predicate<ItemStack> moleTypePredicate(MoleType moleType) {
         return itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == moleType;
     }
