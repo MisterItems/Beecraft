@@ -191,8 +191,7 @@ public enum TokenType implements StringRepresentable {
     public static void bomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
         if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) scalingEffect(player, ModMobEffects.BOMB_STACK, 1200, 99);
-        if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
-            scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
+        if (player.hasEffect(ModMobEffects.BOMB_CHAIN)) scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) {
             if (player.hasEffect(ModMobEffects.COMBUSTIBLE))
@@ -221,8 +220,7 @@ public enum TokenType implements StringRepresentable {
     public static void megaBomb(ServerLevel level, BlockPos pos, BlockState state, ServerPlayer player) {
         ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
         if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) scalingEffect(player, ModMobEffects.BOMB_STACK, 1200, 99);
-        if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
-            scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
+        if (player.hasEffect(ModMobEffects.BOMB_CHAIN)) scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos found = findFirstPollenBelow(level, pos, 8);
         if (found != null) {
             if (player.hasEffect(ModMobEffects.COMBUSTIBLE))
@@ -323,8 +321,9 @@ public enum TokenType implements StringRepresentable {
     }
 
     public static void quasar(ServerLevel level, BlockPos pos, ServerPlayer player) {
-        if (player.hasEffect(ModMobEffects.BOMB_CHAIN))
-            scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
+        ItemStack belt = ((ModPlayer) player).beecraft$getParaphernalia(ParaphernaliaSlot.BELT);
+        if (belt.is(ModItems.INCENDIARY_BOMBSHELL_BELT)) scalingEffect(player, ModMobEffects.BOMB_STACK, 1200, 99);
+        if (player.hasEffect(ModMobEffects.BOMB_CHAIN)) scalingDurationIncreasingEffect(player, ModMobEffects.BOMB_CHAIN, 200, 40, 9);
         BlockPos the = findFirstPollenBelow(level, pos, 8);
         if (the != null) {
             BlockPos.MutableBlockPos cursor = the.mutable();

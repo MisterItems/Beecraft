@@ -54,10 +54,11 @@ public abstract class GuiMixin {
             guiGraphics.pose().popMatrix();
 
             Font font = getFont();
-            String honeyString = HoneyUtils.HONEY_FORMAT.format(player.beecraft$getHoney());
+            long honey = player.beecraft$getHoney();
+            String honeyString = HoneyUtils.HONEY_FORMAT.format(honey);
             guiGraphics.pose().pushMatrix();
             guiGraphics.pose().translate((float) (guiGraphics.guiWidth() / 2), 16);
-            Component component = Component.literal("Honey: ").withStyle(ChatFormatting.WHITE).append(Component.literal(honeyString).withStyle(ChatFormatting.YELLOW));
+            Component component = Component.literal("Honey: ").withStyle(ChatFormatting.WHITE).append(Component.literal(honeyString).withStyle(honey < 0 ? ChatFormatting.RED : ChatFormatting.YELLOW));
             int k = font.width(component);
             guiGraphics.drawStringWithBackdrop(font, component, -k / 2, -8, k, -1);
             guiGraphics.pose().popMatrix();

@@ -88,6 +88,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.AUBERGINE)
                 .add(ModItems.CAYENNE_PEPPER)
                 .add(ModItems.HABANERO_PEPPER)
+                .add(ModItems.TANGERINE)
 
                 .add(ModItems.POMEGRANATE)
                 .add(ModItems.PAPAYA)

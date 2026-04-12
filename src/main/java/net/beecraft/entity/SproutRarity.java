@@ -31,6 +31,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_BASIC)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_BASIC)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_BASIC)
+            .put("21", ModLootTables.SPROUT_TANGERINE_BASIC)
             .build(), 1.0F),
 
     RARE("rare", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -54,6 +55,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_RARE)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_RARE)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_RARE)
+            .put("21", ModLootTables.SPROUT_TANGERINE_RARE)
             .build(), 2.0F),
 
     EPIC("epic", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -77,6 +79,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_EPIC)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_EPIC)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_EPIC)
+            .put("21", ModLootTables.SPROUT_TANGERINE_EPIC)
             .build(), 5.0F),
 
     LEGENDARY("legendary", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -100,6 +103,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_LEGENDARY)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_LEGENDARY)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_LEGENDARY)
+            .put("21", ModLootTables.SPROUT_TANGERINE_LEGENDARY)
             .build(), 10.0F),
 
     SUPREME("supreme", ImmutableMap.<String, ResourceKey<LootTable>>builder()
@@ -123,6 +127,7 @@ public enum SproutRarity implements StringRepresentable {
             .put("18", ModLootTables.SPROUT_AUBERGINE_SUPREME)
             .put("19", ModLootTables.SPROUT_CAYENNE_PEPPER_SUPREME)
             .put("20", ModLootTables.SPROUT_HABANERO_PEPPER_SUPREME)
+            .put("21", ModLootTables.SPROUT_TANGERINE_SUPREME)
             .build(), 20.0F),
 
     ZENITH("zenith", ImmutableMap.of(), 1000.0F);

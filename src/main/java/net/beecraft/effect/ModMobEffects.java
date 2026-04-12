@@ -59,7 +59,7 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.pollen_hour"), 2, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> BOMB_STACK = register("bomb_stack", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
-            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.bomb_stack"), 0.03, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.BOMB_ABILITY_BONUS, Beecraft.id("effect.bomb_stack"), 0.0025, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> HONEY_DAY = register("honey_day", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.honey_day"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
@@ -87,6 +87,9 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> RED_POWDER = register("red_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.red_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> ORANGE_POWDER = register("orange_powder", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.ORANGE_POLLEN, Beecraft.id("effect.orange_powder"), 1.0, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> RAINBOW_SMOOTHIE = register("rainbow_smoothie", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rainbow_smoothie"), 1.5, AttributeModifier.Operation.ADD_VALUE));
@@ -136,6 +139,9 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> UNIFORM = register("uniform", new UniformMobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
+    //TODO: NO ACTUALLY FIRST MAKE THE TANGERINE JAM TEXTURE
+
+    //TODO: MAKE RIFT PHASING ITS OWN EFFECT INSTEAD OF GENERALIZED, AND APPLY LEVEL CAP DEPENDING ON CELESTIAL TIER ATTRIBUTE
     public static final Holder<MobEffect> RIFT_PHASING = register("rift_phasing",
             new DurationLevelingMobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42, 200)
                     .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rift_phasing_pollen"), 0.01, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)

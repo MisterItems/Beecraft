@@ -229,6 +229,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.AUBERGINE);
                         output.accept(ModItems.CAYENNE_PEPPER);
                         output.accept(ModItems.HABANERO_PEPPER);
+                        output.accept(ModItems.TANGERINE);
                         output.accept(ModItems.SLIME_WAD);
 
                         output.accept(ModItems.POMEGRANATE);
@@ -258,6 +259,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.AUBERGINE_JAM);
                         output.accept(ModItems.CAYENNE_PEPPER_JAM);
                         output.accept(ModItems.HABANERO_PEPPER_JAM);
+                        output.accept(ModItems.TANGERINE_JAM);
                         output.accept(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
 
                         output.accept(ModItems.POMEGRANATE_JAM);
@@ -276,6 +278,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.PURPLE_POWDER);
                         output.accept(ModItems.BLUE_POWDER);
                         output.accept(ModItems.RED_POWDER);
+                        output.accept(ModItems.ORANGE_POWDER);
                         output.accept(ModItems.RAINBOW_SMOOTHIE);
                         output.accept(ModItems.EVIL_MIX);
                         output.accept(ModItems.SUPER_EVIL_MIX);

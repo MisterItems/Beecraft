@@ -295,6 +295,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.AUBERGINE, "Aubergine");
         builder.add(ModItems.CAYENNE_PEPPER, "Cayenne Pepper");
         builder.add(ModItems.HABANERO_PEPPER, "Habanero Pepper");
+        builder.add(ModItems.TANGERINE, "Tangerine");
         builder.add(ModItems.SLIME_WAD, "Slime Wad");
         builder.add(ModItems.MOLE_RESIDUE, "Mole Residue");
         builder.add(ModItems.MOLE, "Mole");
@@ -326,6 +327,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.AUBERGINE_JAM, "Aubergine Jam");
         builder.add(ModItems.CAYENNE_PEPPER_JAM, "Cayenne Pepper Jam");
         builder.add(ModItems.HABANERO_PEPPER_JAM, "Habanero Pepper Jam");
+        builder.add(ModItems.TANGERINE_JAM, "Tangerine Jam");
         builder.add(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, "Unusually Large Slime Chunk");
 
         builder.add(ModItems.POMEGRANATE_JAM, "Pomegranate Jam");
@@ -344,6 +346,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.PURPLE_POWDER, "Purple Powder");
         builder.add(ModItems.BLUE_POWDER, "Blue Powder");
         builder.add(ModItems.RED_POWDER, "Red Powder");
+        builder.add(ModItems.ORANGE_POWDER, "Orange Powder");
         builder.add(ModItems.RAINBOW_SMOOTHIE, "Rainbow Smoothie");
         builder.add(ModItems.EVIL_MIX, "Evil Mix");
         builder.add(ModItems.SUPER_EVIL_MIX, "Super Evil Mix");
@@ -386,6 +389,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.PURPLE_POWDER.value(), "Purple Powder");
         builder.add(ModMobEffects.BLUE_POWDER.value(), "Blue Powder");
         builder.add(ModMobEffects.RED_POWDER.value(), "Red Powder");
+        builder.add(ModMobEffects.ORANGE_POWDER.value(), "Orange Powder");
         builder.add(ModMobEffects.RAINBOW_SMOOTHIE.value(), "Rainbow Smoothie");
         builder.add(ModMobEffects.EVIL_MIX.value(), "Evil Mix");
         builder.add(ModMobEffects.SUPER_EVIL_MIX.value(), "Super Evil Mix");

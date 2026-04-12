@@ -73,7 +73,7 @@ public class BeecraftCommands {
                 Commands.literal("sethoney")
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         .then(Commands.argument("targets", EntityArgument.player())
-                                .then(Commands.argument("amount", LongArgumentType.longArg(0))
+                                .then(Commands.argument("amount", LongArgumentType.longArg())
                                         .executes(context -> {
                                             Collection<ServerPlayer> players = EntityArgument.getPlayers(context, "targets");
                                             long amount = LongArgumentType.getLong(context, "amount");

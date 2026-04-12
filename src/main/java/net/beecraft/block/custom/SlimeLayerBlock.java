@@ -138,7 +138,7 @@ public class SlimeLayerBlock extends Block {
                 if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
                     slimeNumber *= 1.5F;
             }
-            if (blockState.getValue(SCULK)) slimeNumber *= 5.0F;
+            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
 
             int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
             slimeNumber *= 1.0F + 0.02F * mitosisLevel;
