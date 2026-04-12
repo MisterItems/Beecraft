@@ -271,7 +271,7 @@ public class PollenBlock extends Block {
                     Item compressedItem = ModItems.COMPRESSED_POLLEN;
                     int compressedCount = Mth.floorDiv(intNumber, 16);
                     if (compressedCount > 0) {
-                        if (compressedCount >= 16 && (mainHand.is(ModItems.EXPLOSCYTHE_EX) || mainHand.is(ModItems.REDSTONE_THINGAMAJIG) || mainHand.is(ModItems.OOZED_OUT_COAGO_BALLER))) {
+                        if (compressedCount >= 16 && (mainHand.is(ModItems.EXPLOSCYTHE_EX) || mainHand.is(ModItems.REDSTONE_THINGAMAJIG) || mainHand.is(ModItems.OOZED_OUT_COAGO_BALLER) || mainHand.is(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER))) {
                             Item superCompressedItem = ModItems.SUPER_COMPRESSED_POLLEN;
                             int superCompressedCount = Mth.floorDiv(compressedCount, 16);
                             popPlayerboundResource(level, blockPos, new ItemStack(superCompressedItem, superCompressedCount), player);

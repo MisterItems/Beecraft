@@ -20,7 +20,7 @@ public class TrueMixItem extends DescriptionItem {
     public ItemStack finishUsingItem(ItemStack stack, Level level, LivingEntity livingEntity) {
         if (livingEntity instanceof Player) {
             Salmon salmon = new Salmon(EntityType.SALMON, level);
-            salmon.setAirSupply(1200);
+            salmon.setAirSupply(12000);
             salmon.setPos(livingEntity.position());
             level.addFreshEntity(salmon);
         }
