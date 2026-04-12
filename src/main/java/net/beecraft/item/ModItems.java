@@ -432,6 +432,33 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
+    public static final Item HYPER_PARABOLIC_SINGULARITY_SCOOPER = registerItem("hyper_parabolic_singularity_scooper", properties -> new CollectorItem(properties, 9.5F, -2.3F, 15F,
+                    List.of("§7A tool with unfathomable integratory collecting.",
+                            "",
+                            "§7Grants 345% more pollen from all sources.",
+                            "§7You also get 285% more pollen from white flowers.",
+                            "§7Also grants 75% more honey from slime.",
+                            "§7And finally, you also have a 30% chance to instantly convert pollen.",
+                            "",
+                            "§7Mines pollen REALLY fast.",
+                            "§7But has a x0.5 chance to spawn seedlings.",
+                            "",
+                            "§7§l[ABILITY] §7Automatically converts drops into compressed pollen.",
+                            "",
+                            "§7§l[RIGHT CLICK ABILITY]§7 Effects you with Optimisation II, which",
+                            "§7sets your instant conversion chance to 0%, but you get x2 more",
+                            "§7pollen and honey from slime for 10 seconds.",
+                            "§7Ability has a cooldown of 35 seconds."
+                    )),
+            new Item.Properties().useCooldown(35.0F)
+                    .attributes(new ItemAttributeModifiers(List.of(
+                            equipmentAttribute(ModAttributes.POLLEN, 3.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.WHITE_POLLEN, 2.85, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 0.75, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
+                            equipmentAttribute(ModAttributes.SEEDLING_CHANCE, -0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                    ))));
+
     public static final Item POLLEN_CHARM = registerItem("pollen_charm", properties -> new DescriptionItem(properties,
                     List.of("§7Grants boosts when held in your offhand slot.",
                             "",

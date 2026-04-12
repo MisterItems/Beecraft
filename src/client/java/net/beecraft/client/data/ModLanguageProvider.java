@@ -79,6 +79,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.EXPLOSCYTHE_EX, "Exploscythe Ex");
         builder.add(ModItems.REDSTONE_THINGAMAJIG, "Redstone Thingamajig");
 
+        builder.add(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER, "Hyper-Parabolic Singularity Scooper");
+
         builder.add(ModItems.POLLEN_CHARM, "Pollen Charm");
         builder.add(ModItems.GOLDEN_HONEY_CHARM, "Golden Honey Charm");
         builder.add(ModItems.PLATINUM_HONEY_CHARM, "Platinum Honey Charm");

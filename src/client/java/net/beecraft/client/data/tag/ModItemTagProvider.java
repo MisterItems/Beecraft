@@ -51,6 +51,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.STEELCASEMENT_CORE)
                 .add(ModItems.REDSTONE_DOOHICKEY)
                 .add(ModItems.REDSTONE_THINGAMAJIG)
+                .add(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)
                 .add(ModItems.EXPLOSCYTHE)
                 .add(ModItems.EXPLOSCYTHE_EX)
                 .add(ModItems.COAGO_BALLER)
@@ -201,6 +202,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.EXPLOSCYTHE_EX)
                 .add(ModItems.OOZED_OUT_COAGO_BALLER)
                 .add(ModItems.REDSTONE_THINGAMAJIG)
+                .add(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)
         ;
         valueLookupBuilder(ModItemTags.TRANSLUCENT_ARMOR)
                 .add(ModItems.PRISMATIC_WAX_HELMET)
@@ -235,6 +237,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.REDSTONE_THINGAMAJIG)
                 .add(ModItems.EXPLOSCYTHE_EX)
                 .add(ModItems.OOZED_OUT_COAGO_BALLER)
+                .add(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)
         ;
         for (Item item : BuiltInRegistries.ITEM)
             if (item instanceof CollectorItem || item instanceof TalismanItem) soulbound.add(item);

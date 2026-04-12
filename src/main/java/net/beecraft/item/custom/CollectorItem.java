@@ -139,6 +139,17 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                     }
                 }
             }
+            if (itemStack.is(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)) {
+                if (!player.getCooldowns().isOnCooldown(itemStack)) {
+                    player.getCooldowns().addCooldown(itemStack, 700);
+                    player.addEffect(new MobEffectInstance(ModMobEffects.OPTIMISATION, 200, 1, false, false, true));
+
+                    if (player instanceof ServerPlayer serverPlayer) {
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+                }
+            }
             if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                 if (!player.getCooldowns().isOnCooldown(itemStack)) {
                     player.getCooldowns().addCooldown(itemStack, 1200);
@@ -240,6 +251,14 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
     }
 
     public static final PollenModification[] TRAJECTORIAL_NEWTONS_SCOOPER = PatternUtils.readModificationPattern(new BlockPos(2, 0, 4),
+            " | |1| | ",
+            " |1|1|1| ",
+            " |1|1|1| ",
+            "1|1|1|1|1",
+            " |1| |1| "
+    );
+
+    public static final PollenModification[] HYPER_PARABOLIC_SINGULARITY_SCOOPER = PatternUtils.readModificationPattern(new BlockPos(2, 0, 4),
             " | |1| | ",
             " |1|1|1| ",
             " |1|1|1| ",
@@ -506,6 +525,9 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                     breakPollenTool(level, player, cursor);
                 } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
                     for (PollenModification modification : TRAJECTORIAL_NEWTONS_SCOOPER)
+                        breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+                } else if (itemStack.is(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)) {
+                    for (PollenModification modification : HYPER_PARABOLIC_SINGULARITY_SCOOPER)
                         breakPollenTool(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
                 } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
                     cursor.move(up);
