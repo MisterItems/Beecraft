@@ -419,7 +419,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             int celestialTier = (int) getAttributeValue(ModAttributes.CELESTIAL_TIER);
 
             if (celestialTier > 0) {
-                if (tickCount % (1600 / celestialTier) == 0) {
+                if (tickCount % (1200 - (100 * celestialTier)) == 0) {
                     ArrayList<BlockPos> possibilities = new ArrayList<>();
                     BlockPos blockPos = blockPosition();
                     for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-10, -2, -10), blockPos.offset(10, 2, 10))) {
@@ -429,7 +429,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     }
                     if (!possibilities.isEmpty()) {
                         BlockPos ranPos = possibilities.get(random.nextInt(possibilities.size()));
-                        int duration = celestialTier * 200;
+                        int duration = 400 + 150 * celestialTier;
                         CelestialRift rift = new CelestialRift(level);
                         rift.setPos(Vec3.atCenterOf(ranPos).add(0, 1.5, 0));
                         rift.setYRot(random.nextFloat() * Mth.TWO_PI);
@@ -441,7 +441,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     double inflation = 3 + celestialTier * 0.25;
                     List<CelestialRift> rifts = level.getEntitiesOfClass(CelestialRift.class, getBoundingBox().inflate(inflation));
                     for (int i = 0; i < rifts.size(); i++)
-                        TokenType.durationIncreasingEffect((Player) (Object) this, ModMobEffects.RIFT_PHASING, 10, (celestialTier) + 2);
+                        TokenType.durationIncreasingEffect((Player) (Object) this, ModMobEffects.RIFT_PHASING, 10, 15);
                 }
             }
         }

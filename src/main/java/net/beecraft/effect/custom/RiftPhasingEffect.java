@@ -28,7 +28,13 @@ public class RiftPhasingEffect extends MobEffect {
             Holder<MobEffect> holder = BuiltInRegistries.MOB_EFFECT.wrapAsHolder(this);
             MobEffectInstance instance = entity.getEffect(holder);
             int duration = instance.getDuration();
-            int maxAmplifier = tier * 12;
+            int maxAmplifier = switch (tier) {
+                case 1 -> 10;
+                case 2 -> 25;
+                case 3 -> 35;
+                case 4 -> 50;
+                default -> 0;
+            };
             if (amplifier < maxAmplifier && duration >= durationRequiredForLevelUp)
                 entity.addEffect(new MobEffectInstance(holder, (duration - durationRequiredForLevelUp + 10), amplifier + 1, instance.isAmbient(), instance.isVisible(), instance.showIcon()));
             else if (duration <= 1 && amplifier > 0) {
