@@ -419,7 +419,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
             int celestialTier = (int) getAttributeValue(ModAttributes.CELESTIAL_TIER);
 
             if (celestialTier > 0) {
-                if (tickCount % (800 / celestialTier) == 0) {
+                if (tickCount % (1600 / celestialTier) == 0) {
                     ArrayList<BlockPos> possibilities = new ArrayList<>();
                     BlockPos blockPos = blockPosition();
                     for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-10, -2, -10), blockPos.offset(10, 2, 10))) {

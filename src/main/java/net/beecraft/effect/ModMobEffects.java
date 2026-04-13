@@ -3,8 +3,8 @@ package net.beecraft.effect;
 import net.beecraft.Beecraft;
 import net.beecraft.attribute.ModAttributes;
 import net.beecraft.effect.custom.BombChainEffect;
-import net.beecraft.effect.custom.DurationLevelingMobEffect;
 import net.beecraft.effect.custom.HyphaeJamMobEffect;
+import net.beecraft.effect.custom.RiftPhasingEffect;
 import net.beecraft.effect.custom.UniformMobEffect;
 import net.beecraft.mixingainsboro.ModMobEffect;
 import net.minecraft.core.Holder;
@@ -139,11 +139,8 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> UNIFORM = register("uniform", new UniformMobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42));
 
-    //TODO: NO ACTUALLY FIRST MAKE THE TANGERINE JAM TEXTURE
-
-    //TODO: MAKE RIFT PHASING ITS OWN EFFECT INSTEAD OF GENERALIZED, AND APPLY LEVEL CAP DEPENDING ON CELESTIAL TIER ATTRIBUTE
     public static final Holder<MobEffect> RIFT_PHASING = register("rift_phasing",
-            new DurationLevelingMobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42, 200)
+            new RiftPhasingEffect(MobEffectCategory.BENEFICIAL, 0xffcd42, 200)
                     .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.rift_phasing_pollen"), 0.01, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
                     .addAttributeModifier(ModAttributes.DOUBLE_POLLEN_CHANCE, Beecraft.id("effect.rift_phasing_double_pollen_chance"), 0.01, AttributeModifier.Operation.ADD_MULTIPLIED_BASE)
 
@@ -178,7 +175,6 @@ public class ModMobEffects {
     public static final Holder<MobEffect> TRUE_MIX = register("true_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.true_mix_yellow"), 0.06, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.true_mix_pink"), 0.07, AttributeModifier.Operation.ADD_VALUE));
-
 
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Beecraft.id(string), mobEffect);

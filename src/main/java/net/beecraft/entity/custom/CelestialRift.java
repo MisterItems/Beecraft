@@ -1,6 +1,7 @@
 package net.beecraft.entity.custom;
 
 import net.beecraft.entity.ModEntities;
+import net.beecraft.particle.ModParticles;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -27,10 +28,14 @@ public class CelestialRift extends Entity {
     @Override
     public void tick() {
         super.tick();
-        if (!level().isClientSide()) {
-            long gameTime = level().getGameTime();
+        Level level = level();
+        if (!level.isClientSide()) {
+            long gameTime = level.getGameTime();
             if (getEnd() == Long.MIN_VALUE) setEnd(gameTime + getDuration());
             if (gameTime >= getEnd()) remove(RemovalReason.DISCARDED);
+        } else {
+            if (tickCount % 2 == 0)
+                level.addParticle(ModParticles.RIFT_AMBIENCE, false, false, getX(), getY(), getZ(), 0, 0, 0);
         }
     }
 

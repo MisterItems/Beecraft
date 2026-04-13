@@ -25,6 +25,7 @@ public class ModParticles {
     public static final SimpleParticleType RADIOACTIVE = register("radioactive", FabricParticleTypes.simple());
     public static final SimpleParticleType SLIME = register("slime", FabricParticleTypes.simple());
     public static final SimpleParticleType EXCLAMATION = register("exclamation", FabricParticleTypes.simple());
+    public static final SimpleParticleType RIFT_AMBIENCE = register("rift_ambience", FabricParticleTypes.simple());
     public static final SimpleParticleType QUASAR = register("quasar", FabricParticleTypes.simple());
     public static final ParticleType<RepeaterParticleOptions> REPEATER = register("repeater", false,
             particleType -> RepeaterParticleOptions.CODEC,
