@@ -141,7 +141,10 @@ public class Beecraft implements ModInitializer {
         long total = 0L;
 
         for (ItemStack itemStack : inventory.getNonEquipmentItems()) {
-            if (itemStack.is(ModItems.CONDENSED_FIFTY_MILLION)) {
+            if (itemStack.is(ModItems.CONDENSED_ONE_BILLION)) {
+                total += 1_000_000_000L * itemStack.getCount();
+                itemStack.setCount(0);
+            } else if (itemStack.is(ModItems.CONDENSED_FIFTY_MILLION)) {
                 total += 50_000_000L * itemStack.getCount();
                 itemStack.setCount(0);
             } else if (itemStack.is(ModItems.CONDENSED_ONE_MILLION)) {
@@ -164,6 +167,10 @@ public class Beecraft implements ModInitializer {
 
     private static int countRequiredSlots(long amount) {
         int slots = 0;
+
+        int oneB = (int) (amount / 1_000_000_000L);
+        amount %= 1_000_000_000L;
+        slots += Mth.positiveCeilDiv(oneB, 64);
 
         int fiftyM = (int) (amount / 50_000_000L);
         amount %= 50_000_000L;
@@ -190,6 +197,9 @@ public class Beecraft implements ModInitializer {
     private static long addCondensedItems(long amount, Inventory inventory) {
         if (amount <= 0) return 0L;
 
+        int oneB = (int) (amount / 1_000_000_000L);
+        amount %= 1_000_000_000L;
+
         int fiftyM = (int) (amount / 50_000_000L);
         amount %= 50_000_000L;
 
@@ -204,13 +214,15 @@ public class Beecraft implements ModInitializer {
 
         int fifty = (int) (amount / 50L);
 
+        addItemStacks(inventory, ModItems.CONDENSED_ONE_BILLION, oneB);
         addItemStacks(inventory, ModItems.CONDENSED_FIFTY_MILLION, fiftyM);
         addItemStacks(inventory, ModItems.CONDENSED_ONE_MILLION, oneM);
         addItemStacks(inventory, ModItems.CONDENSED_FIFTY_THOUSAND, fiftyK);
         addItemStacks(inventory, ModItems.CONDENSED_ONE_THOUSAND, oneK);
         addItemStacks(inventory, ModItems.CONDENSED_FIFTY, fifty);
 
-        return fiftyM * 50_000_000L
+        return oneB * 1_000_000_000L
+                + fiftyM * 50_000_000L
                 + oneM * 1_000_000L
                 + fiftyK * 50_000L
                 + oneK * 1_000L
