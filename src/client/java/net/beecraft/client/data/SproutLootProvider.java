@@ -222,6 +222,16 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
+        output.accept(ModLootTables.SPROUT_TANGERINE_BASIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(50.0F))
+                        .add(LootItem.lootTableItem(ModItems.TANGERINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
         /// //////////////////////////////////
         /// //////////////////////////////////
         /// //////////////////////////////////
@@ -420,6 +430,16 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(200.0F))
                         .add(LootItem.lootTableItem(ModItems.HABANERO_PEPPER))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(2.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_TANGERINE_RARE, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(200.0F))
+                        .add(LootItem.lootTableItem(ModItems.TANGERINE))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(2.0F))
@@ -630,6 +650,16 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
+        output.accept(ModLootTables.SPROUT_TANGERINE_EPIC, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(500.0F))
+                        .add(LootItem.lootTableItem(ModItems.TANGERINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(3.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
         /// ///////////////////////////////////
         /// ///////////////////////////////////
         /// ///////////////////////////////////
@@ -828,6 +858,16 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(650.0F))
                         .add(LootItem.lootTableItem(ModItems.HABANERO_PEPPER))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(5.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
+        output.accept(ModLootTables.SPROUT_TANGERINE_LEGENDARY, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(650.0F))
+                        .add(LootItem.lootTableItem(ModItems.TANGERINE))
                 )
                 .withPool(LootPool.lootPool()
                         .setRolls(ConstantValue.exactly(5.0F))
@@ -1037,6 +1077,15 @@ public class SproutLootProvider extends SimpleFabricLootTableProvider {
                         .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
                 )
         );
-
+        output.accept(ModLootTables.SPROUT_TANGERINE_SUPREME, LootTable.lootTable()
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(1200.0F))
+                        .add(LootItem.lootTableItem(ModItems.TANGERINE))
+                )
+                .withPool(LootPool.lootPool()
+                        .setRolls(ConstantValue.exactly(10.0F))
+                        .add(LootItem.lootTableItem(ModItems.SPROUT_MATTER))
+                )
+        );
     }
 }

@@ -189,7 +189,7 @@ public class PollenBlock extends Block {
             // MULTIPLICATIVE OTHER/S
 
             if (source == BreakSource.BOMB) pollenNumber *= 1 + (float) attributes.getValue(ModAttributes.BOMB_ABILITY_BONUS);
-            if (pollenType == PollenType.YELLOW || pollenType == PollenType.RED) pollenNumber *= 2;
+            if (pollenType == PollenType.YELLOW || pollenType == PollenType.RED) pollenNumber *= 1.5F;
             if (pollenType == PollenType.BLUE) pollenNumber *= 1.5F;
 
             int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
@@ -430,6 +430,7 @@ public class PollenBlock extends Block {
             case "18" -> ModItems.AUBERGINE;
             case "19" -> ModItems.CAYENNE_PEPPER;
             case "20" -> ModItems.HABANERO_PEPPER;
+            case "21" -> ModItems.TANGERINE;
             default -> null;
         };
     }

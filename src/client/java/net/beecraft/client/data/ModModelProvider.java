@@ -295,6 +295,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.AUBERGINE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CAYENNE_PEPPER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HABANERO_PEPPER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TANGERINE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SLIME_WAD, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POMEGRANATE, ModelTemplates.FLAT_ITEM);
@@ -324,6 +325,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.AUBERGINE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CAYENNE_PEPPER_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HABANERO_PEPPER_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TANGERINE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.POMEGRANATE_JAM, ModelTemplates.FLAT_ITEM);
@@ -342,6 +344,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.PURPLE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.BLUE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RED_POWDER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.ORANGE_POWDER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAINBOW_SMOOTHIE, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.EVIL_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_EVIL_MIX, ModelTemplates.FLAT_ITEM);

@@ -29,6 +29,9 @@ public class ModConsumables {
     public static final Consumable RED_POWDER = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.RED_POWDER, 12000, 0), 1F))
             .build();
+    public static final Consumable ORANGE_POWDER = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.ORANGE_POWDER, 12000, 0), 1F))
+            .build();
     public static final Consumable RAINBOW_SMOOTHIE = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.RAINBOW_SMOOTHIE, 18000, 0), 1F))
             .build();

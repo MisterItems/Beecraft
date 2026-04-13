@@ -112,6 +112,7 @@ public class BeecraftingRecipes {
         registerJam(ModItems.AUBERGINE, ModItems.AUBERGINE_JAM, SoundEvents.HONEY_BLOCK_STEP);
         registerJam(ModItems.CAYENNE_PEPPER, ModItems.CAYENNE_PEPPER_JAM, SoundEvents.HONEY_BLOCK_STEP);
         registerJam(ModItems.HABANERO_PEPPER, ModItems.HABANERO_PEPPER_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.TANGERINE, ModItems.TANGERINE_JAM, SoundEvents.HONEY_BLOCK_STEP);
 
         registerJam(ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, SoundEvents.HONEY_BLOCK_STEP);
 
@@ -151,6 +152,7 @@ public class BeecraftingRecipes {
 
         registerPowder(ModItems.CAYENNE_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
         registerPowder(ModItems.HABANERO_PEPPER_JAM, ModItems.RED_POWDER, SoundEvents.POWDER_SNOW_BREAK);
+        registerPowder(ModItems.TANGERINE_JAM, ModItems.ORANGE_POWDER, SoundEvents.POWDER_SNOW_BREAK);
     }
 
     public static final BeecraftingRecipe MAGIC_SPROUT = register("magic_sprout", BeecraftingRecipe.builder(

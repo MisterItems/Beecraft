@@ -339,7 +339,7 @@ public class ModItems {
                             "§7Every swing of this scythe collects multiple layers",
                             "§7of pollen in an extremely cool sprout pattern.",
                             "§7Grants a insane pollen boost of 700%.",
-                            "§7Any kind of bomb ability is multiplied by x2.25.",
+                            "§7Any kind of bomb ability is multiplied by x1.75.",
                             "§7For some reason - green flowers are boosted by a further 400%.",
                             "§7All pollen collected also has a 25% chance to instantly convert.",
                             "§7the pollen which has just been collected.",
@@ -375,7 +375,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 1.25, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.BOMB_ABILITY_BONUS, 0.8, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item REDSTONE_THINGAMAJIG = registerItem("redstone_thingamajig", properties -> new CollectorItem(properties, 9F, -3F, 2.75F,
@@ -429,7 +429,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.REPEATER_ABILITY_BONUS, 9, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
-                            equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
+                            equipmentAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
     public static final Item HYPER_PARABOLIC_SINGULARITY_SCOOPER = registerItem("hyper_parabolic_singularity_scooper", properties -> new CollectorItem(properties, 9.5F, -2.3F, 15F,
@@ -1851,8 +1851,8 @@ public class ModItems {
                             "",
                             "§7§l[ABILITY] §7Each collected bomb token grants you one stack of",
                             "§7bomb stack, which stacks to level 100 in total.",
-                            "§7Every level of the effect grants you + x1.03 pollen, up to a",
-                            "§7whopping x3.00 pollen. The stack effect lasts for a minute",
+                            "§7Every level of the effect grants you + x1.0025 bomb ability bonus,",
+                            "§7up to x1.25. The stack effect lasts for a minute",
                             "§7when refreshed.",
                             "",
                             "§7§l[ABILITY] §7After walking a distance of 350 blocks through pollen,",
@@ -1905,7 +1905,7 @@ public class ModItems {
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
                             "§7Also further enhances redstone layers by increasing their",
-                            "§7effectiveness by a further x2.5.",
+                            "§7effectiveness by a further x3.5.",
                             "",
                             "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
                             "§7Redstolocation! Mine a pollen block to upgrade the redstone",
@@ -1925,7 +1925,7 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 1.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
@@ -1937,7 +1937,7 @@ public class ModItems {
                             "§7Grants 380% more red pollen.",
                             "§7Also grants +25% more rare fruit chance.",
                             "§7Redstone layers are also 400% as effective.",
-                            "§7Pollen collected by repeaters are also multiplied by x2.",
+                            "§7The additive repeater bonus is also multiplied by x2.0.",
                             "",
                             "§7Additionally, there is a 20% chance of redstone tokens",
                             "§7triggering twice.",
@@ -1947,7 +1947,7 @@ public class ModItems {
                             "§7Concentrated pollen blocks produce x20 pollen from repeaters",
                             "§7and always stay at max height."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 13.45, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.YELLOW_POLLEN, 4.55, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
@@ -1972,9 +1972,9 @@ public class ModItems {
                             "§7the ability activates which sucks up all the slime on the field",
                             "§7and condenses it into a giant 2x2x2 square of sludge.",
                             "§7The sludge's value is worth ALL of the slime collected,",
-                            "§7multiplied by x6."
+                            "§7multiplied by x3."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 3.15, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 5.65, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
@@ -1997,7 +1997,7 @@ public class ModItems {
                             "§7the amount of pollen broken by all sources by 50%, but",
                             "§7multiplies bomb abilities by x3."
                     )),
-            new Item.Properties()
+            new Item.Properties().stacksTo(1)
                     .attributes(new ItemAttributeModifiers(List.of(
                             equipmentAttribute(ModAttributes.POLLEN, 12.95, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
                             equipmentAttribute(ModAttributes.GREEN_POLLEN, 4.25, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.OFFHAND),
@@ -2228,6 +2228,8 @@ public class ModItems {
             List.of("§7A cayenne pepper, gotten in the Salt Spikes Field.")));
     public static final Item HABANERO_PEPPER = registerItem("habanero_pepper", properties -> new DescriptionItem(properties,
             List.of("§7A habanero pepper, gotten in the Obsidian Spikes Field.")));
+    public static final Item TANGERINE = registerItem("tangerine", properties -> new DescriptionItem(properties,
+            List.of("§7A tangerine, gotten in the Multi-Hive Field.")));
     public static final Item SLIME_WAD = registerItem("slime_wad", properties -> new DescriptionItem(properties,
             List.of("§7A piece of slime that was left after someone used a slimedrop.")));
     public static final Item MOLE_RESIDUE = registerItem("mole_residue", properties -> new MoleNamedItem(properties,
@@ -2306,6 +2308,8 @@ public class ModItems {
             List.of("§7Some cayenne pepper jam, made from 64 cayenne peppers.")));
     public static final Item HABANERO_PEPPER_JAM = registerItem("habanero_pepper_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some habanero pepper jam, made from 64 habanero peppers.")));
+    public static final Item TANGERINE_JAM = registerItem("tangerine_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some tangerine jam, made from 64 tangerines.")));
     public static final Item UNUSUALLY_LARGE_SLIME_CHUNK = registerItem("unusually_large_slime_chunk", properties -> new DescriptionItem(properties,
             List.of("§7Making this seems kind of like a waste, but you gotta.",
                     "§7do whatever it takes to complete quests I guess.")));
@@ -2360,6 +2364,10 @@ public class ModItems {
                     List.of("§7A little bit of red powder (When my eyes turn run, RED).",
                             "§7Grants 100% more red pollen for 10 minutes when consumed.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.RED_POWDER));
+    public static final Item ORANGE_POWDER = registerItem("orange_powder", properties -> new DescriptionItem(properties,
+                    List.of("§7A little bit of orange powder (You're so orange...).",
+                            "§7Grants 100% more orange pollen for 10 minutes when consumed.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.ORANGE_POWDER));
     public static final Item RAINBOW_SMOOTHIE = registerItem("rainbow_smoothie", properties -> new DescriptionItem(properties,
                     List.of("§7A smoothie, tastes like silicon.",
                             "§7Grants 150% more overall pollen for 15 minutes when consumed.",

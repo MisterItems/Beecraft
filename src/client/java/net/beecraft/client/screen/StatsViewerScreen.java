@@ -111,6 +111,11 @@ public class StatsViewerScreen extends Screen {
                 List.of(
                         Component.literal("Grants bonus pollen from red flowers").withStyle(ChatFormatting.GRAY)
                 )));
+        addRenderableWidget(new IconTooltipWidget(leftPos + 184, topPos + 38, 16, 16, TEXTURE, 256, 256, 112, 208,
+                () -> textForAttribute(ModAttributes.ORANGE_POLLEN, this::formatAdditivePercentage),
+                List.of(
+                        Component.literal("Grants bonus pollen from orange flowers").withStyle(ChatFormatting.GRAY)
+                )));
 
         addRenderableWidget(new IconTooltipWidget(leftPos + 85, topPos + 65, 16, 16, TEXTURE, 256, 256, 0, 224,
                 () -> textForAttribute(ModAttributes.FRUIT_CHANCE, this::formatAdditivePercentage),

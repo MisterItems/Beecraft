@@ -86,6 +86,7 @@ public class BeecraftClient implements ClientModInitializer {
         ParticleFactoryRegistry.getInstance().register(ModParticles.RADIOACTIVE, RadioactiveParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SLIME, SlimeParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.EXCLAMATION, ExclamationParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.RIFT_AMBIENCE, RiftAmbienceParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.QUASAR, new QuasarParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.REPEATER, new RepeaterParticle.Provider());
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOOM, new BoomParticle.Provider());

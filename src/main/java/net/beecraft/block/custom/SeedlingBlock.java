@@ -69,26 +69,27 @@ public class SeedlingBlock extends BaseEntityBlock {
         int collapsedBonus = MathUtils.collapseChance(bonus, random);
         int type = state.getValue(TYPE);
         switch (type) {
-            case 1 -> drops(level, pos, ModItems.OAK_APPLE, ModItems.POMEGRANATE, collapsedBonus, player);
-            case 2 -> drops(level, pos, ModItems.APRICOT, ModItems.POMEGRANATE, collapsedBonus, player);
-            case 3 -> drops(level, pos, ModItems.ELDERBERRIES, ModItems.POMEGRANATE, collapsedBonus, player);
-            case 4 -> drops(level, pos, ModItems.GRAPES, ModItems.PAPAYA, collapsedBonus, player);
-            case 5 -> drops(level, pos, ModItems.OLIVE, ModItems.PAPAYA, collapsedBonus, player);
-            case 6 -> drops(level, pos, ModItems.FIG, ModItems.PAPAYA, collapsedBonus, player);
-            case 7 -> drops(level, pos, ModItems.BANANA, ModItems.DRAGONFRUIT, collapsedBonus, player);
-            case 8 -> drops(level, pos, ModItems.CHERRIES, ModItems.DRAGONFRUIT, collapsedBonus, player);
-            case 9 -> drops(level, pos, ModItems.AVOCADO, ModItems.DRAGONFRUIT, collapsedBonus, player);
-            case 10 -> drops(level, pos, ModItems.RAISINS, ModItems.STARFRUIT, collapsedBonus, player);
-            case 11 -> drops(level, pos, ModItems.SQUASH, ModItems.STARFRUIT, collapsedBonus, player);
-            case 12 -> drops(level, pos, ModItems.GUAVA, ModItems.STARFRUIT, collapsedBonus, player);
-            case 13 -> drops(level, pos, ModItems.MULTI_HYPHAE, ModItems.STARFRUIT, collapsedBonus, player);
-            case 14 -> drops(level, pos, ModItems.PEAR, ModItems.DURIAN, collapsedBonus, player);
-            case 15 -> drops(level, pos, ModItems.PLUM, ModItems.RAMBUTAN, collapsedBonus, player);
-            case 16 -> drops(level, pos, ModItems.BEANS, ModItems.RAMBUTAN, collapsedBonus, player);
-            case 17 -> drops(level, pos, ModItems.PICKLE, ModItems.RAMBUTAN, collapsedBonus, player);
-            case 18 -> drops(level, pos, ModItems.AUBERGINE, ModItems.RAMBUTAN, collapsedBonus, player);
-            case 19 -> drops(level, pos, ModItems.CAYENNE_PEPPER, ModItems.DURIAN, collapsedBonus, player);
-            case 20 -> drops(level, pos, ModItems.HABANERO_PEPPER, ModItems.DURIAN, collapsedBonus, player);
+            case 1 -> drops(level, pos, ModItems.OAK_APPLE, collapsedBonus, player);
+            case 2 -> drops(level, pos, ModItems.APRICOT, collapsedBonus, player);
+            case 3 -> drops(level, pos, ModItems.ELDERBERRIES, collapsedBonus, player);
+            case 4 -> drops(level, pos, ModItems.GRAPES, collapsedBonus, player);
+            case 5 -> drops(level, pos, ModItems.OLIVE, collapsedBonus, player);
+            case 6 -> drops(level, pos, ModItems.FIG, collapsedBonus, player);
+            case 7 -> drops(level, pos, ModItems.BANANA, collapsedBonus, player);
+            case 8 -> drops(level, pos, ModItems.CHERRIES, collapsedBonus, player);
+            case 9 -> drops(level, pos, ModItems.AVOCADO, collapsedBonus, player);
+            case 10 -> drops(level, pos, ModItems.RAISINS, collapsedBonus, player);
+            case 11 -> drops(level, pos, ModItems.SQUASH, collapsedBonus, player);
+            case 12 -> drops(level, pos, ModItems.GUAVA, collapsedBonus, player);
+            case 13 -> drops(level, pos, ModItems.MULTI_HYPHAE, collapsedBonus, player);
+            case 14 -> drops(level, pos, ModItems.PEAR, collapsedBonus, player);
+            case 15 -> drops(level, pos, ModItems.PLUM, collapsedBonus, player);
+            case 16 -> drops(level, pos, ModItems.BEANS, collapsedBonus, player);
+            case 17 -> drops(level, pos, ModItems.PICKLE, collapsedBonus, player);
+            case 18 -> drops(level, pos, ModItems.AUBERGINE, collapsedBonus, player);
+            case 19 -> drops(level, pos, ModItems.CAYENNE_PEPPER, collapsedBonus, player);
+            case 20 -> drops(level, pos, ModItems.HABANERO_PEPPER, collapsedBonus, player);
+            case 21 -> drops(level, pos, ModItems.TANGERINE, collapsedBonus, player);
         }
 
         float dupeSeedlingChance = (float) attributes.getValue(ModAttributes.SEEDLING_DUPE);
@@ -123,7 +124,7 @@ public class SeedlingBlock extends BaseEntityBlock {
         return level.getBlockState(pos);
     }
 
-    private static void drops(Level level, BlockPos pos, Item fruit, Item rareFruit, int bonus, Player player) {
+    private static void drops(Level level, BlockPos pos, Item fruit, int bonus, Player player) {
         if (player.getAttributeValue(ModAttributes.FRUIT_CHANCE) >= 0) {
             if (sproutMatterDrop(level))
                 popResource(level, pos, new ItemStack(ModItems.SPROUT_MATTER, 1));
