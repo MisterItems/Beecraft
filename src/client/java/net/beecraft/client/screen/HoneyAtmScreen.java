@@ -33,7 +33,7 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
     public HoneyAtmScreen(HoneyAtmMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         this.imageHeight = 110;
-        this.imageWidth = 226;
+        this.imageWidth = 248;
         this.inventoryLabelY = this.imageHeight - 94;
     }
 
@@ -69,13 +69,13 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
                 .bounds(leftPos + 8, topPos + 24, 80, 16)
                 .build());
 
-        toCondense = new EditBox(font, leftPos + 96, topPos + 24, 64, 16, Component.literal("Condense"));
+        toCondense = new EditBox(font, leftPos + 96, topPos + 24, 86, 16, Component.literal("Condense"));
         toCondense.setFilter(s -> s.isEmpty() || s.matches("[0-9]+\\d*$"));
         toCondense.setTextColor(-1);
         toCondense.setTextColorUneditable(-1);
         toCondense.setInvertHighlightedTextColor(false);
         toCondense.setBordered(true);
-        toCondense.setMaxLength(9);
+        toCondense.setMaxLength(12);
         toCondense.setValue("");
         addRenderableWidget(toCondense);
 
@@ -86,25 +86,26 @@ public class HoneyAtmScreen extends AbstractContainerScreen<HoneyAtmMenu> {
                 .bounds(leftPos + 8, topPos + 63, 80, 16)
                 .build());
 
-        toLiquify = new EditBox(font, leftPos + 96, topPos + 63, 64, 16, Component.literal("Liquify"));
+        toLiquify = new EditBox(font, leftPos + 96, topPos + 63, 86, 16, Component.literal("Liquify"));
         toLiquify.setFilter(s -> s.isEmpty() || s.matches("[0-9]+\\d*$"));
         toLiquify.setTextColor(-1);
         toLiquify.setTextColorUneditable(-1);
         toLiquify.setInvertHighlightedTextColor(false);
         toLiquify.setBordered(true);
-        toLiquify.setMaxLength(9);
+        toLiquify.setMaxLength(12);
         toLiquify.setValue("");
         addRenderableWidget(toLiquify);
 
 
         addRenderableWidget(Button.builder(CONDENSE_ALL, button -> {
-                    ClientPlayNetworking.send(new AtmCondensePayload(Integer.MAX_VALUE));
+                    ClientPlayNetworking.send(new AtmCondensePayload(Long.MAX_VALUE));
 
                 })
                 .bounds(leftPos + 8, topPos + 40, 80, 16)
                 .build());
         addRenderableWidget(Button.builder(LIQUIFY_ALL, button -> {
-                    ClientPlayNetworking.send(new AtmLiquifyPayload(Integer.MAX_VALUE));
+                    ClientPlayNetworking.send(new AtmLiquifyPayload(Long.MAX_VALUE));
+
                 })
                 .bounds(leftPos + 8, topPos + 79, 80, 16)
                 .build());

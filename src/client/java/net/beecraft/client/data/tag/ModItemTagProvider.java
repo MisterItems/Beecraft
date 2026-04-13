@@ -193,6 +193,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.CONDENSED_FIFTY_THOUSAND)
                 .add(ModItems.CONDENSED_ONE_MILLION)
                 .add(ModItems.CONDENSED_FIFTY_MILLION)
+                .add(ModItems.CONDENSED_ONE_BILLION)
         ;
         valueLookupBuilder(ModItemTags.AUTO_COMPACTING)
                 .add(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)

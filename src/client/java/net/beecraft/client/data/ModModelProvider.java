@@ -209,6 +209,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY_THOUSAND, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_ONE_MILLION, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY_MILLION, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.CONDENSED_ONE_BILLION, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.WARP_WAND, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SMALL_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);

@@ -175,6 +175,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.CONDENSED_FIFTY_THOUSAND, "Condensed Fifty Thousand Honey");
         builder.add(ModItems.CONDENSED_ONE_MILLION, "Condensed One Million Honey");
         builder.add(ModItems.CONDENSED_FIFTY_MILLION, "Condensed Fifty Million Honey");
+        builder.add(ModItems.CONDENSED_ONE_BILLION, "Condensed One Billion Honey");
 
         builder.add(ModItems.WARP_WAND, "Warp Wand");
         builder.add(ModItems.SMALL_DIAMOND_KEY, "Small Diamond Key");

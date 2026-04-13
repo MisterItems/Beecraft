@@ -74,18 +74,21 @@ public class Beecraft implements ModInitializer {
         ServerPlayNetworking.registerGlobalReceiver(ModPackets.ATM_CONDENSE, (payload, context) -> {
             ServerPlayer player = context.player();
             if (player.containerMenu instanceof HoneyAtmMenu) {
-                int amount = payload.amount();
+                long amount = payload.amount();
                 condenseAmount(amount, player);
             }
         });
         ServerPlayNetworking.registerGlobalReceiver(ModPackets.ATM_LIQUIFY, (payload, context) -> {
             ServerPlayer player = context.player();
             if (player.containerMenu instanceof HoneyAtmMenu) {
-                int amount = payload.amount();
+                long amount = payload.amount();
 
                 long inventoryTotal = 0L;
                 for (ItemStack itemStack : player.getInventory().getNonEquipmentItems()) {
-                    if (itemStack.is(ModItems.CONDENSED_FIFTY_MILLION)) {
+                    if (itemStack.is(ModItems.CONDENSED_ONE_BILLION)) {
+                        inventoryTotal += 1_000_000_000L * itemStack.getCount();
+                        itemStack.setCount(0);
+                    } else if (itemStack.is(ModItems.CONDENSED_FIFTY_MILLION)) {
                         inventoryTotal += 50_000_000L * itemStack.getCount();
                         itemStack.setCount(0);
                     } else if (itemStack.is(ModItems.CONDENSED_ONE_MILLION)) {
@@ -103,7 +106,7 @@ public class Beecraft implements ModInitializer {
                     }
                 }
 
-                amount = (int) Math.min(amount, inventoryTotal);
+                amount = Math.min(amount, inventoryTotal);
 
                 long newInvAmount = inventoryTotal - amount;
 
@@ -118,23 +121,27 @@ public class Beecraft implements ModInitializer {
         amount = Math.min(amount, ((ModPlayer) player).beecraft$getHoney());
         int requiredSpace = 0;
 
-        int fiftyM = (int) Math.floorDiv(amount, 50_000_000);
+        int oneB = (int) Math.floorDiv(amount, 1_000_000_000L);
+        amount -= oneB * 1_000_000_000L;
+        requiredSpace += Mth.positiveCeilDiv(oneB, 64);
+
+        int fiftyM = (int) Math.floorDiv(amount, 50_000_000L);
         amount -= fiftyM * 50_000_000L;
         requiredSpace += Mth.positiveCeilDiv(fiftyM, 64);
 
-        int oneM = (int) Math.floorDiv(amount, 1_000_000);
+        int oneM = (int) Math.floorDiv(amount, 1_000_000L);
         amount -= oneM * 1_000_000L;
         requiredSpace += Mth.positiveCeilDiv(oneM, 64);
 
-        int fiftyK = (int) Math.floorDiv(amount, 50_000);
+        int fiftyK = (int) Math.floorDiv(amount, 50_000L);
         amount -= fiftyK * 50_000L;
         requiredSpace += Mth.positiveCeilDiv(fiftyK, 64);
 
-        int oneK = (int) Math.floorDiv(amount, 1_000);
+        int oneK = (int) Math.floorDiv(amount, 1_000L);
         amount -= oneK * 1_000L;
         requiredSpace += Mth.positiveCeilDiv(oneK, 64);
 
-        int fifty = (int) Math.floorDiv(amount, 50);
+        int fifty = (int) Math.floorDiv(amount, 50L);
         requiredSpace += Mth.positiveCeilDiv(fifty, 64);
 
         if (requiredSpace <= 0) return;
@@ -146,7 +153,8 @@ public class Beecraft implements ModInitializer {
 
         if (requiredSpace > 0) return;
 
-        long total = fiftyM * 50_000_000L
+        long total = oneB * 1_000_000_000L
+                + fiftyM * 50_000_000L
                 + oneM * 1_000_000L
                 + fiftyK * 50_000L
                 + oneK * 1_000L
@@ -154,6 +162,7 @@ public class Beecraft implements ModInitializer {
 
         ((ModPlayer) player).beecraft$setHoney(((ModPlayer) player).beecraft$getHoney() - total);
 
+        if (oneB > 0) inventory.add(new ItemStack(ModItems.CONDENSED_ONE_BILLION, oneB));
         if (fiftyM > 0) inventory.add(new ItemStack(ModItems.CONDENSED_FIFTY_MILLION, fiftyM));
         if (oneM > 0) inventory.add(new ItemStack(ModItems.CONDENSED_ONE_MILLION, oneM));
         if (fiftyK > 0) inventory.add(new ItemStack(ModItems.CONDENSED_FIFTY_THOUSAND, fiftyK));

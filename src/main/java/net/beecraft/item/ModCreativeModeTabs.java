@@ -187,6 +187,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.CONDENSED_FIFTY_THOUSAND);
                         output.accept(ModItems.CONDENSED_ONE_MILLION);
                         output.accept(ModItems.CONDENSED_FIFTY_MILLION);
+                        output.accept(ModItems.CONDENSED_ONE_BILLION);
 
                         output.accept(ModItems.WARP_WAND);
                         output.accept(ModItems.SMALL_DIAMOND_KEY);

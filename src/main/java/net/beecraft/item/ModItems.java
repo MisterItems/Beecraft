@@ -1271,6 +1271,8 @@ public class ModItems {
             List.of("§7Worth 1,000,000 honey when used for crafting.")));
     public static final Item CONDENSED_FIFTY_MILLION = registerItem("condensed_fifty_million_honey", properties -> new DescriptionItem(properties,
             List.of("§7Worth 50,000,000 honey when used for crafting.")));
+    public static final Item CONDENSED_ONE_BILLION = registerItem("condensed_one_billion_honey", properties -> new DescriptionItem(properties,
+            List.of("§7Worth 1,000,000,000 honey when used for crafting.")));
 
     public static final Item WARP_WAND = registerItem("warp_wand", properties -> new WarpWandItem(properties,
             List.of("§7Use to teleport to the field inscribed by the name.")), new Item.Properties().stacksTo(1));
