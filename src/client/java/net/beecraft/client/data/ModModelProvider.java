@@ -89,6 +89,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.GOD_POLLEN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PLATINUM_GOD_POLLEN, ModelTemplates.FLAT_ITEM);
 //        generator.generateFlatItem(ModItems.HONEY, ModelTemplates.FLAT_ITEM);
 //        generator.generateFlatItem(ModItems.HONEY_JAR, ModelTemplates.FLAT_ITEM);
 //        generator.generateFlatItem(ModItems.HONEY_CANISTER, ModelTemplates.FLAT_ITEM);
@@ -122,6 +123,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.SUPER_POLLEN_COMPRESSOR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.MULTI_PURPOSE_COMPRESSOR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.ALL_PURPOSE_COMPRESSOR, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TOTAL_PURPOSE_COMPRESSOR, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.FRUIT_JAMMER, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.HONEY_CONDENSER, ModelTemplates.FLAT_ITEM);
 

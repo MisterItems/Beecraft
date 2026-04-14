@@ -59,6 +59,6 @@ public class WormholeMenu extends ChestMenu {
     }
 
     public boolean mayPlace(ItemStack itemStack) {
-        return !itemStack.is(ModItems.HONEY_WORMHOLE) && !itemStack.is(ModItems.POLLEN) && !itemStack.is(ModItems.COMPRESSED_POLLEN) && !itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN) && !itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN) && !itemStack.is(ModItems.GOD_POLLEN);
+        return !itemStack.is(ModItems.HONEY_WORMHOLE) && !itemStack.is(ModItems.POLLEN) && !itemStack.is(ModItems.COMPRESSED_POLLEN) && !itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN) && !itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN) && !itemStack.is(ModItems.GOD_POLLEN) && !itemStack.is(ModItems.PLATINUM_GOD_POLLEN);
     }
 }
