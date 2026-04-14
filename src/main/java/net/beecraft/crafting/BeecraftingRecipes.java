@@ -1,6 +1,7 @@
 package net.beecraft.crafting;
 
 import net.beecraft.Beecraft;
+import net.beecraft.item.JellyBias;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.util.MoleType;
@@ -89,6 +90,7 @@ public class BeecraftingRecipes {
 
     public static final List<Holder<BeecraftingRecipe>> JAMS = new ArrayList<>();
     public static final List<Holder<BeecraftingRecipe>> POWDERS = new ArrayList<>();
+    public static final List<Holder<BeecraftingRecipe>> JELLY_INFUSIONS = new ArrayList<>();
 
     // MILL
     static {
@@ -1101,6 +1103,75 @@ public class BeecraftingRecipes {
 //            .build()
 //    );
 
+    static {
+        registerBiasedJelly(ModItems.ROYAL_JELLY, 1);
+        registerBiasedJelly(ModItems.MAJESTIC_JELLY, 1);
+        registerBiasedJelly(ModItems.SACRILEGIOUS_JELLY, 2);
+        registerBiasedJelly(ModItems.BLASPHEMOUS_JELLY, 2);
+        registerBiasedJelly(ModItems.EVOLVED_JELLY, 3);
+        registerBiasedJelly(ModItems.MUTATED_JELLY, 4);
+    }
+
+    public static void registerBiasedJelly(Item jelly, int perSlotCount) {
+        for (JellyBias bias : JellyBias.values()) {
+            switch (bias) {
+                case NONE -> {
+                }
+                case BOMB -> {
+                    registerBiasedJellyRing(jelly, ModItems.POMEGRANATE, perSlotCount, bias);
+                    registerBiasedJellyRing(jelly, ModItems.DRAGONFRUIT, perSlotCount, bias);
+                }
+                case REDSTONE -> {
+                    registerBiasedJellyRing(jelly, ModItems.STARFRUIT, perSlotCount, bias);
+                    registerBiasedJellyRing(jelly, ModItems.PAPAYA, perSlotCount, bias);
+                }
+                case SLIME -> {
+                    registerBiasedJellyRing(jelly, ModItems.RAMBUTAN, perSlotCount, bias);
+                    registerBiasedJellyRing(jelly, ModItems.DURIAN, perSlotCount, bias);
+                }
+                case BOOST -> {
+                    BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jelly).getPath() + "_" + bias.getSerializedName(), BeecraftingRecipe.builder(
+                                    () -> {
+                                        ItemStack itemStack = new ItemStack(jelly);
+                                        itemStack.set(ModComponents.JELLY_BIAS, bias);
+                                        return itemStack;
+                                    })
+                            .define('j', jelly, 1)
+                            .define('p', ModItems.POMEGRANATE, perSlotCount)
+                            .define('a', ModItems.PAPAYA, perSlotCount)
+                            .define('d', ModItems.DRAGONFRUIT, perSlotCount)
+                            .define('s', ModItems.STARFRUIT, perSlotCount)
+                            .define('r', ModItems.RAMBUTAN, perSlotCount)
+                            .define('n', ModItems.DURIAN, perSlotCount)
+                            .pattern("p a")
+                            .pattern("djs")
+                            .pattern("r n")
+                            .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ENCHANTMENT_TABLE_USE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1.0F, 1.0F, context.seed()))
+                            .build()
+                    );
+                    JELLY_INFUSIONS.add(REGISTRY.wrapAsHolder(recipe));
+                }
+            }
+        }
+    }
+
+    public static void registerBiasedJellyRing(Item jelly, Item ring, int perSlotCount, JellyBias bias) {
+        BeecraftingRecipe recipe = register(BuiltInRegistries.ITEM.getKey(jelly).getPath() + "_" + BuiltInRegistries.ITEM.getKey(ring).getPath(), BeecraftingRecipe.builder(
+                        () -> {
+                            ItemStack itemStack = new ItemStack(jelly);
+                            itemStack.set(ModComponents.JELLY_BIAS, bias);
+                            return itemStack;
+                        })
+                .define('j', jelly, 1)
+                .define('r', ring, perSlotCount)
+                .pattern("r r")
+                .pattern("rjr")
+                .pattern("r r")
+                .craftSound(context -> new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ENCHANTMENT_TABLE_USE), SoundSource.PLAYERS, context.x(), context.y(), context.z(), 1.0F, 1.0F, context.seed()))
+                .build()
+        );
+        JELLY_INFUSIONS.add(REGISTRY.wrapAsHolder(recipe));
+    }
 
     private static Predicate<ItemStack> moleTypePredicate(MoleType moleType) {
         return itemStack -> itemStack.get(ModComponents.MOLE_TYPE) == moleType;

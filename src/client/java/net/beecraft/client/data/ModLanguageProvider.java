@@ -5,6 +5,7 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.effect.ModMobEffects;
 import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.ModEntities;
+import net.beecraft.item.JellyBias;
 import net.beecraft.item.ModCreativeModeTabs;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneType;
@@ -504,6 +505,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(moleType(MoleType.SPIKY), "Spiky");
         builder.add(moleType(MoleType.YIN), "Yin");
         builder.add(moleType(MoleType.YANG), "Yang");
+
+        builder.add(JellyBias.NONE.getTranslationKey(), "None");
+        builder.add(JellyBias.BOMB.getTranslationKey(), "Bomb");
+        builder.add(JellyBias.REDSTONE.getTranslationKey(), "Redstone");
+        builder.add(JellyBias.SLIME.getTranslationKey(), "Slime");
+        builder.add(JellyBias.BOOST.getTranslationKey(), "Boost");
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }
