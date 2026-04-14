@@ -532,21 +532,28 @@ public class ModItems {
             List.of("§7Right click to place slime drops on your field at random.",
                     "§7Works better when standing in the middle of a field.")));
     public static final Item ROYAL_JELLY = registerItem("royal_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Use in any of the first three hive slots to roll a random bee.")));
+                    List.of("§7Use in any of the first three hive slots to roll a random bee.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item MAJESTIC_JELLY = registerItem("majestic_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Use in any of the first six hive slots to roll a random bee of a higher quality.")));
+                    List.of("§7Use in any of the first six hive slots to roll a random bee of a higher quality.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item SACRILEGIOUS_JELLY = registerItem("sacrilegious_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Use in any of the first nine hive slots to roll a random bee of a very high quality.")));
+                    List.of("§7Use in any of the first nine hive slots to roll a random bee of a very high quality.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item BLASPHEMOUS_JELLY = registerItem("blasphemous_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Use in any of the first twelve hive slots to roll a random bee of an extremely very high quality.")));
+                    List.of("§7Use in any of the first twelve hive slots to roll a random bee of an extremely very high quality.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item EVENTS_JELLY = registerItem("events_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Use in the event bee slot, which contains a variety of special bees.")));
+                    List.of("§7Use in the event bee slot, which contains a variety of special bees.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item EVOLVED_JELLY = registerItem("evolved_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Can only be used in the first three hive slots!",
-                    "§7Hatches into very proficient bees, who take heavy pride in their work.")));
+                    List.of("§7Can only be used in the first three hive slots!",
+                            "§7Hatches into very proficient bees, who take heavy pride in their work.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
     public static final Item MUTATED_JELLY = registerItem("mutated_jelly", properties -> new DescriptionItem(properties,
-            List.of("§7Can only be used in the first six hive slots!",
-                    "§7Hatches into odd, but powerful bees that never miss a day of work.")));
+                    List.of("§7Can only be used in the first six hive slots!",
+                            "§7Hatches into odd, but powerful bees that never miss a day of work.")),
+            new Item.Properties().component(ModComponents.JELLY_BIAS, JellyBias.NONE));
 
     public static final Item MARIO_TOKEN = registerItem("mario_token", properties -> new DescriptionItem(properties,
             List.of("§7Use at the vending machine next to mario to exchange",

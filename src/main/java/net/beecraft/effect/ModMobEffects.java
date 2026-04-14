@@ -132,7 +132,6 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.SEEDLING_CHANCE, Beecraft.id("effect.treacherous_tonic_seedling_chance"), 1.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.SEEDLING_BONUS, Beecraft.id("effect.treacherous_tonic_seedling_bonus"), 9.0, AttributeModifier.Operation.ADD_VALUE));
 
-
     public static final Holder<MobEffect> SALSA = register("salsa", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.salsa_red_pollen"), 3.5, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.salsa_overall_pollen"), 0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));

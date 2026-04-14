@@ -1,10 +1,7 @@
 package net.beecraft.item.component;
 
 import net.beecraft.Beecraft;
-import net.beecraft.item.BonusType;
-import net.beecraft.item.EffectBonus;
-import net.beecraft.item.Paraphernalia;
-import net.beecraft.item.RuneEntry;
+import net.beecraft.item.*;
 import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.util.MoleType;
 import net.minecraft.core.BlockPos;
@@ -56,6 +53,10 @@ public class ModComponents {
 
     public static final DataComponentType<MoleType> MOLE_TYPE = register(
             "mole_type", builder -> builder.persistent(MoleType.CODEC).networkSynchronized(MoleType.STREAM_CODEC)
+    );
+
+    public static final DataComponentType<JellyBias> JELLY_BIAS = register(
+            "jelly_bias", builder -> builder.persistent(JellyBias.CODEC).networkSynchronized(JellyBias.STREAM_CODEC)
     );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

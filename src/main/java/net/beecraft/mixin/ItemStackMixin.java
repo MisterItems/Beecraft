@@ -76,6 +76,7 @@ public abstract class ItemStackMixin implements DataComponentHolder, ModItemStac
 
     @Inject(method = "addDetailsToTooltip", at = @At(value = "INVOKE:FIRST", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Lnet/minecraft/world/item/component/TooltipDisplay;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V"))
     private void addModTooltips(Item.TooltipContext context, TooltipDisplay tooltipDisplay, @Nullable Player player, TooltipFlag tooltipFlag, Consumer<Component> tooltipAdder, CallbackInfo ci) {
+        addToTooltip(ModComponents.JELLY_BIAS, context, tooltipDisplay, tooltipAdder, tooltipFlag);
         addToTooltip(ModComponents.RUNE_ENTRY, context, tooltipDisplay, tooltipAdder, tooltipFlag);
     }
 

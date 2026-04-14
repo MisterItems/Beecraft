@@ -22,5 +22,7 @@ public class BeecraftingRecipeTagProvider extends FabricTagProvider.FabricValueL
         for (Holder<BeecraftingRecipe> jam : BeecraftingRecipes.JAMS) jamBuilder.add(jam.value());
         TagAppender<BeecraftingRecipe, BeecraftingRecipe> powderBuilder = valueLookupBuilder(BeecraftingRecipeTags.POWDERS);
         for (Holder<BeecraftingRecipe> powder : BeecraftingRecipes.POWDERS) powderBuilder.add(powder.value());
+        TagAppender<BeecraftingRecipe, BeecraftingRecipe> jellyInfusionBuilder = valueLookupBuilder(BeecraftingRecipeTags.JELLY_INFUSIONS);
+        for (Holder<BeecraftingRecipe> jellyInfusion : BeecraftingRecipes.JELLY_INFUSIONS) jellyInfusionBuilder.add(jellyInfusion.value());
     }
 }
