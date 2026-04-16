@@ -19,6 +19,11 @@ public class ModMenuType {
         ItemStack offHand = inventory.player.getItemInHand(InteractionHand.OFF_HAND);
         return new WormholeMenu(i, inventory, new SimpleContainer(54), 6, mainHand.is(ModItems.HONEY_WORMHOLE) ? mainHand : (offHand.is(ModItems.HONEY_WORMHOLE) ? offHand : null));
     });
+    public static final MenuType<PlatinumWormholeMenu> PLATINUM_WORMHOLE = register("platinum_wormhole", (i, inventory) -> {
+        ItemStack mainHand = inventory.player.getItemInHand(InteractionHand.MAIN_HAND);
+        ItemStack offHand = inventory.player.getItemInHand(InteractionHand.OFF_HAND);
+        return new PlatinumWormholeMenu(i, inventory, new SimpleContainer(78), 6, mainHand.is(ModItems.PLATINUM_WORMHOLE) ? mainHand : (offHand.is(ModItems.PLATINUM_WORMHOLE) ? offHand : null));
+    });
     public static final MenuType<TradeMenu> TRADE = register("trade", TradeMenu::new);
 
     public static final MenuType<HoneyAtmMenu> HONEY_ATM = register("honey_atm", HoneyAtmMenu::new);

@@ -33,6 +33,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.HONEY_PACK)
 
                 .add(ModItems.HONEY_WORMHOLE)
+                .add(ModItems.PLATINUM_WORMHOLE)
                 .add(ModItems.PRISMATIC_WAX_HELMET)
                 .add(ModItems.PRISMATIC_WAX_CHESTPLATE)
                 .add(ModItems.PRISMATIC_WAX_LEGGINGS)
@@ -138,6 +139,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
 //                .add(ModItems.HONEY_JAR)
 //                .add(ModItems.HONEY_CANISTER)
                 .add(ModItems.HONEY_WORMHOLE)
+                .add(ModItems.PLATINUM_WORMHOLE)
                 .add(ModItems.HONEY_PACK)
                 .add(ModItems.POLLEN)
                 .add(ModItems.COMPRESSED_POLLEN)

@@ -37,6 +37,7 @@ import net.minecraft.world.item.equipment.ArmorType;
 import net.minecraft.world.level.block.Block;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.BiFunction;
 import java.util.function.Function;
 import java.util.function.UnaryOperator;
@@ -589,6 +590,8 @@ public class ModItems {
                     "§7get rid of any item or bee that you don't want in there.")));
     public static final Item HONEY_WORMHOLE = registerItem("honey_wormhole", properties -> new HoneyWormholeItem(properties,
             List.of("§7Provides a huge storage for every item... Except pollen.")), new Item.Properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stacksTo(1));
+    public static final Item PLATINUM_WORMHOLE = registerItem("platinum_wormhole", properties -> new PlatinumWormholeItem(properties,
+            List.of("§7Provides an enormous storage for every item... Except pollen.")), new Item.Properties().component(DataComponents.CONTAINER, ItemContainerContents.EMPTY).stacksTo(1));
     public static final Item POLLEN_COMPRESSOR = registerItem("pollen_compressor", properties -> new DescriptionItem(properties,
             List.of("§7Automatically compresses sixteen pollen into a compressed pollen.",
                     "§7Compressed pollen can be converted to honey at the hives",
@@ -1282,7 +1285,9 @@ public class ModItems {
             List.of("§7Worth 1,000,000,000 honey when used for crafting.")));
 
     public static final Item WARP_WAND = registerItem("warp_wand", properties -> new WarpWandItem(properties,
-            List.of("§7Use to teleport to the field inscribed by the name.")), new Item.Properties().stacksTo(1));
+                    List.of("§7Use to teleport to the field inscribed by the name.")),
+            new Item.Properties().stacksTo(1).component(ModComponents.ITEM_SKIN, Optional.empty())
+    );
     public static final Item SMALL_DIAMOND_KEY = registerItem("small_diamond_key", properties -> new DescriptionItem(properties,
             List.of("§7Used to magically pass to the Desert Field.")), new Item.Properties().stacksTo(1));
     public static final Item LARGE_DIAMOND_KEY = registerItem("large_diamond_key", properties -> new DescriptionItem(properties,
