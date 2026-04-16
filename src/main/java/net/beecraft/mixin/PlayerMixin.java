@@ -438,7 +438,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                     }
                 }
                 if (tickCount % 5 == 0) {
-                    double inflation = 3 + celestialTier * 0.25;
+                    double inflation = 2 + celestialTier * 0.25;
                     List<CelestialRift> rifts = level.getEntitiesOfClass(CelestialRift.class, getBoundingBox().inflate(inflation));
                     for (int i = 0; i < rifts.size(); i++)
                         TokenType.durationIncreasingEffect((Player) (Object) this, ModMobEffects.RIFT_PHASING, 10, 15);
