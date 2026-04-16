@@ -520,6 +520,9 @@ public class ModItems {
     public static final Item GOD_POLLEN = registerItem("god_pollen", properties -> new DescriptionItem(properties,
                     List.of("§7Can be exchanged at the hives for 65,536 honey each.")),
             new Item.Properties().component(ModComponents.POLLEN, 65536));
+    public static final Item PLATINUM_GOD_POLLEN = registerItem("platinum_god_pollen", properties -> new DescriptionItem(properties,
+                    List.of("§7Can be exchanged at the hives for 1,048,576 honey each.")),
+            new Item.Properties().component(ModComponents.POLLEN, 1048576));
     //    public static final Item HONEY = registerItem("honey", properties -> new DescriptionItem(properties,
 //            List.of("§7Yummy honey, if you have this, the command is still processing.")));
 //    public static final Item HONEY_JAR = registerItem("honey_jar", properties -> new DescriptionItem(properties,
@@ -623,6 +626,21 @@ public class ModItems {
                     "§7compressed pollen.",
                     "§7Turns sixteen super duper compressed pollen to one",
                     "§7god pollen.",
+                    "",
+                    "§7Turns 64 of any fruit into its jam type."
+            )), new Item.Properties().stacksTo(1));
+    public static final Item TOTAL_PURPOSE_COMPRESSOR = registerItem("total_purpose_compressor", properties -> new DescriptionItem(properties,
+            List.of("§7Okay... This MUST be the final one.",
+                    "",
+                    "§7Combines all of the compressors used to make this item.",
+                    "§7Turns sixteen pollen to one compressed pollen.",
+                    "§7Turns sixteen compressed pollen to one super compressed",
+                    "§7pollen.",
+                    "§7Turns sixteen super compressed pollen to one super duper",
+                    "§7compressed pollen.",
+                    "§7Turns sixteen super duper compressed pollen to one",
+                    "§7god pollen.",
+                    "§7Turns sixteen god pollen to one platinum god pollen.",
                     "",
                     "§7Turns 64 of any fruit into its jam type."
             )), new Item.Properties().stacksTo(1));
@@ -1628,16 +1646,18 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7400% faster when using this helmet.",
+                            "§7400% faster when using this helmet.",
                             "§7",
                             "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.01.",
-                            "§7Having more celestial nectarite armor pieces makes the rifts",
-                            "§7have a higher radius, give the effect faster and allows you to",
-                            "§7get a higher max level of Rift Phasing."
+                            "§7Each level of Rift Phasing multiplies ALL of your stats by x1.01.",
+                            "§7You have a higher max level of rift phasing the more pieces of",
+                            "§7armor you have, with a final cap of level 50, which multiplies",
+                            "§7all stats by x1.5.",
+                            "§7Additionally, having more armor pieces makes the rifts spawn",
+                            "§7significantly faster."
                     )),
             ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.HELMET), properties ->
                     ItemUtils.addAttributes(properties, List.of(
@@ -1664,11 +1684,12 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.01.",
-                            "§7Having more celestial nectarite armor pieces makes the rifts",
-                            "§7have a higher radius, give the effect faster and allows you to",
-                            "§7get a higher max level of Rift Phasing."
+                            "§7Each level of Rift Phasing multiplies ALL of your stats by x1.01.",
+                            "§7You have a higher max level of rift phasing the more pieces of",
+                            "§7armor you have, with a final cap of level 50, which multiplies",
+                            "§7all stats by x1.5.",
+                            "§7Additionally, having more armor pieces makes the rifts spawn",
+                            "§7significantly faster."
                     )),
             ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.CHESTPLATE), properties ->
                     ItemUtils.addAttributes(properties, List.of(
@@ -1694,11 +1715,12 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.01.",
-                            "§7Having more celestial nectarite armor pieces makes the rifts",
-                            "§7have a higher radius, give the effect faster and allows you to",
-                            "§7get a higher max level of Rift Phasing."
+                            "§7Each level of Rift Phasing multiplies ALL of your stats by x1.01.",
+                            "§7You have a higher max level of rift phasing the more pieces of",
+                            "§7armor you have, with a final cap of level 50, which multiplies",
+                            "§7all stats by x1.5.",
+                            "§7Additionally, having more armor pieces makes the rifts spawn",
+                            "§7significantly faster."
                     )),
             ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.LEGGINGS), properties ->
                     ItemUtils.addAttributes(properties, List.of(
@@ -1725,11 +1747,12 @@ public class ModItems {
                             "§7a field. Standing near the rift will grant you the effect",
                             "§7Rift Phasing, which can level up when your duration",
                             "§7reaches 10 seconds.",
-                            "§7Each level of Rift Phasing multiplies ALL of your",
-                            "§7stats by x1.01.",
-                            "§7Having more celestial nectarite armor pieces makes the rifts",
-                            "§7have a higher radius, give the effect faster and allows you to",
-                            "§7get a higher max level of Rift Phasing."
+                            "§7Each level of Rift Phasing multiplies ALL of your stats by x1.01.",
+                            "§7You have a higher max level of rift phasing the more pieces of",
+                            "§7armor you have, with a final cap of level 50, which multiplies",
+                            "§7all stats by x1.5.",
+                            "§7Additionally, having more armor pieces makes the rifts spawn",
+                            "§7significantly faster."
                     )),
             ItemUtils.apply(new Item.Properties().component(DataComponents.UNBREAKABLE, Unit.INSTANCE).humanoidArmor(ModArmorMaterials.CELESTIAL_NECTARITE, ArmorType.BOOTS), properties ->
                     ItemUtils.addAttributes(properties, List.of(

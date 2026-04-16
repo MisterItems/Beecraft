@@ -263,6 +263,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 boolean superCompressor = false;
                 boolean multiPurposeCompressor = false;
                 boolean allPurposeCompressor = false;
+                boolean totalPurposeCompressor = false;
                 boolean fruitJammer = false;
                 boolean honeyCondenser = false;
                 NonNullList<ItemStack> inventoryItems = inventory.getNonEquipmentItems();
@@ -282,21 +283,26 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         multiPurposeCompressor = true;
                     else if (!allPurposeCompressor && item.is(ModItems.ALL_PURPOSE_COMPRESSOR))
                         allPurposeCompressor = true;
+                    else if (!totalPurposeCompressor && item.is(ModItems.TOTAL_PURPOSE_COMPRESSOR))
+                        totalPurposeCompressor = true;
                     else if (!fruitJammer && item.is(ModItems.FRUIT_JAMMER))
                         fruitJammer = true;
                     else if (!honeyCondenser && item.is(ModItems.HONEY_CONDENSER))
                         honeyCondenser = true;
                 }
-                if (compressor || superCompressor || multiPurposeCompressor || allPurposeCompressor || fruitJammer || honeyCondenser) {
+                if (compressor || superCompressor || multiPurposeCompressor || allPurposeCompressor || fruitJammer || honeyCondenser || totalPurposeCompressor) {
                     for (ItemStack itemStack : inventoryItems) {
-                        if ((compressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.POLLEN))
+                        if ((compressor || multiPurposeCompressor || allPurposeCompressor || totalPurposeCompressor) && itemStack.is(ModItems.POLLEN))
                             convert(itemStack, ModItems.POLLEN, ModItems.COMPRESSED_POLLEN, 16, 1);
-                        else if ((superCompressor || multiPurposeCompressor || allPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
+                        else if ((superCompressor || multiPurposeCompressor || allPurposeCompressor || totalPurposeCompressor) && itemStack.is(ModItems.COMPRESSED_POLLEN))
                             convert(itemStack, ModItems.COMPRESSED_POLLEN, ModItems.SUPER_COMPRESSED_POLLEN, 16, 1);
-                        else if (multiPurposeCompressor || allPurposeCompressor && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
+                        else if ((multiPurposeCompressor || allPurposeCompressor || totalPurposeCompressor) && itemStack.is(ModItems.SUPER_COMPRESSED_POLLEN))
                             convert(itemStack, ModItems.SUPER_COMPRESSED_POLLEN, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, 16, 1);
-                        else if (allPurposeCompressor && itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN))
+                        else if ((allPurposeCompressor || totalPurposeCompressor) && itemStack.is(ModItems.SUPER_DUPER_COMPRESSED_POLLEN))
                             convert(itemStack, ModItems.SUPER_DUPER_COMPRESSED_POLLEN, ModItems.GOD_POLLEN, 16, 1);
+                        else if (totalPurposeCompressor && itemStack.is(ModItems.GOD_POLLEN))
+                            convert(itemStack, ModItems.GOD_POLLEN, ModItems.PLATINUM_GOD_POLLEN, 16, 1);
+
 
                         if (fruitJammer || multiPurposeCompressor || allPurposeCompressor) {
                             turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
