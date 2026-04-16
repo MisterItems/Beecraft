@@ -10,8 +10,10 @@ import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.util.ExtraCodecs;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.List;
+import java.util.Optional;
 import java.util.function.UnaryOperator;
 
 public class ModComponents {
@@ -57,6 +59,10 @@ public class ModComponents {
 
     public static final DataComponentType<JellyBias> JELLY_BIAS = register(
             "jelly_bias", builder -> builder.persistent(JellyBias.CODEC).networkSynchronized(JellyBias.STREAM_CODEC)
+    );
+
+    public static final DataComponentType<Optional<ItemStack>> ITEM_SKIN = register(
+            "item_skin", builder -> builder.persistent(ExtraCodecs.optionalEmptyMap(ItemStack.CODEC)).networkSynchronized(ByteBufCodecs.optional(ItemStack.STREAM_CODEC))
     );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

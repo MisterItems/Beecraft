@@ -123,6 +123,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModItems.HONEY_PACK, "Honey Pack");
         builder.add(ModItems.HONEY_WORMHOLE, "Honey Wormhole");
+        builder.add(ModItems.PLATINUM_WORMHOLE, "Platinum Wormhole");
         builder.add(ModItems.POLLEN_COMPRESSOR, "Pollen Compressor");
         builder.add(ModItems.SUPER_POLLEN_COMPRESSOR, "Super Pollen Compressor");
         builder.add(ModItems.MULTI_PURPOSE_COMPRESSOR, "Multi-Purpose Compressor");

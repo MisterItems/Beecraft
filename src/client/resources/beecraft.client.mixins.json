@@ -12,6 +12,7 @@
     "EffectsInInventoryMixin",
     "EquipmentLayerRendererMixin",
     "GameRendererMixin",
+    "GuiGraphicsMixin",
     "GuiMixin",
     "HumanoidMobRendererMixin",
     "HumanoidRenderStateMixin",

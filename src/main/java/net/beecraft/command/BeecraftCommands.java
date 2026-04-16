@@ -11,6 +11,7 @@ import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
 import net.beecraft.crafting.BeecraftingRecipes;
+import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModLevelData;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.networking.payload.OpenStatsViewerPayload;
@@ -24,16 +25,20 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.arguments.item.ItemArgument;
+import net.minecraft.commands.arguments.item.ItemInput;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.ItemStack;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
+import java.util.Optional;
 
 public class BeecraftCommands {
     public static final SuggestionProvider<CommandSourceStack> SUGGEST_MOLE_TYPES = (context, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(MoleType.values()).map(MoleType::getSerializedName).toList(), builder);
@@ -56,6 +61,24 @@ public class BeecraftCommands {
                                     return 0;
                                 })
                         )
+        );
+        dispatcher.register(Commands.literal("itemskin")
+                .then(Commands.argument("item", ItemArgument.item(buildContext))
+                        .executes(
+                                context -> {
+                                    ServerPlayer player = context.getSource().getPlayer();
+                                    if (player != null) {
+                                        ItemStack handItem = player.getMainHandItem();
+                                        if (handItem.has(ModComponents.ITEM_SKIN)) {
+                                            ItemInput itemInput = ItemArgument.getItem(context, "item");
+                                            ItemStack itemStack = itemInput.createItemStack(1, false);
+                                            handItem.set(ModComponents.ITEM_SKIN, itemStack.isEmpty() ? Optional.empty() : Optional.of(itemStack));
+                                        }
+                                        return 1;
+                                    }
+                                    return 0;
+                                }
+                        ))
         );
         dispatcher.register(Commands.literal("stats")
                 .executes(

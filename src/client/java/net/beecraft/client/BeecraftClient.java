@@ -72,6 +72,7 @@ public class BeecraftClient implements ClientModInitializer {
         );
         MenuScreens.register(ModMenuType.HONEY_PACK, HoneyPackScreen::new);
         MenuScreens.register(ModMenuType.WORMHOLE, ContainerScreen::new);
+        MenuScreens.register(ModMenuType.PLATINUM_WORMHOLE, PlatinumWormholeScreen::new);
         MenuScreens.register(ModMenuType.TRADE, TradeScreen::new);
         MenuScreens.register(ModMenuType.HONEY_ATM, HoneyAtmScreen::new);
         MenuScreens.register(ModMenuType.BLENDER, BlenderScreen::new);
