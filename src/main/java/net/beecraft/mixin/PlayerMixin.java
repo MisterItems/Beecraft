@@ -40,6 +40,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
+import net.minecraft.network.protocol.game.ClientboundSoundEntityPacket;
 import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -441,13 +442,19 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                         rift.setYRot(random.nextFloat() * Mth.TWO_PI);
                         rift.setDuration(duration);
                         level.addFreshEntity(rift);
+
+                        ClientboundSoundEntityPacket soundPacket = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.END_PORTAL_FRAME_FILL), SoundSource.PLAYERS, (ServerPlayer) (Object) this, 1.0F, 1.0F, level.random.nextLong());
+                        ((ServerPlayer) (Object) this).connection.send(soundPacket);
                     }
                 }
                 if (tickCount % 5 == 0) {
                     double inflation = 2 + celestialTier * 0.25;
                     List<CelestialRift> rifts = level.getEntitiesOfClass(CelestialRift.class, getBoundingBox().inflate(inflation));
-                    for (int i = 0; i < rifts.size(); i++)
+                    for (int i = 0; i < rifts.size(); i++) {
                         TokenType.durationIncreasingEffect((Player) (Object) this, ModMobEffects.RIFT_PHASING, 10, 15);
+                        ClientboundSoundEntityPacket soundPacket = new ClientboundSoundEntityPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.EVOKER_PREPARE_SUMMON), SoundSource.PLAYERS, (ServerPlayer) (Object) this, 0.15F, 1.0F, level.random.nextLong());
+                        ((ServerPlayer) (Object) this).connection.send(soundPacket);
+                    }
                 }
             }
         }
