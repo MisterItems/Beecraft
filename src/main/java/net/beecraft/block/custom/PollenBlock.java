@@ -335,7 +335,7 @@ public class PollenBlock extends Block {
         // tags
         Set<String> tags = player.getTags();
         String selectedTag = null;
-        for (int i = 1; i <= 20; i++) {
+        for (int i = 1; i <= 21; i++) {
             String tag = String.valueOf(i);
             if (tags.contains(tag)) {
                 selectedTag = tag;

@@ -305,7 +305,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             convert(itemStack, ModItems.GOD_POLLEN, ModItems.PLATINUM_GOD_POLLEN, 16, 1);
 
 
-                        if (fruitJammer || multiPurposeCompressor || allPurposeCompressor) {
+                        if (fruitJammer || multiPurposeCompressor || allPurposeCompressor || totalPurposeCompressor) {
                             turnToJam(itemStack, ModItems.OAK_APPLE, ModItems.OAK_APPLE_JAM);
                             turnToJam(itemStack, ModItems.APRICOT, ModItems.APRICOT_JAM);
                             turnToJam(itemStack, ModItems.ELDERBERRIES, ModItems.ELDERBERRY_JAM);

@@ -622,6 +622,16 @@ public class BeecraftingRecipes {
             .build()
     );
 
+    public static final BeecraftingRecipe PLATINUM_WORMHOLE = register("platinum_wormhole", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PLATINUM_WORMHOLE))
+            .define('p', ModItems.PLATINUM_INGOT, 1)
+            .define('f', ModItems.CONDENSED_FIFTY_THOUSAND, 10)
+            .pattern("ppp")
+            .pattern("pfp")
+            .pattern("ppp")
+            .build()
+    );
+
     public static final BeecraftingRecipe EXPLOSCYTHE = register("exploscythe", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.EXPLOSCYTHE))
             .define('p', ModItems.PLATINUM_INGOT, 64)
@@ -1250,9 +1260,9 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.PULSAR_ANTENNA))
             .define('m', ModItems.MINIATURE_TUBING, 24)
             .define('f', ModItems.FLUX_JOINT, 24)
-            .define('r', ModItems.RARIUM_HYPERMIX, 2)
-            .define('c', ModItems.COCA_COLA, 32)
-            .define('p', ModItems.PEPSI, 32)
+            .define('r', ModItems.RARIUM_HYPERMIX, 3)
+            .define('c', ModItems.SALSA, 16)
+            .define('p', ModItems.RAINBOW_SMOOTHIE, 16)
             .pattern("p c")
             .pattern(" r ")
             .pattern("fmf")
