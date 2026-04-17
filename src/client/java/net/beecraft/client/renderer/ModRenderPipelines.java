@@ -34,6 +34,7 @@ public class ModRenderPipelines {
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX_COLOR, VertexFormat.Mode.QUADS)
                     .withDepthBias(-1.0F, -10.0F)
+                    .withDepthWrite(false)
                     .build()
     );
 
@@ -47,6 +48,7 @@ public class ModRenderPipelines {
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
                     .withDepthBias(-1.0F, -10.0F)
+                    .withDepthWrite(false)
                     .build()
     );
 
@@ -60,6 +62,7 @@ public class ModRenderPipelines {
                     .withCull(false)
                     .withVertexFormat(DefaultVertexFormat.POSITION_TEX, VertexFormat.Mode.QUADS)
                     .withDepthBias(-1.0F, -10.0F)
+                    .withDepthWrite(false)
                     .build()
     );
 

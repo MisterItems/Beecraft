@@ -16,6 +16,9 @@ import org.joml.Vector3f;
 @Environment(EnvType.CLIENT)
 public class RiftAmbienceParticle extends SingleQuadParticle {
     private final Vector3f direction;
+    private final double xSpeed;
+    private final double ySpeed;
+    private final double zSpeed;
 
     public RiftAmbienceParticle(ClientLevel level, double x, double y, double z, double xSpeed, double ySpeed, double zSpeed, TextureAtlasSprite sprite) {
         super(level, x, y, z, xSpeed, ySpeed, zSpeed, sprite);
@@ -26,6 +29,9 @@ public class RiftAmbienceParticle extends SingleQuadParticle {
         direction.rotateY(random.nextFloat() * Mth.TWO_PI);
         float brightness = random.nextFloat();
         setColor(brightness, brightness, brightness);
+        this.xSpeed = xSpeed;
+        this.ySpeed = ySpeed;
+        this.zSpeed = zSpeed;
     }
 
     @Override
@@ -48,9 +54,9 @@ public class RiftAmbienceParticle extends SingleQuadParticle {
             this.remove();
         } else {
             direction.rotateY(-0.05F);
-            this.xd = direction.x;
-            this.yd = direction.y;
-            this.zd = direction.z;
+            this.xd = direction.x * xSpeed;
+            this.yd = direction.y * ySpeed;
+            this.zd = direction.z * zSpeed;
             this.move(this.xd, this.yd, this.zd);
         }
     }
