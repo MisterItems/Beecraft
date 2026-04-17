@@ -186,6 +186,7 @@ public class RuneTableMenu extends AbstractContainerMenu {
         if (player instanceof ServerPlayer) {
             addOrDropBound(craftSlots, player);
             addOrDropBound(resultSlots, player);
+            addOrDropBound(remainderSlots, player);
         }
     }
 

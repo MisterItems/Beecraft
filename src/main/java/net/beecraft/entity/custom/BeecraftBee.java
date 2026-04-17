@@ -23,10 +23,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.EntityReference;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.LivingEntity;
-import net.minecraft.world.entity.OwnableEntity;
+import net.minecraft.world.entity.*;
 import net.minecraft.world.entity.ai.goal.FloatGoal;
 import net.minecraft.world.entity.ai.goal.target.ResetUniversalAngerTargetGoal;
 import net.minecraft.world.entity.animal.bee.Bee;
@@ -257,5 +254,10 @@ public class BeecraftBee extends Bee implements OwnableEntity {
 
     public void setOwnerReference(@Nullable EntityReference<LivingEntity> owner) {
         this.entityData.set(DATA_OWNERUUID_ID, Optional.ofNullable(owner));
+    }
+
+    @Override
+    protected boolean canRide(Entity vehicle) {
+        return false;
     }
 }

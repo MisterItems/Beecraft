@@ -582,7 +582,7 @@ public enum TokenType implements StringRepresentable {
             ArrayList<BlockPos> jump1 = BlockPos.betweenClosedStream(-1, 0, -1, 1, 0, 1).collect(() -> new ArrayList<>(9), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
             ArrayList<BlockPos> jump2 = BlockPos.betweenClosedStream(-2, 0, -2, 2, 0, 2).collect(() -> new ArrayList<>(25), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
             ArrayList<BlockPos> jump3 = BlockPos.betweenClosedStream(-3, 0, -3, 3, 0, 3).collect(() -> new ArrayList<>(49), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
-            ArrayList<BlockPos> jump4 = BlockPos.betweenClosedStream(-4, 0, -4, 4, 0, 4).collect(() -> new ArrayList<>(81), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
+//            ArrayList<BlockPos> jump4 = BlockPos.betweenClosedStream(-4, 0, -4, 4, 0, 4).collect(() -> new ArrayList<>(81), (list, e) -> list.add(e.immutable()), ArrayList::addAll);
             ArrayDeque<BlockPos> fallback = new ArrayDeque<>();
             while (i < iterations) {
                 BlockState curState = level.getBlockState(cursor);
@@ -625,7 +625,7 @@ public enum TokenType implements StringRepresentable {
                                                 pollenPos.getY(),
                                                 pollenPos.getZ() + 2
                                         )) {
-                                            for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, sparkCursor, BreakSource.REPEATER);
+                                            for (int i1 = 0; i1 < 3; i1++) CollectorItem.breakPollen(level, player, sparkCursor, BreakSource.ION_SPARK);
                                             level.sendParticles(ModParticles.SPARK, true, true, sparkCursor.getX() + 0.5, sparkCursor.getY() + 1.0, sparkCursor.getZ() + 0.5, 5, 0, 0, 0, 0);
                                         }
                                     }

@@ -127,7 +127,7 @@ public class SlimeLayerBlock extends Block {
 
             // MULTIPLICATIVE OTHER/S
             if (level.getBlockState(blockPos.below()).getValue(PollenBlock.TYPE) == PollenType.PURPLE) {
-                if (offhand.is(ModItems.BIOFILM_NUCLEOTIDE)) slimeNumber *= 3F;
+                if (offhand.is(ModItems.BIOFILM_NUCLEOTIDE)) slimeNumber *= 2.5F;
                 else slimeNumber *= 2F;
             }
 
@@ -136,9 +136,9 @@ public class SlimeLayerBlock extends Block {
                 slimeNumber *= 2.0F;
 
                 if (belt.is(ModItems.SLIMEGROWTH_SLUDGEBELT))
-                    slimeNumber *= 1.5F;
+                    slimeNumber *= 1.25F;
             }
-            if (blockState.getValue(SCULK)) slimeNumber *= 2.0F;
+            if (blockState.getValue(SCULK)) slimeNumber *= 1.5F;
 
             int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
             slimeNumber *= 1.0F + 0.02F * mitosisLevel;

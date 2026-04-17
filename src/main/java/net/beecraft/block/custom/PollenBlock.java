@@ -161,7 +161,8 @@ public class PollenBlock extends Block {
 
             // ADDITIVE OTHER/S
 
-            if (source == BreakSource.REPEATER) pollenNumber += (float) attributes.getValue(ModAttributes.REPEATER_ABILITY_BONUS);
+            if (source == BreakSource.REPEATER || source == BreakSource.ION_SPARK)
+                pollenNumber += (float) attributes.getValue(ModAttributes.REPEATER_ABILITY_BONUS);
 
             int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
             pollenNumber += 0.10F * wellRoundedLevel;
@@ -171,6 +172,7 @@ public class PollenBlock extends Block {
             if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
 
 
+            // MULTIPLICATIVE OTHER/S
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 boolean crystallized = layerState.getValue(RedstoneLayerBlock.CRYSTALLIZED);
@@ -181,16 +183,15 @@ public class PollenBlock extends Block {
                 if (crystallized) redstoneMult += 3.0F;
                 if (player.hasEffect(ModMobEffects.OVERCLOCKED)) redstoneMult += 3.0F;
                 redstoneMult *= (float) attributes.getValue(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS);
-
+                if (source == BreakSource.ION_SPARK) redstoneMult = 10.0F;
                 pollenNumber += redstoneMult;
             }
 
 
-            // MULTIPLICATIVE OTHER/S
-
             if (source == BreakSource.BOMB) pollenNumber *= 1 + (float) attributes.getValue(ModAttributes.BOMB_ABILITY_BONUS);
-            if (pollenType == PollenType.YELLOW || pollenType == PollenType.RED) pollenNumber *= 1.5F;
-            if (pollenType == PollenType.BLUE) pollenNumber *= 1.5F;
+            if (pollenType == PollenType.YELLOW) pollenNumber *= 2.0F;
+            else if (pollenType == PollenType.RED) pollenNumber *= 1.5F;
+            else if (pollenType == PollenType.BLUE) pollenNumber *= 1.5F;
 
             int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
             if (instantConvert) pollenNumber *= 1.0F + (0.05F * heavenlyLevel);
@@ -231,7 +232,7 @@ public class PollenBlock extends Block {
                     if (source == BreakSource.BOMB) pollenNumber *= 3.0F;
                 }
                 case CONCENTRATED -> {
-                    if (source == BreakSource.REPEATER) pollenNumber *= 20.0F;
+                    if (source == BreakSource.REPEATER || source == BreakSource.ION_SPARK) pollenNumber *= 20.0F;
                 }
             }
 

@@ -688,7 +688,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     public void beecraft$addToCoagulatedCounter() {
         if (getOffhandItem().is(ModItems.BIOFILM_NUCLEOTIDE)) {
             coagulatedCounter++;
-            if (coagulatedCounter >= 64) {
+            if (coagulatedCounter >= 48) {
                 coagulatedCounter = 0;
                 beecraft$useAbility(BeecraftAbilities.BIOFILM_NUCLEOTIDE);
             }

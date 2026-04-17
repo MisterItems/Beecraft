@@ -297,7 +297,7 @@ public class ModItems {
                             "",
                             "§7Slime that has been mined by these three ferocious",
                             "§7balls also boost the slime picked up by a",
-                            "§7whopping 700%, and get multiplied by x3 afterwards.",
+                            "§7whopping 700%, and get multiplied by x2 afterwards.",
                             "",
                             "§7§l[ABILITY] §7Automatically converts drops into compressed pollen.",
                             "",
@@ -330,7 +330,7 @@ public class ModItems {
                             equipmentAttribute(ModAttributes.PURPLE_POLLEN, 3, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.1, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND),
                             equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 7, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND, "simple"),
-                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 2, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult"),
+                            equipmentAttribute(ModAttributes.HONEY_FROM_SLIME, 1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, EquipmentSlot.MAINHAND, "mult"),
                             equipmentAttribute(ModAttributes.RARE_FRUIT_CHANCE, 0.35, AttributeModifier.Operation.ADD_VALUE, EquipmentSlot.MAINHAND)
                     ))));
 
@@ -1912,7 +1912,7 @@ public class ModItems {
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
                             "§7Breaking coagulated layers further multiplies the honey",
-                            "§7from slime by x1.5.",
+                            "§7from slime by x1.25.",
                             "",
                             "§7§l[ABILITY] §7Collecting twenty slime-type tokens will",
                             "§7grow the slime around you in a 5x5 area by three layers,",
@@ -1940,7 +1940,7 @@ public class ModItems {
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
                             "§7Also further enhances redstone layers by increasing their",
-                            "§7effectiveness by a further x3.5.",
+                            "§7effectiveness by a further x4.",
                             "",
                             "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
                             "§7Redstolocation! Mine a pollen block to upgrade the redstone",
@@ -1960,7 +1960,7 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
@@ -2001,9 +2001,9 @@ public class ModItems {
                             "§7Also grants 805% more honey from slime.",
                             "§7Also grants +25% more rare fruit chance.",
                             "",
-                            "§7Purple flowers boost slime by x3 instead of x2.",
+                            "§7Purple flowers boost slime by x2.5 instead of x2.",
                             "",
-                            "§7§l[ABILITY] §7After picking up 64 coagulated slime tokens",
+                            "§7§l[ABILITY] §7After picking up 48 coagulated slime tokens",
                             "§7the ability activates which sucks up all the slime on the field",
                             "§7and condenses it into a giant 2x2x2 square of sludge.",
                             "§7The sludge's value is worth ALL of the slime collected,",
@@ -2230,7 +2230,7 @@ public class ModItems {
                     "§7While you are sculkified, you convert nearby slime layers",
                     "§7in to sculkified layers (layers can be both coagulated and",
                     "§7sculkified).",
-                    "§7Sculkified slime layers grant x2 more honey from slime."
+                    "§7Sculkified slime layers grant x1.5 more honey from slime."
             )));
     public static final Item UNIFORM_BEE_ICON = registerItem("uniform_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§dM§cU§dT§cA§dT§cE§dD",
