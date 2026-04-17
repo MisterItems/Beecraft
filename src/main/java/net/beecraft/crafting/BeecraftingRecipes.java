@@ -21,6 +21,7 @@ import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -1103,7 +1104,7 @@ public class BeecraftingRecipes {
             .pattern("sFs")
             .build()
     );
-    public static final BeecraftingRecipe HYPER_PARABOLIC_SINGULARITY_SCOOPER = register("hyper_parabolic_singularity_scooper", BeecraftingRecipe.builder(
+    public static final BeecraftingRecipe HYPER_PARABOLIC_SINGULARITY_SCOOPER_1 = register("hyper_parabolic_singularity_scooper_1", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER))
             .define('S', ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, 1)
             .define('F', ModItems.CONDENSED_FIFTY_MILLION, 4)
@@ -1113,9 +1114,42 @@ public class BeecraftingRecipes {
             .define('s', ModItems.STARFRUIT_JAM, 5)
             .define('r', ModItems.RAMBUTAN_JAM, 5)
             .define('D', ModItems.DURIAN_JAM, 5)
+            .define('R', ModItems.REDUX_CHAMBER, 1)
             .pattern("pFP")
             .pattern("dSs")
-            .pattern("r D")
+            .pattern("rRD")
+            .build()
+    );
+    public static final BeecraftingRecipe HYPER_PARABOLIC_SINGULARITY_SCOOPER_2 = register("hyper_parabolic_singularity_scooper_2", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER))
+            .define('S', ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, 1)
+            .define('F', ModItems.CONDENSED_FIFTY_MILLION, 4)
+            .define('p', ModItems.POMEGRANATE_JAM, 5)
+            .define('P', ModItems.PAPAYA_JAM, 5)
+            .define('d', ModItems.DRAGONFRUIT_JAM, 5)
+            .define('s', ModItems.STARFRUIT_JAM, 5)
+            .define('r', ModItems.RAMBUTAN_JAM, 5)
+            .define('D', ModItems.DURIAN_JAM, 5)
+            .define('R', ModItems.PULSAR_ANTENNA, 1)
+            .pattern("pFP")
+            .pattern("dSs")
+            .pattern("rRD")
+            .build()
+    );
+    public static final BeecraftingRecipe HYPER_PARABOLIC_SINGULARITY_SCOOPER_3 = register("hyper_parabolic_singularity_scooper_3", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER))
+            .define('S', ModItems.TRAJECTORIAL_NEWTONS_SCOOPER, 1)
+            .define('F', ModItems.CONDENSED_FIFTY_MILLION, 4)
+            .define('p', ModItems.POMEGRANATE_JAM, 5)
+            .define('P', ModItems.PAPAYA_JAM, 5)
+            .define('d', ModItems.DRAGONFRUIT_JAM, 5)
+            .define('s', ModItems.STARFRUIT_JAM, 5)
+            .define('r', ModItems.RAMBUTAN_JAM, 5)
+            .define('D', ModItems.DURIAN_JAM, 5)
+            .define('R', ModItems.TRANSMOGRIFIED_GRAPH, 1)
+            .pattern("pFP")
+            .pattern("dSs")
+            .pattern("rRD")
             .build()
     );
     public static final BeecraftingRecipe CELESTIAL_NECTARINE_HELMET = register("celestial_nectarine_helmet", BeecraftingRecipe.builder(
@@ -1125,8 +1159,9 @@ public class BeecraftingRecipes {
             .define('R', ModItems.MOLE_RESIDUE, 48, moleTypePredicate(MoleType.GRASSLANDS), MoleType.GRASSLANDS.createResidueItem())
             .define('p', ModItems.WHITE_POWDER, 64)
             .define('E', ModItems.PRISMATIC_WAX_HELMET, 1)
+            .define('X', ModItems.RIFT_CORE, 1)
             .pattern("p p")
-            .pattern("R R")
+            .pattern("RXR")
             .pattern("BEr")
             .build()
     );
@@ -1137,9 +1172,10 @@ public class BeecraftingRecipes {
             .define('R', ModItems.MOLE_RESIDUE, 32, moleTypePredicate(MoleType.BAMBOO), MoleType.BAMBOO.createResidueItem())
             .define('p', ModItems.GREEN_POWDER, 64)
             .define('E', ModItems.PRISMATIC_WAX_CHESTPLATE, 1)
+            .define('X', ModItems.RIFT_CORE, 1)
             .pattern("RER")
             .pattern("pBp")
-            .pattern("prp")
+            .pattern("rpX")
             .build()
     );
     public static final BeecraftingRecipe CELESTIAL_NECTARINE_LEGGINGS = register("celestial_nectarine_leggings", BeecraftingRecipe.builder(
@@ -1149,8 +1185,9 @@ public class BeecraftingRecipes {
             .define('R', ModItems.MOLE_RESIDUE, 24, moleTypePredicate(MoleType.VOLCANIC), MoleType.VOLCANIC.createResidueItem())
             .define('p', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 64)
             .define('E', ModItems.PRISMATIC_WAX_LEGGINGS, 1)
+            .define('X', ModItems.RIFT_CORE, 1)
             .pattern("BEr")
-            .pattern("R R")
+            .pattern("RXR")
             .pattern("p p")
             .build()
     );
@@ -1161,11 +1198,94 @@ public class BeecraftingRecipes {
             .define('R', ModItems.MOLE_RESIDUE, 16, moleTypePredicate(MoleType.MUSHROOM), MoleType.MUSHROOM.createResidueItem())
             .define('p', ModItems.PURPLE_POWDER, 64)
             .define('E', ModItems.PRISMATIC_WAX_BOOTS, 1)
+            .define('X', ModItems.RIFT_CORE, 1)
             .pattern("B r")
-            .pattern("RER")
-            .pattern("p p")
+            .pattern("RXR")
+            .pattern("pEp")
             .build()
     );
+
+    // secret lab
+    public static final BeecraftingRecipe MINIATURE_TUBING = register("miniature_tubing", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.MINIATURE_TUBING))
+            .define('1', ModItems.WHITE_POWDER, 1)
+            .define('2', ModItems.YELLOW_POWDER, 1)
+            .define('3', ModItems.GREEN_POWDER, 1)
+            .define('4', ModItems.PINK_POWDER, 1)
+            .define('5', ModItems.PURPLE_POWDER, 1)
+            .define('6', ModItems.BLUE_POWDER, 1)
+            .define('7', ModItems.RED_POWDER, 1)
+            .define('8', ModItems.ORANGE_POWDER, 1)
+            .pattern("123")
+            .pattern("4 5")
+            .pattern("678")
+            .build()
+    );
+    public static final BeecraftingRecipe FLUX_JOINT = register("flux_joint", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.FLUX_JOINT))
+            .define('e', ModItems.EVIL_MIX, 1)
+            .define('i', Items.IRON_INGOT, 1)
+            .define('s', ModItems.SPROUT_MATTER, 1)
+            .define('U', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 2)
+            .pattern("eis")
+            .pattern("iU ")
+            .pattern("s  ")
+            .build()
+    );
+
+    public static final BeecraftingRecipe TRANSMOGRIFIED_GRAPH = register("transmogrified_graph", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.TRANSMOGRIFIED_GRAPH))
+            .define('m', ModItems.MINIATURE_TUBING, 16)
+            .define('f', ModItems.FLUX_JOINT, 24)
+            .define('S', ModItems.STUPID_MATTER, 6)
+            .define('r', Items.RED_DYE, 64)
+            .define('g', Items.GREEN_DYE, 4)
+            .define('b', Items.BLUE_DYE, 64)
+            .pattern("mrg")
+            .pattern("mSb")
+            .pattern("fmm")
+            .build()
+    );
+    public static final BeecraftingRecipe PULSAR_ANTENNA = register("pulsar_antenna", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.PULSAR_ANTENNA))
+            .define('m', ModItems.MINIATURE_TUBING, 24)
+            .define('f', ModItems.FLUX_JOINT, 24)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .define('c', ModItems.COCA_COLA, 32)
+            .define('p', ModItems.PEPSI, 32)
+            .pattern("p c")
+            .pattern(" r ")
+            .pattern("fmf")
+            .build()
+    );
+    public static final BeecraftingRecipe REDUX_CHAMBER = register("redux_chamber", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.REDUX_CHAMBER))
+            .define('m', ModItems.MINIATURE_TUBING, 32)
+            .define('f', ModItems.FLUX_JOINT, 32)
+            .define('y', ModItems.MOLE_RESIDUE, 12, moleTypePredicate(MoleType.YANG), MoleType.YANG.createResidueItem())
+            .define('Y', ModItems.MOLE_RESIDUE, 12, moleTypePredicate(MoleType.YIN), MoleType.YIN.createResidueItem())
+            .define('I', ModItems.MOLE_RESIDUE, 32, moleTypePredicate(MoleType.ICY), MoleType.ICY.createResidueItem())
+            .define('h', ModItems.MOLE_RESIDUE, 10, moleTypePredicate(MoleType.HYPHAE), MoleType.HYPHAE.createResidueItem())
+            .pattern("hIh")
+            .pattern(" f ")
+            .pattern("ymY")
+            .build()
+    );
+    public static final BeecraftingRecipe RIFT_CORE = register("rift_core", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.RIFT_CORE))
+            .define('m', ModItems.MINIATURE_TUBING, 16)
+            .define('f', ModItems.FLUX_JOINT, 8)
+            .define('1', ModItems.REDUX_CHAMBER, 1)
+            .define('2', ModItems.PULSAR_ANTENNA, 1)
+            .define('3', ModItems.TRANSMOGRIFIED_GRAPH, 1)
+            .pattern("fmf")
+            .pattern("123")
+            .pattern("fmf")
+            .build()
+    );
+
+
+    // biased jelliese
 
     static {
         registerBiasedJelly(ModItems.ROYAL_JELLY, 1);

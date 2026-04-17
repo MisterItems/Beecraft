@@ -2215,7 +2215,13 @@ public class ModItems {
 
             )));
     public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dM§cU§dT§cA§dT§cE§dD"
+            List.of("§dM§cU§dT§cA§dT§cE§dD",
+                    "§7Spawns slime and sculk tokens.",
+                    "§7Sculk tokens give you an effect - sculkified.",
+                    "§7While you are sculkified, you convert nearby slime layers",
+                    "§7in to sculkified layers (layers can be both coagulated and",
+                    "§7sculkified).",
+                    "§7Sculkified slime layers grant x2 more honey from slime."
 
             )));
     public static final Item UNIFORM_BEE_ICON = registerItem("uniform_bee_icon", properties -> new DescriptionItem(properties,
@@ -2490,6 +2496,38 @@ public class ModItems {
     public static final Item MAGIC_SPROUT = registerItem("magic_sprout", properties -> new SproutItem(properties,
             List.of("§7Use when on top of a pollen block to plant a",
                     "§7sprout of a random rarity."
+            )));
+
+    public static final Item MINIATURE_TUBING = registerItem("miniature_tubing", properties -> new DescriptionItem(properties,
+            List.of("§7Small tubing that can be used in many ways."
+            )));
+    public static final Item FLUX_JOINT = registerItem("flux_joint", properties -> new DescriptionItem(properties,
+            List.of("§7A small joint that is powered using flux energy.",
+                    "§7Can be made in to some... things."
+            )));
+    public static final Item PULSAR_ANTENNA = registerItem("pulsar_antenna", properties -> new DescriptionItem(properties,
+            List.of("§7A more advanced configuration of technology that can",
+                    "§7transmit frequencies of 0.2Hz to 200kHz.",
+                    "§7Can be used to make combobulations."
+            )));
+    public static final Item TRANSMOGRIFIED_GRAPH = registerItem("transmogrified_graph", properties -> new DescriptionItem(properties,
+            List.of("§7A technological marvel which can stand a graph within",
+                    "§7the air. Can be used to do calculations in machines",
+                    "§7mid-usage.",
+                    "§7Can be used to make some doodads"
+            )));
+    public static final Item REDUX_CHAMBER = registerItem("redux_chamber", properties -> new DescriptionItem(properties,
+            List.of("§7Holds a little bit of rift generation properties",
+                    "§7by using the yellow colour-length to transmit a",
+                    "§7workspace for rifts, kinda like a projector.",
+                    "§7Can be used to make some whatchamacallits."
+            )));
+    public static final Item RIFT_CORE = registerItem("rift_core", properties -> new DescriptionItem(properties,
+            List.of("§7Can generate rifts when stable within a celestial chasis.",
+                    "§7Must be in constant motion so the rift does not release",
+                    "§7enough energy to de-power.",
+                    "§7Can be combined with a celestial chasis to make it able",
+                    "§7to spawn rifts."
             )));
 
     public static final Item RUNE = registerItem("rune", properties -> new RuneItem(properties,

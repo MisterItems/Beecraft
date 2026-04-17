@@ -364,6 +364,13 @@ public class ModModelProvider extends FabricModelProvider {
 
         generator.generateFlatItem(ModItems.MAGIC_SPROUT, ModelTemplates.FLAT_ITEM);
 
+        generator.generateFlatItem(ModItems.MINIATURE_TUBING, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.FLUX_JOINT, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PULSAR_ANTENNA, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TRANSMOGRIFIED_GRAPH, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.REDUX_CHAMBER, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.RIFT_CORE, ModelTemplates.FLAT_ITEM);
+
         generator.generateFlatItem(ModItems.REDSTONE_DOOHICKEY, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.EXPLOSCYTHE, ModelTemplates.FLAT_HANDHELD_ITEM);
         generator.generateFlatItem(ModItems.COAGO_BALLER, ModelTemplates.FLAT_HANDHELD_ITEM);

@@ -370,6 +370,13 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");
 
+        builder.add(ModItems.MINIATURE_TUBING, "Miniature Tubing");
+        builder.add(ModItems.FLUX_JOINT, "Flux Joint");
+        builder.add(ModItems.PULSAR_ANTENNA, "Pulsar Antenna");
+        builder.add(ModItems.TRANSMOGRIFIED_GRAPH, "Transmogrified Graph");
+        builder.add(ModItems.REDUX_CHAMBER, "Redux Chamber");
+        builder.add(ModItems.RIFT_CORE, "Rift Core");
+
         builder.add(ModMobEffects.INSTANT_CONVERSION.value(), "Instant Conversion");
         builder.add(ModMobEffects.LESSER_INSTANT_CONVERSION.value(), "Lesser Instant Conversion");
         builder.add(ModMobEffects.POLLEN_BOOST.value(), "Pollen Boost");
@@ -380,7 +387,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.EXPLOSIVE.value(), "Explosive");
         builder.add(ModMobEffects.GUNPOWDERFUL.value(), "Gunpowderful");
         builder.add(ModMobEffects.COMBUSTIBLE.value(), "Combustible");
-        builder.add(ModMobEffects.SCULK.value(), "Sculk");
+        builder.add(ModMobEffects.SCULK.value(), "Sculkified");
         builder.add(ModMobEffects.CRIT_CHANCE.value(), "Crit Chance");
         builder.add(ModMobEffects.BOMB_CHAIN.value(), "Bomb Chain");
         builder.add(ModMobEffects.OPTIMISATION.value(), "Optimisation");

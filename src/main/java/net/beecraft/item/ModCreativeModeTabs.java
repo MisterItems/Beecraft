@@ -299,6 +299,13 @@ public class ModCreativeModeTabs {
 
                         output.accept(ModItems.MAGIC_SPROUT);
 
+                        output.accept(ModItems.MINIATURE_TUBING);
+                        output.accept(ModItems.FLUX_JOINT);
+                        output.accept(ModItems.PULSAR_ANTENNA);
+                        output.accept(ModItems.TRANSMOGRIFIED_GRAPH);
+                        output.accept(ModItems.REDUX_CHAMBER);
+                        output.accept(ModItems.RIFT_CORE);
+
                         output.accept(ModItems.POLLEN_HELMET);
                         output.accept(ModItems.POLLEN_CHESTPLATE);
                         output.accept(ModItems.POLLEN_LEGGINGS);
