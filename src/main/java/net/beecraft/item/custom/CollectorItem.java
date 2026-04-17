@@ -352,6 +352,7 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                 whatSeedlingTag(level, blockPos, tags, "18");
                 whatSeedlingTag(level, blockPos, tags, "19");
                 whatSeedlingTag(level, blockPos, tags, "20");
+                whatSeedlingTag(level, blockPos, tags, "21");
             }
 
         if (livingEntity instanceof ServerPlayer player) {

@@ -33,7 +33,7 @@ import org.jetbrains.annotations.Nullable;
 
 public class SeedlingBlock extends BaseEntityBlock {
     public static final MapCodec<SeedlingBlock> CODEC = simpleCodec(SeedlingBlock::new);
-    public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 20);
+    public static final IntegerProperty TYPE = IntegerProperty.create("type", 1, 21);
     public static final IntegerProperty CHANCE = IntegerProperty.create("chance", 1, 15);
 
     public SeedlingBlock(Properties properties) {
