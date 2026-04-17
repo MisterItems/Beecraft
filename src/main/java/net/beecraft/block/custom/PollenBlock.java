@@ -172,7 +172,6 @@ public class PollenBlock extends Block {
             if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
 
 
-            // MULTIPLICATIVE OTHER/S
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
                 boolean crystallized = layerState.getValue(RedstoneLayerBlock.CRYSTALLIZED);
@@ -187,6 +186,7 @@ public class PollenBlock extends Block {
                 pollenNumber += redstoneMult;
             }
 
+            // MULTIPLICATIVE OTHER/S
 
             if (source == BreakSource.BOMB) pollenNumber *= 1 + (float) attributes.getValue(ModAttributes.BOMB_ABILITY_BONUS);
             if (pollenType == PollenType.YELLOW) pollenNumber *= 2.0F;
