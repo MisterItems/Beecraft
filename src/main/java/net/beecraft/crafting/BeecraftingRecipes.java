@@ -1152,10 +1152,10 @@ public class BeecraftingRecipes {
             .pattern("rRD")
             .build()
     );
-    public static final BeecraftingRecipe CELESTIAL_NECTARINE_HELMET = register("celestial_nectarine_helmet", BeecraftingRecipe.builder(
+    public static final BeecraftingRecipe CELESTIAL_NECTARITE_HELMET = register("celestial_nectarite_helmet", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.CELESTIAL_NECTARITE_HELMET))
             .define('B', ModItems.CONDENSED_ONE_BILLION, 2)
-            .define('r', ModItems.RARIUM_HYPERMIX, 10)
+            .define('r', ModItems.RARIUM_HYPERMIX, 8)
             .define('R', ModItems.MOLE_RESIDUE, 48, moleTypePredicate(MoleType.GRASSLANDS), MoleType.GRASSLANDS.createResidueItem())
             .define('p', ModItems.WHITE_POWDER, 64)
             .define('E', ModItems.PRISMATIC_WAX_HELMET, 1)
@@ -1165,7 +1165,7 @@ public class BeecraftingRecipes {
             .pattern("BEr")
             .build()
     );
-    public static final BeecraftingRecipe CELESTIAL_NECTARINE_CHESTPLATE = register("celestial_nectarine_chestplate", BeecraftingRecipe.builder(
+    public static final BeecraftingRecipe CELESTIAL_NECTARITE_CHESTPLATE = register("celestial_nectarite_chestplate", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.CELESTIAL_NECTARITE_CHESTPLATE))
             .define('B', ModItems.CONDENSED_ONE_BILLION, 10)
             .define('r', ModItems.RARIUM_HYPERMIX, 20)
@@ -1178,7 +1178,7 @@ public class BeecraftingRecipes {
             .pattern("rpX")
             .build()
     );
-    public static final BeecraftingRecipe CELESTIAL_NECTARINE_LEGGINGS = register("celestial_nectarine_leggings", BeecraftingRecipe.builder(
+    public static final BeecraftingRecipe CELESTIAL_NECTARITE_LEGGINGS = register("celestial_nectarite_leggings", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.CELESTIAL_NECTARITE_LEGGINGS))
             .define('B', ModItems.CONDENSED_ONE_BILLION, 6)
             .define('r', ModItems.RARIUM_HYPERMIX, 16)
@@ -1191,10 +1191,10 @@ public class BeecraftingRecipes {
             .pattern("p p")
             .build()
     );
-    public static final BeecraftingRecipe CELESTIAL_NECTARINE_BOOTS = register("celestial_nectarine_boots", BeecraftingRecipe.builder(
+    public static final BeecraftingRecipe CELESTIAL_NECTARITE_BOOTS = register("celestial_nectarite_boots", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.CELESTIAL_NECTARITE_BOOTS))
             .define('B', ModItems.CONDENSED_ONE_BILLION, 4)
-            .define('r', ModItems.RARIUM_HYPERMIX, 13)
+            .define('r', ModItems.RARIUM_HYPERMIX, 12)
             .define('R', ModItems.MOLE_RESIDUE, 16, moleTypePredicate(MoleType.MUSHROOM), MoleType.MUSHROOM.createResidueItem())
             .define('p', ModItems.PURPLE_POWDER, 64)
             .define('E', ModItems.PRISMATIC_WAX_BOOTS, 1)
@@ -1239,7 +1239,7 @@ public class BeecraftingRecipes {
             .define('f', ModItems.FLUX_JOINT, 24)
             .define('S', ModItems.STUPID_MATTER, 6)
             .define('r', Items.RED_DYE, 64)
-            .define('g', Items.GREEN_DYE, 6)
+            .define('g', Items.GREEN_DYE, 4)
             .define('b', Items.BLUE_DYE, 64)
             .pattern("mrg")
             .pattern("mSb")
@@ -1250,10 +1250,10 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.PULSAR_ANTENNA))
             .define('m', ModItems.MINIATURE_TUBING, 24)
             .define('f', ModItems.FLUX_JOINT, 24)
-            .define('r', ModItems.RARIUM_HYPERMIX, 3)
-            .define('s', ModItems.SALSA, 16)
-            .define('p', ModItems.RAINBOW_SMOOTHIE, 16)
-            .pattern("p s")
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
+            .define('c', ModItems.COCA_COLA, 32)
+            .define('p', ModItems.PEPSI, 32)
+            .pattern("p c")
             .pattern(" r ")
             .pattern("fmf")
             .build()
