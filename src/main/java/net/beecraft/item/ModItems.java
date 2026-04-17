@@ -2207,12 +2207,21 @@ public class ModItems {
             )));
 
     public static final Item DETONATOR_BEE_ICON = registerItem("detonator_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dM§cU§dT§cA§dT§cE§dD"
-
+            List.of("§dM§cU§dT§cA§dT§cE§dD",
+                    "§7Spawns gunpowderful and combustable tokens.",
+                    "§7Combustable tokens converts all of your current seconds",
+                    "§7of your gunpowderful effect in to combustable, which",
+                    "§7makes bomb tokens work even better, and breaks even more",
+                    "§7pollen beneath you."
             )));
     public static final Item IONIZED_BEE_ICON = registerItem("ionized_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dM§cU§dT§cA§dT§cE§dD"
-
+            List.of("§dM§cU§dT§cA§dT§cE§dD",
+                    "§7Spawns ionizing tokens, which act similar to repeater tokens",
+                    "§7but can break a total of 32 blocks instead of 24 blocks.",
+                    "§7Additionally, it can jump inbetween redstone layers.",
+                    "§7When jumping between redstone layers, it creates a purple",
+                    "§7spark, which breaks pollen and multiplies the broken",
+                    "§7pollen by x10."
             )));
     public static final Item SCULK_BEE_ICON = registerItem("sculk_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§dM§cU§dT§cA§dT§cE§dD",
@@ -2222,11 +2231,13 @@ public class ModItems {
                     "§7in to sculkified layers (layers can be both coagulated and",
                     "§7sculkified).",
                     "§7Sculkified slime layers grant x2 more honey from slime."
-
             )));
     public static final Item UNIFORM_BEE_ICON = registerItem("uniform_bee_icon", properties -> new DescriptionItem(properties,
-            List.of("§dM§cU§dT§cA§dT§cE§dD"
-
+            List.of("§dM§cU§dT§cA§dT§cE§dD",
+                    "§7Spawn uniform tokens.",
+                    "§7Uniform tokens averages out your stats, by converting",
+                    "§7your pollen stats in to miscilanious stats.",
+                    "§7It converts 2% of your stats over per level, up to 10%."
             )));
 
     public static final Item OAK_APPLE = registerItem("oak_apple", properties -> new DescriptionItem(properties,

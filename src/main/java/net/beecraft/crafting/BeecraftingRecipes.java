@@ -1266,8 +1266,9 @@ public class BeecraftingRecipes {
             .define('Y', ModItems.MOLE_RESIDUE, 12, moleTypePredicate(MoleType.YIN), MoleType.YIN.createResidueItem())
             .define('I', ModItems.MOLE_RESIDUE, 32, moleTypePredicate(MoleType.ICY), MoleType.ICY.createResidueItem())
             .define('h', ModItems.MOLE_RESIDUE, 10, moleTypePredicate(MoleType.HYPHAE), MoleType.HYPHAE.createResidueItem())
+            .define('c', ModItems.MOLE_RESIDUE, 8, moleTypePredicate(MoleType.SPIKY), MoleType.SPIKY.createResidueItem())
             .pattern("hIh")
-            .pattern(" f ")
+            .pattern("cfc")
             .pattern("ymY")
             .build()
     );

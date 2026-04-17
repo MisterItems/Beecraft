@@ -1,6 +1,7 @@
 package net.beecraft.item;
 
 import io.netty.buffer.ByteBuf;
+import net.minecraft.ChatFormatting;
 import net.minecraft.core.component.DataComponentGetter;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
@@ -45,6 +46,6 @@ public enum JellyBias implements StringRepresentable, TooltipProvider {
 
     @Override
     public void addToTooltip(Item.TooltipContext context, Consumer<Component> tooltipAdder, TooltipFlag flag, DataComponentGetter componentGetter) {
-        if (this != NONE) tooltipAdder.accept(Component.literal("Biased towards ").append(createNameComponent()));
+        if (this != NONE) tooltipAdder.accept(Component.literal("Biased towards ").append(createNameComponent()).withStyle(ChatFormatting.GOLD));
     }
 }
