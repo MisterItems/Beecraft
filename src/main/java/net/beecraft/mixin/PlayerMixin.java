@@ -371,7 +371,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             TokenType.basicBombBreakPollen(level(), serverPlayer, boomPos);
                         }
                         if (serverPlayer.hasEffect(ModMobEffects.COMBUSTIBLE)) {
-                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
+                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.55F, 0.6F, level().random.nextLong());
                             serverPlayer.connection.send(soundPacket);
                             BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
                             if (boomPos == null) boomPos = blockPos;
@@ -381,8 +381,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);
                             TokenType.spawnBombParticle(serverPlayer.level(), boomPos.above());
                         } else if (serverPlayer.hasEffect(ModMobEffects.GUNPOWDERFUL)) {
-                            ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
-                            serverPlayer.connection.send(soundPacket);
+                            if (!serverPlayer.hasEffect(ModMobEffects.COMBUSTIBLE)) {
+                                ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.35F, 1.75F, level().random.nextLong());
+                                serverPlayer.connection.send(soundPacket);
+                            }
                             BlockPos boomPos = TokenType.findFirstPollenBelow(level, blockPos, 4);
                             if (boomPos == null) boomPos = blockPos;
                             TokenType.oneBlockBreakPollen(level, serverPlayer, boomPos);

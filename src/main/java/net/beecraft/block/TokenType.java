@@ -118,7 +118,7 @@ public enum TokenType implements StringRepresentable {
         ((ModPlayer) player).beecraft$addToRepeaterCounter();
         repeater(level, pos, player, 32, true);
     }),
-    COMBUSTIBLE("combustible", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_BREAK), 0.5F, 0.5F, (level, pos, state, player) -> applyBombBoost(level, player, () -> {
+    COMBUSTIBLE("combustible", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.SAND_HIT), 1F, 1F, (level, pos, state, player) -> applyBombBoost(level, player, () -> {
         MobEffectInstance instance = player.getEffect(ModMobEffects.GUNPOWDERFUL);
         if (instance != null) {
             int duration = instance.getDuration();
