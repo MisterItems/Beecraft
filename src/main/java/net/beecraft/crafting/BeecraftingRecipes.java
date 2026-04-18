@@ -164,6 +164,12 @@ public class BeecraftingRecipes {
             .pattern("X")
             .build()
     );
+    public static final BeecraftingRecipe SPROUT_MATTER = register("sprout_matter", BeecraftingRecipe.builder(
+                    () -> new ItemStack(ModItems.SLIME_DROPS, 4))
+            .define('X', ModItems.MAGIC_SPROUT, 1)
+            .pattern("X")
+            .build()
+    );
     public static final BeecraftingRecipe SLIME_DROPS = register("slime_drops", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.SLIME_DROPS, 10))
             .define('X', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 1)
@@ -1215,6 +1221,35 @@ public class BeecraftingRecipes {
             .build()
     );
 
+    public static final BeecraftingRecipe MULTI_HIVE_WARP_WAND = register("multi_hive_warp_wand", BeecraftingRecipe.builder(
+                    () -> {
+                        ItemStack f4 = new ItemStack(ModItems.WARP_WAND);
+                        f4.set(ModComponents.TELEPORT_POS, new BlockPos(-147, -41, -23));
+                        f4.set(DataComponents.ITEM_NAME, Component.literal("Multi-Hive Field Warp Wand"));
+                        return f4;
+                    })
+            .define('m', ModItems.CONDENSED_ONE_MILLION, 1)
+            .define('t', ModItems.TANGERINE_JAM, 64)
+            .pattern(" t ")
+            .pattern("tmt")
+            .pattern(" t ")
+            .build()
+    );
+    public static final BeecraftingRecipe TOP_TOP_SHOP_WARP_WAND = register("top_top_shop_warp_wand", BeecraftingRecipe.builder(
+                    () -> {
+                        ItemStack f4 = new ItemStack(ModItems.WARP_WAND);
+                        f4.set(ModComponents.TELEPORT_POS, new BlockPos(-124, -9, -9));
+                        f4.set(DataComponents.ITEM_NAME, Component.literal("Top-Top Shop Warp Wand"));
+                        return f4;
+                    })
+            .define('m', ModItems.CONDENSED_ONE_MILLION, 1)
+            .define('g', ModItems.GUAVA_JAM, 64)
+            .pattern(" g ")
+            .pattern("gmg")
+            .pattern(" g ")
+            .build()
+    );
+
     // secret lab
     public static final BeecraftingRecipe MINIATURE_TUBING = register("miniature_tubing", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.MINIATURE_TUBING))
@@ -1233,13 +1268,15 @@ public class BeecraftingRecipes {
     );
     public static final BeecraftingRecipe FLUX_JOINT = register("flux_joint", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.FLUX_JOINT))
-            .define('e', ModItems.EVIL_MIX, 1)
+            .define('l', ModItems.LARGE_BONE, 3)
+            .define('p', ModItems.PUTRID_FLESH, 3)
+            .define('m', ModItems.MUTATED_SPIDER_EYE, 3)
             .define('i', Items.IRON_INGOT, 1)
             .define('s', ModItems.SPROUT_MATTER, 1)
             .define('U', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 2)
-            .pattern("eis")
-            .pattern("iU ")
-            .pattern("s  ")
+            .pattern("bi ")
+            .pattern("iUm")
+            .pattern(" ps")
             .build()
     );
 
