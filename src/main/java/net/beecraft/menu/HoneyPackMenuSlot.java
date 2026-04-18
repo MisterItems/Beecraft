@@ -91,7 +91,7 @@ public class HoneyPackMenuSlot extends Slot {
             weightedList = WeightedList.of(Lists.transform(weightedList.unwrap(), weighted -> {
                 BeeType value = weighted.value();
                 int weight = weighted.weight();
-                return new Weighted<>(value, value.beeClass == jellyBias ? weight * 5 : weight);
+                return new Weighted<>(value, value.beeClass == jellyBias ? weight * 10 : weight);
             }));
         }
         type = weightedList.getRandom(menu.player.level().random);

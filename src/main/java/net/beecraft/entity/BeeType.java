@@ -94,7 +94,7 @@ public enum BeeType implements StringRepresentable {
 
     // spawn gunpowder tokens and combustible tokens, combustible tokens convert your
     // gunpowderful seconds to combustible seconds, which is a more powerful version of gunpowderful
-    DETONATOR("detonator", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.GUNPOWDERFUL, 65).add(TokenType.COMBUSTIBLE, 35).build(),
+    DETONATOR("detonator", UniformInt.of(150, 250), 1.0F, WeightedList.<TokenType>builder().add(TokenType.GUNPOWDERFUL, 65).add(TokenType.COMBUSTIBLE, 35).build(),
             () -> new ItemStack(ModItems.DETONATOR_BEE_ICON), JellyBias.BOMB, false),
 
     // better repeater, token that does repeater shit but jumps +1 extra block and can break up to 32 blocks,
