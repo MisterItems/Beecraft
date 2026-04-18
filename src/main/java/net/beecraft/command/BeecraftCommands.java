@@ -7,6 +7,9 @@ import com.mojang.brigadier.suggestion.SuggestionProvider;
 import com.mojang.datafixers.util.Either;
 import net.beecraft.ability.BeecraftAbilities;
 import net.beecraft.ability.BeecraftAbilityType;
+import net.beecraft.block.ModBlocks;
+import net.beecraft.block.MolehillStage;
+import net.beecraft.block.custom.MolehillBlock;
 import net.beecraft.block.entity.custom.BeecraftingRecipeBookBlockEntity;
 import net.beecraft.block.entity.custom.BeecraftingTableBlockEntity;
 import net.beecraft.crafting.BeecraftingRecipe;
@@ -34,11 +37,11 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.block.state.BlockState;
 
 import java.util.Arrays;
 import java.util.Collection;
 import java.util.Map;
-import java.util.Optional;
 
 public class BeecraftCommands {
     public static final SuggestionProvider<CommandSourceStack> SUGGEST_MOLE_TYPES = (context, builder) -> SharedSuggestionProvider.suggest(Arrays.stream(MoleType.values()).map(MoleType::getSerializedName).toList(), builder);
@@ -69,10 +72,10 @@ public class BeecraftCommands {
                                     ServerPlayer player = context.getSource().getPlayer();
                                     if (player != null) {
                                         ItemStack handItem = player.getMainHandItem();
-                                        if (handItem.has(ModComponents.ITEM_SKIN)) {
+                                        if (handItem.has(ModComponents.WAND_SKIN)) {
                                             ItemInput itemInput = ItemArgument.getItem(context, "item");
                                             ItemStack itemStack = itemInput.createItemStack(1, false);
-                                            handItem.set(ModComponents.ITEM_SKIN, itemStack.isEmpty() ? Optional.empty() : Optional.of(itemStack));
+
                                         }
                                         return 1;
                                     }
@@ -91,6 +94,21 @@ public class BeecraftCommands {
                             return 0;
                         }
                 )
+        );
+        dispatcher.register(
+                Commands.literal("molemania")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .executes(context -> {
+                            ServerLevel level = context.getSource().getLevel();
+                            Map<BlockPos, MoleType> molehillPositions = ((ModLevelData) level.getLevelData()).beecraft$molehillPositions();
+                            for (Map.Entry<BlockPos, MoleType> entry : molehillPositions.entrySet()) {
+                                BlockPos pos = entry.getKey();
+                                MoleType moleType = entry.getValue();
+                                BlockState state = level.getBlockState(pos);
+                                if (state.isAir()) level.setBlock(pos, ModBlocks.MOLEHILL.defaultBlockState().setValue(MolehillBlock.TYPE, moleType).setValue(MolehillBlock.STAGE, MolehillStage.DISAPPEARING), 2);
+                            }
+                            return 1;
+                        })
         );
         dispatcher.register(
                 Commands.literal("sethoney")
