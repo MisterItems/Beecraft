@@ -8,6 +8,7 @@ import net.beecraft.client.renderer.mole.item.MoleSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;
 import net.beecraft.item.RuneType;
+import net.beecraft.item.WandSkin;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.util.MoleType;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
@@ -214,7 +215,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.CONDENSED_FIFTY_MILLION, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.CONDENSED_ONE_BILLION, ModelTemplates.FLAT_ITEM);
 
-        generator.generateFlatItem(ModItems.WARP_WAND, ModelTemplates.FLAT_ITEM);
+        createWarpWandItem(generator, ModItems.WARP_WAND);
         generator.generateFlatItem(ModItems.SMALL_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.LARGE_DIAMOND_KEY, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SALTY_KEY, ModelTemplates.FLAT_ITEM);
@@ -687,5 +688,18 @@ public class ModModelProvider extends FabricModelProvider {
             typeSwitch.add(new SelectItemModel.SwitchCase<>(List.of(TokenBlock.TYPE.getName(type)), unbaked));
         }
         generator.itemModelOutput.accept(ModItems.TOKEN, ItemModelUtils.select(new ItemBlockState(TokenBlock.TYPE.getName()), defaultModel, typeSwitch));
+    }
+
+    private void createWarpWandItem(ItemModelGenerators generator, Item item) {
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelLocationUtils.getModelLocation(item, "_" + WandSkin.DEFAULT.getSerializedName()));
+        ArrayList<SelectItemModel.SwitchCase<WandSkin>> list = new ArrayList<>();
+        for (WandSkin skin : WandSkin.values()) {
+            Identifier location = ModelLocationUtils.getModelLocation(item, "_" + skin.getSerializedName());
+            ItemModelUtils.plainModel(ModelTemplates.FLAT_HANDHELD_ITEM.create(location, TextureMapping.layer0(location), generator.modelOutput));
+
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(location);
+            list.add(new SelectItemModel.SwitchCase<>(List.of(skin), unbaked));
+        }
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.WAND_SKIN), defaultModel, list));
     }
 }
