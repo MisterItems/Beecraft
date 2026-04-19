@@ -9,6 +9,8 @@ import net.minecraft.util.StringRepresentable;
 
 public enum WandSkin implements StringRepresentable {
     DEFAULT("default"),
+
+    // Colors
     GREEN("green"),
     LIME("lime"),
     BLUE("blue"),
@@ -16,12 +18,24 @@ public enum WandSkin implements StringRepresentable {
     RED("red"),
     ORANGE("orange"),
     YELLOW("yellow"),
+
+    // Basic materials
     STONE("stone"),
     DIRT("dirt"),
+    HONEY("honey"),
+
+    // Wood types
+    OAK("oak"),
     SPRUCE("spruce"),
     BIRCH("birch"),
-    OAK("oak"),
-    HONEY("honey"),
+    JUNGLE("jungle"),
+    ACACIA("acacia"),
+    DARK_OAK("dark_oak"),
+    MANGROVE("mangrove"),
+    CHERRY("cherry"),
+    BAMBOO("bamboo"),
+
+    // Special
     SHOP_GREEN("shop_green"),
     ;
 
