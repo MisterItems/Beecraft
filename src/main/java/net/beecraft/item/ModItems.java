@@ -1939,7 +1939,7 @@ public class ModItems {
                             "§7And finally, grants a 3% chance to dupe a seedling once snipped.",
                             "",
                             "§7Also further enhances redstone layers by increasing their",
-                            "§7effectiveness by a further x4.",
+                            "§7effectiveness by a further x3.5.",
                             "",
                             "§7§l[ABILITY] §7Introducing the newest tech phenomenon!",
                             "§7Redstolocation! Mine a pollen block to upgrade the redstone",
@@ -1959,7 +1959,7 @@ public class ModItems {
                             paraphernaliaAttribute(ModAttributes.INSTANT_CONVERT_CHANCE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.MULTI_TOKEN_ACTIVATE, 0.25, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
                             paraphernaliaAttribute(ModAttributes.SEEDLING_DUPE, 0.03, AttributeModifier.Operation.ADD_VALUE, ParaphernaliaSlot.BELT),
-                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 3.0, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
+                            paraphernaliaAttribute(ModAttributes.REDSTONE_LAYER_EFFECTIVE_BONUS, 2.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL, ParaphernaliaSlot.BELT)
                     ))));
 
     public static final Item JIYGAS_INTELLECTUAL = registerItem("jiygas_intellectual", properties -> new DescriptionItem(properties,
