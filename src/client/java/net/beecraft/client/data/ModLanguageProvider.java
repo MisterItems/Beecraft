@@ -415,6 +415,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
         builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
         builder.add(ModMobEffects.TRUE_MIX.value(), "True Mix");
+        builder.add(ModMobEffects.WIGABOO_MIX.value(), "Wigaboo Mix");
         builder.add(ModMobEffects.SALSA.value(), "Salsa");
         builder.add(ModMobEffects.UNIFORM.value(), "Uniform");
         builder.add(ModMobEffects.RIFT_PHASING.value(), "Rift Phasing");
