@@ -2496,6 +2496,12 @@ public class ModItems {
                             "§7These effects last for 10 minutes.",
                             "§7Also uhh, spawns a salmon.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TRUE_MIX));
+    public static final Item WIGABOO_MIX = registerItem("wigaboo_mix", properties -> new DescriptionItem(properties,
+                    List.of("§7Formed from lots of wigaboo work.",
+                            "§7Grants 500% more white pollen.",
+                            "§7Grants -500% to every other pollen type.",
+                            "§7These effects last for 10 minutes.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.WIGABOO_MIX));
     public static final Item SALSA = registerItem("salsa", properties -> new DescriptionItem(properties,
                     List.of("§7Hot hot!",
                             "§7Grants +350% red pollen.",
