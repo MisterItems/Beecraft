@@ -1282,7 +1282,7 @@ public class BeecraftingRecipes {
 
     public static final BeecraftingRecipe TRANSMOGRIFIED_GRAPH = register("transmogrified_graph", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.TRANSMOGRIFIED_GRAPH))
-            .define('m', ModItems.MINIATURE_TUBING, 16)
+            .define('m', ModItems.MINIATURE_TUBING, 8)
             .define('f', ModItems.FLUX_JOINT, 24)
             .define('S', ModItems.STUPID_MATTER, 6)
             .define('r', Items.RED_DYE, 64)
@@ -1295,7 +1295,7 @@ public class BeecraftingRecipes {
     );
     public static final BeecraftingRecipe PULSAR_ANTENNA = register("pulsar_antenna", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.PULSAR_ANTENNA))
-            .define('m', ModItems.MINIATURE_TUBING, 24)
+            .define('m', ModItems.MINIATURE_TUBING, 12)
             .define('f', ModItems.FLUX_JOINT, 24)
             .define('r', ModItems.RARIUM_HYPERMIX, 3)
             .define('c', ModItems.SALSA, 16)
@@ -1307,7 +1307,7 @@ public class BeecraftingRecipes {
     );
     public static final BeecraftingRecipe REDUX_CHAMBER = register("redux_chamber", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.REDUX_CHAMBER))
-            .define('m', ModItems.MINIATURE_TUBING, 32)
+            .define('m', ModItems.MINIATURE_TUBING, 16)
             .define('f', ModItems.FLUX_JOINT, 32)
             .define('y', ModItems.MOLE_RESIDUE, 6, moleTypePredicate(MoleType.YANG), MoleType.YANG.createResidueItem())
             .define('Y', ModItems.MOLE_RESIDUE, 6, moleTypePredicate(MoleType.YIN), MoleType.YIN.createResidueItem())
@@ -1321,7 +1321,7 @@ public class BeecraftingRecipes {
     );
     public static final BeecraftingRecipe RIFT_CORE = register("rift_core", BeecraftingRecipe.builder(
                     () -> new ItemStack(ModItems.RIFT_CORE))
-            .define('m', ModItems.MINIATURE_TUBING, 16)
+            .define('m', ModItems.MINIATURE_TUBING, 8)
             .define('f', ModItems.FLUX_JOINT, 8)
             .define('1', ModItems.REDUX_CHAMBER, 1)
             .define('2', ModItems.PULSAR_ANTENNA, 1)
