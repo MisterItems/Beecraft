@@ -366,6 +366,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
         builder.add(ModItems.JOLO_MIX, "Jolo Mix");
         builder.add(ModItems.TRUE_MIX, "True Mix");
+        builder.add(ModItems.WIGABOO_MIX, "Wigaboo Mix");
         builder.add(ModItems.SALSA, "Salsa");
 
         builder.add(ModItems.MAGIC_SPROUT, "Magic Sprout");

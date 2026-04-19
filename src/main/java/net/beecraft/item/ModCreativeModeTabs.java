@@ -295,6 +295,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ZENITH_MIX);
                         output.accept(ModItems.JOLO_MIX);
                         output.accept(ModItems.TRUE_MIX);
+                        output.accept(ModItems.WIGABOO_MIX);
                         output.accept(ModItems.SALSA);
 
                         output.accept(ModItems.MAGIC_SPROUT);

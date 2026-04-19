@@ -175,6 +175,16 @@ public class ModMobEffects {
             .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.true_mix_yellow"), 0.06, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.true_mix_pink"), 0.07, AttributeModifier.Operation.ADD_VALUE));
 
+    public static final Holder<MobEffect> WIGABOO_MIX = register("wigaboo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.wigaboo_mix_white"), 5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.wigaboo_mix_yellow"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.GREEN_POLLEN, Beecraft.id("effect.wigaboo_mix_green"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.wigaboo_mix_pink"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.PURPLE_POLLEN, Beecraft.id("effect.wigaboo_mix_purple"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.BLUE_POLLEN, Beecraft.id("effect.wigaboo_mix_blue"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.RED_POLLEN, Beecraft.id("effect.wigaboo_mix_red"), -5, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.ORANGE_POLLEN, Beecraft.id("effect.wigaboo_mix_orange"), -5, AttributeModifier.Operation.ADD_VALUE));
+
     private static Holder<MobEffect> register(String string, MobEffect mobEffect) {
         return Registry.registerForHolder(BuiltInRegistries.MOB_EFFECT, Beecraft.id(string), mobEffect);
     }

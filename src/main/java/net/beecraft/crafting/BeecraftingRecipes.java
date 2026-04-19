@@ -1274,7 +1274,7 @@ public class BeecraftingRecipes {
             .define('i', Items.IRON_INGOT, 1)
             .define('s', ModItems.SPROUT_MATTER, 1)
             .define('U', ModItems.UNUSUALLY_LARGE_SLIME_CHUNK, 2)
-            .pattern("bi ")
+            .pattern("li ")
             .pattern("iUm")
             .pattern(" ps")
             .build()
