@@ -15,6 +15,7 @@ public class ModModelLayers {
     public static final ModelLayerLocation HYPHAE_MOLE = register("hyphae_mole");
     public static final ModelLayerLocation ICY_MOLE = register("icy_mole");
     public static final ModelLayerLocation SPIKY_MOLE = register("spiky_mole");
+    public static final ModelLayerLocation GOLD_MOLE = register("gold_mole");
     public static final ModelLayerLocation PISTON_PARTICLE = register("piston_particle");
 
     private static ModelLayerLocation register(String path) {

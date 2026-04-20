@@ -38,11 +38,12 @@ public class MoleRenderer extends MobRenderer<Mole, MoleRenderState, MoleModel> 
                 context.bakeLayer(ModModelLayers.VOLCANIC_MOLE),
                 context.bakeLayer(ModModelLayers.HYPHAE_MOLE),
                 context.bakeLayer(ModModelLayers.ICY_MOLE),
-                context.bakeLayer(ModModelLayers.SPIKY_MOLE)
+                context.bakeLayer(ModModelLayers.SPIKY_MOLE),
+                context.bakeLayer(ModModelLayers.GOLD_MOLE)
         );
     }
 
-    public static Map<MoleType, ModelAndTexture<MoleModel>> bakeModels(ModelPart modelPart, ModelPart modelPart2, ModelPart modelPart3, ModelPart modelPart4, ModelPart modelPart5, ModelPart modelPart6, ModelPart modelPart7) {
+    public static Map<MoleType, ModelAndTexture<MoleModel>> bakeModels(ModelPart modelPart, ModelPart modelPart2, ModelPart modelPart3, ModelPart modelPart4, ModelPart modelPart5, ModelPart modelPart6, ModelPart modelPart7, ModelPart modelPart8) {
         return new EnumMap<>(
                 Map.of(
                         MoleType.GRASSLANDS, new ModelAndTexture<>(new MoleModel(modelPart), Beecraft.id("entity/mole/grasslands")),
@@ -53,7 +54,8 @@ public class MoleRenderer extends MobRenderer<Mole, MoleRenderState, MoleModel> 
                         MoleType.ICY, new ModelAndTexture<>(new MoleModel(modelPart6), Beecraft.id("entity/mole/icy")),
                         MoleType.SPIKY, new ModelAndTexture<>(new MoleModel(modelPart7), Beecraft.id("entity/mole/spiky")),
                         MoleType.YIN, new ModelAndTexture<>(new MoleModel(modelPart), Beecraft.id("entity/mole/yin")),
-                        MoleType.YANG, new ModelAndTexture<>(new MoleModel(modelPart), Beecraft.id("entity/mole/yang"))
+                        MoleType.YANG, new ModelAndTexture<>(new MoleModel(modelPart), Beecraft.id("entity/mole/yang")),
+                        MoleType.GOLD, new ModelAndTexture<>(new MoleModel(modelPart), Beecraft.id("entity/mole/gold"))
                 )
         );
     }

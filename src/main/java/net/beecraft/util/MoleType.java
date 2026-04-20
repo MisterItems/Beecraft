@@ -21,6 +21,7 @@ public enum MoleType implements StringRepresentable {
     SPIKY("spiky", Identifier.withDefaultNamespace("block/cactus_top")),
     YIN("yin", Identifier.withDefaultNamespace("block/black_concrete_powder")),
     YANG("yang", Identifier.withDefaultNamespace("block/white_concrete_powder")),
+    GOLD("gold", Identifier.withDefaultNamespace("block/gold_block")),
     ;
 
     public static final EnumCodec<MoleType> CODEC = StringRepresentable.fromEnum(MoleType::values);

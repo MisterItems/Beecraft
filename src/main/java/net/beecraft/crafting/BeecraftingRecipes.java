@@ -165,7 +165,7 @@ public class BeecraftingRecipes {
             .build()
     );
     public static final BeecraftingRecipe SPROUT_MATTER = register("sprout_matter", BeecraftingRecipe.builder(
-                    () -> new ItemStack(ModItems.SLIME_DROPS, 4))
+                    () -> new ItemStack(ModItems.SPROUT_MATTER, 4))
             .define('X', ModItems.MAGIC_SPROUT, 1)
             .pattern("X")
             .build()

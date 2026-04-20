@@ -111,6 +111,7 @@ public class BeecraftClient implements ClientModInitializer {
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.HYPHAE_MOLE, HyphaeMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.ICY_MOLE, IcyMoleModel::createBodyLayer);
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.SPIKY_MOLE, SpikyMoleModel::createBodyLayer);
+        EntityModelLayerRegistry.registerModelLayer(ModModelLayers.GOLD_MOLE, SpikyMoleModel::createBodyLayer);
 
         EntityModelLayerRegistry.registerModelLayer(ModModelLayers.PISTON_PARTICLE, PistonParticleModel::createBodyLayer);
 

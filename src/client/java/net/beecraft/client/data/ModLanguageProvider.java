@@ -517,6 +517,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(moleType(MoleType.SPIKY), "Spiky");
         builder.add(moleType(MoleType.YIN), "Yin");
         builder.add(moleType(MoleType.YANG), "Yang");
+        builder.add(moleType(MoleType.GOLD), "Gold");
 
         builder.add(JellyBias.NONE.getTranslationKey(), "None");
         builder.add(JellyBias.BOMB.getTranslationKey(), "Bomb");

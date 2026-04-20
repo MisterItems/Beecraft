@@ -38,7 +38,8 @@ public class MoleSpecialRenderer implements SpecialModelRenderer<MoleType> {
                 entityModelSet.bakeLayer(ModModelLayers.VOLCANIC_MOLE),
                 entityModelSet.bakeLayer(ModModelLayers.HYPHAE_MOLE),
                 entityModelSet.bakeLayer(ModModelLayers.ICY_MOLE),
-                entityModelSet.bakeLayer(ModModelLayers.SPIKY_MOLE)
+                entityModelSet.bakeLayer(ModModelLayers.SPIKY_MOLE),
+                entityModelSet.bakeLayer(ModModelLayers.GOLD_MOLE)
         );
     }
 
