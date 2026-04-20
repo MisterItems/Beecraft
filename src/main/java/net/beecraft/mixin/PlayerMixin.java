@@ -431,10 +431,29 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                 if (tickCount % (1200 - (100 * celestialTier)) == 0) {
                     ArrayList<BlockPos> possibilities = new ArrayList<>();
                     BlockPos blockPos = blockPosition();
-                    for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-10, -2, -10), blockPos.offset(10, 2, 10))) {
+                    for (BlockPos cursor : BlockPos.betweenClosed(blockPos.offset(-1, -4, -1), blockPos.offset(1, 2, 1))) {
                         BlockState curState = level.getBlockState(cursor);
                         if (curState.getBlock() instanceof PollenBlock)
                             possibilities.add(cursor.immutable());
+                    }
+                    if (!possibilities.isEmpty()) {
+                        BlockPos startPos = possibilities.get(random.nextInt(possibilities.size()));
+                        possibilities.clear();
+                        ArrayDeque<BlockPos> flood = new ArrayDeque<>();
+                        flood.addFirst(startPos);
+
+                        while (true) {
+                            BlockPos cursor = flood.pollLast();
+                            if (cursor == null) break;
+                            for (Direction direction : Direction.Plane.HORIZONTAL) {
+                                BlockPos relPos = cursor.relative(direction);
+                                BlockState relState = level.getBlockState(relPos);
+                                if (relState.getBlock() instanceof PollenBlock&&!possibilities.contains(relPos)) {
+                                    possibilities.add(relPos);
+                                    flood.addFirst(relPos);
+                                }
+                            }
+                        }
                     }
                     if (!possibilities.isEmpty()) {
                         BlockPos ranPos = possibilities.get(random.nextInt(possibilities.size()));
