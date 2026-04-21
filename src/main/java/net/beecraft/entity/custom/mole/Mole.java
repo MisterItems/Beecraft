@@ -8,11 +8,14 @@ import net.beecraft.util.MoleType;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.profiling.Profiler;
 import net.minecraft.util.profiling.ProfilerFiller;
 import net.minecraft.world.DifficultyInstance;
@@ -37,9 +40,11 @@ public class Mole extends PathfinderMob {
     public static final int PICKUP_TIME = 40;
     private static final EntityDataAccessor<MoleType> DATA_TYPE = SynchedEntityData.defineId(Mole.class, ModEntityDataSerializers.MOLE_TYPE);
     private static final EntityDataAccessor<Long> DATA_DIGGING_START = SynchedEntityData.defineId(Mole.class, EntityDataSerializers.LONG);
-    public long pickupTime = Long.MAX_VALUE;
+    private static final EntityDataAccessor<Long> DATA_PICKUP_TIME = SynchedEntityData.defineId(Mole.class, EntityDataSerializers.LONG);
+    //    public long pickupTime = Long.MAX_VALUE;
     @Nullable
     public EntityReference<Player> owner = null;
+    private boolean extinguished = false;
 
     public Mole(EntityType<? extends PathfinderMob> entityType, Level level) {
         super(entityType, level);
@@ -58,6 +63,7 @@ public class Mole extends PathfinderMob {
         super.defineSynchedData(builder);
         builder.define(DATA_TYPE, MoleType.GRASSLANDS);
         builder.define(DATA_DIGGING_START, Long.MAX_VALUE);
+        builder.define(DATA_PICKUP_TIME, Long.MAX_VALUE);
     }
 
     public MoleType getMoleType() {
@@ -68,12 +74,20 @@ public class Mole extends PathfinderMob {
         entityData.set(DATA_TYPE, type);
     }
 
+    public long getPickupTime() {
+        return entityData.get(DATA_PICKUP_TIME);
+    }
+
+    public void setPickupTime(long time) {
+        entityData.set(DATA_PICKUP_TIME, time);
+    }
+
     public long getDiggingStart() {
         return entityData.get(DATA_DIGGING_START);
     }
 
-    public void setDiggingStart(long type) {
-        entityData.set(DATA_DIGGING_START, type);
+    public void setDiggingStart(long time) {
+        entityData.set(DATA_DIGGING_START, time);
     }
 
     public void startDigging() {
@@ -100,9 +114,11 @@ public class Mole extends PathfinderMob {
         super.addAdditionalSaveData(output);
         output.store("mole_type", MoleType.CODEC, getMoleType());
         long diggingStart = getDiggingStart();
+        long pickupTime = getPickupTime();
         if (diggingStart != Long.MAX_VALUE) output.putLong("digging_start", diggingStart);
         if (pickupTime != Long.MAX_VALUE) output.putLong("pickup_time", pickupTime);
         if (owner != null) output.store("owner", EntityReference.codec(), owner);
+        output.putBoolean("extinguished", extinguished);
     }
 
     @Override
@@ -110,8 +126,9 @@ public class Mole extends PathfinderMob {
         super.readAdditionalSaveData(input);
         input.read("mole_type", MoleType.CODEC).ifPresent(this::setMoleType);
         input.getLong("digging_start").ifPresent(this::setDiggingStart);
-        input.getLong("pickup_time").ifPresent(value -> pickupTime = value);
+        input.getLong("pickup_time").ifPresent(this::setPickupTime);
         input.read("owner", EntityReference.<Player>codec()).ifPresent(value -> owner = value);
+        extinguished = input.getBooleanOr("extinguished", false);
     }
 
     @Override
@@ -141,7 +158,12 @@ public class Mole extends PathfinderMob {
                     level.addParticle(particle, x + MathUtils.randomNegPos1Float(random) * 0.1, y, z + MathUtils.randomNegPos1Float(random) * 0.1, MathUtils.randomNegPos1Float(random) * 0.5, 0.1, MathUtils.randomNegPos1Float(random) * 0.5);
             }
         } else {
-            if (pickupTime == Long.MAX_VALUE) pickupTime = level.getGameTime() + PICKUP_TIME;
+            if (getPickupTime() == Long.MAX_VALUE) setPickupTime(level.getGameTime() + PICKUP_TIME);
+            else if (!extinguished && level.getGameTime() >= getPickupTime()) {
+                extinguished = true;
+                level.playSeededSound(null, this, BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRE_EXTINGUISH), SoundSource.NEUTRAL, 1.0F, 1.0F, level.random.nextLong());
+                ((ServerLevel) level).sendParticles(ParticleTypes.WHITE_SMOKE, true, true, getX(), getY() + 0.25, getZ(), 10, 0.1, 0.1, 0.1, 0.1);
+            }
         }
     }
 
@@ -154,13 +176,13 @@ public class Mole extends PathfinderMob {
                     if (getDiggingStart() == Long.MAX_VALUE) {
                         ItemStack mainHandItem = player.getItemInHand(hand);
                         if (mainHandItem.isEmpty()) {
-                            if (level.getGameTime() >= pickupTime) {
+                            if (level.getGameTime() >= getPickupTime()) {
                                 ItemStack moleStack = getMoleType().createMoleItem();
                                 player.setItemInHand(hand, moleStack);
                                 player.displayClientMessage(Component.literal("You caught the mole.").withStyle(ChatFormatting.GREEN), false);
                                 remove(RemovalReason.DISCARDED);
                                 return InteractionResult.SUCCESS_SERVER;
-                            } else player.displayClientMessage(Component.literal("The mole is still getting ready to flee.").withStyle(ChatFormatting.RED), false);
+                            } else player.displayClientMessage(Component.literal("The mole is too hot to pick up!").withStyle(ChatFormatting.RED), false);
                         } else player.displayClientMessage(Component.literal("You can't pick up the mole, your hands are full!").withStyle(ChatFormatting.RED), false);
                     } else player.displayClientMessage(Component.literal("The mole's digging is too strong to salvage this situation!").withStyle(ChatFormatting.RED), false);
                 } else player.displayClientMessage(Component.literal("You did not find this mole!").withStyle(ChatFormatting.RED), false);
