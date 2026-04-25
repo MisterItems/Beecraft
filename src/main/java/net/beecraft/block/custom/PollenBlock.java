@@ -291,14 +291,13 @@ public class PollenBlock extends Block {
                 sprout.contributors.add(EntityReference.of(player));
             }
 
-            level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
-
             if (modifier != PollenModifier.CONCENTRATED) {
                 blockState = blockState.setValue(heightProperty, Math.max(height - 1, heightProperty.min));
                 if (pollenType == PollenType.BLUE)
                     blockState = dropAndSetHeight(level, blockPos, blockState, player);
             }
         }
+        level.scheduleTick(blockPos, blockState.getBlock(), getDelay(blockState, blockPos, level));
 
         int gathererLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.GATHERER), player);
         addFruitChance += 0.1F * gathererLevel;
