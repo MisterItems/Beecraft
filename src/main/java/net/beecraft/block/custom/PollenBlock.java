@@ -188,8 +188,8 @@ public class PollenBlock extends Block {
                         serverPlayer.connection.send(soundPacket);
                     }
 
-                    if (prayLevel > 0.0001) {
-                        if (MathUtils.collapseChance(0.5F, random) > 0) {
+                    if (prayLevel > 0) { // 0.0001
+                        if (MathUtils.collapseChance(0.0001F, random) > 0) {
                             doAPrayer(level, player, serverPlayer, prayLevel);
                         }
                     }
@@ -430,7 +430,6 @@ public class PollenBlock extends Block {
     private static void doAPrayer(Level level, Player player, ServerPlayer serverPlayer, int prayerLevel) {
         record PowderEntry(Holder<MobEffect> effect, String name, String colorCode, int time, int weight, ClientboundSoundPacket sound) {
         }
-
         List<PowderEntry> possiblePrayers = List.of(
                 new PowderEntry(ModMobEffects.WHITE_POWDER, "White Powder", "§f", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
                 new PowderEntry(ModMobEffects.YELLOW_POWDER, "Yellow Powder", "§e", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
@@ -445,6 +444,7 @@ public class PollenBlock extends Block {
                 new PowderEntry(ModMobEffects.ZENITH_MIX, "Zenith Mix", "§l§b", 600 * prayerLevel, (prayerLevel < 4 ? 0 : (2 * (prayerLevel - 3))), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
                 new PowderEntry(ModMobEffects.HONEY_DAY, "HONEY DAY!!", "§l§6", 600 * prayerLevel, (prayerLevel < 5 ? 0 : 1), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_DEATH), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong()))
         );
+
         int totalWeight = possiblePrayers.stream().mapToInt(PowderEntry::weight).sum();
         int roll = level.random.nextInt(totalWeight);
 
@@ -511,16 +511,6 @@ public class PollenBlock extends Block {
             case "21" -> ModItems.TANGERINE;
             default -> null;
         };
-    }
-
-    private static void spliterize(Level level, BlockPos blockPos, Player player, Item compressedItem, int hintNumber) {
-        if (hintNumber >= 64) {
-//            int hsixtyFours = Mth.floorDiv(hintNumber, 64);
-//            for (int i = 0; i < hsixtyFours; i++)
-//                popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, 64), player);
-//            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber % 64), player);
-            popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber), player);
-        } else popPlayerboundResource(level, blockPos, new ItemStack(compressedItem, hintNumber), player);
     }
 
     public static void popPlayerboundResource(Level level, BlockPos pos, ItemStack stack, Player player) {

@@ -303,17 +303,28 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
 
     @Override
     public boolean mineBlock(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
+        int hydroLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HYDRO), livingEntity);
+
+
         AttributeMap attributes = livingEntity.getAttributes();
         float multiToolChance = (float) attributes.getValue(ModAttributes.MULTI_TOOL_ACTIVATE);
         int times = 1 + MathUtils.collapseChance(multiToolChance, level.getRandom());
-        for (int i = 0; i < times; i++) {
-            if (i >= 1 && livingEntity instanceof ServerPlayer serverPlayer) {
-                breakPollenTool(level, serverPlayer, blockPos);
+        if (livingEntity instanceof ServerPlayer serverPlayer) {
+            for (int i = 0; i < times; i++) {
+                if (i >= 1) {
+                    breakPollenTool(level, serverPlayer, blockPos);
 
-                ClientboundSoundPacket sound = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
-                serverPlayer.connection.send(sound);
+                    ClientboundSoundPacket sound = new ClientboundSoundPacket(SoundEvents.WIND_CHARGE_BURST, SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
+                    serverPlayer.connection.send(sound);
+                }
+                if (MathUtils.collapseChance(0.2F * hydroLevel, level.getRandom()) < 1)
+                    doMine(itemStack, level, blockState, blockPos, livingEntity);
+                else {
+                    ClientboundSoundPacket sound = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BUCKET_FILL), SoundSource.PLAYERS, serverPlayer.getX(), serverPlayer.getY(), serverPlayer.getZ(), 0.5F, 1, level.random.nextLong());
+                    serverPlayer.connection.send(sound);
+                    doHydrate(itemStack, level, blockState, blockPos, livingEntity);
+                }
             }
-            doMine(itemStack, level, blockState, blockPos, livingEntity);
         }
         return super.mineBlock(itemStack, level, blockState, blockPos, livingEntity);
     }
@@ -633,6 +644,265 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
         }
     }
 
+    public void doHydrate(ItemStack itemStack, Level level, BlockState blockState, BlockPos blockPos, LivingEntity livingEntity) {
+        BlockPos.MutableBlockPos cursor = blockPos.mutable();
+        AttributeMap attributes = livingEntity.getAttributes();
+        RandomSource random = level.getRandom();
+
+        Direction up = livingEntity.getDirection();
+        Direction right = up.getClockWise();
+        Direction left = up.getCounterClockWise();
+        Direction down = right.getClockWise();
+
+        if (livingEntity instanceof ServerPlayer player) {
+            regrowPollen(level, player, cursor);
+            regrowPollen(level, player, cursor);
+
+            if (itemStack.is(ModItems.RAKE)) {
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.MAGNET)) {
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.BROOM)) {
+                plusShapeBreak(level, player, blockPos);
+            } else if (itemStack.is(ModItems.SHEARS_COLLECTOR)) {
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.SCYTHE)) {
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.LARGE_MALLET)) {
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.HONEY_SCEPTRE) || itemStack.is(ModItems.PLATINUM_SCEPTRE)) {
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right, 4);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up, 2);
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down, 4);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.FRYING_PAN)) {
+                fryingPanAbility(itemStack, level, blockState, blockPos, player);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+
+            } else if (itemStack.is(ModItems.GOLDEN_SAW)) {
+                goldenSawAbility(itemStack, level, blockState, blockPos, player);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down, 3);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.TRAJECTORIAL_NEWTONS_SCOOPER)) {
+                for (PollenModification modification : TRAJECTORIAL_NEWTONS_SCOOPER)
+                    regrowPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.HYPER_PARABOLIC_SINGULARITY_SCOOPER)) {
+                for (PollenModification modification : HYPER_PARABOLIC_SINGULARITY_SCOOPER)
+                    regrowPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.REDSTONE_DOOHICKEY)) {
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.EXPLOSCYTHE)) {
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(down);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up);
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+            } else if (itemStack.is(ModItems.COAGO_BALLER)) {
+                regrowPollen(level, player, cursor);
+
+                cursor.move(up, 2);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(down);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(left);
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+
+                cursor.move(right);
+                cursor.move(up);
+                regrowPollen(level, player, cursor);
+            } else if (itemStack.is(ModItems.OOZED_OUT_COAGO_BALLER)) {
+                for (PollenModification modification : OOZED_OUT_COAGO_BALLER)
+                    for (int i = 0; i < modification.layers(); i++)
+                        regrowPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.EXPLOSCYTHE_EX)) {
+                for (PollenModification modification : EXPLOSCYTHE_EX)
+                    for (int i = 0; i < modification.layers(); i++)
+                        regrowPollen(level, player, cursor.setWithOffset(blockPos, PatternUtils.rotate(modification.pos(), up)));
+            } else if (itemStack.is(ModItems.REDSTONE_THINGAMAJIG)) {
+                for (PollenModification modification : REDSTONE_THINGAMAJIG)
+                    for (int i = 0; i < modification.layers(); i++)
+                        regrowPollen(level, player, cursor.setWithOffset(blockPos, modification.pos()));
+            }
+        }
+
+    }
+
     public static void plusShapeBreak(Level level, Player player, BlockPos blockPos) {
         BlockPos.MutableBlockPos cursor = blockPos.mutable();
         Direction up = player.getDirection();
@@ -729,6 +999,17 @@ public class CollectorItem extends DescriptionItem implements InitializedItem {
                 ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.BELL_RESONATE), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1, 1, level.random.nextLong());
                 serverPlayer.connection.send(soundPacket);
             }
+        }
+    }
+
+    public static void regrowPollen(Level level, Player player, BlockPos pos) {
+        BlockPos.MutableBlockPos cursor = pos.mutable();
+        BlockState state = level.getBlockState(cursor);
+        if (state.getBlock() instanceof PollenBlock pollenBlock) {
+            int height = state.getValue(pollenBlock.heightProperty);
+            int maxHeight = pollenBlock.heightProperty.max;
+            int newHeight = Math.min(height + 1, maxHeight);
+            level.setBlock(cursor, state.setValue(pollenBlock.heightProperty, newHeight), 2);
         }
     }
 

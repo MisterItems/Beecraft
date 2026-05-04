@@ -533,6 +533,9 @@ public enum TokenType implements StringRepresentable {
     };
 
     public static void layerSpawn(ServerLevel level, BlockPos pos, BlockState layerState, boolean electric) {
+        BlockPos found = findFirstPollenBelow(level, pos, 8);
+        if (found != null) pos = found;
+        
         RandomSource random = level.getRandom();
         BlockPos[] positions = (electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS)[random.nextInt((electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS).length)];
         BlockPos.MutableBlockPos cursor = pos.mutable();

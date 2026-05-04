@@ -82,7 +82,7 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7layers underneath it."));
             }
             case QUANTAMETHES -> {
-                tooltip.accept(Component.literal("§Each pollen broken using your tool has a " + 0.05 * tier + "% chance of"));
+                tooltip.accept(Component.literal("§7Each pollen broken using your tool has a " + 0.05 * tier + "% chance of"));
                 tooltip.accept(Component.literal("§7effecting you with quantamethasizing, which grants x1.5"));
                 tooltip.accept(Component.literal("§7pollen for 5 seconds."));
             }
@@ -96,7 +96,7 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7chance of growing the pollen instead of breaking it."));
             }
             case MISSING -> {
-                tooltip.accept(Component.literal("§7When picking up a token, theres a " + (5 * tier) + "%"));
+                tooltip.accept(Component.literal("§7When picking up a token, theres a " + (7 * tier) + "%"));
                 tooltip.accept(Component.literal("§7chance to summon a random token above it."));
             }
             case FALSE -> {
