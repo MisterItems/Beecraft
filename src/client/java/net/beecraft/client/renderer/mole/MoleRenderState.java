@@ -11,5 +11,6 @@ public class MoleRenderState extends LivingEntityRenderState {
     @Nullable
     public MoleType moleType;
 
+    public float temperature;
     public float digTime;
 }

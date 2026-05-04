@@ -15,7 +15,10 @@ import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.state.CameraRenderState;
 import net.minecraft.client.renderer.texture.MissingTextureAtlasSprite;
+import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.world.entity.variant.ModelAndTexture;
 
 import java.util.EnumMap;
@@ -72,7 +75,9 @@ public class MoleRenderer extends MobRenderer<Mole, MoleRenderState, MoleModel> 
         super.extractRenderState(mole, renderState, partialTick);
         renderState.moleType = mole.getMoleType();
         long diggingStart = mole.getDiggingStart();
-        renderState.digTime = diggingStart == Long.MAX_VALUE ? 0 : mole.level().getGameTime() - diggingStart + partialTick;
+        long pickupTime = mole.getPickupTime();
+        renderState.temperature = pickupTime == Long.MAX_VALUE ? 1.0F : Math.clamp((pickupTime - mole.level().getGameTime() - partialTick) / Mole.PICKUP_TIME, 0.0F, 1.0F);
+        renderState.digTime = diggingStart == Long.MAX_VALUE ? 0 : (mole.level().getGameTime() - diggingStart + partialTick);
     }
 
     public void submit(MoleRenderState renderState, PoseStack poseStack, SubmitNodeCollector submitNodeCollector, CameraRenderState cameraRenderState) {
@@ -83,5 +88,20 @@ public class MoleRenderer extends MobRenderer<Mole, MoleRenderState, MoleModel> 
             super.submit(renderState, poseStack, submitNodeCollector, cameraRenderState);
             poseStack.popPose();
         }
+    }
+
+    @Override
+    protected int getBlockLightLevel(Mole entity, BlockPos pos) {
+        int blockLightLevel = super.getBlockLightLevel(entity, pos);
+        float gameTime = entity.level().getGameTime();
+        long pickupTime = entity.getPickupTime();
+        float temperature = pickupTime == Long.MAX_VALUE ? 1.0F : Math.clamp((pickupTime - gameTime) / Mole.PICKUP_TIME, 0.0F, 1.0F);
+        return Mth.ceil(Mth.lerp(temperature, 15, blockLightLevel));
+    }
+
+    @Override
+    protected int getModelTint(MoleRenderState renderState) {
+        float coldness = 1.0F - renderState.temperature;
+        return coldness >= 1.0F ? -1 : ARGB.colorFromFloat(1.0F, Mth.lerp(coldness, 1.0F, 1.0F), Mth.lerp(coldness, 0.5F, 1.0F), Mth.lerp(coldness, 0.25F, 1.0F));
     }
 }
