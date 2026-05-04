@@ -92,6 +92,10 @@ public class TokenBlock extends BaseEntityBlock {
         tokenDoMultiplier += 0.04F * tokenizingLevel;
         int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
 
+        int limitLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LIMITATIONS), serverPlayer);
+        /*MUST BE RUN LAST FOR tokenDoMultiplier*/
+        if (limitLevel > 0) tokenDoMultiplier = 0.5F;
+
 
         // REDSTONE TOKEN DUPE
         int redstoneTokenBonus = PollenBlock.getAndCollapseAttribute(attributes, random, ModAttributes.REDSTONE_MULTI_TOKEN_ACTIVATE);

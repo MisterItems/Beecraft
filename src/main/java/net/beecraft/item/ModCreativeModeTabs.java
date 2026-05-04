@@ -242,6 +242,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.STARFRUIT);
                         output.accept(ModItems.RAMBUTAN);
                         output.accept(ModItems.DURIAN);
+                        output.accept(ModItems.PASSIONFRUIT);
 
                         output.accept(ModItems.OAK_APPLE_JAM);
                         output.accept(ModItems.APRICOT_JAM);
@@ -272,6 +273,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.STARFRUIT_JAM);
                         output.accept(ModItems.RAMBUTAN_JAM);
                         output.accept(ModItems.DURIAN_JAM);
+                        output.accept(ModItems.PASSIONFRUIT_JAM);
 
                         output.accept(ModItems.RARIUM_HYPERMIX);
 
@@ -295,6 +297,7 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.ZENITH_MIX);
                         output.accept(ModItems.JOLO_MIX);
                         output.accept(ModItems.TRUE_MIX);
+                        output.accept(ModItems.TRUE_MIX_NEO);
                         output.accept(ModItems.WIGABOO_MIX);
                         output.accept(ModItems.SALSA);
 

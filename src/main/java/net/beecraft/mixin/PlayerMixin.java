@@ -334,6 +334,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             turnToJam(itemStack, ModItems.STARFRUIT, ModItems.STARFRUIT_JAM);
                             turnToJam(itemStack, ModItems.RAMBUTAN, ModItems.RAMBUTAN_JAM);
                             turnToJam(itemStack, ModItems.DURIAN, ModItems.DURIAN_JAM);
+                            turnToJam(itemStack, ModItems.PASSIONFRUIT, ModItems.PASSIONFRUIT_JAM);
 
                             turnToJam(itemStack, ModItems.SLIME_WAD, ModItems.UNUSUALLY_LARGE_SLIME_CHUNK);
                         }
@@ -448,7 +449,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             for (Direction direction : Direction.Plane.HORIZONTAL) {
                                 BlockPos relPos = cursor.relative(direction);
                                 BlockState relState = level.getBlockState(relPos);
-                                if (relState.getBlock() instanceof PollenBlock&&!possibilities.contains(relPos)) {
+                                if (relState.getBlock() instanceof PollenBlock && !possibilities.contains(relPos)) {
                                     possibilities.add(relPos);
                                     flood.addFirst(relPos);
                                 }

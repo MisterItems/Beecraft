@@ -99,6 +99,7 @@ public class ModItemTagProvider extends FabricTagProvider.ItemTagProvider {
                 .add(ModItems.STARFRUIT)
                 .add(ModItems.RAMBUTAN)
                 .add(ModItems.DURIAN)
+                .add(ModItems.PASSIONFRUIT)
         ;
         TagAppender<Item, Item> soulbound = valueLookupBuilder(ModItemTags.SOULBOUND);
         soulbound

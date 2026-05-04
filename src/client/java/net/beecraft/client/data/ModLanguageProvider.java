@@ -313,6 +313,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.STARFRUIT, "Starfruit");
         builder.add(ModItems.RAMBUTAN, "Rambutan");
         builder.add(ModItems.DURIAN, "Durian");
+        builder.add(ModItems.PASSIONFRUIT, "Passionfruit");
 
         builder.add(ModItems.OAK_APPLE_JAM, "Oak Apple Jam");
         builder.add(ModItems.APRICOT_JAM, "Apricot Jam");
@@ -343,6 +344,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.STARFRUIT_JAM, "Starfruit Jam");
         builder.add(ModItems.RAMBUTAN_JAM, "Rambutan Jam");
         builder.add(ModItems.DURIAN_JAM, "Durian Jam");
+        builder.add(ModItems.PASSIONFRUIT_JAM, "Passionfruit Jam");
 
         builder.add(ModItems.RARIUM_HYPERMIX, "Rarium Hyper-mix");
 
@@ -366,6 +368,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.ZENITH_MIX, "Zenith Mix");
         builder.add(ModItems.JOLO_MIX, "Jolo Mix");
         builder.add(ModItems.TRUE_MIX, "True Mix");
+        builder.add(ModItems.TRUE_MIX_NEO, "True Mix Neo");
         builder.add(ModItems.WIGABOO_MIX, "Wigaboo Mix");
         builder.add(ModItems.SALSA, "Salsa");
 
@@ -392,6 +395,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.CRIT_CHANCE.value(), "Crit Chance");
         builder.add(ModMobEffects.BOMB_CHAIN.value(), "Bomb Chain");
         builder.add(ModMobEffects.OPTIMISATION.value(), "Optimisation");
+        builder.add(ModMobEffects.QUANTAMETHASIZING.value(), "Quantamethasizing");
         builder.add(ModMobEffects.OOZED.value(), "Oozed");
         builder.add(ModMobEffects.POLLEN_HOUR.value(), "Pollen Hour");
         builder.add(ModMobEffects.BOMB_STACK.value(), "Bomb Stack");
@@ -415,6 +419,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.ZENITH_MIX.value(), "Zenith Mix");
         builder.add(ModMobEffects.JOLO_MIX.value(), "Jolo Mix");
         builder.add(ModMobEffects.TRUE_MIX.value(), "True Mix");
+        builder.add(ModMobEffects.TRUE_MIX_NEO.value(), "True Mix Neo");
         builder.add(ModMobEffects.WIGABOO_MIX.value(), "Wigaboo Mix");
         builder.add(ModMobEffects.SALSA.value(), "Salsa");
         builder.add(ModMobEffects.UNIFORM.value(), "Uniform");
@@ -428,6 +433,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(enchantment(ModEnchantments.PHOTOSYNTHESIS), "Photosynthesis");
         builder.add(enchantment(ModEnchantments.WELL_ROUNDED), "Well Rounded");
         builder.add(enchantment(ModEnchantments.STANK), "Stank");
+        builder.add(enchantment(ModEnchantments.CLEMTANE), "Clemtane");
         builder.add(enchantment(ModEnchantments.FRUITSPLOSION), "Fruitsplosion");
         builder.add(enchantment(ModEnchantments.TOOLIGHT), "Toolight");
         builder.add(enchantment(ModEnchantments.TOOLON), "Toolon");
@@ -439,6 +445,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(enchantment(ModEnchantments.SLIMEIFICATION), "Slimeification");
         builder.add(enchantment(ModEnchantments.HEAVENLY), "Heavenly");
         builder.add(enchantment(ModEnchantments.BLOWTHROUGH), "Blowthrough");
+        builder.add(enchantment(ModEnchantments.QUANTAMETHES), "Quantamethes");
+        builder.add(enchantment(ModEnchantments.RAREX), "Rarex");
+        builder.add(enchantment(ModEnchantments.LIMITATIONS), "Limitations");
+        builder.add(enchantment(ModEnchantments.HYDRO), "Hydro");
+        builder.add(enchantment(ModEnchantments.MISSING), "Missing");
+        builder.add(enchantment(ModEnchantments.FALSE), "Prayer");
 
         builder.add(runeType(RuneType.TRIGGERING), "Triggering");
         builder.add(runeType(RuneType.GATHERER), "Gatherer");
@@ -446,6 +458,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(runeType(RuneType.PHOTOSYNTHESIS), "Photosynthesis");
         builder.add(runeType(RuneType.WELL_ROUNDED), "Well Rounded");
         builder.add(runeType(RuneType.STANK), "Stank");
+        builder.add(runeType(RuneType.CLEMTANE), "Clemtane");
         builder.add(runeType(RuneType.FRUITSPLOSION), "Fruitsplosion");
         builder.add(runeType(RuneType.TOOLIGHT), "Toolight");
         builder.add(runeType(RuneType.TOOLON), "Toolon");
@@ -457,6 +470,12 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(runeType(RuneType.SLIMEIFICATION), "Slimeification");
         builder.add(runeType(RuneType.HEAVENLY), "Heavenly");
         builder.add(runeType(RuneType.BLOWTHROUGH), "Blowthrough");
+        builder.add(runeType(RuneType.QUANTAMETHES), "Quantamethes");
+        builder.add(runeType(RuneType.RAREX), "Rarex");
+        builder.add(runeType(RuneType.LIMITATIONS), "Limitations");
+        builder.add(runeType(RuneType.HYDRO), "Hydro");
+        builder.add(runeType(RuneType.MISSING), "Missing");
+        builder.add(runeType(RuneType.FALSE), "Prayer");
 
         builder.add("death.attack.reallyDrankIt", "%1$s really drank it");
 

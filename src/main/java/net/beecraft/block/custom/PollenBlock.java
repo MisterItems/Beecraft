@@ -15,9 +15,16 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.protocol.game.ClientboundSoundPacket;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
+import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityReference;
@@ -45,6 +52,7 @@ import net.minecraft.world.phys.shapes.CollisionContext;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
 
+import java.util.List;
 import java.util.Set;
 
 public class PollenBlock extends Block {
@@ -166,11 +174,32 @@ public class PollenBlock extends Block {
 
             int wellRoundedLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_ROUNDED), player);
             pollenNumber += 0.10F * wellRoundedLevel;
+
             int toolonLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOOLON), player);
-            if (source == BreakSource.TOOL) pollenNumber += 1.25F * toolonLevel;
+            int quantLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.QUANTAMETHES), player);
+            int prayLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.FALSE), player);
+            if (source == BreakSource.TOOL) {
+                pollenNumber += 1.25F * toolonLevel;
+
+                if (player instanceof ServerPlayer serverPlayer) {
+                    if (MathUtils.collapseChance(0.0005F * quantLevel, random) > 0) {
+                        player.addEffect(new MobEffectInstance(ModMobEffects.QUANTAMETHASIZING, 100, 0, false, false, true));
+                        ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.COPPER_GOLEM_DEATH), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.5F, 1, level.random.nextLong());
+                        serverPlayer.connection.send(soundPacket);
+                    }
+
+                    if (prayLevel > 0.0001) {
+                        if (MathUtils.collapseChance(0.5F, random) > 0) {
+                            doAPrayer(level, player, serverPlayer, prayLevel);
+                        }
+                    }
+                }
+            }
+
             int wellTakenLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.WELL_TAKEN), player);
             if (source == BreakSource.TOKEN) pollenNumber += 0.15F * wellTakenLevel;
-
+            int clemtaneLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.CLEMTANE), player);
+            if (pollenType != PollenType.WHITE) pollenNumber += 1.15F * clemtaneLevel;
 
             if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
                 RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
@@ -195,6 +224,8 @@ public class PollenBlock extends Block {
 
             int heavenlyLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.HEAVENLY), player);
             if (instantConvert) pollenNumber *= 1.0F + (0.05F * heavenlyLevel);
+            int limitLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LIMITATIONS), player);
+            if (limitLevel > 0) pollenNumber *= 1.0F + (0.04F * limitLevel);
 
             if (player.hasEffect(ModMobEffects.CRIT_CHANCE)) {
                 if (random.nextFloat() <= (player.getEffect(ModMobEffects.CRIT_CHANCE).getAmplifier() + 1) * 0.05) {
@@ -306,6 +337,8 @@ public class PollenBlock extends Block {
         if (source == BreakSource.TOKEN) addFruitChance += 0.25F * fruitosLevel;
         int lowHangingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LOW_HANGING), player);
         addFruitChance += (0.25F - (0.05F * (pollenBlock.flowerCount - 1))) * lowHangingLevel;
+        int rarexLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.RAREX), player);
+        addRareFruitChance += (0.05F * rarexLevel);
 
         if (layerState.is(ModBlocks.REDSTONE_LAYER)) {
             RedstoneType type = layerState.getValue(RedstoneLayerBlock.TYPE);
@@ -395,6 +428,50 @@ public class PollenBlock extends Block {
         return blockState;
     }
 
+    private static void doAPrayer(Level level, Player player, ServerPlayer serverPlayer, int prayerLevel) {
+        record PowderEntry(Holder<MobEffect> effect, String name, String colorCode, int time, int weight, ClientboundSoundPacket sound) {
+        }
+
+        List<PowderEntry> possiblePrayers = List.of(
+                new PowderEntry(ModMobEffects.WHITE_POWDER, "White Powder", "§f", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.YELLOW_POWDER, "Yellow Powder", "§e", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.GREEN_POWDER, "Green Powder", "§a", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.PINK_POWDER, "Pink Powder", "§d", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.PURPLE_POWDER, "Purple Powder", "§5", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.BLUE_POWDER, "Blue Powder", "§9", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.RED_POWDER, "Red Powder", "§c", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.ORANGE_POWDER, "Orange Powder", "§6", 600 * prayerLevel, 2, new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITH_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.RAINBOW_SMOOTHIE, "Rainbow Smoothie", "§b", 600 * prayerLevel, (prayerLevel < 2 ? 0 : (5 * (prayerLevel - 1))), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.UNSTABLE_SLIME, "Unstable Slime", "§l§a", 600 * prayerLevel, (prayerLevel < 3 ? 0 : (4 * (prayerLevel - 2))), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.ZENITH_MIX, "Zenith Mix", "§l§b", 600 * prayerLevel, (prayerLevel < 4 ? 0 : (2 * (prayerLevel - 3))), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_AMBIENT_WITHOUT_ITEM), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong())),
+                new PowderEntry(ModMobEffects.HONEY_DAY, "HONEY DAY!!", "§l§6", 600 * prayerLevel, (prayerLevel < 5 ? 0 : 1), new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ALLAY_DEATH), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 1F, 0.5F, level.random.nextLong()))
+        );
+        int totalWeight = possiblePrayers.stream().mapToInt(PowderEntry::weight).sum();
+        int roll = level.random.nextInt(totalWeight);
+
+        PowderEntry chosen = null;
+        int current = 0;
+
+        for (PowderEntry entry : possiblePrayers) {
+            current += entry.weight();
+            if (roll < current) {
+                chosen = entry;
+                break;
+            }
+        }
+
+        Holder<MobEffect> prayEffect = chosen.effect();
+
+        player.addEffect(new MobEffectInstance(prayEffect, chosen.time, 0, false, false, true));
+
+        player.displayClientMessage(
+                Component.literal("§7Your prayer was answered by... " + chosen.colorCode() + chosen.name() + "!"),
+                true
+        );
+
+        serverPlayer.connection.send(chosen.sound);
+    }
+
     @Nullable
     public static Item rareFruitFromTag(String selectedTag) {
         return switch (selectedTag) {
@@ -404,6 +481,7 @@ public class PollenBlock extends Block {
             case "10", "11", "12", "13" -> ModItems.STARFRUIT;
             case "15", "16", "17", "18" -> ModItems.RAMBUTAN;
             case "14", "19", "20" -> ModItems.DURIAN;
+            case "21" -> ModItems.PASSIONFRUIT;
             default -> null;
         };
     }

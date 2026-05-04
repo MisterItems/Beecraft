@@ -308,6 +308,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.STARFRUIT, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAMBUTAN, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.DURIAN, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PASSIONFRUIT, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.OAK_APPLE_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.APRICOT_JAM, ModelTemplates.FLAT_ITEM);
@@ -338,6 +339,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.STARFRUIT_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.RAMBUTAN_JAM, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.DURIAN_JAM, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.PASSIONFRUIT_JAM, ModelTemplates.FLAT_ITEM);
 
         generator.generateFlatItem(ModItems.RARIUM_HYPERMIX, ModelTemplates.FLAT_ITEM);
 
@@ -361,6 +363,7 @@ public class ModModelProvider extends FabricModelProvider {
         generator.generateFlatItem(ModItems.ZENITH_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.JOLO_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.TRUE_MIX, ModelTemplates.FLAT_ITEM);
+        generator.generateFlatItem(ModItems.TRUE_MIX_NEO, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.WIGABOO_MIX, ModelTemplates.FLAT_ITEM);
         generator.generateFlatItem(ModItems.SALSA, ModelTemplates.FLAT_ITEM);
 
