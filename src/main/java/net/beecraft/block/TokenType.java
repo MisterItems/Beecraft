@@ -65,7 +65,7 @@ public enum TokenType implements StringRepresentable {
     }),
     REDSTONE("redstone", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.REDSTONE_TORCH_BURNOUT), 0.5F, 1.0F,
             (level, pos, state, player) ->
-                    layerSpawn(level, pos.above(2),
+                    layerSpawn(level, pos, 2,
                             ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.REDSTONE),
                             false
                     )),
@@ -83,7 +83,7 @@ public enum TokenType implements StringRepresentable {
     }),
     MEGA_BOMB("mega_bomb", SoundEvents.GENERIC_EXPLODE, 0.35F, 2F, TokenType::megaBomb),
     ELECTRIC("electric", SoundEvents.NOTE_BLOCK_PLING, 0.35F, 1.2F, (level, pos, state, player) ->
-            layerSpawn(level, pos.above(2),
+            layerSpawn(level, pos, 2,
                     ModBlocks.REDSTONE_LAYER.defaultBlockState().setValue(RedstoneLayerBlock.TYPE, RedstoneType.ELECTRIC),
                     true
             )),
@@ -532,10 +532,10 @@ public enum TokenType implements StringRepresentable {
             )
     };
 
-    public static void layerSpawn(ServerLevel level, BlockPos pos, BlockState layerState, boolean electric) {
+    public static void layerSpawn(ServerLevel level, BlockPos pos, int above, BlockState layerState, boolean electric) {
         BlockPos found = findFirstPollenBelow(level, pos, 8);
-        if (found != null) pos = found;
-        
+        if (found != null) pos = found.above();
+        pos = pos.above(above);
         RandomSource random = level.getRandom();
         BlockPos[] positions = (electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS)[random.nextInt((electric ? ELECTRIC_LAYERS : REDSTONE_LAYERS).length)];
         BlockPos.MutableBlockPos cursor = pos.mutable();
