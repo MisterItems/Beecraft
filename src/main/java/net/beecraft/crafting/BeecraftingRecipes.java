@@ -125,6 +125,7 @@ public class BeecraftingRecipes {
         registerJam(ModItems.STARFRUIT, ModItems.STARFRUIT_JAM, SoundEvents.HONEY_BLOCK_STEP);
         registerJam(ModItems.RAMBUTAN, ModItems.RAMBUTAN_JAM, SoundEvents.HONEY_BLOCK_STEP);
         registerJam(ModItems.DURIAN, ModItems.DURIAN_JAM, SoundEvents.HONEY_BLOCK_STEP);
+        registerJam(ModItems.PASSIONFRUIT, ModItems.PASSIONFRUIT_JAM, SoundEvents.HONEY_BLOCK_STEP);
     }
 
     static {
@@ -1297,10 +1298,11 @@ public class BeecraftingRecipes {
                     () -> new ItemStack(ModItems.PULSAR_ANTENNA))
             .define('m', ModItems.MINIATURE_TUBING, 12)
             .define('f', ModItems.FLUX_JOINT, 24)
-            .define('r', ModItems.RARIUM_HYPERMIX, 3)
+            .define('r', ModItems.RARIUM_HYPERMIX, 2)
             .define('c', ModItems.SALSA, 16)
             .define('p', ModItems.RAINBOW_SMOOTHIE, 16)
-            .pattern("p c")
+            .define('P', ModItems.PASSIONFRUIT_JAM, 15)
+            .pattern("pPc")
             .pattern(" r ")
             .pattern("fmf")
             .build()

@@ -40,6 +40,10 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
             case PHOTOSYNTHESIS -> tooltip.accept(Component.literal("§7Grants +" + (5 * tier) + "% instant conversion"));
             case WELL_ROUNDED -> tooltip.accept(Component.literal("§7Grants +" + (50 * tier) + "% overall pollen"));
             case STANK -> tooltip.accept(Component.literal("§7Grants +" + (65 * tier) + "% honey from slime"));
+            case CLEMTANE -> {
+                tooltip.accept(Component.literal("§7Grants +" + (115 * tier) + "% pollen from all"));
+                tooltip.accept(Component.literal("§7coloured flowers."));
+            }
             case FRUITSPLOSION -> {
                 tooltip.accept(Component.literal("§7Every time you get a fruit from your tools"));
                 tooltip.accept(Component.literal("§7it break pollen beneath it. Higher rune tiers"));
@@ -77,6 +81,29 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
                 tooltip.accept(Component.literal("§7Any slime layer you break will mine " + tier + " pollen"));
                 tooltip.accept(Component.literal("§7layers underneath it."));
             }
+            case QUANTAMETHES -> {
+                tooltip.accept(Component.literal("§7Each pollen broken using your tool has a " + 0.05 * tier + "% chance of"));
+                tooltip.accept(Component.literal("§7effecting you with quantamethasizing, which grants x1.5"));
+                tooltip.accept(Component.literal("§7pollen for 5 seconds."));
+            }
+            case RAREX -> tooltip.accept(Component.literal("§7Grants +" + (5 * tier) + "% more rare fruit chance"));
+            case LIMITATIONS -> {
+                tooltip.accept(Component.literal("§7Sets your token-retrigger chance to 50%, but"));
+                tooltip.accept(Component.literal("§7grants x" + (1 + 0.04 * tier) + " more overall pollen and slime."));
+            }
+            case HYDRO -> {
+                tooltip.accept(Component.literal("§7Breaking pollen using your tool has a " + (20 * tier) + "%"));
+                tooltip.accept(Component.literal("§7chance of growing the pollen instead of breaking it."));
+            }
+            case MISSING -> {
+                tooltip.accept(Component.literal("§7When picking up a token, theres a " + (7 * tier) + "%"));
+                tooltip.accept(Component.literal("§7chance to summon a random token above it."));
+            }
+            case FALSE -> {
+                tooltip.accept(Component.literal("§7Lets you believe..."));
+                tooltip.accept(Component.literal("§7When breaking pollen using your tool, has a"));
+                tooltip.accept(Component.literal("§7variety of effect that can happen to you."));
+            }
         }
 
         tooltip.accept(Component.literal("§7"));
@@ -88,6 +115,9 @@ public record RuneEntry(RuneType type, int tier) implements TooltipProvider {
             tooltip.accept(Component.literal("§7higher tier"));
         }
 
+        tooltip.accept(Component.literal("§7"));
+        tooltip.accept(Component.literal("§7(Just a note, currently, the rune stat upgrades"));
+        tooltip.accept(Component.literal("§7do not appear in the /stats menu)"));
 //        tooltip.accept(Component.translatable("runetype.beecraft." + type.getSerializedName() + ".name").append(Component.literal(": " + tier)));
     }
 }

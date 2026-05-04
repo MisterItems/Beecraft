@@ -2312,6 +2312,9 @@ public class ModItems {
     public static final Item DURIAN = registerItem("durian", properties -> new DescriptionItem(properties,
             List.of("§7A durian, a rare fruit that can be obtained in",
                     "§7the Pale Garden, Salt Spikes and Obsidian Spikes Fields.")));
+    public static final Item PASSIONFRUIT = registerItem("passionfruit", properties -> new DescriptionItem(properties,
+            List.of("§7A passionfruit, a rare fruit that can be obtained in",
+                    "§7the Multi-Hive Field.")));
 
     public static final Item OAK_APPLE_JAM = registerItem("oak_apple_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some oak apple jam, made from 64 oak apples.")));
@@ -2382,6 +2385,9 @@ public class ModItems {
                     "§7to make some magical things.")));
     public static final Item DURIAN_JAM = registerItem("durian_jam", properties -> new DescriptionItem(properties,
             List.of("§7Some durian jam, you might be able to use this",
+                    "§7to make some magical things.")));
+    public static final Item PASSIONFRUIT_JAM = registerItem("passionfruit_jam", properties -> new DescriptionItem(properties,
+            List.of("§7Some passionfruit jam, you might be able to use this",
                     "§7to make some magical things.")));
 
     public static final Item RARIUM_HYPERMIX = registerItem("rarium_hypermix", properties -> new DescriptionItem(properties,
@@ -2489,13 +2495,21 @@ public class ModItems {
                     List.of("§7Im joloing it",
                             "§7Grants -100% pollen for 10 minutes.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.JOLO_MIX));
-    public static final Item TRUE_MIX = registerItem("true_mix", properties -> new TrueMixItem(properties,
+    public static final Item TRUE_MIX = registerItem("true_mix", properties -> new DescriptionItem(properties,
                     List.of("§7So true...",
                             "§7Grants 6% yellow pollen.",
                             "§7Grants 7% pink pollen.",
                             "§7These effects last for 10 minutes.",
                             "§7Also uhh, spawns a salmon.")),
             new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TRUE_MIX));
+    public static final Item TRUE_MIX_NEO = registerItem("true_mix_neo", properties -> new DescriptionItem(properties,
+                    List.of("§7So.. neo.",
+                            "§7Grants 300% yellow pollen.",
+                            "§7Grants 300% pink pollen.",
+                            "§7But grants x0.1 white pollen.",
+                            "§7These effects last for 10 minutes.",
+                            "§7Also tends to enlarge one.")),
+            new Item.Properties().food(ModFoods.NO_FOOD, ModConsumables.TRUE_MIX_NEO));
     public static final Item WIGABOO_MIX = registerItem("wigaboo_mix", properties -> new DescriptionItem(properties,
                     List.of("§7Formed from lots of wigaboo work.",
                             "§7Grants 500% more white pollen.",

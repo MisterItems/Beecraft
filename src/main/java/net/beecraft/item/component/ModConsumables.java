@@ -71,6 +71,9 @@ public class ModConsumables {
     public static final Consumable TRUE_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.TRUE_MIX, 12000, 0), 1F))
             .build();
+    public static final Consumable TRUE_MIX_NEO = defaultDrink()
+            .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.TRUE_MIX_NEO, 12000, 0), 1F))
+            .build();
     public static final Consumable WIGABOO_MIX = defaultDrink()
             .onConsume(new ApplyStatusEffectsConsumeEffect(new MobEffectInstance(ModMobEffects.WIGABOO_MIX, 12000, 0), 1F))
             .build();

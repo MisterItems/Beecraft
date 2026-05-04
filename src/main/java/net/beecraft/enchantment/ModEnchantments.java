@@ -17,6 +17,7 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> PHOTOSYNTHESIS = key("photosynthesis"); // starfruit
     public static final ResourceKey<Enchantment> WELL_ROUNDED = key("well_rounded"); // rambutan
     public static final ResourceKey<Enchantment> STANK = key("stank"); // durian
+    public static final ResourceKey<Enchantment> CLEMTANE = key("clemtane"); // passionfruit
 
     public static final ResourceKey<Enchantment> FRUITSPLOSION = key("fruitsplosion"); // pome + papaya
     public static final ResourceKey<Enchantment> TOOLIGHT = key("toolight"); // pome + starfruit
@@ -30,6 +31,13 @@ public class ModEnchantments {
     public static final ResourceKey<Enchantment> HEAVENLY = key("heavenly"); // starfruit + rambutan
     public static final ResourceKey<Enchantment> BLOWTHROUGH = key("blowthrough"); // rambutan + durian
 
+    public static final ResourceKey<Enchantment> QUANTAMETHES = key("quantamethes"); // pome + passion
+    public static final ResourceKey<Enchantment> RAREX = key("rarex"); // papaya + passion
+    public static final ResourceKey<Enchantment> LIMITATIONS = key("limitations"); // dragonfruit + passion
+    public static final ResourceKey<Enchantment> HYDRO = key("hydro"); // starfruit + passion
+    public static final ResourceKey<Enchantment> MISSING = key("missing"); // rambutan + passion
+    public static final ResourceKey<Enchantment> FALSE = key("false"); // durian + passion
+
 
     public static void bootstrap(BootstrapContext<Enchantment> context) {
 
@@ -41,6 +49,7 @@ public class ModEnchantments {
         registerEnchant(context, PHOTOSYNTHESIS, holderGetter);
         registerEnchant(context, WELL_ROUNDED, holderGetter);
         registerEnchant(context, STANK, holderGetter);
+        registerEnchant(context, CLEMTANE, holderGetter);
 
         registerEnchant(context, FRUITSPLOSION, holderGetter);
         registerEnchant(context, TOOLIGHT, holderGetter);
@@ -53,6 +62,13 @@ public class ModEnchantments {
         registerEnchant(context, SLIMEIFICATION, holderGetter);
         registerEnchant(context, HEAVENLY, holderGetter);
         registerEnchant(context, BLOWTHROUGH, holderGetter);
+
+        registerEnchant(context, QUANTAMETHES, holderGetter);
+        registerEnchant(context, RAREX, holderGetter);
+        registerEnchant(context, LIMITATIONS, holderGetter);
+        registerEnchant(context, HYDRO, holderGetter);
+        registerEnchant(context, MISSING, holderGetter);
+        registerEnchant(context, FALSE, holderGetter);
 
     }
 

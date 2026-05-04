@@ -46,6 +46,7 @@ public class BlenderRecipes {
             registerRuneSimple(RuneType.PHOTOSYNTHESIS, i);
             registerRuneSimple(RuneType.WELL_ROUNDED, i);
             registerRuneSimple(RuneType.STANK, i);
+            registerRuneSimple(RuneType.CLEMTANE, i);
 
             registerRuneComplex(RuneType.FRUITSPLOSION, i);
             registerRuneComplex(RuneType.TOOLIGHT, i);
@@ -58,6 +59,12 @@ public class BlenderRecipes {
             registerRuneComplex(RuneType.SLIMEIFICATION, i);
             registerRuneComplex(RuneType.HEAVENLY, i);
             registerRuneComplex(RuneType.BLOWTHROUGH, i);
+            registerRuneComplex(RuneType.QUANTAMETHES, i);
+            registerRuneComplex(RuneType.RAREX, i);
+            registerRuneComplex(RuneType.LIMITATIONS, i);
+            registerRuneComplex(RuneType.HYDRO, i);
+            registerRuneComplex(RuneType.MISSING, i);
+            registerRuneComplex(RuneType.FALSE, i);
         }
     }
 

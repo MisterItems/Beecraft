@@ -49,7 +49,11 @@ public class ModMobEffects {
 
     public static final Holder<MobEffect> OPTIMISATION = register("optimisation", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.optomisation"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.optomisation_slime"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
+    public static final Holder<MobEffect> QUANTAMETHASIZING = register("quantamethasizing", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.quantamethasizing"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.quantamethasizing_slime"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
     public static final Holder<MobEffect> OOZED = register("oozed", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(Attributes.MOVEMENT_SPEED, Identifier.withDefaultNamespace("effect.slowness"), -0.05, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
@@ -174,6 +178,12 @@ public class ModMobEffects {
     public static final Holder<MobEffect> TRUE_MIX = register("true_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.true_mix_yellow"), 0.06, AttributeModifier.Operation.ADD_VALUE)
             .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.true_mix_pink"), 0.07, AttributeModifier.Operation.ADD_VALUE));
+
+    public static final Holder<MobEffect> TRUE_MIX_NEO = register("true_mix_neo", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.YELLOW_POLLEN, Beecraft.id("effect.true_mix_neo_yellow"), 3, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.PINK_POLLEN, Beecraft.id("effect.true_mix_neo_pink"), 3, AttributeModifier.Operation.ADD_VALUE)
+            .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.true_mix_neo_white"), -0.9, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(Attributes.SCALE, Beecraft.id("effect.true_mix_neo_scale"), 0.5, AttributeModifier.Operation.ADD_VALUE));
 
     public static final Holder<MobEffect> WIGABOO_MIX = register("wigaboo_mix", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.WHITE_POLLEN, Beecraft.id("effect.wigaboo_mix_white"), 5, AttributeModifier.Operation.ADD_VALUE)

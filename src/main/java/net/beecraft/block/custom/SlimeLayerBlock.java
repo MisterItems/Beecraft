@@ -142,6 +142,8 @@ public class SlimeLayerBlock extends Block {
 
             int mitosisLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MITOSIS), player);
             slimeNumber *= 1.0F + 0.02F * mitosisLevel;
+            int limitLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LIMITATIONS), player);
+            slimeNumber *= 1.0F + (0.04F * limitLevel);
 
             //ABILITY
             if (player instanceof ServerPlayer serverPlayer) {

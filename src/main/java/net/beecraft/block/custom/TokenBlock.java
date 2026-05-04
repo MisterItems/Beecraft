@@ -2,6 +2,7 @@ package net.beecraft.block.custom;
 
 import com.mojang.serialization.MapCodec;
 import net.beecraft.attribute.ModAttributes;
+import net.beecraft.block.ModBlocks;
 import net.beecraft.block.PollenType;
 import net.beecraft.block.TokenType;
 import net.beecraft.block.entity.ModBlockEntities;
@@ -17,7 +18,9 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
+import net.minecraft.util.random.WeightedList;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EntityReference;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.ai.attributes.AttributeMap;
 import net.minecraft.world.entity.player.Player;
@@ -39,6 +42,8 @@ import net.minecraft.world.phys.shapes.EntityCollisionContext;
 import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jetbrains.annotations.Nullable;
+
+import java.util.Optional;
 
 public class TokenBlock extends BaseEntityBlock {
     public static final MapCodec<TokenBlock> CODEC = simpleCodec(TokenBlock::new);
@@ -73,8 +78,37 @@ public class TokenBlock extends BaseEntityBlock {
             BlockState belowState = level.getBlockState(blockPos.below());
             if (belowState.getBlock() instanceof PollenBlock && belowState.getValue(PollenBlock.TYPE) == PollenType.ORANGE)
                 trigger(blockState, (ServerLevel) level, blockPos, entity, serverPlayer);
+
+            int missingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.MISSING), serverPlayer);
+            if (MathUtils.collapseChance(0.07F * missingLevel, level.getRandom()) > 0) {
+                BlockPos above = blockPos.above();
+                if (level.getBlockState(above).isAir()) {
+                    level.setBlock(above, ModBlocks.TOKEN.defaultBlockState().setValue(TokenBlock.TYPE, getMissingToken(level.random)), Block.UPDATE_ALL);
+                    if (level.getBlockEntity(above) instanceof TokenBlockEntity aboveBlockEntity)
+                        aboveBlockEntity.ownerUUID = Optional.of(EntityReference.of(serverPlayer.getUUID()));
+                }
+            }
         }
         super.entityInside(blockState, level, blockPos, entity, applier, intersects);
+    }
+
+    public static final WeightedList<TokenType> MISSING_TOKENS = WeightedList.<TokenType>builder()
+            .add(TokenType.BOMB)
+            .add(TokenType.SLIME)
+            .add(TokenType.REDSTONE)
+            .add(TokenType.MEGA_BOMB)
+            .add(TokenType.COAGULATED_SLIME)
+            .add(TokenType.COMPARATOR)
+            .add(TokenType.GUNPOWDERFUL)
+            .add(TokenType.ELECTRIC)
+            .add(TokenType.OOZED)
+            .add(TokenType.CRYSTAL)
+            .add(TokenType.CRIT_CHANCE)
+            .add(TokenType.ATOMIC)
+            .build();
+
+    private TokenType getMissingToken(RandomSource random) {
+        return MISSING_TOKENS.getRandomOrThrow(random);
     }
 
     private void trigger(BlockState blockState, ServerLevel level, BlockPos blockPos, Entity entity, ServerPlayer serverPlayer) {
@@ -91,6 +125,10 @@ public class TokenBlock extends BaseEntityBlock {
         int tokenizingLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.TOKENIZING), serverPlayer);
         tokenDoMultiplier += 0.04F * tokenizingLevel;
         int slimeificationLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.SLIMEIFICATION), serverPlayer);
+
+        int limitLevel = EnchantmentHelper.getEnchantmentLevel(level.registryAccess().getOrThrow(ModEnchantments.LIMITATIONS), serverPlayer);
+        /*MUST BE RUN LAST FOR tokenDoMultiplier*/
+        if (limitLevel > 0) tokenDoMultiplier = 0.5F;
 
 
         // REDSTONE TOKEN DUPE

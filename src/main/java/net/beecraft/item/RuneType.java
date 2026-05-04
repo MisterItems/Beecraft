@@ -36,6 +36,10 @@ public enum RuneType implements StringRepresentable {
     STANK("stank", ModEnchantments.STANK,
             () -> Either.left(ModItems.DURIAN_JAM)
     ),
+    CLEMTANE("clemtane", ModEnchantments.CLEMTANE,
+            () -> Either.left(ModItems.PASSIONFRUIT_JAM)
+    ),
+
     FRUITSPLOSION("fruitsplosion", ModEnchantments.FRUITSPLOSION,
             () -> Either.right(Pair.of(
                     ModItems.POMEGRANATE_JAM,
@@ -90,6 +94,37 @@ public enum RuneType implements StringRepresentable {
             () -> Either.right(Pair.of(
                     ModItems.RAMBUTAN_JAM,
                     ModItems.DURIAN_JAM
+            ))),
+
+    QUANTAMETHES("quantamethes", ModEnchantments.QUANTAMETHES,
+            () -> Either.right(Pair.of(
+                    ModItems.POMEGRANATE_JAM,
+                    ModItems.PASSIONFRUIT_JAM
+            ))),
+    RAREX("rarex", ModEnchantments.RAREX,
+            () -> Either.right(Pair.of(
+                    ModItems.PAPAYA_JAM,
+                    ModItems.PASSIONFRUIT_JAM
+            ))),
+    LIMITATIONS("limitations", ModEnchantments.LIMITATIONS,
+            () -> Either.right(Pair.of(
+                    ModItems.DRAGONFRUIT_JAM,
+                    ModItems.PASSIONFRUIT_JAM
+            ))),
+    HYDRO("hydro", ModEnchantments.HYDRO,
+            () -> Either.right(Pair.of(
+                    ModItems.STARFRUIT_JAM,
+                    ModItems.PASSIONFRUIT_JAM
+            ))),
+    MISSING("missing", ModEnchantments.MISSING,
+            () -> Either.right(Pair.of(
+                    ModItems.RAMBUTAN_JAM,
+                    ModItems.PASSIONFRUIT_JAM
+            ))),
+    FALSE("false", ModEnchantments.FALSE,
+            () -> Either.right(Pair.of(
+                    ModItems.DURIAN_JAM,
+                    ModItems.PASSIONFRUIT_JAM
             )));
 
     public static final Map<String, RuneType> BY_NAME = Util.make(new HashMap<>(values().length), hashMap -> {
