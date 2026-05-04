@@ -29,12 +29,14 @@ import net.minecraft.commands.arguments.EntityArgument;
 import net.minecraft.commands.arguments.ResourceArgument;
 import net.minecraft.commands.arguments.ResourceOrTagArgument;
 import net.minecraft.commands.arguments.coordinates.BlockPosArgument;
+import net.minecraft.commands.arguments.item.ItemArgument;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.HolderSet;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.state.BlockState;
 
@@ -63,6 +65,22 @@ public class BeecraftCommands {
                                     }
                                     return 0;
                                 })
+                        )
+        );
+        dispatcher.register(
+                Commands.literal("setmix")
+                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        .then(Commands.argument("target", EntityArgument.player())
+                                .then(Commands.argument("mixItem", ItemArgument.item(buildContext))
+                                        .executes(context -> {
+                                            ServerPlayer target = EntityArgument.getPlayer(context, "target");
+                                            Item mixItem = ItemArgument.getItem(context, "mixItem").getItem();
+                                            ItemStack mixStack = new ItemStack(mixItem);
+                                            ((ModPlayer) target).beecraft$setMix(mixStack);
+                                            context.getSource().sendSystemMessage(Component.literal("Set target's mix to ").append(mixStack.getDisplayName()));
+                                            return 1;
+                                        })
+                                )
                         )
         );
         dispatcher.register(Commands.literal("wandskin")

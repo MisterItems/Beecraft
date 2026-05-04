@@ -5,6 +5,7 @@
   "compatibilityLevel": "JAVA_21",
   "mixins": [
     "AttributeMapMixin",
+    "BucketItemMixin",
     "DamageSourcesMixin",
     "DataComponentsMixin",
     "DataFixersMixin",

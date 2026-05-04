@@ -140,6 +140,10 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Unique
     @Nullable
     private Vec3 oWalkPos = null;
+    @Unique
+    private ItemStack myMix = ItemStack.EMPTY;
+    @Unique
+    private long nextMix = Long.MIN_VALUE;
 
     protected PlayerMixin(EntityType<? extends LivingEntity> entityType, Level level) {
         super(entityType, level);
@@ -448,7 +452,7 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
                             for (Direction direction : Direction.Plane.HORIZONTAL) {
                                 BlockPos relPos = cursor.relative(direction);
                                 BlockState relState = level.getBlockState(relPos);
-                                if (relState.getBlock() instanceof PollenBlock&&!possibilities.contains(relPos)) {
+                                if (relState.getBlock() instanceof PollenBlock && !possibilities.contains(relPos)) {
                                     possibilities.add(relPos);
                                     flood.addFirst(relPos);
                                 }
@@ -523,6 +527,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueOutput.putInt("coagulated_counter", coagulatedCounter);
         valueOutput.putInt("pollen_remainder", pollenRemainder);
         valueOutput.putFloat("distance_walked_in_pollen", distanceWalkedInPollen);
+        valueOutput.store("my_mix", ItemStack.OPTIONAL_CODEC, myMix);
+        valueOutput.putLong("next_mix", nextMix);
     }
 
     @Inject(method = "readAdditionalSaveData", at = @At("TAIL"))
@@ -550,6 +556,8 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
         valueInput.getInt("coagulated_counter").ifPresent(value -> coagulatedCounter = value);
         valueInput.getInt("pollen_remainder").ifPresent(value -> pollenRemainder = value);
         distanceWalkedInPollen = valueInput.getFloatOr("distance_walked_in_pollen", 0.0F);
+        valueInput.read("my_mix", ItemStack.OPTIONAL_CODEC).ifPresent(value -> myMix = value);
+        valueInput.getLong("next_mix").ifPresent(value -> nextMix = value);
     }
 
     @ModifyReturnValue(method = "createAttributes", at = @At("RETURN"))
@@ -739,5 +747,25 @@ public abstract class PlayerMixin extends LivingEntity implements ModPlayer {
     @Override
     public void beecraft$setPollenRemainder(int remainder) {
         pollenRemainder = remainder;
+    }
+
+    @Override
+    public ItemStack beecraft$getMix() {
+        return myMix;
+    }
+
+    @Override
+    public void beecraft$setMix(ItemStack mix) {
+        myMix = mix;
+    }
+
+    @Override
+    public long beecraft$getNextMixTime() {
+        return nextMix;
+    }
+
+    @Override
+    public void beecraft$setNextMixTime(long timestamp) {
+        nextMix = timestamp;
     }
 }

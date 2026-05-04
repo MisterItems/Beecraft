@@ -55,4 +55,12 @@ public interface ModPlayer {
     void beecraft$setPollenRemainder(int remainder);
 
     int beecraft$getPollenRemainder();
+
+    void beecraft$setMix(ItemStack mix);
+
+    ItemStack beecraft$getMix();
+
+    void beecraft$setNextMixTime(long timestamp);
+
+    long beecraft$getNextMixTime();
 }
