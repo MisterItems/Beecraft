@@ -62,11 +62,11 @@ public enum BeeType implements StringRepresentable {
     OOZED("oozed", UniformInt.of(250, 350), 1F, WeightedList.<TokenType>builder().add(TokenType.SLIME, 35).add(TokenType.OOZED, 65).build(),
             () -> new ItemStack(ModItems.OOZED_BEE_ICON), JellyBias.SLIME, false),
 
-    MONSOON("monsoon", UniformInt.of(100, 150), 0F, WeightedList.of(),
+    MONSOON("monsoon", UniformInt.of(120, 180), 0F, WeightedList.of(),
             () -> new ItemStack(ModItems.MONSOON_BEE_ICON), JellyBias.NONE, true),
     CLOCKWORK("clockwork", UniformInt.of(350, 450), 1.0F, WeightedList.<TokenType>builder().add(TokenType.HASTE, 35).add(TokenType.SPEED, 65).build(),
             () -> new ItemStack(ModItems.CLOCKWORK_BEE_ICON), JellyBias.NONE, true),
-    MICROWAVED("microwaved", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.BOOST, 85).add(TokenType.SPEED, 15).build(),
+    MICROWAVED("microwaved", UniformInt.of(250, 350), 1.0F, WeightedList.<TokenType>builder().add(TokenType.BOOST, 70).add(TokenType.SPEED, 15).add(TokenType.CRIT_CHANCE, 15).build(),
             () -> new ItemStack(ModItems.MICROWAVED_BEE_ICON), JellyBias.NONE, true),
     MISSING_TEXTURE("missing_texture", UniformInt.of(100, 150), 1.0F, WeightedList.<TokenType>builder()
             .add(TokenType.BOMB, 10)
@@ -82,6 +82,13 @@ public enum BeeType implements StringRepresentable {
             .add(TokenType.REPEATER, 10)
             .build(),
             () -> new ItemStack(ModItems.MISSING_TEXTURE_BEE_ICON), JellyBias.NONE, true),
+    BLOSSOM("blossom", UniformInt.of(140, 180), 1.0F, WeightedList.of(TokenType.BLOSSOMING),
+            () -> new ItemStack(ModItems.BLOSSOM_BEE_ICON), JellyBias.NONE, true),
+    EXHAUSTED("exhausted", UniformInt.of(280, 320), 1.0F, WeightedList.of(TokenType.FATIGUE),
+            () -> new ItemStack(ModItems.EXHAUSTED_BEE_ICON), JellyBias.NONE, true),
+    COINFLIP("coinflip", UniformInt.of(350, 450), 1.0F, WeightedList.of(TokenType.COINFLIP),
+            () -> new ItemStack(ModItems.COINFLIP_BEE_ICON), JellyBias.NONE, true),
+
 
     BOTE_BLOOST("bote_bloost", UniformInt.of(150, 250), 1F, WeightedList.<TokenType>builder().add(TokenType.BOOST, 50).add(TokenType.CRIT_CHANCE, 50).build(),
             () -> new ItemStack(ModItems.BOTE_BLOOST_BEE_ICON), JellyBias.BOOST, false),
@@ -170,6 +177,9 @@ public enum BeeType implements StringRepresentable {
             .add(MISSING_TEXTURE, 25)
             .add(CLOCKWORK, 25)
             .add(MICROWAVED, 25)
+            .add(BLOSSOM, 25)
+            .add(EXHAUSTED, 25)
+            .add(COINFLIP, 25)
             .build();
 
     public static final WeightedList<BeeType> evolvedJellyRNG = WeightedList.<BeeType>builder()

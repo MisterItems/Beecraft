@@ -65,6 +65,17 @@ public class ModMobEffects {
     public static final Holder<MobEffect> BOMB_STACK = register("bomb_stack", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.BOMB_ABILITY_BONUS, Beecraft.id("effect.bomb_stack"), 0.0025, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
 
+    public static final Holder<MobEffect> BLOSSOMING = register("blossoming", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.FRUIT_CHANCE, Beecraft.id("effect.blossoming"), 0.04, AttributeModifier.Operation.ADD_VALUE));
+    public static final Holder<MobEffect> FATIGUE_EMPOWERMENT = register("fatigue_empowerment", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.MULTI_TOKEN_ACTIVATE, Beecraft.id("effect.fatigue_empowerment"), 0.01, AttributeModifier.Operation.ADD_VALUE));
+    public static final Holder<MobEffect> COINFLIP_HEADS = register("coinflip_heads", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.coinflip_heads_pollen"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.coinflip_heads_slime"), 0.15, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+    public static final Holder<MobEffect> COINFLIP_TAILS = register("coinflip_tails", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
+            .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.coinflip_tails_pollen"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+            .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.coinflip_tails_slime"), -0.1, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL));
+
     public static final Holder<MobEffect> HONEY_DAY = register("honey_day", new MobEffect(MobEffectCategory.BENEFICIAL, 0xffcd42)
             .addAttributeModifier(ModAttributes.POLLEN, Beecraft.id("effect.honey_day"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
             .addAttributeModifier(ModAttributes.HONEY_FROM_SLIME, Beecraft.id("effect.honey_day_slime"), 0.5, AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)

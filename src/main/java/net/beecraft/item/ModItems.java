@@ -2167,8 +2167,30 @@ public class ModItems {
                     "§7Speed tokens can stack up to five, to get the speed V.")));
     public static final Item MICROWAVED_BEE_ICON = registerItem("microwaved_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§2EVENT",
-                    "§7Spawns boost and speed tokens, at higher rates",
+                    "§7Spawns boost, speed and crit chance tokens, at higher rates",
                     "§7than any other bee. Collects relatively fast.")));
+    public static final Item BLOSSOM_BEE_ICON = registerItem("blossom_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT",
+                    "§7Spawns blossom tokens. The blossoming effect can stack",
+                    "§7up to V and grants +4% fruit chance per level which",
+                    "§7lasts for 10 seconds.",
+                    "§7Collects relatively fast.")));
+    public static final Item EXHAUSTED_BEE_ICON = registerItem("exhausted_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT",
+                    "§7Spawns fatigue tokens. Having any level of fatigue",
+                    "§7makes you have mining fatigue I, but it grants an",
+                    "§7additional effect: Fatigue Empowerment, which can stack",
+                    "§7to V and grants +1% multi token activation chance",
+                    "§7for 20 seconds.",
+                    "§7Collects really slow.")));
+    public static final Item COINFLIP_BEE_ICON = registerItem("coinflip_bee_icon", properties -> new DescriptionItem(properties,
+            List.of("§2EVENT",
+                    "§7Spawns coinflip tokens, which can either roll heads",
+                    "§7or tails. Rolling heads will grant x1.1 overall pollen",
+                    "§7and honey from slime. Rolling tails will grant x0.9",
+                    "§7overall pollen and honey from slime, both will last",
+                    "§7five seconds each.",
+                    "§7Collects relatively slow.")));
 
     public static final Item BOTE_BLOOST_BEE_ICON = registerItem("bote_bloost_bee_icon", properties -> new DescriptionItem(properties,
             List.of("§aE§bV§aO§bL§aV§bE§aD",

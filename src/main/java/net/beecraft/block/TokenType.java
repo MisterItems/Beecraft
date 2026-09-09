@@ -93,6 +93,10 @@ public enum TokenType implements StringRepresentable {
         durationIncreasingEffect(player, ModMobEffects.GUNPOWDERFUL, 60, 60);
     })),
     HASTE("haste", SoundEvents.NOTE_BLOCK_FLUTE, 0.45F, 1F, (level, pos, state, player) -> effect(player, MobEffects.HASTE, 300, 4)),
+    BLOSSOMING("blossoming", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.MOSS_BREAK), 1F, 1.0F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.BLOSSOMING, 200, 4)),
+    FATIGUE("fatigue", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.GRINDSTONE_USE), 0.75F, 1.0F, (level, pos, state, player) -> scalingEffectFatigue(player, ModMobEffects.FATIGUE_EMPOWERMENT, 400, 4)),
+    COINFLIP("coinflip", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.LEVER_CLICK), 1F, 1.0F, (level, pos, state, player) -> effectCoinFlip(level, player, ModMobEffects.COINFLIP_HEADS, ModMobEffects.COINFLIP_TAILS, 100, 0)),
+
     CRYSTAL("crystal", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.AMETHYST_BLOCK_BREAK), 1F, 1F, (level, pos, state, player) -> turnToCrystal(level, pos.above(2))),
     CRIT_CHANCE("crit_chance", SoundEvents.NOTE_BLOCK_SNARE, 1F, 1F, (level, pos, state, player) -> scalingEffect(player, ModMobEffects.CRIT_CHANCE, 300, 4)),
     ATOMIC("atomic", BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.ZOMBIE_VILLAGER_CURE), 0.5F, 1.0F, (level, pos, state, player) ->
@@ -393,11 +397,35 @@ public enum TokenType implements StringRepresentable {
         player.addEffect(new MobEffectInstance(effect, duration, amplifier, false, false, true));
     }
 
+    public static void effectCoinFlip(Level level, Player player, Holder<MobEffect> effect, Holder<MobEffect> effect2, int duration, int amplifier) {
+        Holder<MobEffect> chosenEffect;
+
+        if (MathUtils.collapseChance(0.5F, level.getRandom()) > 0) {
+            chosenEffect = effect;
+            if (player instanceof ServerPlayer serverPlayer) {
+                ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(SoundEvents.NOTE_BLOCK_XYLOPHONE, SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1.5F, level.random.nextLong());
+                serverPlayer.connection.send(soundPacket);
+            }
+        }
+        else {
+            chosenEffect = effect2;
+            if (player instanceof ServerPlayer serverPlayer) {
+                ClientboundSoundPacket soundPacket = new ClientboundSoundPacket(BuiltInRegistries.SOUND_EVENT.wrapAsHolder(SoundEvents.FIRE_EXTINGUISH), SoundSource.PLAYERS, player.getX(), player.getY(), player.getZ(), 0.25F, 1.5F, level.random.nextLong());
+                serverPlayer.connection.send(soundPacket);
+            }
+        }
+        effect(player, chosenEffect, duration, amplifier);
+    }
+
     public static void scalingEffect(Player player, Holder<MobEffect> effect, int duration, int maxLevel) {
         if (player.hasEffect(effect))
             player.addEffect(new MobEffectInstance(effect, duration, Math.min(player.getEffect(effect).getAmplifier() + 1, maxLevel), false, false, true));
         else
             player.addEffect(new MobEffectInstance(effect, duration, 0, false, false, true));
+    }
+    public static void scalingEffectFatigue(Player player, Holder<MobEffect> effect, int duration, int maxLevel) {
+        player.addEffect(new MobEffectInstance(MobEffects.MINING_FATIGUE, duration, 0, false, false, true));
+        scalingEffect(player, effect, duration, maxLevel);
     }
 
     public static void durationIncreasingEffect(Player player, Holder<MobEffect> effect, int initialDuration, int amount) {

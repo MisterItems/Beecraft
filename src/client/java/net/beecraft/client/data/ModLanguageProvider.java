@@ -271,6 +271,9 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.NOTE_BLOCK_BEE_ICON, "Note Block Bee");
         builder.add(ModItems.CLOCKWORK_BEE_ICON, "Clockwork Bee");
         builder.add(ModItems.MICROWAVED_BEE_ICON, "Microwaved Bee");
+        builder.add(ModItems.BLOSSOM_BEE_ICON, "Blossom Bee");
+        builder.add(ModItems.EXHAUSTED_BEE_ICON, "Exhausted Bee");
+        builder.add(ModItems.COINFLIP_BEE_ICON, "Coinflip Bee");
 
         builder.add(ModItems.BOTE_BLOOST_BEE_ICON, "Bote Bloost Bee");
         builder.add(ModItems.POWER_ROD_BEE_ICON, "Power Rod Bee");
@@ -399,6 +402,10 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModMobEffects.OOZED.value(), "Oozed");
         builder.add(ModMobEffects.POLLEN_HOUR.value(), "Pollen Hour");
         builder.add(ModMobEffects.BOMB_STACK.value(), "Bomb Stack");
+        builder.add(ModMobEffects.BLOSSOMING.value(), "Blossoming");
+        builder.add(ModMobEffects.FATIGUE_EMPOWERMENT.value(), "Fatigue Empowerment");
+        builder.add(ModMobEffects.COINFLIP_HEADS.value(), "Heads");
+        builder.add(ModMobEffects.COINFLIP_TAILS.value(), "Tails");
         builder.add(ModMobEffects.HONEY_DAY.value(), "Honey Day");
 
         builder.add(ModMobEffects.WHITE_POWDER.value(), "White Powder");
