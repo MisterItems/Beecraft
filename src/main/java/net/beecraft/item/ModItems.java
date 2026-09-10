@@ -1645,7 +1645,6 @@ public class ModItems {
                             "§7Making it have extra high defence.",
                             "§7On top of that, you find fruits, and spawn seedlings",
                             "§7400% faster when using this helmet.",
-                            "§7400% faster when using this helmet.",
                             "§7",
                             "§7§l[TIERED-ABILITY] §7Summons celestial rifts around you while in",
                             "§7a field. Standing near the rift will grant you the effect",
