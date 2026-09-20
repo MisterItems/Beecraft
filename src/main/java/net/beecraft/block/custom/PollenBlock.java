@@ -7,10 +7,13 @@ import net.beecraft.enchantment.ModEnchantments;
 import net.beecraft.entity.BeeType;
 import net.beecraft.entity.custom.Sprout;
 import net.beecraft.item.ModItems;
+import net.beecraft.mixingainsboro.ModLevelData;
 import net.beecraft.mixingainsboro.ModPlayer;
 import net.beecraft.particle.ModParticles;
 import net.beecraft.tag.ModItemTags;
 import net.beecraft.util.MathUtils;
+import net.beecraft.weather.Weather;
+import net.beecraft.weather.WeatherInstance;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
@@ -544,8 +547,12 @@ public class PollenBlock extends Block {
             case RED -> 160;
             default -> 80;
         };
-        if (level.isRaining())
-            ticks /= 2;
+        if (level.isRaining()) {
+            WeatherInstance currentWeather = ((ModLevelData) level.getLevelData()).beecraft$currentWeather();
+            if (currentWeather != null && currentWeather.weather() == Weather.MONSOON)
+                ticks /= 2;
+            else ticks = Mth.floor(ticks / 1.5F);
+        }
         BlockState redstoneState = level.getBlockState(blockPos.above(3));
         if (redstoneState.is(ModBlocks.REDSTONE_LAYER))
             ticks /= 2;

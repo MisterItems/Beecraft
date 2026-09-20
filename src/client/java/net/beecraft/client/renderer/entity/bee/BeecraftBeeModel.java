@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.bee;
+package net.beecraft.client.renderer.entity.bee;
 
 import net.fabricmc.api.EnvType;
 import net.fabricmc.api.Environment;

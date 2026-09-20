@@ -4,14 +4,15 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.block.entity.ModBlockEntities;
 import net.beecraft.client.command.BeecraftClientCommands;
 import net.beecraft.client.config.BeecraftConfig;
+import net.beecraft.client.mixingainsboro.ModClientLevelData;
 import net.beecraft.client.particle.*;
 import net.beecraft.client.renderer.ModModelLayers;
 import net.beecraft.client.renderer.ModRenderPipelines;
 import net.beecraft.client.renderer.ModRenderTypes;
-import net.beecraft.client.renderer.bee.BeecraftBeeRenderer;
-import net.beecraft.client.renderer.celestialrift.CelestialRiftModel;
-import net.beecraft.client.renderer.celestialrift.CelestialRiftRenderer;
-import net.beecraft.client.renderer.honeyconverter.HoneyConverterBlockEntityRenderer;
+import net.beecraft.client.renderer.entity.bee.BeecraftBeeRenderer;
+import net.beecraft.client.renderer.entity.celestialrift.CelestialRiftModel;
+import net.beecraft.client.renderer.entity.celestialrift.CelestialRiftRenderer;
+import net.beecraft.client.renderer.entity.honeyconverter.HoneyConverterBlockEntityRenderer;
 import net.beecraft.client.renderer.mole.MoleRenderer;
 import net.beecraft.client.renderer.mole.model.*;
 import net.beecraft.client.renderer.piston.PistonParticleModel;
@@ -81,6 +82,7 @@ public class BeecraftClient implements ClientModInitializer {
         MenuScreens.register(ModMenuType.BEECRAFTING_RECIPE_BOOK, BeecraftingRecipeBookScreen::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.REDSTONE, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.ELECTRIC, RedstoneParticle.Provider::new);
+        ParticleFactoryRegistry.getInstance().register(ModParticles.CHARGED_SPARK, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.PLASMA, RedstoneParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.SPARK, SparkParticle.Provider::new);
         ParticleFactoryRegistry.getInstance().register(ModParticles.BOMB, BombParticle.Provider::new);
@@ -127,6 +129,9 @@ public class BeecraftClient implements ClientModInitializer {
         ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_PARAPHERNALIA, (payload, context) -> {
             if (context.client().level.getEntity(payload.entity()) instanceof ModPlayer player)
                 payload.slots().forEach(pair -> player.beecraft$setParaphernalia(pair.getFirst(), pair.getSecond()));
+        });
+        ClientPlayNetworking.registerGlobalReceiver(ModPackets.SET_WEATHER, (payload, context) -> {
+            ((ModClientLevelData) context.player().level().getLevelData()).beecraft$currentWeather(payload.weather());
         });
     }
 }

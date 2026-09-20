@@ -4,7 +4,7 @@ import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.llamalad7.mixinextras.sugar.Local;
 import net.beecraft.client.renderer.ModRenderTypes;
-import net.beecraft.client.renderer.celestialrift.CelestialRiftRenderer;
+import net.beecraft.client.renderer.entity.celestialrift.CelestialRiftRenderer;
 import net.beecraft.tag.ModItemTags;
 import net.minecraft.client.renderer.entity.layers.EquipmentLayerRenderer;
 import net.minecraft.client.renderer.rendertype.RenderType;

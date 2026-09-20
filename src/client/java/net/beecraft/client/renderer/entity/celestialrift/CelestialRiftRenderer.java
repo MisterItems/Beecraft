@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.celestialrift;
+package net.beecraft.client.renderer.entity.celestialrift;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;

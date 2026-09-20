@@ -41,6 +41,7 @@ public class ModParticles {
             particleType -> SlimeSuckParticleOptions.CODEC,
             particleType -> SlimeSuckParticleOptions.STREAM_CODEC
     );
+    public static final SimpleParticleType CHARGED_SPARK = register("charged_spark", FabricParticleTypes.simple());
 
     public static <T extends ParticleOptions> ParticleType<T> register(String name, ParticleType<T> particleType) {
         return Registry.register(BuiltInRegistries.PARTICLE_TYPE, Beecraft.id(name), particleType);

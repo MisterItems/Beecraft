@@ -3,7 +3,7 @@ package net.beecraft.client.data;
 import net.beecraft.Beecraft;
 import net.beecraft.block.*;
 import net.beecraft.block.custom.*;
-import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
+import net.beecraft.client.renderer.entity.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.client.renderer.mole.item.MoleSpecialRenderer;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneEntry;

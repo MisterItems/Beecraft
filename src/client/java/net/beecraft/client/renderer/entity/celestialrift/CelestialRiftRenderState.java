@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.celestialrift;
+package net.beecraft.client.renderer.entity.celestialrift;
 
 import net.minecraft.client.renderer.entity.state.EntityRenderState;
 

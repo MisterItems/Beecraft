@@ -4,12 +4,15 @@ import com.mojang.serialization.Codec;
 import com.mojang.serialization.DataResult;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.beecraft.block.entity.custom.HoneyConverterBlockEntity;
+import net.minecraft.core.Holder;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.EntityReference;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemCooldowns;
 import net.minecraft.world.item.ItemStack;
@@ -77,6 +80,8 @@ public class ModCodecs {
                 )
                 .apply(instance, StoredConversionListEntry::new));
     }
+
+    public static final Codec<Map.Entry<Holder<Attribute>, List<AttributeModifier>>> ATTRIBUTE_MODIFIER_ENTRY_CODEC = entryCodec(Attribute.CODEC, AttributeModifier.CODEC.listOf());
 
     public static <K, V> Codec<Map.Entry<K, V>> entryCodec(Codec<K> keyCodec, Codec<V> valueCodec) {
         return RecordCodecBuilder.create(instance -> instance.group(

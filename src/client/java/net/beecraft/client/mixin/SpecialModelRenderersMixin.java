@@ -5,7 +5,7 @@ import com.llamalad7.mixinextras.injector.ModifyExpressionValue;
 import com.mojang.serialization.MapCodec;
 import net.beecraft.Beecraft;
 import net.beecraft.block.ModBlocks;
-import net.beecraft.client.renderer.honeyconverter.HoneyConverterSpecialRenderer;
+import net.beecraft.client.renderer.entity.honeyconverter.HoneyConverterSpecialRenderer;
 import net.beecraft.client.renderer.mole.item.MoleSpecialRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderer;
 import net.minecraft.client.renderer.special.SpecialModelRenderers;

@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.bee;
+package net.beecraft.client.renderer.entity.bee;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.beecraft.Beecraft;

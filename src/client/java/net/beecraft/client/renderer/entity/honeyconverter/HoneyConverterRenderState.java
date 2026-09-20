@@ -1,4 +1,4 @@
-package net.beecraft.client.renderer.honeyconverter;
+package net.beecraft.client.renderer.entity.honeyconverter;
 
 import net.minecraft.client.renderer.blockentity.state.BlockEntityRenderState;
 
