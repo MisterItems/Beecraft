@@ -9,6 +9,7 @@ import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.flag.FeatureFlag;
 import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.item.ItemStack;
 
@@ -31,6 +32,7 @@ public class ModMenuType {
     public static final MenuType<RuneTableMenu> RUNETABLE = register("runetable", RuneTableMenu::new);
     public static final MenuType<BeecraftingMenu> BEECRAFTING = register("beecrafting", BeecraftingMenu::new);
     public static final MenuType<BeecraftingRecipeBookMenu> BEECRAFTING_RECIPE_BOOK = register("beecrafting_recipe_book", BeecraftingRecipeBookMenu::new);
+    public static final MenuType<WeatherForecastMenu> WEATHER_FORECAST = register("weather_forecast", (i, inventory) -> new WeatherForecastMenu(i, ContainerLevelAccess.NULL));
 
     private static <T extends AbstractContainerMenu> MenuType<T> register(String name, MenuType.MenuSupplier<T> menuSupplier) {
         return Registry.register(BuiltInRegistries.MENU, Beecraft.id(name), new MenuType<>(menuSupplier, FeatureFlags.VANILLA_SET));

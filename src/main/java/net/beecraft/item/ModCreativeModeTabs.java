@@ -83,6 +83,7 @@ public class ModCreativeModeTabs {
                             output.accept(HoneyATMBlock.itemStack(new ItemStack(ModItems.HONEY_ATM), part));
                         for (BlenderPart part : BlenderBlock.PART.getPossibleValues())
                             output.accept(BlenderBlock.itemStack(new ItemStack(ModItems.BLENDER), part));
+                        output.accept(ModItems.WEATHER_FORECAST);
 
                         output.accept(ModItems.SCOOPER);
                         output.accept(ModItems.RAKE);
@@ -309,6 +310,8 @@ public class ModCreativeModeTabs {
                         output.accept(ModItems.TRANSMOGRIFIED_GRAPH);
                         output.accept(ModItems.REDUX_CHAMBER);
                         output.accept(ModItems.RIFT_CORE);
+
+                        output.accept(ModItems.WEATHER_INFO);
 
                         output.accept(ModItems.POLLEN_HELMET);
                         output.accept(ModItems.POLLEN_CHESTPLATE);

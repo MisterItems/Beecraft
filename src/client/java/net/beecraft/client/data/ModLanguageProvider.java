@@ -11,6 +11,7 @@ import net.beecraft.item.ModItems;
 import net.beecraft.item.RuneType;
 import net.beecraft.util.MoleType;
 import net.beecraft.util.RomanNumber;
+import net.beecraft.weather.Weather;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.fabricmc.fabric.api.datagen.v1.provider.FabricLanguageProvider;
 import net.minecraft.core.HolderLookup;
@@ -52,6 +53,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModBlocks.BLENDER, "Blender");
         builder.add(ModBlocks.MOLEHILL, "Molehill");
         builder.add(ModBlocks.DENSE_SLIME, "Dense Slime");
+        builder.add(ModBlocks.WEATHER_FORECAST, "Weather Forecast");
 
         builder.add(ModItems.POLLEN_BLOCK_SINGLE, "Pollen Single");
         builder.add(ModItems.POLLEN_BLOCK_DOUBLE, "Pollen Double");
@@ -384,6 +386,8 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(ModItems.REDUX_CHAMBER, "Redux Chamber");
         builder.add(ModItems.RIFT_CORE, "Rift Core");
 
+        builder.add(ModItems.WEATHER_INFO, "Weather Info");
+
         builder.add(ModMobEffects.INSTANT_CONVERSION.value(), "Instant Conversion");
         builder.add(ModMobEffects.LESSER_INSTANT_CONVERSION.value(), "Lesser Instant Conversion");
         builder.add(ModMobEffects.POLLEN_BOOST.value(), "Pollen Boost");
@@ -504,6 +508,7 @@ public class ModLanguageProvider extends FabricLanguageProvider {
 
         builder.add("beecraft.container.beecrafting_recipe_book", "Recipe Book");
         builder.add("beecraft.container.blender", "Blender");
+        builder.add("beecraft.container.weather_forecast", "Weather Forecast");
 
         builder.add(ModAttributes.POLLEN, "Overall Pollen");
         builder.add(ModAttributes.DOUBLE_POLLEN_CHANCE, "Double Pollen Chance");
@@ -550,6 +555,16 @@ public class ModLanguageProvider extends FabricLanguageProvider {
         builder.add(JellyBias.REDSTONE.getTranslationKey(), "Redstone");
         builder.add(JellyBias.SLIME.getTranslationKey(), "Slime");
         builder.add(JellyBias.BOOST.getTranslationKey(), "Boost");
+
+        builder.add("beecraft.weather." + Weather.BLOSSOMING.getSerializedName(), "Blossoming");
+        builder.add("beecraft.weather." + Weather.POLLEN_CLOUD.getSerializedName(), "Pollen Cloud");
+        builder.add("beecraft.weather." + Weather.SLIME_SMOG.getSerializedName(), "Slime Smog");
+        builder.add("beecraft.weather." + Weather.TORNADO_TWISTER.getSerializedName(), "Tornado Twister");
+        builder.add("beecraft.weather." + Weather.MONSOON.getSerializedName(), "Monsoon");
+        builder.add("beecraft.weather." + Weather.HEATWAVE.getSerializedName(), "Heatwave");
+        builder.add("beecraft.weather." + Weather.CHARGED_CURRENTS.getSerializedName(), "Charged Currents");
+        builder.add("beecraft.weather." + Weather.RAIN.getSerializedName(), "Rain");
+        builder.add("beecraft.weather." + Weather.BREEZE.getSerializedName(), "Breeze");
 
         for (int i = 11; i <= 100; i++) builder.add("enchantment.level." + i, RomanNumber.toRoman(i));
     }

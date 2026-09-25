@@ -4,6 +4,7 @@ import net.beecraft.Beecraft;
 import net.beecraft.item.*;
 import net.beecraft.item.component.custom.InventoryItemAttributes;
 import net.beecraft.util.MoleType;
+import net.beecraft.weather.Weather;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponentType;
@@ -61,6 +62,10 @@ public class ModComponents {
 
     public static final DataComponentType<WandSkin> WAND_SKIN = register(
             "wand_skin", builder -> builder.persistent(WandSkin.CODEC).networkSynchronized(WandSkin.STREAM_CODEC)
+    );
+
+    public static final DataComponentType<Weather> WEATHER = register(
+            "weather", builder -> builder.persistent(Weather.CODEC).networkSynchronized(Weather.STREAM_CODEC)
     );
 
     private static <T> DataComponentType<T> register(String string, UnaryOperator<DataComponentType.Builder<T>> unaryOperator) {

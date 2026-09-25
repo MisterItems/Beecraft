@@ -44,7 +44,7 @@ public class ModModelTemplates {
             create("template_pollen_15_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
             create("template_pollen_16_overlay", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY)
     };
-    
+
     public static final ModelTemplate[] OVERLAY_POLLEN_TEMPLATES_EMISSIVE = new ModelTemplate[]{
             create("template_pollen_1_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
             create("template_pollen_2_overlay_emissive", TextureSlot.TOP, TextureSlot.SIDE, ModTextureMapping.OVERLAY),
@@ -129,6 +129,8 @@ public class ModModelTemplates {
     public static final ModelTemplate MOLEHILL_FRESH = create("template_molehill_fresh", TextureSlot.TEXTURE);
 
     public static final ModelTemplate MOLEHILL_DISAPPEARING = create("template_molehill_disappearing", TextureSlot.TEXTURE);
+
+    public static final ModelTemplate WEATHER_FORECAST = create("template_weather_forecast", TextureSlot.TEXTURE);
 
     public static final ModelTemplate MOLE = createItem("template_mole");
 

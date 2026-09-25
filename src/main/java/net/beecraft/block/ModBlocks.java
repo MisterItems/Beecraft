@@ -202,6 +202,14 @@ public class ModBlocks {
                     .noCollision()
     );
 
+    public static final Block WEATHER_FORECAST = register("weather_forecast",
+            WeatherForecastBlock::new,
+            BlockBehaviour.Properties.of()
+                    .strength(0.25F)
+                    .mapColor(MapColor.COLOR_ORANGE)
+                    .sound(SoundType.CORAL_BLOCK)
+    );
+
     /// ////////////////////////////////////////////
     public static Block register(ResourceKey<Block> resourceKey, Function<BlockBehaviour.Properties, Block> function, BlockBehaviour.Properties properties) {
         Block block = function.apply(properties.setId(resourceKey));

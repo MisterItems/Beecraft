@@ -66,8 +66,8 @@ public abstract class PrimaryLevelDataMixin implements ModLevelData {
 
     @ModifyReturnValue(method = "parse", at = @At("RETURN"))
     private static <T> PrimaryLevelData parseMcg(PrimaryLevelData original, @Local(ordinal = 0, argsOnly = true) Dynamic<T> dynamic) {
-        DataResult<List<Map.Entry<BlockPos, MoleType>>> positionsResult = dynamic.get("beecraft$molehill_positions").read(MOLEHILL_CODEC.listOf());
         ModLevelData modOriginal = (ModLevelData) original;
+        DataResult<List<Map.Entry<BlockPos, MoleType>>> positionsResult = dynamic.get("beecraft$molehill_positions").read(MOLEHILL_CODEC.listOf());
         if (positionsResult.isSuccess()) {
             Map<BlockPos, MoleType> molehillPositions = modOriginal.beecraft$molehillPositions();
             molehillPositions.clear();

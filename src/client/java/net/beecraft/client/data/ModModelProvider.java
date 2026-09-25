@@ -11,6 +11,7 @@ import net.beecraft.item.RuneType;
 import net.beecraft.item.WandSkin;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.util.MoleType;
+import net.beecraft.weather.Weather;
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricDataOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
@@ -64,6 +65,8 @@ public class ModModelProvider extends FabricModelProvider {
         generator.createTrivialBlock(ModBlocks.BEECRAFTING_TABLE, TexturedModel.COLUMN);
 
         generator.createTrivialCube(ModBlocks.DENSE_SLIME);
+
+        generator.createTrivialBlock(ModBlocks.WEATHER_FORECAST, TexturedModel.createDefault(TextureMapping::defaultTexture, ModModelTemplates.WEATHER_FORECAST));
     }
 
     @Override
@@ -397,6 +400,8 @@ public class ModModelProvider extends FabricModelProvider {
         createRuneItem(generator, ModItems.RUNE);
         createMole(generator, ModItems.MOLE);
         createMoleResidue(generator, ModItems.MOLE_RESIDUE);
+
+        createWeatherInfoItem(generator, ModItems.WEATHER_INFO);
     }
 
     private static void createMole(ItemModelGenerators generator, Item moleItem) {
@@ -571,6 +576,20 @@ public class ModModelProvider extends FabricModelProvider {
             }
         }
         generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.RUNE_ENTRY), defaultModel, list));
+    }
+
+    private void createWeatherInfoItem(ItemModelGenerators generator, Item item) {
+        Identifier defaultLocation = ModelLocationUtils.getModelLocation(item);
+        ItemModel.Unbaked defaultModel = ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(defaultLocation, TextureMapping.layer0(defaultLocation), generator.modelOutput));
+        ArrayList<SelectItemModel.SwitchCase<Weather>> list = new ArrayList<>();
+        for (Weather weather : Weather.values()) {
+            Identifier location = ModelLocationUtils.getModelLocation(item, "_" + weather.getSerializedName());
+            ItemModelUtils.plainModel(ModelTemplates.FLAT_ITEM.create(location, TextureMapping.layer0(location), generator.modelOutput));
+
+            ItemModel.Unbaked unbaked = ItemModelUtils.plainModel(location);
+            list.add(new SelectItemModel.SwitchCase<>(List.of(weather), unbaked));
+        }
+        generator.itemModelOutput.accept(item, ItemModelUtils.select(new ComponentContents<>(ModComponents.WEATHER), defaultModel, list));
     }
 
     private void createMoleResidue(ItemModelGenerators generator, Item item) {

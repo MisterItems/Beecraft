@@ -49,7 +49,7 @@ public class PatternUtils {
             String zSlice = pattern[z];
             for (int x = 0; x < zSlice.length(); x++) {
                 if (zSlice.charAt(x) != ' ') {
-                    BlockPos pos = new BlockPos(new BlockPos(x - center.getX(), 0, z - center.getZ()));
+                    BlockPos pos = new BlockPos(x - center.getX(), 0, z - center.getZ());
                     positions.add(pos);
                 }
             }
