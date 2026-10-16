@@ -2,6 +2,8 @@ package net.beecraft.weather;
 
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.ComponentSerialization;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
@@ -11,10 +13,11 @@ import net.minecraft.world.entity.player.Player;
 
 import java.util.List;
 
-public record WeatherInstance(Weather weather, List<WeatherAttributeModifier> modifiers) {
+public record WeatherInstance(Weather weather, List<WeatherAttributeModifier> modifiers, List<Component> description) {
     public static final Codec<WeatherInstance> CODEC = RecordCodecBuilder.create(instance -> instance.group(
             Weather.CODEC.fieldOf("weather").forGetter(WeatherInstance::weather),
-            WeatherAttributeModifier.CODEC.listOf().fieldOf("modifiers").forGetter(WeatherInstance::modifiers)
+            WeatherAttributeModifier.CODEC.listOf().fieldOf("modifiers").forGetter(WeatherInstance::modifiers),
+            ComponentSerialization.CODEC.listOf().fieldOf("description").forGetter(WeatherInstance::description)
     ).apply(instance, WeatherInstance::new));
 
     public void begin(ServerLevel level) {

@@ -4,30 +4,22 @@ import net.beecraft.block.ModBlocks;
 import net.beecraft.item.ModItems;
 import net.beecraft.item.component.ModComponents;
 import net.beecraft.mixingainsboro.ModLevelData;
-import net.beecraft.weather.WeatherAttributeModifier;
 import net.beecraft.weather.WeatherInstance;
-import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.network.chat.Style;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
-import net.minecraft.world.entity.ai.attributes.Attribute;
-import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerLevelAccess;
 import net.minecraft.world.inventory.NonInteractiveResultSlot;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.component.ItemLore;
 import org.jspecify.annotations.Nullable;
 
-import java.util.ArrayList;
 import java.util.Deque;
 import java.util.Iterator;
-import java.util.function.Consumer;
+import java.util.List;
 
 public class WeatherForecastMenu extends AbstractContainerMenu {
     public final Container container = new SimpleContainer(4);
@@ -58,43 +50,44 @@ public class WeatherForecastMenu extends AbstractContainerMenu {
         itemStack.set(DataComponents.ITEM_NAME, weatherInstance == null ? Component.literal("No weather") : Component.translatable("beecraft.weather." + weatherInstance.weather().getSerializedName()));
         itemStack.set(ModComponents.WEATHER, weatherInstance == null ? null : weatherInstance.weather());
         if (weatherInstance != null) {
-            ArrayList<Component> lore = new ArrayList<>();
-            Consumer<MutableComponent> addLore = component -> {
-                Style style = component.getStyle();
-                lore.add(component.withStyle(style.withItalic(false)));
-            };
-            for (WeatherAttributeModifier entry : weatherInstance.modifiers()) {
-                Holder<Attribute> attribute = entry.attribute();
-                for (AttributeModifier modifier : entry.modifiers()) {
-                    double d = modifier.amount();
-                    double e;
-                    if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE
-                            || modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
-                        e = d * 100.0;
-                    else e = d;
-
-                    if (d > 0.0) {
-                        addLore.accept(
-                                Component.translatable(
-                                                "attribute.modifier.plus." + modifier.operation().id(),
-                                                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(e),
-                                                Component.translatable(attribute.value().getDescriptionId())
-                                        )
-                                        .withStyle(attribute.value().getStyle(true))
-                        );
-                    } else if (d < 0.0) {
-                        addLore.accept(
-                                Component.translatable(
-                                                "attribute.modifier.take." + modifier.operation().id(),
-                                                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-e),
-                                                Component.translatable(attribute.value().getDescriptionId())
-                                        )
-                                        .withStyle(attribute.value().getStyle(false))
-                        );
-                    }
-                }
-            }
-            itemStack.set(DataComponents.LORE, new ItemLore(lore, lore));
+//            ArrayList<Component> lore = new ArrayList<>();
+//            Consumer<MutableComponent> addLore = component -> {
+//                Style style = component.getStyle();
+//                lore.add(component.withStyle(style.withItalic(false)));
+//            };
+//            for (WeatherAttributeModifier entry : weatherInstance.modifiers()) {
+//                Holder<Attribute> attribute = entry.attribute();
+//                for (AttributeModifier modifier : entry.modifiers()) {
+//                    double d = modifier.amount();
+//                    double e;
+//                    if (modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_BASE
+//                            || modifier.operation() == AttributeModifier.Operation.ADD_MULTIPLIED_TOTAL)
+//                        e = d * 100.0;
+//                    else e = d;
+//
+//                    if (d > 0.0) {
+//                        addLore.accept(
+//                                Component.translatable(
+//                                                "attribute.modifier.plus." + modifier.operation().id(),
+//                                                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(e),
+//                                                Component.translatable(attribute.value().getDescriptionId())
+//                                        )
+//                                        .withStyle(attribute.value().getStyle(true))
+//                        );
+//                    } else if (d < 0.0) {
+//                        addLore.accept(
+//                                Component.translatable(
+//                                                "attribute.modifier.take." + modifier.operation().id(),
+//                                                ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-e),
+//                                                Component.translatable(attribute.value().getDescriptionId())
+//                                        )
+//                                        .withStyle(attribute.value().getStyle(false))
+//                        );
+//                    }
+//                }
+//            }
+            List<Component> description = weatherInstance.description();
+            itemStack.set(DataComponents.LORE, new ItemLore(description, description));
         }
         return itemStack;
     }
